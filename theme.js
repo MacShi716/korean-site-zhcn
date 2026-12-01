@@ -50,7 +50,7 @@
   function updateMeta(mode) {
     var meta = document.querySelector('meta[name="theme-color"]');
     if (!meta) return;
-    meta.setAttribute("content", mode === "dark" ? "#070c11" : "#f2ebdd");
+    meta.setAttribute("content", mode === "dark" ? "#09090b" : "#f4f4f5");
   }
 
   function paint(mode, pos, persist) {
