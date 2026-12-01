@@ -88,11 +88,10 @@ export function createAuthService({ config, client, location, loadAuthSettings }
   }
 
   /**
-   * A signUp that returns a session means the server has already confirmed the
-   * address. Without custom SMTP this is the live path, so do not tell the
-   * visitor that a confirmation mail may arrive.
+   * An existing account whose password matched a second registration attempt.
+   * A brand-new signup does not use this. It signs out and returns `registered`.
    */
-  function signedInAfterSignup(session, policy) {
+  function signedInAfterExistingAccount(session, policy) {
     recoveryReady = false;
     const signed = viewFromSession(session, "signed_in");
     if (!signed.signedIn) return signed;
@@ -101,6 +100,46 @@ export function createAuthService({ config, client, location, loadAuthSettings }
       ? userMessage("signed_in")
       : userMessage("signed_in_autoconfirm");
     return signed;
+  }
+
+  /**
+   * Signup that produced a session must not keep it. Sign out on this browser,
+   * then tell the page to show the login form with the email still in memory.
+   */
+  async function registeredThenSignedOut(session, policy, fallbackEmail) {
+    const user = publicUser(session?.user);
+    const email = user?.email || fallbackEmail || null;
+    let signOutError = null;
+    try {
+      const result = await client.auth.signOut({ scope: "local" });
+      signOutError = result?.error || null;
+    } catch (error) {
+      signOutError = error;
+    }
+    if (signOutError) {
+      const mapped = mapAuthError(signOutError);
+      return {
+        ...mapped,
+        signedIn: true,
+        user: user || null,
+        emailPolicy: policy.mode,
+        message: mapped.message,
+      };
+    }
+    recoveryReady = false;
+    return {
+      ok: true,
+      status: "registered",
+      signedIn: false,
+      mode: "login",
+      user: email ? { id: null, email } : null,
+      registeredEmail: email,
+      emailPolicy: policy.mode,
+      cloudSync: cloudSyncStatus(config),
+      message: policy.publicMail
+        ? userMessage("registered_sign_in")
+        : userMessage("registered_autoconfirm_sign_in"),
+    };
   }
 
   /**
@@ -234,7 +273,7 @@ export function createAuthService({ config, client, location, loadAuthSettings }
         const mapped = mapAuthError(error);
         if (mapped.code === "user_already_exists" || mapped.code === "email_exists") {
           const existingSession = await tryPasswordLogin(normalized, password);
-          if (existingSession) return signedInAfterSignup(existingSession, policy);
+          if (existingSession) return signedInAfterExistingAccount(existingSession, policy);
           return registrationWithoutSession(policy, true);
         }
         return mapped;
@@ -242,12 +281,12 @@ export function createAuthService({ config, client, location, loadAuthSettings }
       const session = data?.session || null;
       if (session) {
         const sessionUser = publicUser(session.user || (data?.user ? { id: data.user.id, email: data.user.email } : null));
-        if (sessionUser?.id) return signedInAfterSignup({ user: sessionUser }, policy);
+        if (sessionUser?.id) return registeredThenSignedOut({ user: sessionUser }, policy, normalized);
       }
       const identities = data?.user?.identities;
       const accountMayAlreadyExist = Array.isArray(identities) && identities.length === 0;
       const loginSession = await tryPasswordLogin(normalized, password);
-      if (loginSession) return signedInAfterSignup(loginSession, policy);
+      if (loginSession) return registeredThenSignedOut(loginSession, policy, normalized);
       return registrationWithoutSession(policy, accountMayAlreadyExist);
     },
 

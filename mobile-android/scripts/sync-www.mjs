@@ -15,6 +15,9 @@ export const WWW_ROOT = path.join(MOBILE_ROOT, "www");
 export const ROOT_FILES = [
   "index.html",
   "translate.html",
+  "nebula.html",
+  "nebula.js",
+  "nebula.css",
   "theme.css",
   "golden-ratio.css",
   "theme.js",
@@ -23,7 +26,7 @@ export const ROOT_FILES = [
   "apple-touch-icon.png",
 ];
 
-export const CONTENT_DIRS = ["auth", "assets", "data", "dict", "voices"];
+export const CONTENT_DIRS = ["auth", "assets", "data", "dict", "nebula", "vendor", "voices"];
 
 const SKIP_DIR_NAMES = new Set([
   "tests",
@@ -108,7 +111,7 @@ export async function syncWww({ repoRoot = REPO_ROOT, wwwRoot = WWW_ROOT } = {})
   await cp(shellSource, path.join(wwwRoot, "android-shell.js"));
   copied += 1;
 
-  const htmlFiles = ["index.html", "translate.html", "auth/preview.html", "auth/recovery.html"];
+  const htmlFiles = ["index.html", "translate.html", "nebula.html", "auth/preview.html", "auth/recovery.html"];
   for (const relative of htmlFiles) {
     const target = path.join(wwwRoot, relative);
     let html = ensureViewportCover(await readFile(target, "utf8"));
@@ -126,6 +129,14 @@ export async function syncWww({ repoRoot = REPO_ROOT, wwwRoot = WWW_ROOT } = {})
   const required = [
     "index.html",
     "translate.html",
+    "nebula.html",
+    "nebula.js",
+    "nebula.css",
+    "nebula/assemble.js",
+    "nebula/builtin-catalog.json",
+    "vendor/three/three.module.min.js",
+    "vendor/three/three.core.min.js",
+    "vendor/three/LICENSE",
     "theme.css",
     "golden-ratio.css",
     "theme.js",

@@ -15,7 +15,7 @@
 - 触发器 `autoconfirm_email_user`，挂在 `auth.users`
 - 完整 SQL 见 `api/sql/auth-autoconfirm-email.sql`
 
-已用线上 Auth API 验证：`signUp` 会直接返回 session，`signInWithPassword` 也能登录新用户。测试用户已删除。
+已用线上 Auth API 验证：`signUp` 会直接返回 session。页面接着用 `scope: 'local'` 退出这次注册会话，再停在登录页。`signInWithPassword` 仍可登录新用户。测试用户已删除。
 
 配置好自定义 SMTP，并把 Confirm email 重新打开后，**要删除这个触发器**（SQL 文件末尾有删除语句）。在那之前，不要把它当成正式的邮箱确认流程。
 
@@ -24,7 +24,7 @@
 | 动作 | 现在 |
 | --- | --- |
 | 游客继续练习 | 可用。不登录、不弹窗、不读取或上传学习记录 |
-| 邮箱密码注册 | 可用。触发器直接确认邮箱，注册后即登录 |
+| 邮箱密码注册 | 可用。触发器直接确认邮箱。注册成功后退出本机会话，并打开登录页（`?registered=1`）。邮箱留在本页输入框，不放进网址，密码不预填 |
 | 邮箱密码登录 | 可用。会话保存在 `korean-site-auth-session` |
 | 刷新后恢复会话 | 首页和登录页都读同一个 `korean-site-auth-session`；登录页用 `getUser()` 核对 |
 | 退出 | 登录页用 `scope: 'local'` 退出，只清这个浏览器。学习记录不删 |
