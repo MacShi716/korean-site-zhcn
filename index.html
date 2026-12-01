@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#1a5f4a">
+<meta name="theme-color" content="#f4f4f5">
 <title>동행 · Together · 同行</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -30,15 +30,15 @@
 </script>
 <style>
 :root {
-  --bg: #f6f3ee;
-  --surface: #ffffff;
-  --ink: #1a1a1a;
-  --muted: #6b6b6b;
-  --border: #e2ddd4;
-  --primary: #1a5f4a;
-  --primary-soft: #e6f2ed;
-  --accent: #c45c26;
-  --accent-soft: #fbeee6;
+  --bg: #f4f4f5;
+  --surface: #fafafa;
+  --ink: #030712;
+  --muted: #52525b;
+  --border: #e4e4e7;
+  --primary: #1a415f;
+  --primary-soft: #e7eef3;
+  --accent: #1a415f;
+  --accent-soft: #e7eef3;
   --danger: #b33a3a;
   --danger-soft: #fceaea;
   --ok: #1a7a4c;
@@ -46,10 +46,10 @@
   --shadow: 0 2px 12px rgba(26,40,30,.08);
   --radius: 14px;
   --tap: 44px;
-  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Noto Sans SC", "PingFang SC", "Apple SD Gothic Neo", sans-serif;
+  --font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.5; min-height: 100%; max-width: 100%; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.5; letter-spacing: -0.011em; min-height: 100%; max-width: 100%; }
 .main, .panel, .card, .app-header, .site-foot, .header-row, .header-actions { min-width: 0; max-width: 100%; }
 body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -123,12 +123,12 @@ a { color: var(--primary); }
 
 .ko-big { font-size: 1.65rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; }
 .meaning { margin-top: 4px; }
-.meaning .en { color: #2c4a6e; }
-.meaning .zh { color: #6a3a2a; }
+.meaning .en { color: var(--ink); }
+.meaning .zh { color: var(--ink); }
 .gloss-hanja { font-family: "Noto Serif SC", "Songti SC", serif; color: #6a5430; }
 .gloss-roma { color: #5a5348; font-style: italic; letter-spacing: .02em; }
 .chip.gloss-speak { min-height: 28px; padding: 2px 8px; font-size: .8rem; vertical-align: middle; cursor: pointer; }
-.example { margin-top: 10px; padding: 10px; background: var(--bg); border-radius: 10px; font-size: .92rem; }
+.example { margin-top: 10px; padding: 10px; background: var(--bg); border-radius: 10px; font-size: .92rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "Noto Sans SC", "Apple SD Gothic Neo", "Noto Sans KR", monospace; letter-spacing: -0.01em; }
 .example-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .compose-word-list { display: grid; gap: 8px; max-height: 50vh; overflow: auto; margin-top: 8px; }
 .compose-word {
