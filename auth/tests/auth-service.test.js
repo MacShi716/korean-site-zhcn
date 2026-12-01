@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { createAuthService } from "../auth-service.js";
+import { loginPageView, registeredLoginPath } from "../login-view.js";
 import { assessPublicConfig, fetchAuthSettings } from "../config.js";
 import { createLegacyAuthHooks } from "../future-adapter.js";
 import { createMemoryAuthClient } from "../local-harness.js";
@@ -174,9 +175,14 @@ test("turning off confirm-email allows a direct password session and still label
   });
   const register = await service.registerWithEmail({ email: "learner@example.com", password: "correct-horse" });
   const reset = await service.requestPasswordReset({ email: "learner@example.com" });
-  assert.equal(register.signedIn, true);
+  assert.equal(register.signedIn, false);
+  assert.equal(register.status, "registered");
+  assert.equal(register.registeredEmail, "learner@example.com");
   assert.equal(register.emailPolicy, "autoconfirm_without_smtp");
+  assert.match(register.message, /注册已完成/);
   assert.match(register.message, /自定义 SMTP/);
+  assert.equal(JSON.stringify(register).includes("correct-horse"), false);
+  assert.deepEqual(mock.calls.find((call) => call[0] === "signOut")[1], { scope: "local" });
   assert.match(reset.message, /找回密码和邮箱验证仍要先配置自有域名与自定义 SMTP/);
   assert.equal(service.availability().autoOpenLogin, false);
 });
@@ -193,18 +199,24 @@ test("a signup session without custom SMTP uses the honest autoconfirm message",
     loadAuthSettings: async () => ({ mailerAutoconfirm: false }),
   });
   const register = await service.registerWithEmail({ email: "Learner@Example.com", password: "correct-horse" });
-  assert.equal(register.signedIn, true);
-  assert.equal(register.status, "signed_in");
+  assert.equal(register.signedIn, false);
+  assert.equal(register.status, "registered");
+  assert.equal(register.mode, "login");
+  assert.equal(register.registeredEmail, "learner@example.com");
   assert.equal(register.emailPolicy, "builtin_admin_only");
   assert.match(register.message, /直接确认了邮箱/);
   assert.match(register.message, /自定义 SMTP/);
+  assert.match(register.message, /没有保留注册会话/);
   assert.equal(register.message.includes("如果这个邮箱可以接收确认信"), false);
   assert.equal(register.message.includes("确认完成前，这里还没有登录"), false);
+  assert.equal(JSON.stringify(register).includes("correct-horse"), false);
+  assert.deepEqual(mock.calls.map((call) => call[0]).filter((name) => name === "signUp" || name === "signOut"), ["signUp", "signOut"]);
+  assert.deepEqual(mock.calls.find((call) => call[0] === "signOut")[1], { scope: "local" });
   const signUpCall = mock.calls.find((call) => call[0] === "signUp")[1];
   assert.equal(signUpCall.email, "learner@example.com");
 });
 
-test("signup with no session retries the same password login once and signs in", async () => {
+test("signup with no session retries the same password login once, then signs out for the login page", async () => {
   const session = { user: { id: "user-1", email: "learner@example.com" } };
   let signInArgs = null;
   const mock = mockAuth({
@@ -224,11 +236,15 @@ test("signup with no session retries the same password login once and signs in",
     loadAuthSettings: async () => ({ mailerAutoconfirm: false }),
   });
   const register = await service.registerWithEmail({ email: "learner@example.com", password: "correct-horse" });
-  assert.equal(register.signedIn, true);
-  assert.equal(register.status, "signed_in");
+  assert.equal(register.signedIn, false);
+  assert.equal(register.status, "registered");
+  assert.equal(register.registeredEmail, "learner@example.com");
   assert.match(register.message, /直接确认了邮箱/);
+  assert.equal(JSON.stringify(register).includes("correct-horse"), false);
   assert.deepEqual(signInArgs, { email: "learner@example.com", password: "correct-horse" });
   assert.equal(mock.calls.filter((call) => call[0] === "signInWithPassword").length, 1);
+  assert.deepEqual(mock.calls.map((call) => call[0]).filter((name) => name !== "onAuthStateChange"), ["signUp", "signInWithPassword", "signOut"]);
+  assert.deepEqual(mock.calls.find((call) => call[0] === "signOut")[1], { scope: "local" });
 });
 
 test("a failed fallback login keeps the non-enumerating confirmation copy", async () => {
@@ -254,6 +270,81 @@ test("a failed fallback login keeps the non-enumerating confirmation copy", asyn
   assert.equal(register.code, undefined);
   assert.equal(JSON.stringify(register).includes("hunter2"), false);
   assert.equal(mock.calls.filter((call) => call[0] === "signInWithPassword").length, 1);
+  assert.equal(mock.calls.some((call) => call[0] === "signOut"), false);
+});
+
+test("a signup session that cannot be signed out locally is not described as logged out", async () => {
+  const session = { user: { id: "user-1", email: "learner@example.com" } };
+  const mock = mockAuth({
+    signUp: async () => ({ data: { user: session.user, session }, error: null }),
+    signOut: async () => { throw new TypeError("Failed to fetch"); },
+  });
+  const service = createAuthService({
+    config: readyConfig(),
+    client: mock.client,
+    location: vercel,
+    loadAuthSettings: async () => ({ mailerAutoconfirm: false }),
+  });
+  const register = await service.registerWithEmail({ email: "learner@example.com", password: "correct-horse" });
+  assert.equal(register.signedIn, true);
+  assert.notEqual(register.status, "registered");
+  assert.equal(register.code, "network_error");
+  assert.equal(JSON.stringify(register).includes("correct-horse"), false);
+});
+
+test("registering an existing account with the right password still signs in", async () => {
+  const session = { user: { id: "user-1", email: "learner@example.com" } };
+  const mock = mockAuth({
+    signUp: async () => ({ data: { user: null, session: null }, error: { code: "user_already_exists" } }),
+    signInWithPassword: async () => ({ data: { session, user: session.user }, error: null }),
+  });
+  const service = createAuthService({
+    config: readyConfig(),
+    client: mock.client,
+    location: vercel,
+    loadAuthSettings: async () => ({ mailerAutoconfirm: false }),
+  });
+  const register = await service.registerWithEmail({ email: "learner@example.com", password: "correct-horse" });
+  assert.equal(register.signedIn, true);
+  assert.equal(register.status, "signed_in");
+  assert.equal(mock.calls.some((call) => call[0] === "signOut"), false);
+});
+
+test("a short password never reaches signup", async () => {
+  const mock = mockAuth();
+  const service = createAuthService({ config: readyConfig(), client: mock.client, location: vercel });
+  const register = await service.registerWithEmail({ email: "learner@example.com", password: "short" });
+  assert.equal(register.ok, false);
+  assert.equal(register.code, "password_too_short");
+  assert.equal(register.signedIn, false);
+  assert.equal(mock.calls.length, 0);
+});
+
+test("the login page after signup prefills email from memory and not from the URL", () => {
+  const pagesPath = registeredLoginPath("https://macshi716.github.io/korean-site-zhcn/auth/preview.html?harness=1&email=learner@example.com&password=correct-horse");
+  const vercelPath = registeredLoginPath("https://korean-site-zhcn.vercel.app/auth/preview.html");
+  assert.equal(pagesPath.includes("learner@example.com"), false);
+  assert.equal(pagesPath.includes("email="), false);
+  assert.equal(pagesPath.includes("password="), false);
+  assert.match(pagesPath, /\/korean-site-zhcn\/auth\/preview\.html\?/);
+  assert.match(pagesPath, /registered=1/);
+  assert.match(pagesPath, /harness=1/);
+  assert.equal(vercelPath, "/auth/preview.html?registered=1");
+  const afterSignup = loginPageView({ signedIn: false, registered: true, pendingEmail: "learner@example.com" });
+  assert.equal(afterSignup.mode, "login");
+  assert.equal(afterSignup.email, "learner@example.com");
+  assert.equal(afterSignup.password, "");
+  assert.equal(afterSignup.showRegister, false);
+  assert.equal(afterSignup.showLogin, true);
+  const signedIn = loginPageView({ signedIn: true, sessionEmail: "learner@example.com", registered: true, pendingEmail: "other@example.com" });
+  assert.equal(signedIn.mode, "signed-in");
+  assert.equal(signedIn.showCredentials, false);
+  assert.equal(signedIn.email, "learner@example.com");
+  assert.equal(signedIn.password, "");
+  const guest = loginPageView({ signedIn: false, pendingEmail: "learner@example.com" });
+  assert.equal(guest.mode, "register-login");
+  assert.equal(guest.showRegister, true);
+  assert.equal(guest.password, "");
 });
 
 test("auth settings reader uses only the public settings endpoint", async () => {

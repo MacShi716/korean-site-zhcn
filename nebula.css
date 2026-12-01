@@ -1,0 +1,172 @@
+/*
+ * Learning nebula page.
+ * theme.css supplies the day/night tokens and the single theme slider.
+ * Three.js is vendored. This file does not load a CDN.
+ */
+
+:root {
+  --font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  max-width: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+}
+body { padding-bottom: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--primary); }
+[hidden] { display: none !important; }
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding: 8px 12px 6px;
+}
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.brand {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 700;
+  color: var(--primary);
+}
+.brand small {
+  display: block;
+  font-weight: 500;
+  font-size: var(--gr-fs-sm, .75rem);
+  color: var(--muted);
+}
+.draft-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: var(--gr-fs-sm, .75rem);
+}
+.header-actions { flex: 0 0 auto; }
+.auth-top-btn { text-decoration: none; display: inline-flex; align-items: center; }
+
+.nav {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 200px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 10px;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+  background: var(--nav-bg, #fff);
+}
+.nav a.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.nav a.nav-link:hover,
+.nav a.nav-link.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.nav-spacer { margin-top: auto; min-height: 12px; flex: 1 1 auto; }
+.nav-backdrop { display: none; position: fixed; inset: 0; background: rgba(4, 8, 10, .55); z-index: 55; }
+.nav-toggle { display: none; }
+
+@media (min-width: 900px) {
+  body { padding-left: 200px; }
+}
+@media (max-width: 899px) {
+  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; }
+  .nav { transform: translateX(-100%); transition: transform .2s; }
+  body.nav-open .nav { transform: translateX(0); }
+  body.nav-open .nav-backdrop { display: block; }
+}
+
+.main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 16px 14px 28px;
+}
+.nebula-head h1 { margin: 0 0 6px; font-size: 1.4rem; }
+.muted { color: var(--muted); }
+.nebula-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(16rem, .8fr);
+  gap: 14px;
+  align-items: start;
+}
+@media (max-width: 800px) {
+  .nebula-layout { grid-template-columns: 1fr; }
+}
+.nebula-stage {
+  position: relative;
+  min-height: 22rem;
+  height: min(70vh, 40rem);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg);
+}
+#nebula-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+#nebula-canvas:active { cursor: grabbing; }
+.nebula-empty {
+  position: absolute;
+  inset: 12px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border-radius: 12px;
+  padding: 16px;
+}
+.nebula-side {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  padding: 12px;
+}
+.nebula-side h2 { margin: 12px 0 6px; font-size: 1rem; }
+.nebula-side ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.nebula-side button {
+  width: 100%;
+  text-align: left;
+  min-height: 36px;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+.nebula-side button.active { outline: 2px solid var(--primary); }
+.site-foot { max-width: 72rem; margin: 0 auto; padding: 0 14px 24px; color: var(--muted); }

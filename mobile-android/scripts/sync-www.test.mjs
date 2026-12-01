@@ -21,7 +21,7 @@ test("sync copies the runtime site and leaves tests behind", async () => {
   const repo = mkdtempSync(path.join(tmpdir(), "korean-site-"));
   const www = mkdtempSync(path.join(tmpdir(), "korean-www-"));
   for (const file of ROOT_FILES) {
-    const isHtml = file === "index.html" || file === "translate.html";
+    const isHtml = file.endsWith(".html");
     writeFileSync(path.join(repo, file), isHtml ? "<html><head></head><body></body></html>" : "x");
   }
   writeFileSync(path.join(repo, "index.html"), "<html><head><title>x</title></head><body></body></html>");
@@ -52,10 +52,18 @@ test("sync copies the runtime site and leaves tests behind", async () => {
   mkdirSync(path.join(repo, "voices", "supertonic"), { recursive: true });
   writeFileSync(path.join(repo, "voices", "supertonic", "manifest.json"), "{}");
   writeFileSync(path.join(repo, "voices", "supertonic", "supertonic-worker.js"), "postMessage(0)");
+  mkdirSync(path.join(repo, "nebula"), { recursive: true });
+  writeFileSync(path.join(repo, "nebula", "assemble.js"), "export {};\n");
+  writeFileSync(path.join(repo, "nebula", "builtin-catalog.json"), "{\"items\":[]}\n");
+  mkdirSync(path.join(repo, "vendor", "three"), { recursive: true });
+  writeFileSync(path.join(repo, "vendor", "three", "three.module.min.js"), "export {};\n");
+  writeFileSync(path.join(repo, "vendor", "three", "three.core.min.js"), "export {};\n");
+  writeFileSync(path.join(repo, "vendor", "three", "LICENSE"), "MIT\n");
 
   const result = await syncWww({ repoRoot: repo, wwwRoot: www });
   assert.ok(result.copied > ROOT_FILES.length);
   assert.equal(ROOT_FILES.includes("translate.html"), true);
+  assert.equal(ROOT_FILES.includes("nebula.html"), true);
   assert.equal(ROOT_FILES.includes("golden-ratio.css"), true);
   assert.match(readFileSync(path.join(www, "translate.html"), "utf8"), /android-shell\.js/);
   assert.equal(readFileSync(path.join(www, "golden-ratio.css"), "utf8"), "x");

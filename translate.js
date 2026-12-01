@@ -25,6 +25,8 @@
       draftBadge: '国内版初稿',
       nav_translate: '翻译',
       nav_practice: '练习',
+      nav_nebula: '学习星云',
+      authAccount: '账号',
       nav_video: '视频学习',
       nav_daily: '每日复习',
       nav_favorites: '收藏',
@@ -86,6 +88,8 @@
       draftBadge: '국내판 초고',
       nav_translate: '번역',
       nav_practice: '연습',
+      nav_nebula: '학습 성운',
+      authAccount: '계정',
       nav_video: '영상',
       nav_daily: '매일 복습',
       nav_favorites: '즐겨찾기',
@@ -147,6 +151,8 @@
       draftBadge: 'CN draft',
       nav_translate: 'Translate',
       nav_practice: 'Practice',
+      nav_nebula: 'Learning nebula',
+      authAccount: 'Account',
       nav_video: 'Video',
       nav_daily: 'Daily Review',
       nav_favorites: 'Favorites',
@@ -207,6 +213,7 @@
   var NAV = [
     { id: 'translate', href: 'translate.html', icon: '💬', key: 'nav_translate' },
     { id: 'practice', href: 'index.html', icon: '✏️', key: 'nav_practice' },
+    { id: 'nebula', href: 'nebula.html', icon: '🌌', key: 'nav_nebula' },
     { id: 'video', href: 'index.html?panel=video', icon: '🎬', key: 'nav_video' },
     { id: 'daily', href: 'index.html?panel=daily', icon: '📅', key: 'nav_daily' },
     { id: 'favorites', href: 'index.html?panel=favorites', icon: '⭐', key: 'nav_favorites' },
@@ -346,6 +353,34 @@
     document.documentElement.lang = map[state.uiLang] || 'zh-CN';
   }
 
+  function maskSiteEmail(value) {
+    var text = String(value || '').trim();
+    var at = text.indexOf('@');
+    if (at <= 0 || at === text.length - 1) return '';
+    var name = text.slice(0, at);
+    var domain = text.slice(at + 1);
+    var visible = name.length <= 2 ? name.slice(0, 1) : name.slice(0, 2);
+    return visible + '***@' + domain;
+  }
+
+  function readSiteAuthSessionNow() {
+    try {
+      var raw = localStorage.getItem('korean-site-auth-session');
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return null;
+      var accessToken = typeof parsed.access_token === 'string' ? parsed.access_token.trim() : '';
+      var user = parsed.user && typeof parsed.user === 'object' ? parsed.user : null;
+      var userId = user && typeof user.id === 'string' ? user.id.trim() : '';
+      if (!accessToken || !userId) return null;
+      var expiresAt = Number(parsed.expires_at) || 0;
+      if (expiresAt && expiresAt * 1000 < Date.now() - 60000) return null;
+      return { email: user && typeof user.email === 'string' ? user.email.trim() : '' };
+    } catch (error) {
+      return null;
+    }
+  }
+
   function renderHeader() {
     var brand = $('brand-name');
     var sub = $('brand-sub');
@@ -355,7 +390,17 @@
     if (sub) sub.textContent = t('brandSub');
     if (badge) badge.textContent = t('draftBadge');
     if (auth) {
-      auth.textContent = t('authTopLogin');
+      var session = readSiteAuthSessionNow();
+      if (session) {
+        var label = maskSiteEmail(session.email);
+        auth.textContent = '👤 ' + (label || t('authAccount'));
+        auth.classList.add('signed');
+        auth.title = session.email || t('authAccount');
+      } else {
+        auth.textContent = t('authTopLogin');
+        auth.classList.remove('signed');
+        auth.title = t('authTopLogin');
+      }
       auth.onclick = function () { location.href = 'auth/preview.html'; };
     }
     document.title = t('trPageTitle') + ' · 동행 · Together · 同行';

@@ -239,12 +239,13 @@ test("standalone translate page: chrome, layout, swap, live API, theme, and prac
         langLabels: [...document.querySelectorAll("#ui-lang-seg button")].map((button) => button.textContent.trim())
       };
     })()`);
-    assert.equal(nav.count, 9);
+    assert.equal(nav.count, 10);
     assert.equal(nav.active.length, 1);
     assert.match(nav.active[0].text, /翻译|번역|Translate/);
     assert.match(nav.active[0].href, /(^|\/)translate\.html$/);
     assert.equal(nav.active[0].current, "page");
-    assert.ok(nav.others.every((href) => href === "index.html" || href.startsWith("index.html?panel=")), nav.others.join(","));
+    assert.ok(nav.others.every((href) => href === "index.html" || href.startsWith("index.html?panel=") || href === "nebula.html"), nav.others.join(","));
+    assert.ok(nav.others.some((href) => href === "nebula.html"));
     assert.ok(nav.others.some((href) => href === "index.html?panel=video"));
     assert.ok(nav.others.some((href) => href === "index.html?panel=daily"));
     assert.equal(nav.themeSwitches, 1);

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f4f4f5">
+<title>学习星云 · 동행 · Together · 同行</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+/* Day/night theme: set before first paint so there is no light flash. */
+(function () {
+  try {
+    var key = "koreanSite_theme_v1";
+    var saved = localStorage.getItem(key);
+    var mode = saved === "light" || saved === "dark"
+      ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", mode);
+    document.documentElement.style.colorScheme = mode;
+    document.documentElement.style.setProperty("--pos", mode === "light" ? "1" : "0");
+  } catch (error) {
+    document.documentElement.setAttribute("data-theme", "light");
+  }
+})();
+</script>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="golden-ratio.css">
+<link rel="stylesheet" href="nebula.css">
+<script src="theme.js" defer></script>
+</head>
+<body>
+<div class="app-header">
+  <div class="header-row">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-label="菜单">☰</button>
+    <div class="brand">
+      <span id="brand-name">与你同行</span>
+      <small id="brand-sub">v0.1</small>
+      <span class="draft-badge" id="draft-badge">国内版初稿</span>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="auth-top-btn" id="auth-top-btn">登录 / 注册</button>
+    </div>
+  </div>
+  <div class="header-tools">
+    <span class="theme-switch-slot" data-theme-switch></span>
+  </div>
+</div>
+
+<main class="main">
+  <section class="panel active" id="panel-nebula">
+    <div class="nebula-head">
+      <h1 id="nebula-title">学习星云</h1>
+      <p class="muted" id="nebula-lead">正在读取本机学习记录。这些记录不会上传。</p>
+    </div>
+    <div class="nebula-layout">
+      <div class="nebula-stage" id="nebula-stage">
+        <canvas id="nebula-canvas" aria-label="学习星云"></canvas>
+        <p class="nebula-empty" id="nebula-empty" hidden></p>
+      </div>
+      <aside class="nebula-side" id="nebula-side">
+        <p id="nebula-summary"></p>
+        <p class="muted" id="nebula-privacy">只读取本机学习记录。不会上传练习、对话或健康相关数据。</p>
+        <p id="nebula-detail"></p>
+        <div id="nebula-groups"></div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p><a href="index.html" id="nebula-home">返回首页</a></p>
+</footer>
+
+<nav class="nav" id="main-nav" aria-label="主导航"></nav>
+<div class="nav-backdrop" id="nav-backdrop"></div>
+<noscript><p>需要浏览器脚本才能显示星云。学习记录不会上传。</p></noscript>
+<script type="module" src="nebula.js"></script>
+</body>
+</html>

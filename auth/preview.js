@@ -4,6 +4,7 @@ import { createMemoryAuthClient } from "./local-harness.js";
 import { localHarnessAllowed } from "./paths.js";
 import { fetchAuthSettings } from "./config.js";
 import { publicConfig } from "./public-config.js";
+import { loginPageView, pendingLoginEmailKey, readRegisteredFlag, registeredLoginPath } from "./login-view.js";
 
 const root = document.querySelector("#auth-app");
 const flow = document.body.dataset.authFlow === "recovery" ? "recovery" : "signup";
@@ -76,6 +77,47 @@ function paintAvailability() {
   for (const line of lines) blockers.append(h("li", { text: line }));
 }
 
+function readPendingEmail() {
+  try {
+    return sessionStorage.getItem(pendingLoginEmailKey()) || "";
+  } catch {
+    return "";
+  }
+}
+
+function writePendingEmail(value) {
+  try {
+    if (value) sessionStorage.setItem(pendingLoginEmailKey(), value);
+    else sessionStorage.removeItem(pendingLoginEmailKey());
+  } catch {
+    /* private mode */
+  }
+}
+
+function replaceAddress(href) {
+  const url = new URL(href);
+  url.searchParams.delete("email");
+  url.searchParams.delete("password");
+  window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+}
+
+function applyAuthView(view) {
+  credentialsForm.hidden = !view.showCredentials;
+  registerButton.hidden = !view.showRegister;
+  loginButton.hidden = !view.showLogin;
+  registerAnother.hidden = view.notice !== "registered";
+  registeredNote.hidden = view.notice !== "registered";
+  signedCard.hidden = view.mode !== "signed-in";
+  password.value = "";
+  if (view.mode === "signed-in") {
+    signedEmail.textContent = view.email || "";
+    credentialsTitle.textContent = "邮箱和密码";
+    return;
+  }
+  if (view.email) email.value = view.email;
+  credentialsTitle.textContent = view.mode === "login" ? "登录" : "邮箱和密码";
+}
+
 function show(result) {
   let text = result?.message || "没有完成。";
   if (harnessOn && result?.status === "confirmation_required") {
@@ -84,9 +126,28 @@ function show(result) {
   if (harnessOn && result?.status === "reset_requested") {
     text = "本地模拟记下了重置请求。没有发送邮件，也不会说明账号是否存在。";
   }
-  const emailText = result?.user?.email ? ` ${result.user.email}` : "";
+  const emailText = result?.status === "registered" ? "" : (result?.user?.email ? ` ${result.user.email}` : "");
   status.textContent = `${text}${emailText}`;
   paintAvailability();
+  if (result?.status === "registered") {
+    const pending = result.registeredEmail || email.value.trim();
+    writePendingEmail(pending);
+    window.history.replaceState({}, "", registeredLoginPath(window.location.href));
+    applyAuthView(loginPageView({ signedIn: false, registered: true, pendingEmail: pending }));
+    return;
+  }
+  if (result?.signedIn) {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("registered");
+    url.searchParams.delete("email");
+    url.searchParams.delete("password");
+    window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+    writePendingEmail("");
+    applyAuthView(loginPageView({
+      signedIn: true,
+      sessionEmail: result.user?.email || "",
+    }));
+  }
 }
 
 async function run(button, task) {
@@ -124,10 +185,50 @@ function showCallback() {
 
 const registerButton = h("button", { id: "auth-register", type: "button", text: "注册" });
 const loginButton = h("button", { id: "auth-login", type: "button", className: "secondary", text: "登录" });
+const registerAnother = h("button", { id: "auth-show-register", type: "button", className: "secondary", text: "注册另一个邮箱", hidden: "hidden" });
 const resetButton = h("button", { id: "auth-reset", type: "button", text: "发送重置邮件" });
 const setPasswordButton = h("button", { id: "auth-set-password", type: "button", text: "保存新密码" });
 const guest = h("button", { id: "auth-guest", type: "button", text: "先不登录，继续练习" });
 const logout = h("button", { id: "auth-logout", type: "button", className: "secondary", text: "退出此浏览器" });
+const logoutThenLogin = h("button", { id: "auth-logout-again", type: "button", text: "退出后重新登录" });
+const credentialsTitle = h("h2", { id: "auth-credentials-title", text: "邮箱和密码" });
+const registeredNote = h("p", {
+  id: "auth-registered-note",
+  className: "muted",
+  hidden: "hidden",
+  text: "注册已完成。请在这个登录页填写密码。密码不会自动填上，邮箱也不会写进网址。",
+});
+const signedEmail = h("p", { id: "auth-signed-email", text: "" });
+const signedCard = h("div", { id: "auth-signed-in", className: "card", hidden: "hidden" }, [
+  h("h2", { text: "当前已登录" }),
+  signedEmail,
+  h("p", { className: "muted", text: "学习记录没有上传。要换账号，先退出这个浏览器上的登录，再登录。" }),
+  h("div", { className: "actions" }, [logoutThenLogin]),
+]);
+const credentialsForm = h("form", { id: "auth-credentials", className: "card", onSubmit: (event) => event.preventDefault() }, [
+  credentialsTitle,
+  registeredNote,
+  h("label", { for: "auth-email", text: "邮箱" }),
+  email,
+  h("label", { for: "auth-password", text: "密码（至少 8 位）" }),
+  password,
+  h("div", { className: "actions" }, [registerButton, loginButton, registerAnother]),
+]);
+
+async function finishSignOut() {
+  const currentEmail = signedEmail.textContent || email.value.trim();
+  const result = await service.signOut();
+  if (result && result.ok && result.status === "signed_out") {
+    writePendingEmail(currentEmail);
+    replaceAddress(window.location.href);
+    applyAuthView(loginPageView({
+      signedIn: false,
+      registered: readRegisteredFlag(window.location.href),
+      pendingEmail: currentEmail,
+    }));
+  }
+  return result;
+}
 
 registerButton.addEventListener("click", () => run(registerButton, () => service.registerWithEmail({
   email: email.value,
@@ -137,6 +238,19 @@ loginButton.addEventListener("click", () => run(loginButton, () => service.signI
   email: email.value,
   password: password.value,
 })));
+registerAnother.addEventListener("click", () => {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("registered");
+  url.searchParams.delete("email");
+  url.searchParams.delete("password");
+  window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+  applyAuthView(loginPageView({
+    signedIn: false,
+    registered: false,
+    pendingEmail: email.value.trim(),
+  }));
+  status.textContent = "可以注册另一个邮箱。密码需要重新填写。";
+});
 resetButton.addEventListener("click", () => run(resetButton, () => service.requestPasswordReset({
   email: resetEmail.value || email.value,
 })));
@@ -144,7 +258,8 @@ setPasswordButton.addEventListener("click", () => run(setPasswordButton, () => s
   password: newPassword.value,
 })));
 guest.addEventListener("click", () => run(guest, () => Promise.resolve(service.continueAsGuest())));
-logout.addEventListener("click", () => run(logout, () => service.signOut()));
+logout.addEventListener("click", () => run(logout, () => finishSignOut()));
+logoutThenLogin.addEventListener("click", () => run(logoutThenLogin, () => finishSignOut()));
 callbackButton.addEventListener("click", () => run(callbackButton, async () => {
   const result = await service.consumeEmailLink({ href: window.location.href, flow });
   if (result.clearAddressBar) {
@@ -198,14 +313,8 @@ root.append(
     blockers,
   ]),
   callbackBox,
-  h("form", { className: "card", onSubmit: (event) => event.preventDefault() }, [
-    h("h2", { text: "邮箱和密码" }),
-    h("label", { for: "auth-email", text: "邮箱" }),
-    email,
-    h("label", { for: "auth-password", text: "密码（至少 8 位）" }),
-    password,
-    h("div", { className: "actions" }, [registerButton, loginButton]),
-  ]),
+  signedCard,
+  credentialsForm,
   h("form", { className: "card", onSubmit: (event) => event.preventDefault() }, [
     h("h2", { text: "找回密码" }),
     h("p", { className: "muted", text: "找回密码暂时不可用：自定义 SMTP 尚未配置，重置邮件不能送到普通访客邮箱。服务不会说明账号是否存在。" }),
@@ -225,19 +334,40 @@ root.append(
   ]),
 );
 
+function showLoggedOutLogin(registered) {
+  applyAuthView(loginPageView({
+    signedIn: false,
+    registered,
+    pendingEmail: readPendingEmail(),
+  }));
+}
+
+function stripSecretsFromAddress() {
+  const url = new URL(window.location.href);
+  if (!url.searchParams.has("email") && !url.searchParams.has("password")) return;
+  url.searchParams.delete("email");
+  url.searchParams.delete("password");
+  window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+}
+
 async function boot() {
+  const registered = readRegisteredFlag(window.location.href);
+  stripSecretsFromAddress();
   paintAvailability();
   showCallback();
+  showLoggedOutLogin(registered);
   if (harnessOn) {
     service.attachListener(() => {});
     show(service.continueAsGuest());
     status.textContent = "本地模拟已就绪。可以注册一个合成邮箱。不会发信，也不会改动本机练习记录。";
+    showLoggedOutLogin(registered);
     return;
   }
   const created = await createBrowserAuthClient(activeConfig);
   if (!created.ok) {
     const guestResult = service.continueAsGuest();
     status.textContent = guestResult.message;
+    showLoggedOutLogin(registered);
     return;
   }
   service = createAuthService({
@@ -254,7 +384,9 @@ async function boot() {
       show(restored);
     }
   });
-  show(await service.restoreSession());
+  const restored = await service.restoreSession();
+  show(restored);
+  if (!restored.signedIn) showLoggedOutLogin(registered);
 }
 
 boot();

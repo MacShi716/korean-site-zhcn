@@ -1,0 +1,595 @@
+{
+  "items": [
+    {
+      "id": "p01",
+      "category": "pronoun",
+      "register": "daily",
+      "topic": "person",
+      "ko": "나",
+      "zh": "我（非正式、亲近）",
+      "en": "I / me (casual, intimate)"
+    },
+    {
+      "id": "p02",
+      "category": "pronoun",
+      "register": "daily",
+      "topic": "person",
+      "ko": "저",
+      "zh": "我（谦称、礼貌）",
+      "en": "I / me (humble, polite)"
+    },
+    {
+      "id": "p03",
+      "category": "pronoun",
+      "register": "daily",
+      "topic": "person",
+      "ko": "너",
+      "zh": "你（半语；对陌生人可能失礼）",
+      "en": "you (casual; can sound rude to strangers)"
+    },
+    {
+      "id": "p04",
+      "category": "pronoun",
+      "register": "written",
+      "topic": "person",
+      "ko": "당신",
+      "zh": "您/你（书面或夫妻间；对陌生人慎用）",
+      "en": "you (formal/written; between spouses; avoid with strangers)"
+    },
+    {
+      "id": "p05",
+      "category": "pronoun",
+      "register": "daily",
+      "topic": "person",
+      "ko": "그",
+      "zh": "他；那个",
+      "en": "he / that (person or thing)"
+    },
+    {
+      "id": "p06",
+      "category": "pronoun",
+      "register": "written",
+      "topic": "person",
+      "ko": "그녀",
+      "zh": "她（偏书面；口语多用姓名/称呼）",
+      "en": "she (more written; spoken often uses name/title)"
+    },
+    {
+      "id": "p07",
+      "category": "pronoun",
+      "register": "daily",
+      "topic": "person",
+      "ko": "우리",
+      "zh": "我们；口语也可指「我家/我校」",
+      "en": "we / our (incl. “our” for family/school casually)"
+    },
+    {
+      "id": "p08",
+      "category": "pronoun",
+      "register": "daily",
+      "topic": "person",
+      "ko": "저희",
+      "zh": "我们（谦称；不含听者）",
+      "en": "we (humble; excludes listener, polite)"
+    },
+    {
+      "id": "p09",
+      "category": "pronoun",
+      "register": "daily",
+      "topic": "person",
+      "ko": "너희",
+      "zh": "你们（半语）",
+      "en": "you (plural, casual)"
+    },
+    {
+      "id": "p10",
+      "category": "pronoun",
+      "register": "daily",
+      "topic": "person",
+      "ko": "여러분",
+      "zh": "各位；大家（礼貌）",
+      "en": "everyone / you all (polite plural)"
+    },
+    {
+      "id": "p11",
+      "category": "pronoun",
+      "register": "daily",
+      "topic": "person",
+      "ko": "자기",
+      "zh": "自己；情侣间可称「亲爱的」",
+      "en": "oneself; also “honey” between couples"
+    },
+    {
+      "id": "p12",
+      "category": "pronoun",
+      "register": "written",
+      "topic": "person",
+      "ko": "자신",
+      "zh": "自己（较正式）",
+      "en": "oneself (written/formal)"
+    },
+    {
+      "id": "p13",
+      "category": "honorific",
+      "register": "daily",
+      "topic": "person",
+      "ko": "말씀",
+      "zh": "话（말 的敬语）",
+      "en": "speech / words (honorific for 말)"
+    },
+    {
+      "id": "p14",
+      "category": "honorific",
+      "register": "daily",
+      "topic": "person",
+      "ko": "드리다",
+      "zh": "给（自谦；给上级）",
+      "en": "to give (humble; speaker→superior)"
+    },
+    {
+      "id": "p15",
+      "category": "honorific",
+      "register": "daily",
+      "topic": "person",
+      "ko": "주시다",
+      "zh": "给（尊他；上级给自己）",
+      "en": "to give (honorific; superior→speaker)"
+    },
+    {
+      "id": "p16",
+      "category": "honorific",
+      "register": "daily",
+      "topic": "person",
+      "ko": "계시다",
+      "zh": "在（있다 的敬语）",
+      "en": "to be / stay (honorific of 있다)"
+    },
+    {
+      "id": "p17",
+      "category": "honorific",
+      "register": "daily",
+      "topic": "person",
+      "ko": "잡수시다",
+      "zh": "吃（먹다 的敬语）",
+      "en": "to eat (honorific of 먹다)"
+    },
+    {
+      "id": "p18",
+      "category": "honorific",
+      "register": "daily",
+      "topic": "person",
+      "ko": "진지",
+      "zh": "饭（밥/식사 的敬语）",
+      "en": "meal (honorific of 밥/식사)"
+    },
+    {
+      "id": "p19",
+      "category": "honorific",
+      "register": "daily",
+      "topic": "person",
+      "ko": "연세",
+      "zh": "年纪（나이 的敬语）",
+      "en": "age (honorific of 나이)"
+    },
+    {
+      "id": "p20",
+      "category": "honorific",
+      "register": "daily",
+      "topic": "person",
+      "ko": "성함",
+      "zh": "姓名（이름 的敬语）",
+      "en": "name (honorific of 이름)"
+    },
+    {
+      "id": "p21",
+      "category": "particle",
+      "register": "daily",
+      "topic": "person",
+      "ko": "나는",
+      "zh": "我（主题：나+는）",
+      "en": "I (topic: 나 + 는)"
+    },
+    {
+      "id": "p22",
+      "category": "particle",
+      "register": "daily",
+      "topic": "person",
+      "ko": "내가",
+      "zh": "我（主语：나+가；常表对比/强调）",
+      "en": "I (subject: 나 + 가; often contrast/emphasis)"
+    },
+    {
+      "id": "p23",
+      "category": "particle",
+      "register": "daily",
+      "topic": "person",
+      "ko": "저는",
+      "zh": "我（谦称主题：저+는）",
+      "en": "I (humble topic: 저 + 는)"
+    },
+    {
+      "id": "p24",
+      "category": "particle",
+      "register": "daily",
+      "topic": "person",
+      "ko": "제가",
+      "zh": "我（谦称主语：저+가）",
+      "en": "I (humble subject: 저 + 가)"
+    },
+    {
+      "id": "p25",
+      "category": "particle",
+      "register": "daily",
+      "topic": "person",
+      "ko": "너는",
+      "zh": "你（主题：너+는）",
+      "en": "you (topic: 너 + 는)"
+    },
+    {
+      "id": "p26",
+      "category": "particle",
+      "register": "daily",
+      "topic": "person",
+      "ko": "네가",
+      "zh": "你（主语：너+가；书面네가，口语常니가）",
+      "en": "you (subject: 너 + 가; written 네가, spoken often 니가)"
+    },
+    {
+      "id": "p27",
+      "category": "particle",
+      "register": "daily",
+      "topic": "person",
+      "ko": "우리는 / 우리가",
+      "zh": "我们（主题/主语）",
+      "en": "we (topic / subject)"
+    },
+    {
+      "id": "p28",
+      "category": "particle",
+      "register": "daily",
+      "topic": "person",
+      "ko": "저희는 / 저희가",
+      "zh": "我们谦称（主题/主语）",
+      "en": "we humble (topic / subject)"
+    },
+    {
+      "id": "p29",
+      "category": "title",
+      "register": "daily",
+      "topic": "person",
+      "ko": "선생님",
+      "zh": "老师；也作对成人/专业人士的尊称",
+      "en": "teacher; also polite address for adults/professionals"
+    },
+    {
+      "id": "p30",
+      "category": "title",
+      "register": "daily",
+      "topic": "person",
+      "ko": "형",
+      "zh": "哥（男性称年长男性）；也可称亲近学长",
+      "en": "older brother (male speaker→older male); also close male senior"
+    },
+    {
+      "id": "p31",
+      "category": "title",
+      "register": "daily",
+      "topic": "person",
+      "ko": "오빠",
+      "zh": "欧巴（女性称年长男性）；也可用于男友",
+      "en": "older brother (female speaker→older male); also boyfriend-ish address"
+    },
+    {
+      "id": "p32",
+      "category": "title",
+      "register": "daily",
+      "topic": "person",
+      "ko": "누나",
+      "zh": "姐姐（男性称年长女性）",
+      "en": "older sister (male speaker→older female)"
+    },
+    {
+      "id": "p33",
+      "category": "title",
+      "register": "daily",
+      "topic": "person",
+      "ko": "언니",
+      "zh": "姐姐（女性称年长女性）",
+      "en": "older sister (female speaker→older female)"
+    },
+    {
+      "id": "p34",
+      "category": "title",
+      "register": "daily",
+      "topic": "person",
+      "ko": "사장님",
+      "zh": "社长；店主（加 -님）",
+      "en": "boss / shop owner (honorific -님)"
+    },
+    {
+      "id": "p35",
+      "category": "title",
+      "register": "daily",
+      "topic": "person",
+      "ko": "선배",
+      "zh": "前辈（学校/职场）；常说 선배님",
+      "en": "senior (school/work); often 선배님"
+    },
+    {
+      "id": "p36",
+      "category": "title",
+      "register": "daily",
+      "topic": "person",
+      "ko": "후배",
+      "zh": "后辈（学校/职场）",
+      "en": "junior (school/work)"
+    },
+    {
+      "id": "p37",
+      "category": "title",
+      "register": "daily",
+      "topic": "person",
+      "ko": "아저씨 / 아줌마",
+      "zh": "大叔 / 大妈（慎用，可能失礼）",
+      "en": "middle-aged man / woman (careful: can sound blunt)"
+    },
+    {
+      "id": "p38",
+      "category": "job_suffix",
+      "register": "written",
+      "topic": "person",
+      "ko": "-사 (師)",
+      "zh": "职业后缀：执业专才（医生、律师、技师等）",
+      "en": "job suffix: licensed specialist (의사, 변호사, 기사…)"
+    },
+    {
+      "id": "p39",
+      "category": "job_suffix",
+      "register": "written",
+      "topic": "person",
+      "ko": "-원 (員)",
+      "zh": "职业后缀：职员/会员（社员、会员、研究员等）",
+      "en": "job suffix: staff / member (사원, 회원, 연구원…)"
+    },
+    {
+      "id": "p40",
+      "category": "job_suffix",
+      "register": "written",
+      "topic": "person",
+      "ko": "-가 (家)",
+      "zh": "职业后缀：专家/家（作家、画家、专家等）",
+      "en": "job suffix: specialist / -ist (작가, 화가, 전문가…)"
+    },
+    {
+      "id": "p41",
+      "category": "job_suffix",
+      "register": "news",
+      "topic": "person",
+      "ko": "-자 (者)",
+      "zh": "角色后缀：……的人（记者、患者、领导者等）",
+      "en": "job/role suffix: person who… (기자, 환자, 지도자…)"
+    },
+    {
+      "id": "p42",
+      "category": "job_suffix",
+      "register": "daily",
+      "topic": "person",
+      "ko": "-님",
+      "zh": "敬称后缀（老师、社长、顾客等）",
+      "en": "honorific name/title suffix (선생님, 사장님, 고객님…)"
+    },
+    {
+      "id": "p43",
+      "category": "job_suffix",
+      "register": "daily",
+      "topic": "person",
+      "ko": "의사",
+      "zh": "医生",
+      "en": "medical doctor"
+    },
+    {
+      "id": "p44",
+      "category": "job_suffix",
+      "register": "daily",
+      "topic": "person",
+      "ko": "회사원",
+      "zh": "公司职员",
+      "en": "office worker / company employee"
+    },
+    {
+      "id": "p45",
+      "category": "job_suffix",
+      "register": "daily",
+      "topic": "person",
+      "ko": "작가",
+      "zh": "作家",
+      "en": "writer / author"
+    },
+    {
+      "id": "v01",
+      "category": "pronoun",
+      "register": "daily",
+      "topic": "vocab",
+      "ko": "공부하다",
+      "zh": "学习；读书",
+      "en": "to study"
+    },
+    {
+      "id": "v02",
+      "category": "pronoun",
+      "register": "daily",
+      "topic": "vocab",
+      "ko": "친구",
+      "zh": "朋友",
+      "en": "friend"
+    },
+    {
+      "id": "v03",
+      "category": "pronoun",
+      "register": "daily",
+      "topic": "vocab",
+      "ko": "학교",
+      "zh": "学校",
+      "en": "school"
+    },
+    {
+      "id": "ge01",
+      "category": "honorific",
+      "register": "daily",
+      "topic": "grammar_endings",
+      "ko": "-아요/어요",
+      "zh": "礼貌体词尾（해요体）",
+      "en": "polite informal ending (해요체)"
+    },
+    {
+      "id": "ge02",
+      "category": "honorific",
+      "register": "written",
+      "topic": "grammar_endings",
+      "ko": "-습니다/ㅂ니다",
+      "zh": "正式敬语词尾（합쇼体）",
+      "en": "formal polite ending (합쇼체)"
+    },
+    {
+      "id": "ge03",
+      "category": "honorific",
+      "register": "daily",
+      "topic": "grammar_endings",
+      "ko": "-고 싶다",
+      "zh": "想……",
+      "en": "want to…"
+    },
+    {
+      "id": "pt01",
+      "category": "particle",
+      "register": "daily",
+      "topic": "particle_topic",
+      "ko": "-은/는",
+      "zh": "主题助词",
+      "en": "topic particle"
+    },
+    {
+      "id": "pt02",
+      "category": "particle",
+      "register": "daily",
+      "topic": "particle_topic",
+      "ko": "-이/가",
+      "zh": "主语助词",
+      "en": "subject particle"
+    },
+    {
+      "id": "pt03",
+      "category": "particle",
+      "register": "daily",
+      "topic": "particle_topic",
+      "ko": "-을/를",
+      "zh": "宾语助词",
+      "en": "object particle"
+    },
+    {
+      "id": "sl01",
+      "category": "honorific",
+      "register": "daily",
+      "topic": "speech_level",
+      "ko": "해요체",
+      "zh": "해요体（礼貌非郑重）",
+      "en": "polite informal speech level"
+    },
+    {
+      "id": "sl02",
+      "category": "honorific",
+      "register": "written",
+      "topic": "speech_level",
+      "ko": "합쇼체",
+      "zh": "합쇼体（正式敬语）",
+      "en": "formal polite speech level"
+    },
+    {
+      "id": "sl03",
+      "category": "honorific",
+      "register": "daily",
+      "topic": "speech_level",
+      "ko": "반말",
+      "zh": "半语（随意体）",
+      "en": "casual / intimate speech"
+    },
+    {
+      "id": "pr01",
+      "category": "particle",
+      "register": "daily",
+      "topic": "pronunciation",
+      "ko": "받침",
+      "zh": "收音（받침）",
+      "en": "final consonant (batchim)"
+    },
+    {
+      "id": "pr02",
+      "category": "particle",
+      "register": "daily",
+      "topic": "pronunciation",
+      "ko": "연음",
+      "zh": "连音",
+      "en": "liaison (carry-over to next syllable)"
+    },
+    {
+      "id": "pr03",
+      "category": "particle",
+      "register": "written",
+      "topic": "pronunciation",
+      "ko": "된소리되기",
+      "zh": "紧音化",
+      "en": "tensification after certain batchim"
+    }
+  ],
+  "grammar": [
+    {
+      "id": "g01",
+      "topic": "grammar_endings",
+      "ko": "-는 중",
+      "zh": "正在……中",
+      "en": "in the middle of doing… / currently -ing"
+    },
+    {
+      "id": "g02",
+      "topic": "grammar_endings",
+      "ko": "-기 쉽다",
+      "zh": "容易……；好……",
+      "en": "it is easy to…"
+    },
+    {
+      "id": "g03",
+      "topic": "grammar_endings",
+      "ko": "-는 반면에",
+      "zh": "另一方面……；与此相反……",
+      "en": "whereas… / on the other hand…"
+    },
+    {
+      "id": "g04",
+      "topic": "grammar_endings",
+      "ko": "-에 대해서",
+      "zh": "关于……；对于……",
+      "en": "about… / regarding…"
+    },
+    {
+      "id": "g05",
+      "topic": "grammar_endings",
+      "ko": "-을/를 통해서",
+      "zh": "通过……",
+      "en": "through… / by means of…"
+    },
+    {
+      "id": "g06",
+      "topic": "grammar_endings",
+      "ko": "-(으)ㄹ 수 있다/없다",
+      "zh": "能…… / 不能……",
+      "en": "can / cannot…"
+    },
+    {
+      "id": "g07",
+      "topic": "grammar_endings",
+      "ko": "-(으)ㄹ 수밖에 없다",
+      "zh": "只好……；不得不……",
+      "en": "have no choice but to…"
+    }
+  ]
+}

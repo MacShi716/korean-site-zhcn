@@ -127,6 +127,8 @@ ul {
   font-size: 0.92rem;
 }
 
+[hidden] { display: none !important; }
+
 @media (max-width: 520px) {
   .row { grid-template-columns: 1fr; }
 }
