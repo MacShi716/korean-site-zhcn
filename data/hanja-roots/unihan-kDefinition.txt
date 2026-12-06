@@ -1,0 +1,2673 @@
+# Snapshot subset of Unicode Unihan kDefinition
+U+4E00	kDefinition	one; a, an; alone
+U+4E01	kDefinition	male adult; robust, vigorous; 4th heavenly stem
+U+4E03	kDefinition	seven
+U+4E08	kDefinition	unit of length equal 3.3 meters; gentleman, man, husband
+U+4E09	kDefinition	three
+U+4E0A	kDefinition	top; superior, highest; go up, send up
+U+4E0B	kDefinition	under, underneath, below; down; inferior; bring down
+U+4E0D	kDefinition	no, not; un-; negative prefix
+U+4E14	kDefinition	moreover, also (post-subject); about to, will soon (pre-verb)
+U+4E16	kDefinition	generation; world; era
+U+4E18	kDefinition	hill; elder; empty; a name
+U+4E2D	kDefinition	central; center, middle; in the midst of; hit (target); attain
+U+4E38	kDefinition	small round object; pellet, pill
+U+4E39	kDefinition	cinnabar (native HgS); vermilion (artificial HgS used as pigment)
+U+4E3B	kDefinition	master, chief owner; host; lord
+U+4E43	kDefinition	then; really, indeed; as it turned out, after all; namely
+U+4E45	kDefinition	long time (ago); time passage, grow late
+U+4E4B	kDefinition	marks preceding phrase as modifier of following phrase; it, him her, them; go to
+U+4E4E	kDefinition	interrogative or exclamatory final particle
+U+4E4F	kDefinition	lack; poor
+U+4E56	kDefinition	rebel; crafty, shrewd
+U+4E58	kDefinition	ride, ascend; avail oneself of; numerary adjunct for vehicles
+U+4E5D	kDefinition	nine
+U+4E5E	kDefinition	beg; request
+U+4E73	kDefinition	breast, nipples; milk, suckle
+U+4E7E	kDefinition	dry; warming principle of the sun, penetrating and fertilizing, heavenly generative principle (male); trigram ☰; hexagram ䷀
+U+4E82	kDefinition	confusion, state of chaos; create chaos, revolt
+U+4E86	kDefinition	to finish; particle of completed action
+U+4E8B	kDefinition	affair, matter, business; to serve; accident, incident
+U+4E8C	kDefinition	two; twice
+U+4E8E	kDefinition	in, on, at; go to; surname
+U+4E91	kDefinition	say, speak; clouds
+U+4E92	kDefinition	mutually, reciprocally
+U+4E94	kDefinition	five; surname
+U+4E95	kDefinition	well, mine shaft, pit; surname; 22nd lunar mansion, determinative star μ Geminorum (Tejat); hexagram ䷯
+U+4E9E	kDefinition	Asia; second; used as a prefix to names
+U+4EA1	kDefinition	death, destroyed; lose, perish
+U+4EA4	kDefinition	mix; intersect; exchange, communicate; deliver
+U+4EA6	kDefinition	also, too; likewise
+U+4EA8	kDefinition	smoothly, progressing, no trouble
+U+4EAB	kDefinition	enjoy
+U+4EAC	kDefinition	capital city
+U+4EAD	kDefinition	pavilion; erect
+U+4EBA	kDefinition	man; people; mankind; someone else
+U+4EC0	kDefinition	file of ten soldiers; mixed, miscellaneous
+U+4EC1	kDefinition	humaneness, benevolence, kindness
+U+4ECA	kDefinition	now, today, modern era
+U+4ECB	kDefinition	forerunner, herald, harbinger; to lie between; sea shell; to wear armor
+U+4ED4	kDefinition	small thing, child; young animal
+U+4ED5	kDefinition	official; serve government
+U+4ED6	kDefinition	other, another; he, she, it
+U+4ED8	kDefinition	give, deliver, pay, hand over; entrust
+U+4ED9	kDefinition	Taoist super-being, transcendent, immortal; cent
+U+4EE3	kDefinition	replace, replacement (of person or generation); era, generation
+U+4EE4	kDefinition	command, order; 'commandant', magistrate; allow, cause
+U+4EE5	kDefinition	by means of; thereby, therefore; consider as; in order to
+U+4EF0	kDefinition	raise the head to look; look up to, rely on, admire
+U+4EF2	kDefinition	middle brother; go between, mediator; surname
+U+4EF6	kDefinition	numerary adjunct for article; matter
+U+4EFB	kDefinition	trust to, rely on, appoint; to bear, duty, office; allow
+U+4F01	kDefinition	plan a project; stand on tiptoe
+U+4F0A	kDefinition	third person pronoun; he, she, this, that
+U+4F0D	kDefinition	five, company of five; troops
+U+4F0F	kDefinition	crouch, crawl, lie hidden, conceal
+U+4F10	kDefinition	cut down, subjugate, attack
+U+4F11	kDefinition	rest, stop; retire; do not!
+U+4F2F	kDefinition	older brother; father's elder brother; senior male 'sire'; feudal rank 'count'
+U+4F34	kDefinition	companion, comrade, partner; accompany
+U+4F38	kDefinition	extend, stretch out, open up; trust
+U+4F3C	kDefinition	resemble, similar to; as if, seem
+U+4F3D	kDefinition	transcription of Sanskrit 'gha' in Buddhist texts ('samgha', etc.); nursing; attending; entertainer (Japanese); temple; in Chinese this character is not used alone
+U+4F46	kDefinition	only; but, however, yet, still
+U+4F48	kDefinition	spread, publicize, announce
+U+4F4D	kDefinition	throne; position, post; rank, status; seat
+U+4F4E	kDefinition	low; to lower, hang, bend, bow
+U+4F4F	kDefinition	reside, live at, dwell, lodge; stop
+U+4F50	kDefinition	assist, aid, second; subordinate
+U+4F55	kDefinition	what, why, where, which, how
+U+4F5A	kDefinition	indulge in pleasures; flee
+U+4F5B	kDefinition	Buddha; of Buddhism; merciful person; Buddhist image; the dead (Japanese)
+U+4F5C	kDefinition	make; work; compose, write; act, perform
+U+4F73	kDefinition	good, auspicious; beautiful; delightful
+U+4F7F	kDefinition	cause, send on a mission, order; envoy, messenger, ambassador
+U+4F86	kDefinition	come, coming; return, returning
+U+4F88	kDefinition	luxurious, extravagant
+U+4F8B	kDefinition	precedent, example; regulation
+U+4F8D	kDefinition	serve, attend upon; attendant, servant; samurai
+U+4F9B	kDefinition	supply, provide for; offer in worship
+U+4F9D	kDefinition	rely on, be set in; consent, obey a wish
+U+4FAE	kDefinition	insult, ridicule, disgrace
+U+4FB5	kDefinition	invade, encroach upon, raid
+U+4FB6	kDefinition	companion; associate with
+U+4FBF	kDefinition	convenience, ease; expedient
+U+4FC2	kDefinition	bind, tie up; involve, relation
+U+4FC3	kDefinition	urge, press, hurry; close
+U+4FD7	kDefinition	social customs; vulgar, unrefined
+U+4FDD	kDefinition	protect, safeguard, defend, care
+U+4FE0	kDefinition	chivalrous person; knight-errant
+U+4FE1	kDefinition	trust, believe; letter
+U+4FEE	kDefinition	study; repair; cultivate
+U+4FF3	kDefinition	actor; vaudeville show; insincere
+U+4FF8	kDefinition	wages, salary, official emolument
+U+5002	kDefinition	combine
+U+5009	kDefinition	granary; berth; sea
+U+500B	kDefinition	numerary adjunct, piece; single
+U+500D	kDefinition	times, fold, multiple times
+U+5012	kDefinition	fall over; lie down; take turns
+U+5016	kDefinition	lucky, fortunate; dote on, spoil
+U+5019	kDefinition	wait; expect; visit; greet
+U+501F	kDefinition	borrow; lend; make pretext of
+U+5023	kDefinition	imitate
+U+5024	kDefinition	price, cost, worth
+U+5026	kDefinition	be tired of, weary
+U+5028	kDefinition	arrogant, haughty, rude
+U+502B	kDefinition	normal human relationships
+U+502D	kDefinition	dwarf; dwarfish, short
+U+503B	kDefinition	phonetic used in Korean place names
+U+5047	kDefinition	falsehood, deception; vacation
+U+5049	kDefinition	great, robust; extraordinary
+U+504F	kDefinition	inclined one side; slanting
+U+5055	kDefinition	together; be in order
+U+505A	kDefinition	work, make; act
+U+505C	kDefinition	stop, suspend, delay; suitable
+U+5065	kDefinition	strong, robust, healthy; strength
+U+5074	kDefinition	side; incline, slant, lean
+U+5075	kDefinition	spy, reconnoiter; detective
+U+5076	kDefinition	accidentally, coincidently; an idol
+U+508D	kDefinition	by side of, beside, near, close
+U+5091	kDefinition	hero; outstanding, remarkable
+U+5098	kDefinition	umbrella, parasol, parachute
+U+5099	kDefinition	prepare, ready, perfect
+U+50AC	kDefinition	press, urge
+U+50AD	kDefinition	hire, employ, charter; servant
+U+50B2	kDefinition	proud, haughty, overbearing
+U+50B3	kDefinition	summon; propagate, transmit
+U+50B5	kDefinition	debt, loan, liabilities
+U+50B7	kDefinition	wound, injury; fall ill from
+U+50BE	kDefinition	upset, pour out, overflow
+U+50C5	kDefinition	only, merely, solely, just
+U+50CF	kDefinition	a picture, image, figure; to resemble
+U+50D1	kDefinition	sojourn, lodge
+U+50DA	kDefinition	companion, colleague; officials; bureaucracy; a pretty face
+U+50DE	kDefinition	false, counterfeit, bogus
+U+50E5	kDefinition	be lucky; by chance, by luck
+U+50E7	kDefinition	Buddhist priest, monk; san of Sanskrit sangha
+U+50F9	kDefinition	price, value
+U+50FB	kDefinition	out-of-the-way, remote; unorthodox
+U+5100	kDefinition	ceremony, rites gifts; admire
+U+5104	kDefinition	hundred million; many
+U+5109	kDefinition	temperate, frugal, economical
+U+5112	kDefinition	Confucian scholar
+U+511F	kDefinition	repay, recompense; restitution
+U+512A	kDefinition	superior, excellent; actor
+U+513C	kDefinition	grave, respectful, majestic
+U+5143	kDefinition	first; dollar; origin; head
+U+5144	kDefinition	elder brother
+U+5145	kDefinition	fill, be full, supply
+U+5146	kDefinition	omen; million; mega; also trillion. China = million; Japan and Taiwan = trillion
+U+5147	kDefinition	atrocious, ferocious, brutal
+U+5148	kDefinition	first, former, previous
+U+5149	kDefinition	light, brilliant, shine; only
+U+514B	kDefinition	gram; overcome; transliteration
+U+514D	kDefinition	spare; excuse from; evade
+U+5152	kDefinition	son, child, oneself; final part
+U+5162	kDefinition	fearful, cautious, wary
+U+5165	kDefinition	enter, come in(to), join
+U+5167	kDefinition	inside, interior; domestic
+U+5168	kDefinition	maintain, keep whole or intact
+U+5169	kDefinition	two, both, pair, couple; ounce
+U+516B	kDefinition	eight; all around, all sides
+U+516C	kDefinition	fair, equitable; public; duke
+U+516D	kDefinition	number six
+U+5171	kDefinition	together with, all, total; to share
+U+5175	kDefinition	soldier, troops
+U+5176	kDefinition	his, her, its, their; that
+U+5177	kDefinition	tool, implement; draw up, write
+U+5178	kDefinition	law, canon; documentation; classic, scripture
+U+517C	kDefinition	unite, combine; connect; and
+U+518A	kDefinition	book, volume
+U+518D	kDefinition	again, twice, re-
+U+5192	kDefinition	risk, brave, dare
+U+51A0	kDefinition	cap, crown, headgear
+U+51A4	kDefinition	grievance, injustice, wrong
+U+51A5	kDefinition	dark, gloomy, night; deep
+U+51AC	kDefinition	winter, 11th lunar month
+U+51B6	kDefinition	smelt, fuse metals; cast, found
+U+51B7	kDefinition	cold, cool; lonely
+U+51C4	kDefinition	bitter cold, miserable, dreary
+U+51C6	kDefinition	approve, allow, permit; in accord
+U+51CB	kDefinition	be withered, fallen; exhausted
+U+51CC	kDefinition	pure; virtuous; insult; maltreat
+U+51CD	kDefinition	freeze; cold, congeal; jelly
+U+51DD	kDefinition	coagulate; congeal; freeze
+U+51E1	kDefinition	all, any, every; ordinary, common
+U+51F0	kDefinition	female phoenix
+U+51F1	kDefinition	triumphant; triumph, victory
+U+51F6	kDefinition	culprit; murder; bad, sad
+U+51FA	kDefinition	go out, send out; stand; produce
+U+51FD	kDefinition	correspondence; a case; a box
+U+5200	kDefinition	knife; old coin; measure
+U+5206	kDefinition	divide; small unit of time etc.
+U+5207	kDefinition	cut, mince, slice, carve
+U+520A	kDefinition	publication, periodical; publish
+U+5211	kDefinition	punishment, penalty; law
+U+5217	kDefinition	a line; to arrange in order, classify
+U+521D	kDefinition	beginning, initial, primary
+U+5224	kDefinition	judge; discriminate; conclude
+U+5225	kDefinition	separate, other; do not
+U+5229	kDefinition	gains, advantage, profit, merit
+U+522E	kDefinition	shave, pare off, scrape
+U+5230	kDefinition	go to, arrive, been to
+U+5236	kDefinition	system; establish; overpower
+U+5237	kDefinition	brush; clean with brush, scrub
+U+5238	kDefinition	certificate, ticket; title deeds
+U+5239	kDefinition	temple, shrine, monastery
+U+523A	kDefinition	stab; prick, irritate; prod
+U+523B	kDefinition	carve, engrave; quarter hour
+U+5247	kDefinition	rule, law, regulation; grades
+U+524A	kDefinition	scrape off, pare, trim
+U+524B	kDefinition	subdue, overcome; cut down
+U+524C	kDefinition	slash, cut in two; contradict
+U+524D	kDefinition	in front, forward; preceding
+U+5254	kDefinition	pick out; scrape off; scrape meat
+U+5256	kDefinition	split in two, slice; dissect
+U+525B	kDefinition	hard, tough, rigid, strong
+U+525D	kDefinition	peel, peel off, to shell, strip; hexagram ䷖
+U+5269	kDefinition	leftovers, residue, remains
+U+526F	kDefinition	assist; supplement; assistant
+U+5272	kDefinition	cut, divide, partition; cede
+U+5275	kDefinition	establish, create; knife cut
+U+527D	kDefinition	rob, plunder; slice off; fast
+U+5283	kDefinition	divide, mark off, lay boundary
+U+5287	kDefinition	theatrical plays, opera, drama
+U+528D	kDefinition	sword, dagger, saber
+U+5291	kDefinition	medicinal preparation
+U+529B	kDefinition	power, capability, influence; Kangxi radical 19
+U+529F	kDefinition	achievement, merit, good result
+U+52A0	kDefinition	add to, increase, augment
+U+52A3	kDefinition	bad, inferior; slightly
+U+52A9	kDefinition	help, aid, assist
+U+52AA	kDefinition	to exert, strive, make an effort; to pout
+U+52AB	kDefinition	take by force, coerce; disaster
+U+52BE	kDefinition	examine into, impeach, charge
+U+52C3	kDefinition	suddenly, sudden, quick
+U+52C7	kDefinition	brave, courageous, fierce
+U+52C9	kDefinition	endeavor, make effort; urge
+U+52D5	kDefinition	move, happen; movement, action
+U+52D8	kDefinition	investigate; compare; collate
+U+52D9	kDefinition	affairs, business; must, should
+U+52DD	kDefinition	victory; excel, be better than
+U+52DE	kDefinition	labor, toil, do manual work
+U+52DF	kDefinition	levy, raise; summon; recruit
+U+52E2	kDefinition	power, force; tendency
+U+52E4	kDefinition	industrious, diligent, attentive
+U+52F3	kDefinition	meritorious deed; merits; rank
+U+52F5	kDefinition	strive; encourage
+U+52F8	kDefinition	recommend, advise, urge
+U+52FF	kDefinition	must not, do not; without, never
+U+5305	kDefinition	wrap, pack, bundle; package
+U+530D	kDefinition	crawl; lie prostrate
+U+5310	kDefinition	fall prostrate; crawl
+U+5316	kDefinition	change, convert, reform; -ize
+U+5317	kDefinition	north; northern; northward
+U+5320	kDefinition	craftsman, artisan; workman
+U+5323	kDefinition	small box, case, coffer
+U+5339	kDefinition	bolt of cloth; counter for horses
+U+533F	kDefinition	hide; go into hiding
+U+5340	kDefinition	area, district, region, ward; surname
+U+5341	kDefinition	ten, tenth; complete; perfect
+U+5343	kDefinition	thousand; many, numerous; very; (Cant.) a cheater, swindler
+U+5347	kDefinition	arise, go up; hoist; advance; hexagram ䷭
+U+5348	kDefinition	seventh earthly branch
+U+534A	kDefinition	half
+U+5351	kDefinition	humble, low, inferior; despise
+U+5352	kDefinition	soldier; servant; at last, finally
+U+5353	kDefinition	profound, brilliant, lofty
+U+5354	kDefinition	be united; cooperate
+U+5357	kDefinition	south; southern part; southward
+U+535A	kDefinition	gamble, play games; wide, broad
+U+535E	kDefinition	to be impatient, in a hurry; excitable
+U+5360	kDefinition	divine; observe; versify
+U+5366	kDefinition	fortune telling; tell fortunes
+U+5370	kDefinition	print, seal, stamp, chop, mark
+U+5371	kDefinition	dangerous, precarious; high; 12th lunar mansion, determinative star α Aquarii (Sadalmelik)
+U+5374	kDefinition	still, but; decline; retreat
+U+5375	kDefinition	egg; ovum; roe; spawn
+U+5377	kDefinition	scroll; curl; make a comeback
+U+537D	kDefinition	promptly
+U+537F	kDefinition	noble, high officer
+U+5384	kDefinition	adversity, difficulty, distress
+U+539A	kDefinition	thick; substantial; greatly
+U+539F	kDefinition	source, origin, beginning
+U+53AD	kDefinition	dislike, detest, reject; satiate
+U+53BB	kDefinition	go away, leave, depart
+U+53C3	kDefinition	take part in, intervene; ginseng
+U+53C9	kDefinition	crotch; fork, prong
+U+53CA	kDefinition	extend; reach; come up to; and
+U+53CB	kDefinition	friend, companion; fraternity
+U+53CD	kDefinition	reverse, opposite, contrary, anti
+U+53D4	kDefinition	father's younger brother
+U+53D6	kDefinition	take, receive, obtain; select
+U+53D7	kDefinition	receive, accept, get; bear, stand
+U+53DB	kDefinition	rebel; rebellion; rebellious
+U+53E2	kDefinition	bush, shrub; thicket; collection
+U+53E3	kDefinition	mouth; open end; entrance, gate
+U+53E4	kDefinition	old, classic, ancient
+U+53E5	kDefinition	sentence
+U+53EA	kDefinition	only, just, simply
+U+53EB	kDefinition	cry, shout; hail, greet, call
+U+53EC	kDefinition	imperial decree; summon
+U+53ED	kDefinition	trumpet
+U+53EF	kDefinition	may, can, -able; possibly
+U+53F1	kDefinition	scold, shout at, bawl out
+U+53F2	kDefinition	history, chronicle, annals
+U+53F3	kDefinition	right; west; right-wing
+U+53F8	kDefinition	take charge of, control, manage; officer
+U+5404	kDefinition	each, individually, every, all
+U+5408	kDefinition	combine, unite, join; gather
+U+5409	kDefinition	lucky, propitious, good
+U+540C	kDefinition	same, similar; together with
+U+540D	kDefinition	name, rank, title, position
+U+540E	kDefinition	queen, empress, sovereign; (simp. for 後) behind, rear, after
+U+540F	kDefinition	government official, magistrate
+U+5410	kDefinition	vomit, spew out, cough up
+U+5411	kDefinition	toward, direction, trend
+U+541B	kDefinition	sovereign, monarch, ruler, chief, prince
+U+541D	kDefinition	stingy, miserly, parsimonious
+U+541F	kDefinition	sing, hum; recite; type of poetry
+U+5426	kDefinition	not, no, negative; final particle; hexagram ䷋
+U+5429	kDefinition	order, command, instruct
+U+542B	kDefinition	hold in mouth; cherish; contain
+U+5438	kDefinition	inhale, suck in; absorb; attract
+U+5439	kDefinition	blow; puff; brag, boast
+U+5448	kDefinition	submit, show; appear; petition
+U+544A	kDefinition	tell, announce, inform; accuse
+U+5468	kDefinition	Zhou dynasty; circumference
+U+546A	kDefinition	curse, damn, incantation
+U+5473	kDefinition	taste, smell, odor; delicacy
+U+5475	kDefinition	scold; laughing sound; yawn
+U+547B	kDefinition	groan, moan; recite with intonation
+U+547C	kDefinition	breathe sigh, exhale; call, shout
+U+547D	kDefinition	life; destiny, fate, luck; an order, instruction
+U+5480	kDefinition	suck; chew, masticate
+U+5486	kDefinition	roar
+U+548C	kDefinition	harmony, peace; peaceful, calm
+U+5490	kDefinition	instruct, order
+U+54A4	kDefinition	scold, bellow, shout at, roar
+U+54B8	kDefinition	together; all, completely; united; hexagram ䷞
+U+54BD	kDefinition	throat; pharynx
+U+54C0	kDefinition	sad, mournful, pitiful; pity
+U+54C1	kDefinition	article, product, commodity
+U+54E1	kDefinition	member; personnel, staff member
+U+54E5	kDefinition	elder brother
+U+54E8	kDefinition	whistle, blow whistle; chirp
+U+54ED	kDefinition	weep, cry, wail
+U+54EE	kDefinition	cough; pant; roar
+U+54F2	kDefinition	wise, sagacious; wise man, sage
+U+54FA	kDefinition	chew food; feed
+U+5506	kDefinition	make mischief, incite, instigate
+U+5510	kDefinition	Tang dynasty; Chinese
+U+552F	kDefinition	only; yes
+U+5531	kDefinition	sing, chant, call; ditty, song
+U+5546	kDefinition	commerce, business, trade
+U+554F	kDefinition	ask (about), inquire after
+U+5553	kDefinition	open; begin, commence; explain
+U+555E	kDefinition	dumb, mute; become hoarse
+U+5584	kDefinition	good, virtuous, charitable, kind
+U+5587	kDefinition	horn, bugle; lama; final particle
+U+5589	kDefinition	throat, gullet, larynx; guttural
+U+558A	kDefinition	shout, call out, yell; howl; cry
+U+559A	kDefinition	call, summon; invite; be called
+U+559C	kDefinition	like, love, enjoy; joyful thing
+U+559D	kDefinition	drink; shout, call out
+U+55A9	kDefinition	metaphor
+U+55AA	kDefinition	mourning; mourn; funeral
+U+55AB	kDefinition	eat; drink; suffer, endure, bear
+U+55AE	kDefinition	single, individual, only; lone
+U+55C7	kDefinition	miserly, thrifty, stingy; stopped up, constipated
+U+55D4	kDefinition	be angry at, scold, rebuke
+U+55DA	kDefinition	sound of crying, sobbing
+U+55DC	kDefinition	be fond of, have weakness for
+U+55FE	kDefinition	to set a dog on; incite, instigate
+U+5606	kDefinition	sigh, admire
+U+5614	kDefinition	to vomit; annoy, enrage
+U+5632	kDefinition	ridicule, deride, scorn, jeer at
+U+5668	kDefinition	receptacle, vessel; instrument
+U+5674	kDefinition	spurt, blow out, puff out
+U+56B4	kDefinition	strict, rigorous, rigid; stern
+U+56CA	kDefinition	bag, purse, sack; put in bag
+U+56D1	kDefinition	order, tell, instruct, leave word
+U+56DA	kDefinition	prisoner, convict; confine
+U+56DB	kDefinition	four
+U+56DE	kDefinition	return, turn around; a time
+U+56E0	kDefinition	cause, reason; by; because (of)
+U+56F0	kDefinition	to surround, besiege; to be surrounded; difficult; hexagram ䷮
+U+56FA	kDefinition	to become solid, solidify; strength
+U+5708	kDefinition	to circle; a circle; corral
+U+570B	kDefinition	nation, country, nation-state
+U+570D	kDefinition	surround, encircle, corral
+U+5712	kDefinition	garden; park, orchard
+U+5713	kDefinition	circle; round, circular; complete
+U+5716	kDefinition	diagram; chart, map, picture
+U+5718	kDefinition	sphere, ball, circle; mass, lump
+U+571F	kDefinition	soil, earth; items made of earth
+U+5728	kDefinition	be at, in, on; consist in, rest
+U+5730	kDefinition	earth; soil, ground; region
+U+5747	kDefinition	equal, even, fair; all, also
+U+574A	kDefinition	neighborhood, urban subdivision; (J) priest's residence; (Buddhist) priest; boy
+U+5750	kDefinition	sit; seat; ride, travel by
+U+5751	kDefinition	pit, hole; bury, trap; harry
+U+5766	kDefinition	flat, smooth; self-possessed
+U+576A	kDefinition	level ground; Japanese measure
+U+5782	kDefinition	let down; suspend, hand; down
+U+578B	kDefinition	pattern, model, type; law; mold
+U+57A2	kDefinition	dirt, filth, stains; dirty
+U+57CB	kDefinition	bury, secrete, conceal
+U+57CE	kDefinition	castle; city, town; municipality
+U+57DF	kDefinition	district, region, boundary; land
+U+57E0	kDefinition	port city
+U+57F7	kDefinition	hold in hand; keep; carry out
+U+57F9	kDefinition	bank up with dirt; cultivate
+U+57FA	kDefinition	foundation, base
+U+5802	kDefinition	hall; government office
+U+5805	kDefinition	hard, strong, firm; resolute
+U+5806	kDefinition	heap, pile, crowd; pile up
+U+5819	kDefinition	bury; dam, block up
+U+5821	kDefinition	fort, fortress; town, village
+U+5824	kDefinition	dike
+U+582A	kDefinition	adequately capable of, worthy of
+U+5831	kDefinition	report, tell, announce
+U+5834	kDefinition	open space, field, market
+U+5835	kDefinition	wall; stop, prevent; stop up
+U+5851	kDefinition	model in clay, sculpt; plastics
+U+5854	kDefinition	tower, spire, tall building
+U+5857	kDefinition	smear, daub, apply, spread; paint
+U+585E	kDefinition	stop up, block, seal, cork; pass, frontier; fortress
+U+5861	kDefinition	fill in, fill up; make good
+U+5875	kDefinition	dust, dirt, ashes, cinders
+U+5883	kDefinition	boundary, frontier; area, region
+U+5893	kDefinition	grave, tomb
+U+589C	kDefinition	fall down, drop, sink, go to ruin
+U+589E	kDefinition	increase, add to, augment
+U+58A8	kDefinition	ink; writing
+U+58AE	kDefinition	fall, sink, let fall; degenerate
+U+58B3	kDefinition	grave, mound; bulge; bulging
+U+58BE	kDefinition	cultivate, reclaim, to farm land
+U+58C1	kDefinition	partition wall; walls of a house; 14th lunar mansion, determinative star γ Pegasi (Algenib)
+U+58C5	kDefinition	to obstruct
+U+58C7	kDefinition	altar; arena, examination hall
+U+58D3	kDefinition	press; oppress; crush; pressure
+U+58D5	kDefinition	trench, ditch, channel, moat
+U+58D8	kDefinition	rampart, military wall
+U+58DE	kDefinition	bad, spoil(ed), ruin, destroy
+U+58E4	kDefinition	soil, loam, earth; rich
+U+58EB	kDefinition	scholar, gentleman; soldier
+U+58EF	kDefinition	big, large; robust; name of tribe
+U+58F9	kDefinition	number one
+U+58FB	kDefinition	son-in-law; husband
+U+58FD	kDefinition	old age, long life; lifespan
+U+590F	kDefinition	summer; great, grand, big
+U+5915	kDefinition	evening, night, dusk; slanted
+U+5916	kDefinition	out, outside, external; foreign
+U+591A	kDefinition	much, many; more than, over
+U+591C	kDefinition	night, dark; in night; by night
+U+5922	kDefinition	dream; visionary; wishful
+U+5927	kDefinition	big, great, vast, large, high
+U+5929	kDefinition	sky, heaven; god, celestial
+U+592A	kDefinition	very, too, much; big; extreme
+U+592B	kDefinition	man, male adult, husband; those
+U+592D	kDefinition	young, fresh-looking; die young
+U+592E	kDefinition	center, conclude, run out; beg
+U+5931	kDefinition	lose; make mistake, neglect
+U+5947	kDefinition	strange, unusual, uncanny, occult
+U+5948	kDefinition	but, how; bear, stand, endure
+U+5949	kDefinition	offer; receive; serve; respect
+U+594F	kDefinition	memorialize emperor; report
+U+5951	kDefinition	deed, contract, bond; engrave
+U+5954	kDefinition	run fast, flee; rush about; run
+U+5957	kDefinition	case, cover, wrapper, envelope
+U+5962	kDefinition	extravagant, wasteful; exaggerate
+U+5967	kDefinition	mysterious, obscure, profound
+U+596A	kDefinition	take by force, rob, snatch
+U+596C	kDefinition	prize, reward; give award to
+U+596E	kDefinition	strive, exert effort; arouse
+U+5973	kDefinition	woman, girl; feminine; Kangxi radical 38; 10th lunar mansion, determinative star ε Aquarii (Albali)
+U+5974	kDefinition	slave, servant
+U+5978	kDefinition	crafty, villainous, false
+U+597D	kDefinition	good, excellent, fine; well
+U+5982	kDefinition	if, supposing; as if; like, as
+U+5983	kDefinition	wife, spouse; imperial concubine
+U+5984	kDefinition	absurd, foolish, reckless; false
+U+598A	kDefinition	conceive, be pregnant
+U+5992	kDefinition	jealous, envious
+U+5993	kDefinition	prostitute
+U+5996	kDefinition	strange, weird, supernatural
+U+5999	kDefinition	mysterious, subtle; exquisite
+U+59A5	kDefinition	satisfactory, appropriate
+U+59A8	kDefinition	interfere with, impede, obstruct
+U+59AC	kDefinition	jealous, envious
+U+59B9	kDefinition	younger sister
+U+59BB	kDefinition	wife
+U+59BE	kDefinition	concubine
+U+59CA	kDefinition	elder sister
+U+59CB	kDefinition	begin, start; then, only then
+U+59D1	kDefinition	father's sister; husband's mother
+U+59D3	kDefinition	one's family name; clan, people
+U+59D4	kDefinition	appoint, send, commission
+U+59D9	kDefinition	conceive, be pregnant
+U+59DC	kDefinition	surname; ginger
+U+59E6	kDefinition	adultery, debauchery; debauch
+U+59E8	kDefinition	mother/wife's sister; concubine
+U+59EA	kDefinition	brother's child
+U+59F8	kDefinition	beautiful
+U+59FB	kDefinition	relatives by marriage
+U+59FF	kDefinition	one's manner, carriage, bearing
+U+5A01	kDefinition	pomp, power; powerful; dominate
+U+5A1B	kDefinition	pleasure, enjoyment, amusement
+U+5A20	kDefinition	pregnant
+U+5A29	kDefinition	give birth child; complaisant
+U+5A36	kDefinition	marry, take wife
+U+5A3C	kDefinition	prostitute, harlot
+U+5A46	kDefinition	old woman; grandmother
+U+5A49	kDefinition	amiable, congenial; restrained
+U+5A5A	kDefinition	get married; marriage, wedding
+U+5A66	kDefinition	married women; woman; wife
+U+5A92	kDefinition	go-between, matchmaker; medium
+U+5AA4	kDefinition	husband's family
+U+5ABD	kDefinition	mother, mama
+U+5AC1	kDefinition	to marry, give a daughter in marriage
+U+5AC2	kDefinition	sister-in-law, elder brother's wife
+U+5AC9	kDefinition	jealousy; be jealous of
+U+5ACC	kDefinition	hate, detest; suspect; criticize
+U+5B0C	kDefinition	seductive and loveable; tender
+U+5B2A	kDefinition	court lady; palace maid
+U+5B30	kDefinition	baby, infant; bother
+U+5B40	kDefinition	widow
+U+5B50	kDefinition	offspring, child; fruit, seed of; first earthly branch
+U+5B54	kDefinition	opening, hole, orifice; great
+U+5B55	kDefinition	be pregnant; pregnancy
+U+5B57	kDefinition	letter, character, word
+U+5B58	kDefinition	exist, live, be; survive; remain
+U+5B5D	kDefinition	filial piety, obedience; mourning
+U+5B5F	kDefinition	first in series; great, eminent
+U+5B63	kDefinition	quarter of year; season; surname
+U+5B64	kDefinition	orphan, fatherless; solitary
+U+5B6B	kDefinition	grandchild, descendent; surname
+U+5B75	kDefinition	sit on eggs, hatch
+U+5B78	kDefinition	learning, knowledge; school
+U+5B85	kDefinition	residence, dwelling, home; grave
+U+5B87	kDefinition	house; building, structure; eaves
+U+5B88	kDefinition	defend, protect, guard, conserve
+U+5B89	kDefinition	peaceful, tranquil, quiet
+U+5B8C	kDefinition	complete, finish, settle; whole
+U+5B8F	kDefinition	wide, spacious, great, vast
+U+5B95	kDefinition	stone quarry; cave dwelling
+U+5B97	kDefinition	lineage, ancestry; ancestor, clan
+U+5B98	kDefinition	official, public servant
+U+5B99	kDefinition	time as concept; infinite time
+U+5B9A	kDefinition	decide, settle, fix
+U+5B9B	kDefinition	seem, as if, crooked
+U+5B9C	kDefinition	suitable, right, fitting, proper
+U+5BA2	kDefinition	guest, traveller; customer
+U+5BA3	kDefinition	declare, announce, proclaim
+U+5BA4	kDefinition	room, home, house, chamber; 13th lunar mansion, determinative star α Pegasi (Markab)
+U+5BAE	kDefinition	palace, temple, dwelling, enclose
+U+5BB0	kDefinition	to slaughter; to rule
+U+5BB3	kDefinition	injure, harm; destroy, kill
+U+5BB4	kDefinition	to entertain, feast; a feast, banquet
+U+5BB6	kDefinition	house, home, residence; family
+U+5BB9	kDefinition	looks, appearance; figure, form
+U+5BBF	kDefinition	stop, rest, lodge, stay overnight; constellation
+U+5BC2	kDefinition	still, silent, quiet; desolate
+U+5BC4	kDefinition	send, transmit, mail; rely on
+U+5BC6	kDefinition	dense, thick, close; intimate
+U+5BCC	kDefinition	abundant, ample; rich, wealthy
+U+5BD0	kDefinition	sleep; be asleep
+U+5BD2	kDefinition	cold, wintry, chilly
+U+5BDE	kDefinition	silent, still, lonely, solitary
+U+5BDF	kDefinition	examine, investigate; notice
+U+5BE1	kDefinition	widowed; alone, friendless
+U+5BE2	kDefinition	sleep, rest; bed chamber
+U+5BE4	kDefinition	few, scarce; empty, deserted
+U+5BE5	kDefinition	few, scarce; empty, deserted
+U+5BE6	kDefinition	real, true, solid, honest
+U+5BE7	kDefinition	repose, serenity, peace; peaceful
+U+5BE9	kDefinition	examine, investigate; judge
+U+5BEB	kDefinition	write; draw, sketch; compose
+U+5BEC	kDefinition	broad, wide; spacious, vast
+U+5BF5	kDefinition	favorite, concubine; favor
+U+5BF6	kDefinition	treasure, jewel; precious, rare
+U+5BF8	kDefinition	inch; small, tiny; Kangxi radical 41
+U+5BFA	kDefinition	court, office; temple, monastery
+U+5C01	kDefinition	letter, envelope; feudal; one pound
+U+5C04	kDefinition	shoot, eject, issue forth, emit
+U+5C07	kDefinition	will, going to, future; general
+U+5C08	kDefinition	monopolize, take sole possession
+U+5C09	kDefinition	officer, military rank
+U+5C0A	kDefinition	respect, revere, venerate; honor
+U+5C0D	kDefinition	correct, right; facing, opposed
+U+5C0E	kDefinition	direct, guide, lead, conduct
+U+5C0F	kDefinition	small, tiny, insignificant
+U+5C11	kDefinition	few, less, inadequate
+U+5C16	kDefinition	sharp, pointed, acute, keen
+U+5C19	kDefinition	still, yet; even; fairly, rather
+U+5C31	kDefinition	just, simply; to come, go to; to approach, near
+U+5C3A	kDefinition	Chinese measure approx. 'foot'
+U+5C3E	kDefinition	tail, extremity; end, stern; 6th lunar mansion, determinative star μ¹ Scorpii (Xamidimura)
+U+5C3F	kDefinition	urine; urinate
+U+5C40	kDefinition	bureau, office; circumstance
+U+5C45	kDefinition	live, dwell, reside, sit
+U+5C46	kDefinition	numerary adjunct for time, term
+U+5C48	kDefinition	bend, flex; bent, crooked; crouch
+U+5C4B	kDefinition	house; room; building, shelter
+U+5C4D	kDefinition	corpse, carcass
+U+5C55	kDefinition	open, unfold; stretch, extend
+U+5C60	kDefinition	butcher, slaughter, massacre
+U+5C62	kDefinition	frequently, often, again and again
+U+5C64	kDefinition	story, layer, floor, stratum
+U+5C65	kDefinition	footwear, shoes; walk on, tread; hexagram ䷉
+U+5C6C	kDefinition	class, category, type; to belong to
+U+5C6F	kDefinition	village, hamlet; camp; station; hexagram ䷂
+U+5C71	kDefinition	mountain, hill, peak
+U+5C90	kDefinition	high; majestic; fork in road
+U+5CB3	kDefinition	mountain peak; surname
+U+5CB8	kDefinition	bank, shore; beach, coast
+U+5CD9	kDefinition	stand erect, stand up; pile up
+U+5CEF	kDefinition	peak, summit; hump of camel
+U+5CF6	kDefinition	island
+U+5CFB	kDefinition	high, steep, towering; stern
+U+5CFD	kDefinition	gorge, strait, ravine; isthmus
+U+5D07	kDefinition	esteem, honor, revere, venerate
+U+5D29	kDefinition	rupture, split apart, collapse
+U+5DBA	kDefinition	mountain ridge, mountain peak
+U+5DBC	kDefinition	island; (Cant.) 大嶼山 daai6jyu4saan1 Lantau Island
+U+5DBD	kDefinition	mountain peak, summit
+U+5DD6	kDefinition	cliff, precipice; cave, grotto
+U+5DDD	kDefinition	stream, river; flow; boil
+U+5DDE	kDefinition	administrative division, state
+U+5DE1	kDefinition	patrol, go on circuit, cruise
+U+5DE2	kDefinition	nest, living quarter in tree
+U+5DE5	kDefinition	labor, work; worker, laborer
+U+5DE6	kDefinition	left; east; unorthodox, improper
+U+5DE7	kDefinition	skillful, ingenious, clever
+U+5DE8	kDefinition	large, great, enormous; chief
+U+5DEB	kDefinition	wizard, sorcerer, witch, shaman
+U+5DEE	kDefinition	to differ; different, wrong; nearly, almost; an officer
+U+5DF1	kDefinition	self, oneself; personal, private; 6th heavenly stem
+U+5DF2	kDefinition	already; finished; stop
+U+5DF7	kDefinition	alley, lane
+U+5DFD	kDefinition	south-east; mild, modest, obedient; trigram ☴; hexagram ䷸
+U+5DFE	kDefinition	kerchief; towel; turban; Kangxi radical 50
+U+5E02	kDefinition	market, fair; city, town; trade
+U+5E03	kDefinition	cotton cloth, textiles, linen
+U+5E06	kDefinition	sail; boat
+U+5E0C	kDefinition	rare; hope, expect, strive for
+U+5E16	kDefinition	invitation card; notice
+U+5E1B	kDefinition	silks, fabrics; wealth, property
+U+5E1D	kDefinition	supreme ruler, emperor; god
+U+5E25	kDefinition	commander, commander-in-chief
+U+5E2B	kDefinition	teacher, master, specialist; multitude, troops; hexagram ䷆
+U+5E2D	kDefinition	seat; mat; take seat; banquet
+U+5E33	kDefinition	tent; screen, mosquito net
+U+5E36	kDefinition	belt, girdle, band, strap, zone
+U+5E38	kDefinition	common, normal, frequent, regular
+U+5E3D	kDefinition	hat, cap; cap-like tops
+U+5E40	kDefinition	picture, scroll; one of pair of
+U+5E45	kDefinition	piece, strip, breadth of, hem
+U+5E47	kDefinition	help, assist; defend; shoe upper
+U+5E55	kDefinition	curtain, screen, tent
+U+5E63	kDefinition	currency, coins, legal tender
+U+5E6B	kDefinition	to help, assist; to defend; shoe upper
+U+5E72	kDefinition	oppose, offend; invade; dried
+U+5E73	kDefinition	flat, level, even; peaceful
+U+5E74	kDefinition	year; new-years; person's age
+U+5E78	kDefinition	luck(ily), favor, fortunately
+U+5E79	kDefinition	trunk of tree or of human body
+U+5E7B	kDefinition	illusion, fantasy, mirage
+U+5E7C	kDefinition	infant, young child; immature
+U+5E7D	kDefinition	quiet, secluded, tranquil; dark
+U+5E7E	kDefinition	how many? how much?; a few, some
+U+5E87	kDefinition	cover, shield, shelter, protect
+U+5E8A	kDefinition	bed, couch; framework, chassis
+U+5E8F	kDefinition	series, serial order, sequence
+U+5E95	kDefinition	bottom, underneath, underside
+U+5E97	kDefinition	shop, store; inn, hotel
+U+5E9C	kDefinition	prefecture; prefect; government
+U+5EA6	kDefinition	degree, system; manner; to consider
+U+5EA7	kDefinition	seat; stand, base
+U+5EAB	kDefinition	armory, treasury, storehouse
+U+5EAD	kDefinition	courtyard; spacious hall or yard
+U+5EB6	kDefinition	numerous, various; multitude
+U+5EB7	kDefinition	peaceful, quiet; happy, healthy
+U+5EB8	kDefinition	usual, common, ordinary, mediocre
+U+5EC9	kDefinition	upright, honorable, honest
+U+5ECA	kDefinition	corridor, porch, veranda
+U+5ED3	kDefinition	broad, wide, open, empty; to expand
+U+5EDA	kDefinition	kitchen; closet; cupboard
+U+5EDF	kDefinition	temple, shrine; imperial court
+U+5EE2	kDefinition	abrogate, terminate, discard
+U+5EE3	kDefinition	broad, wide, extensive
+U+5EF3	kDefinition	hall, central room
+U+5EF6	kDefinition	delay, postpone, defer
+U+5EF7	kDefinition	court
+U+5EFA	kDefinition	build, establish, erect, found
+U+5EFB	kDefinition	circle around; return; curving
+U+5F04	kDefinition	do, play or fiddle with; alley
+U+5F0A	kDefinition	evil, wrong, bad; criminal
+U+5F0F	kDefinition	style, system, formula, rule
+U+5F11	kDefinition	to kill one's superior
+U+5F13	kDefinition	bow; curved, arched; Kangxi radical 57
+U+5F14	kDefinition	condole, mourn, pity; hang
+U+5F15	kDefinition	to pull, draw out, attract; to stretch
+U+5F17	kDefinition	not, negative; dollar
+U+5F18	kDefinition	enlarge, expand; liberal, great
+U+5F1B	kDefinition	loosen, relax, unstring a bow
+U+5F1F	kDefinition	young brother; junior; I, me
+U+5F26	kDefinition	string; hypotenuse, crescent
+U+5F27	kDefinition	wooden bow; arc, crescent
+U+5F31	kDefinition	weak; fragile, delicate
+U+5F35	kDefinition	stretch, extend, expand; sheet; 26th lunar mansion, determinative star υ¹ Hydrae
+U+5F37	kDefinition	strong, powerful, energetic
+U+5F3A	kDefinition	strong, powerful, energetic
+U+5F3C	kDefinition	aid, assist, help; correct
+U+5F48	kDefinition	pellet, bullet, shot, shell
+U+5F4C	kDefinition	extensive, full; fill; complete
+U+5F57	kDefinition	broomstick; comet
+U+5F59	kDefinition	collect, compile, assemble; hedgehog
+U+5F62	kDefinition	form, shape, appearance
+U+5F69	kDefinition	hue, color; variegated colors
+U+5F6B	kDefinition	carve, decorate; emaciated
+U+5F6D	kDefinition	name of ancient country; surname
+U+5F70	kDefinition	clear, manifest, obvious
+U+5F71	kDefinition	shadow; image, reflection; photograph
+U+5F77	kDefinition	like, resembling; resemble
+U+5F79	kDefinition	service; a servant, laborer; to serve
+U+5F7C	kDefinition	that, there, those
+U+5F7F	kDefinition	resembling, like, as if
+U+5F80	kDefinition	go, depart; past, formerly
+U+5F81	kDefinition	invade, attack, conquer
+U+5F85	kDefinition	treat, entertain, receive; wait
+U+5F8A	kDefinition	linger, walk to and fro, hesitate
+U+5F8B	kDefinition	statute, principle, regulation
+U+5F8C	kDefinition	behind, rear, after; descendents
+U+5F90	kDefinition	slowly, quietly, calmly; composed, dignified
+U+5F91	kDefinition	narrow path; diameter; direct
+U+5F92	kDefinition	disciple, follower; go on foot
+U+5F97	kDefinition	obtain, get, gain, acquire
+U+5F98	kDefinition	walk back and forth, hesitate
+U+5F99	kDefinition	move one's abode, shift, migrate
+U+5F9E	kDefinition	from, by, since, whence, through
+U+5FA1	kDefinition	drive, ride; chariot; manage
+U+5FA8	kDefinition	doubtful, irresolute, vacillating
+U+5FA9	kDefinition	return; repeat; repeatedly; hexagram ䷗
+U+5FAA	kDefinition	obey, comply with, follow
+U+5FAE	kDefinition	small, prefix micro-, trifling
+U+5FB5	kDefinition	summon, recruit; musical note
+U+5FB7	kDefinition	ethics, morality, virtue
+U+5FB9	kDefinition	penetrate, pervade; penetrating
+U+5FBC	kDefinition	frontier, border; inspect, patrol
+U+5FC3	kDefinition	heart; mind, intelligence; soul; 5th lunar mansion, determinative star α Scorpii (Antares)
+U+5FC5	kDefinition	surely, most certainly; must
+U+5FCC	kDefinition	jealous, envious; fear
+U+5FCD	kDefinition	endure, bear, suffer; forbear
+U+5FD7	kDefinition	purpose, will, determination; annals
+U+5FD8	kDefinition	forget; neglect; miss, omit
+U+5FD9	kDefinition	busy, pressed for time; hustling
+U+5FE0	kDefinition	loyalty, devotion, fidelity
+U+5FEB	kDefinition	rapid, quick, speedy, fast; soon
+U+5FF5	kDefinition	think of, recall, study
+U+5FFD	kDefinition	suddenly, abruptly; neglect
+U+5FFF	kDefinition	get angry; fury, exasperation
+U+600F	kDefinition	discontented, dispirited, sad
+U+6012	kDefinition	anger, rage, passion; angry
+U+6016	kDefinition	terror, fear; frighten; terrified
+U+601D	kDefinition	think, consider, ponder; final particle
+U+6020	kDefinition	idle, remiss, negligent; neglect
+U+6025	kDefinition	quick, quickly; urgent, pressing
+U+6027	kDefinition	nature, character, sex
+U+6028	kDefinition	hatred, enmity, resentment
+U+602A	kDefinition	strange, unusual, peculiar
+U+602F	kDefinition	lacking in courage, afraid
+U+604D	kDefinition	seemingly; absent-minded
+U+6050	kDefinition	fear; fearful, apprehensive
+U+6052	kDefinition	constant, regular, persistent
+U+6055	kDefinition	forgive, excuse, show mercy
+U+605D	kDefinition	carefree; indifferent manner; without sorrow
+U+6062	kDefinition	restore; big, great, immense, vast
+U+6063	kDefinition	indulge oneself, unrestrained
+U+6065	kDefinition	shame, humiliation; ashamed
+U+6068	kDefinition	hatred, dislike; resent, hate
+U+6069	kDefinition	kindness, mercy, charity
+U+606D	kDefinition	respectful, polite, reverent
+U+606F	kDefinition	rest, put stop to, end, cease
+U+6070	kDefinition	just, exactly, precisely; proper
+U+6094	kDefinition	repent, show remorse, regret
+U+6096	kDefinition	be contradictory to, go counter
+U+609A	kDefinition	afraid, scared, frightened
+U+609F	kDefinition	to apprehend, realize, become aware
+U+60A0	kDefinition	long, far, remote, distant; leisurely
+U+60A3	kDefinition	suffer, worry about; suffering
+U+60A4	kDefinition	agitated, restless, hurried
+U+60B2	kDefinition	sorrow, grief; sorry, sad
+U+60B6	kDefinition	gloomy, depressed, melancholy
+U+60BC	kDefinition	grieve, mourn, lament; grieved
+U+60BD	kDefinition	sorrowful, grieved, melancholy
+U+60C5	kDefinition	feeling, sentiment, emotion
+U+60D1	kDefinition	confuse, mislead, baffle; doubt
+U+60D8	kDefinition	disconcerted, dejected, discouraged
+U+60DA	kDefinition	absent-minded, confused
+U+60DC	kDefinition	pity, regret, rue, begrudge
+U+60DF	kDefinition	but, however, nevertheless; only
+U+60E0	kDefinition	favor, benefit, confer kindness
+U+60E1	kDefinition	evil, wicked, bad, foul
+U+60F0	kDefinition	indolent, careless, lazy, idle
+U+60F1	kDefinition	angered, filled with hate
+U+60F3	kDefinition	think, speculate, plan, consider
+U+60F6	kDefinition	fearful, afraid, anxious, nervous
+U+60F9	kDefinition	irritate, vex, offend, incite
+U+60FB	kDefinition	feel anguish, feel compassion
+U+6101	kDefinition	anxiety; to worry about, be anxious
+U+6109	kDefinition	pleasant, delightful; please
+U+610E	kDefinition	obstinate, stubborn, headstrong
+U+610F	kDefinition	thought, idea, opinion; think
+U+6115	kDefinition	startled, alarmed, astonished
+U+611A	kDefinition	stupid, doltish, foolish
+U+611B	kDefinition	love, be fond of, like
+U+611E	kDefinition	timid, apprehensive
+U+611F	kDefinition	feel, perceive, emotion
+U+613C	kDefinition	act with care, be cautious
+U+613E	kDefinition	anger, wrath, hatred, enmity
+U+6142	kDefinition	urge, incite, egg-on
+U+6144	kDefinition	shiver, shudder, tremble; tremble
+U+6147	kDefinition	careful, anxious, attentive
+U+6148	kDefinition	kind, charitable, benevolent
+U+614A	kDefinition	to resent; contended; satisfied
+U+614B	kDefinition	manner, bearing, attitude
+U+614C	kDefinition	nervous, panicky, frantic
+U+6153	kDefinition	nimble
+U+6155	kDefinition	long for, desire; admire
+U+6158	kDefinition	sad, pitiful, wretched; cruel
+U+615F	kDefinition	sadness, grief; mourn; be moved
+U+6162	kDefinition	slow(ly), leisurely, sluggish
+U+6163	kDefinition	habit, custom; habitually, usually
+U+6167	kDefinition	bright, intelligent; intelligence
+U+6168	kDefinition	sigh, regret; generous
+U+616B	kDefinition	to alarm; to instigate, arouse, incite
+U+616E	kDefinition	be concerned, worry about
+U+6170	kDefinition	comfort, console, calm
+U+6176	kDefinition	congratulate, celebrate
+U+6177	kDefinition	ardent; generous, magnanimous
+U+617E	kDefinition	lust, desire, passion; appetite
+U+6182	kDefinition	sad, grieved; grief, melancholy
+U+618E	kDefinition	hate, detest, abhor; hatred
+U+6190	kDefinition	pity, sympathize
+U+6191	kDefinition	lean on, depend on, rely on
+U+619A	kDefinition	dread, shrink from, shirk, fear
+U+61A4	kDefinition	resent, hate; indignant
+U+61A7	kDefinition	irresolute, indecisive; yearn for
+U+61A9	kDefinition	rest, take rest
+U+61AB	kDefinition	pity, sympathize with, grieve for
+U+61AC	kDefinition	rouse, awaken; become conscious
+U+61B2	kDefinition	constitution, statute, law
+U+61B6	kDefinition	remember, reflect upon; memory
+U+61BA	kDefinition	peace
+U+61BE	kDefinition	to regret, remorse; dissatisfied
+U+61C3	kDefinition	courteous, cordial; zealous
+U+61C7	kDefinition	sincere, earnest, cordial
+U+61C9	kDefinition	should, ought to, must
+U+61E6	kDefinition	weak, timid, cowardly
+U+61F2	kDefinition	punish, reprimand; warn
+U+61F6	kDefinition	lazy, languid, listless
+U+61F7	kDefinition	bosom, breast; carry in bosom
+U+61F8	kDefinition	hang, suspend, hoist; be hung
+U+61FA	kDefinition	regret, repent; confess sins
+U+61FC	kDefinition	fear, be afraid of, dread
+U+6200	kDefinition	love; long for, yearn for; love
+U+6210	kDefinition	completed, finished, fixed
+U+6211	kDefinition	our, us, i, me, my, we
+U+6212	kDefinition	warn, caution, admonish
+U+6216	kDefinition	or, either, else; perhaps, maybe
+U+621A	kDefinition	relative; be related to; sad
+U+621F	kDefinition	halberd with crescent blade
+U+622A	kDefinition	cut off, stop, obstruct, intersect
+U+622E	kDefinition	kill, massacre; oppress
+U+6230	kDefinition	war, fighting, battle
+U+6231	kDefinition	theatrical play
+U+6232	kDefinition	theatrical play, show
+U+6234	kDefinition	wear on top; support
+U+6236	kDefinition	door; family, household
+U+623E	kDefinition	perverse, recalcitrant, rebellious
+U+623F	kDefinition	house, building; room; 4th lunar mansion, determinative star π Scorpii
+U+6240	kDefinition	place, location; numerary adjunct
+U+6241	kDefinition	flat; tablet, signboard
+U+6247	kDefinition	fan; door panel
+U+6248	kDefinition	escort, retinue; insolent
+U+624B	kDefinition	hand
+U+624D	kDefinition	talent, ability; just, only
+U+6253	kDefinition	strike, hit, beat; fight; attack
+U+6258	kDefinition	to hold up with palm; to support, rely on
+U+626E	kDefinition	dress up; dress up as
+U+6271	kDefinition	collect, draw in, gather; receive
+U+6276	kDefinition	support, help; protect; hold on
+U+6279	kDefinition	comment, criticize; wholesale
+U+627F	kDefinition	inherit, receive; succeed
+U+6280	kDefinition	skill, ability, talent, ingenuity
+U+6284	kDefinition	copy, confiscate, seize
+U+6289	kDefinition	choose, select; gouge, pluck out
+U+628A	kDefinition	hold, take; guard; regard as
+U+6291	kDefinition	press down, repress; curb, hinder
+U+6292	kDefinition	express; eliminate; relieve
+U+6295	kDefinition	throw, cast, fling, pitch; jump
+U+6297	kDefinition	resist, oppose, defy, reject
+U+6298	kDefinition	break off, snap; bend
+U+629B	kDefinition	throw (away)
+U+62AB	kDefinition	wear; split; crack
+U+62B1	kDefinition	embrace, hold in arms, enfold
+U+62B5	kDefinition	resist, oppose; deny; off-set
+U+62B9	kDefinition	smear, apply, wipe off, erase
+U+62BC	kDefinition	mortgage, pledge; deposit; to pawn; to arrest, detain, guard
+U+62BD	kDefinition	draw out, pull out; sprout
+U+62C2	kDefinition	shake off, brush away; dust
+U+62C9	kDefinition	pull, drag; seize, hold; lengthen
+U+62CD	kDefinition	clap, tap, beat; beat or rhythm
+U+62D0	kDefinition	kidnap, abduct; turn
+U+62D2	kDefinition	ward off with hand, defend
+U+62D3	kDefinition	expand; open up; support or push
+U+62D4	kDefinition	uproot, pull out
+U+62D8	kDefinition	restrain, seize, detain
+U+62D9	kDefinition	stupid, clumsy, crude; convention
+U+62DB	kDefinition	beckon, summon; recruit, levy
+U+62DC	kDefinition	do obeisance, bow, kowtow
+U+62EC	kDefinition	include, embrace, enclose
+U+62ED	kDefinition	wipe away stains with cloth
+U+62F3	kDefinition	fist; various forms of boxing
+U+62F7	kDefinition	torture and interrogate; hit
+U+62FE	kDefinition	pick up, collect, tidy up; accounting form of the numeral ten
+U+62FF	kDefinition	take, hold, grasp; bring; with
+U+6301	kDefinition	sustain, support; hold, grasp
+U+6307	kDefinition	finger, toe; point, indicate
+U+6309	kDefinition	put hand on, press down with hand
+U+6311	kDefinition	a load carried on the shoulders; to carry
+U+632B	kDefinition	push down; chop down; grind
+U+632F	kDefinition	raise, excite, arouse action
+U+633D	kDefinition	pull; pull back, draw back
+U+633E	kDefinition	clasp under arm; hold to bosom
+U+6349	kDefinition	grasp, clutch; catch, seize
+U+634F	kDefinition	pick with fingers; knead; mold
+U+6350	kDefinition	contribute; give up, renounce
+U+6355	kDefinition	arrest, catch, seize
+U+6368	kDefinition	discard, give up willingly; give alms
+U+636E	kDefinition	to occupy, take possession of; a base, position
+U+6372	kDefinition	curl, roll up; curly, rolled up
+U+6377	kDefinition	win, victory, triumph
+U+637A	kDefinition	to press down heavily with the fingers
+U+6383	kDefinition	sweep, clear away; exterminate
+U+6388	kDefinition	give to, transmit; confer
+U+638C	kDefinition	palm of hand, sole of foot, paw
+U+6392	kDefinition	row, rank, line
+U+6398	kDefinition	dig, excavate; excavate cave
+U+639B	kDefinition	hang, suspend; suspense
+U+63A0	kDefinition	rob, ransack, plunder; pass by
+U+63A1	kDefinition	gather, collect; pick, select
+U+63A2	kDefinition	find, locate; search, grope for
+U+63A5	kDefinition	receive; continue; catch; connect
+U+63A7	kDefinition	accuse, charge; control
+U+63A8	kDefinition	push, expel; push forward
+U+63A9	kDefinition	to cover (with the hand); shut, conceal; ambush
+U+63AA	kDefinition	place; collect, arrange; employ
+U+63C0	kDefinition	choose; select; pick up; gather
+U+63C4	kDefinition	lift, raise; praise; hang; flap
+U+63CF	kDefinition	copy, trace, sketch; depict
+U+63D0	kDefinition	hold in hand; lift in hand
+U+63DA	kDefinition	scatter, spread; praise
+U+63DB	kDefinition	change, exchange; substitute
+U+63E1	kDefinition	grasp, hold fast, take by hand
+U+63ED	kDefinition	raise, lift up; surname
+U+63EE	kDefinition	direct; wipe away; squander
+U+63F4	kDefinition	aid, assist; lead; cite
+U+63F6	kDefinition	make fun of, ridicule
+U+63F7	kDefinition	insert
+U+640D	kDefinition	diminish; impair; injure; hexagram ䷨
+U+640F	kDefinition	seize; spring upon; strike
+U+6416	kDefinition	wag, swing, wave; shake; scull
+U+641C	kDefinition	search, seek; investigate
+U+642C	kDefinition	transfer, move, remove, shift
+U+642D	kDefinition	join together, attach to; add to
+U+643A	kDefinition	lead by hand, take with; carry
+U+643E	kDefinition	to crush with the hand, press, squeeze, extract
+U+644B	kDefinition	to strike with the hand
+U+6458	kDefinition	pluck, pick; select; specify
+U+6469	kDefinition	rub, scour, grind; friction
+U+6478	kDefinition	gently touch with hand; caress
+U+6479	kDefinition	trace, copy, duplicate; pattern
+U+6490	kDefinition	prop up, support; brace; to push off (with a pole)
+U+6492	kDefinition	release, cast away, let go; disperse; relax
+U+6493	kDefinition	scratch; disturb, bother; submit
+U+649E	kDefinition	knock against, bump into, collide
+U+64A4	kDefinition	omit; remove; withdraw
+U+64A5	kDefinition	move; dispel; distribute; plectrum, play stringed instrument
+U+64AB	kDefinition	pat, console, comfort; pacify
+U+64AD	kDefinition	sow, spread; broadcast; cast away, reject
+U+64AE	kDefinition	little bit, small amount, pinch
+U+64B2	kDefinition	pound, beat, strike; attack
+U+64C1	kDefinition	embrace, hug, squeeze; crowd
+U+64C4	kDefinition	capture, seize
+U+64C7	kDefinition	select, choose, pick out
+U+64CA	kDefinition	strike, hit, beat; attack, fight
+U+64CD	kDefinition	conduct, run, control, manage
+U+64D4	kDefinition	carry, bear, undertake
+U+64DA	kDefinition	to occupy, take possession of; a base
+U+64E1	kDefinition	carry, raise, lift
+U+64E2	kDefinition	pull up, draw up; select
+U+64E6	kDefinition	wipe, scrub, rub, scour; brush
+U+64E7	kDefinition	raise, lift up; recommend
+U+64EC	kDefinition	draft; intend, plan, propose
+U+64F2	kDefinition	throw (down), hurl, cast, fling
+U+64F4	kDefinition	expand, enlarge, stretch
+U+64FE	kDefinition	disturb, annoy, agitate
+U+6500	kDefinition	climb; pull; hang on to
+U+6504	kDefinition	spread, disperse; vent, set forth
+U+651D	kDefinition	take in, absorb; act as deputy; administer, assist
+U+6523	kDefinition	tangled; entwined; crooked
+U+652A	kDefinition	disturb, agitate, stir up
+U+652F	kDefinition	disperse, pay; support; branch
+U+6536	kDefinition	gather together, collect; harvest
+U+6539	kDefinition	change, alter; improve, remodel
+U+653B	kDefinition	attack, assault; criticize
+U+653E	kDefinition	put, release, free, liberate
+U+653F	kDefinition	government, political affairs
+U+6545	kDefinition	ancient, old; reason, because
+U+6548	kDefinition	result, effect; effectiveness
+U+654D	kDefinition	express, state, relate, narrate
+U+654E	kDefinition	teach
+U+654F	kDefinition	fast, quick, clever, smart
+U+6551	kDefinition	save, rescue, relieve; help, aid
+U+6557	kDefinition	be defeated, decline, fail
+U+6562	kDefinition	to dare, venture; bold, brave
+U+6563	kDefinition	scatter, disperse, break up
+U+6566	kDefinition	esteem; honest, candid, sincere
+U+656C	kDefinition	respect, honor; respectfully
+U+6572	kDefinition	strike, beat, pound, hammer; rap
+U+6574	kDefinition	orderly, neat, tidy; whole
+U+6575	kDefinition	enemy, foe, rival; resist
+U+6577	kDefinition	spread, diffuse; apply, paint
+U+6578	kDefinition	number; several; count; fate
+U+6582	kDefinition	draw back, fold back; collect
+U+6587	kDefinition	literature, culture, writing
+U+6591	kDefinition	mottled, striped, freckle
+U+6597	kDefinition	a dipper; unit of volume (ten 升 or litres); Kangxi radical 68; 8th lunar mansion, determinative star φ Sagittarii
+U+6599	kDefinition	consider, conjecture; materials, ingredients
+U+659C	kDefinition	slanting, sloping, inclined
+U+659F	kDefinition	to pour wine or tea into a cup; to gauge
+U+65A1	kDefinition	revolve, rotate, turn
+U+65A4	kDefinition	a catty (approximately 600 g); an axe; keen, shrewd; Kangxi radical 69
+U+65A5	kDefinition	to scold, upbraid, accuse, reproach
+U+65AB	kDefinition	cut, chop, lop off
+U+65AC	kDefinition	cut, chop, sever; behead
+U+65B0	kDefinition	new, recent, fresh, modern
+U+65B7	kDefinition	sever, cut off; interrupt
+U+65B9	kDefinition	a square, rectangle; a region; local
+U+65BC	kDefinition	in, at, on; interjection alas!
+U+65BD	kDefinition	grant, bestow; give; act; name
+U+65C1	kDefinition	side; by side, close by, near
+U+65C5	kDefinition	trip, journey; travel; traveler; hexagram ䷷
+U+65CB	kDefinition	revolve, move in orbit; return
+U+65CF	kDefinition	a family clan, ethnic group, tribe
+U+65D7	kDefinition	banner, flag, streamer
+U+65E3	kDefinition	already; de facto; since; then
+U+65E5	kDefinition	sun; day; daytime
+U+65E6	kDefinition	dawn; morning; day
+U+65E8	kDefinition	purpose, aim; excellent
+U+65E9	kDefinition	early; soon; morning
+U+65EC	kDefinition	ten-day period; period of time
+U+65FA	kDefinition	prosper; prosperous; increase
+U+6606	kDefinition	elder brother; descendants
+U+6607	kDefinition	rise, ascent; peaceful; peace
+U+660C	kDefinition	light of sun; good, proper
+U+660E	kDefinition	bright, light, brilliant; clear
+U+660F	kDefinition	dusk, nightfall, twilight, dark
+U+6613	kDefinition	change; easy
+U+661F	kDefinition	a star, planet; any point of light; 25th lunar mansion, determinative star α Hydrae (Alphard)
+U+6620	kDefinition	project; reflect light
+U+6625	kDefinition	spring; wanton
+U+6627	kDefinition	obscure, dark; darken
+U+6628	kDefinition	yesterday; in former times, past
+U+662D	kDefinition	bright, luminous; illustrious
+U+662F	kDefinition	indeed, yes, right; to be; demonstrative pronoun, this, that
+U+6642	kDefinition	time, season; era, age, period
+U+665D	kDefinition	daytime, daylight
+U+6669	kDefinition	night
+U+666E	kDefinition	universal, general, widespread
+U+666F	kDefinition	scenery, view; conditions
+U+6676	kDefinition	crystal; clear, bright; radiant
+U+667A	kDefinition	wisdom, knowledge, intelligence
+U+6687	kDefinition	leisure, relaxation, spare time
+U+6691	kDefinition	hot
+U+6696	kDefinition	warm, genial
+U+6697	kDefinition	dark; obscure; in secret, covert
+U+66A2	kDefinition	smoothly, freely, unrestrained
+U+66AB	kDefinition	temporary
+U+66AE	kDefinition	evening, dusk, sunset; ending
+U+66B4	kDefinition	violent, brutal, tyrannical
+U+66C6	kDefinition	calendar, era
+U+66D6	kDefinition	obscure, dim, ambiguous, vague
+U+66D9	kDefinition	bright, light of rising sun
+U+66DC	kDefinition	glorious, as sun; daylight, sunlight; one of the seven planets of pre-modern astronomy (the sun, the moon, Mercury, Venus, Mars, Jupiter, and Saturn)
+U+66F0	kDefinition	say; Kangxi radical 73
+U+66F2	kDefinition	crooked, bent; wrong, false
+U+66F4	kDefinition	more, still further, much more; to change, alter
+U+66F8	kDefinition	book, letter, document; writings
+U+66F9	kDefinition	ministry officials; surname
+U+66FE	kDefinition	already; sign of past
+U+66FF	kDefinition	change, replace, substitute for
+U+6700	kDefinition	most, extremely, exceedingly
+U+6703	kDefinition	to assemble, meet together; a meeting; an organization
+U+6708	kDefinition	moon; month; Kangxi radical 74
+U+6709	kDefinition	have, own, possess; exist
+U+670D	kDefinition	clothes; wear, dress
+U+6714	kDefinition	first day of lunar month; the north
+U+6717	kDefinition	clear, bright; distinct
+U+671B	kDefinition	to look at, look forward; to hope, expect
+U+671D	kDefinition	dynasty; morning
+U+671F	kDefinition	period of time; date; time limit
+U+6726	kDefinition	condition or appearance of moon
+U+6727	kDefinition	condition or appearance of moon
+U+6728	kDefinition	tree; wood, lumber; wooden
+U+672A	kDefinition	not yet; eighth earthly branch
+U+672B	kDefinition	final, last, end; insignificant
+U+672C	kDefinition	root, origin, source; basis
+U+672D	kDefinition	letter, note; correspondence
+U+6731	kDefinition	cinnabar, vermilion; surname
+U+6734	kDefinition	simple, unadorned; sincere; surname; a tree
+U+673D	kDefinition	decayed, rotten; rot, decay
+U+674E	kDefinition	plum; judge; surname
+U+674F	kDefinition	apricot; almond
+U+6750	kDefinition	material, stuff; timber; talent
+U+6751	kDefinition	village, hamlet; uncouth, vulgar
+U+6756	kDefinition	cane, walking stick
+U+675C	kDefinition	stop, prevent; restrict; surname
+U+675E	kDefinition	willow; medlar tree; a small feudal state (Qi)
+U+675F	kDefinition	bind, control, restrain; bale
+U+676F	kDefinition	cup, glass
+U+6771	kDefinition	east, eastern, eastward
+U+6773	kDefinition	obscure, dark, mysterious, deep
+U+677E	kDefinition	pine tree; fir tree
+U+677F	kDefinition	plank, board; iron or tin plate
+U+6790	kDefinition	split wood; break apart; divide
+U+6795	kDefinition	pillow
+U+6797	kDefinition	forest, grove; surname
+U+679A	kDefinition	stalk of shrub, trunk of tree
+U+679C	kDefinition	fruit; result
+U+679D	kDefinition	branches, limbs; branch off
+U+67AF	kDefinition	dried out, withered, decayed
+U+67B6	kDefinition	rack, stand, prop; prop up
+U+67CF	kDefinition	cypress, cedar
+U+67D0	kDefinition	certain thing or person
+U+67D1	kDefinition	tangerine, loose-skinned orange
+U+67D3	kDefinition	dye; be contagious; infect
+U+67D4	kDefinition	soft; gentle, pliant
+U+67DA	kDefinition	pomelo, grapefruit
+U+67E9	kDefinition	coffin which contains corpse
+U+67F1	kDefinition	pillar, post; support; lean on
+U+67F9	kDefinition	persimmon
+U+67FB	kDefinition	investigate, examine, seek into
+U+6821	kDefinition	school; military field officer
+U+682A	kDefinition	numerary adjunct for trees; root
+U+6838	kDefinition	seed, kernel, core, nut; atom
+U+6839	kDefinition	root, base(d on); foundation
+U+683C	kDefinition	pattern, standard, form; style
+U+683D	kDefinition	to cultivate, plant; to care for plants
+U+6842	kDefinition	cassia or cinnamon
+U+6843	kDefinition	peach; marriage; surname
+U+6848	kDefinition	table, bench; legal case
+U+684E	kDefinition	fetters, shackles, handcuffs
+U+6850	kDefinition	name applied various trees
+U+6876	kDefinition	pail, bucket, tub; cask, keg
+U+6885	kDefinition	plums; prunes; surname
+U+688F	kDefinition	handcuffs, manacles, fetters
+U+6897	kDefinition	stem of flower, branch of plant
+U+689D	kDefinition	clause, condition; string, stripe
+U+68A2	kDefinition	pointed tip of something long like a branch; rudder
+U+68A7	kDefinition	Chinese parasol tree, Sterculia platanifolia
+U+68AF	kDefinition	ladder, steps, stairs; lean
+U+68B0	kDefinition	weapons; implements, instruments
+U+68C4	kDefinition	reject, abandon, discard
+U+68CB	kDefinition	chess; any game similar to chess
+U+68CD	kDefinition	stick, cudgel; scoundrel
+U+68D2	kDefinition	stick, club, truncheon; hit
+U+68DF	kDefinition	the main beams supporting a house
+U+68EE	kDefinition	forest; luxuriant vegetation
+U+68F2	kDefinition	perch; roost; stay
+U+68FA	kDefinition	coffin
+U+6904	kDefinition	to graft
+U+6905	kDefinition	chair, seat
+U+690D	kDefinition	plant, trees, plants; grow
+U+690E	kDefinition	hammer, mallet; vertebra
+U+6930	kDefinition	palm tree, coconut palm
+U+694A	kDefinition	willow, poplar, aspen; surname
+U+6953	kDefinition	maple tree
+U+6955	kDefinition	oval-shaped, elliptical, tubular
+U+695A	kDefinition	name of feudal state; clear
+U+696D	kDefinition	profession, business, trade
+U+6975	kDefinition	extreme, utmost, furthest, final
+U+699C	kDefinition	placard; list of successful exam candidates
+U+69AE	kDefinition	glory, honor; flourish, prosper
+U+69B4	kDefinition	pomegranate
+U+69C3	kDefinition	tray; turn, rotate; search
+U+69CB	kDefinition	frame, building, structure
+U+69CC	kDefinition	hammer, mallet; strike, beat
+U+69CD	kDefinition	spear, lance; gun, rifle
+U+69EA	kDefinition	generally
+U+69FD	kDefinition	trough; manger; vat, tank; groove; a distillery
+U+6A02	kDefinition	happy, glad; enjoyable; music
+U+6A13	kDefinition	building of two or more stories
+U+6A19	kDefinition	a mark, symbol, label, sign; standard
+U+6A1E	kDefinition	door hinge; pivot; center of power
+U+6A21	kDefinition	model, standard, pattern; copy
+U+6A23	kDefinition	shape, form, pattern, style
+U+6A38	kDefinition	simple, honest; plain; rough
+U+6A39	kDefinition	tree; plant; set up, establish
+U+6A4B	kDefinition	bridge; beam, crosspiece
+U+6A58	kDefinition	orange, tangerine
+U+6A5F	kDefinition	machine; moment, chance
+U+6A6B	kDefinition	across, horizontal, lateral
+U+6A80	kDefinition	sandalwood, hardwood; surname
+U+6AA2	kDefinition	check; examine
+U+6ABB	kDefinition	threshold, door-sill
+U+6AC3	kDefinition	cupboard, wardrobe, counter
+U+6B04	kDefinition	railing, balustrade; animal pen
+U+6B0A	kDefinition	power, right, authority
+U+6B12	kDefinition	name of tree; a part of cornice
+U+6B20	kDefinition	owe, lack, be deficient; Kangxi radical 76
+U+6B21	kDefinition	order, sequence; next
+U+6B23	kDefinition	happy, joyous, delighted
+U+6B32	kDefinition	desire, want, long for; intend
+U+6B3A	kDefinition	cheat, double-cross, deceive
+U+6B3D	kDefinition	respect, admire; respectful
+U+6B3E	kDefinition	item, article; clause; fund
+U+6B47	kDefinition	rest, stop, lodge
+U+6B4C	kDefinition	song, lyrics; sing, chant; praise
+U+6B4E	kDefinition	sigh, admire
+U+6B50	kDefinition	used in transliterating non-Chinese words such as Europe, ohm; surname
+U+6B61	kDefinition	happy, pleased, glad; joy; to enjoy
+U+6B62	kDefinition	stop, halt, desist; detain
+U+6B63	kDefinition	right, proper, correct
+U+6B64	kDefinition	this, these; in this case, then
+U+6B65	kDefinition	step, pace; walk, stroll
+U+6B66	kDefinition	military; martial, warlike
+U+6B6A	kDefinition	slant; inclined; askew, awry
+U+6B72	kDefinition	year; age; harvest
+U+6B77	kDefinition	history; past; to take place
+U+6B78	kDefinition	return; return to, revert to
+U+6B7B	kDefinition	die; dead; death
+U+6B86	kDefinition	dangerous, perilous; endanger
+U+6B89	kDefinition	die for cause, be martyr for
+U+6B8A	kDefinition	different, special, unusual
+U+6B96	kDefinition	breed, spawn; increase; prosper
+U+6B98	kDefinition	injure, spoil; oppress; broken
+U+6B9E	kDefinition	die, perish; vanish; fall
+U+6BAE	kDefinition	dress corpse for burial
+U+6BB2	kDefinition	annihilate, wipe out, kill off
+U+6BB5	kDefinition	section, piece, division
+U+6BBA	kDefinition	kill, slaughter, murder; hurt; to pare off, reduce, clip
+U+6BBC	kDefinition	casing, shell, husk, hull, skin
+U+6BBF	kDefinition	hall; palace; temple
+U+6BC1	kDefinition	destroy
+U+6BC5	kDefinition	resolute, decisive, firm, persist
+U+6BC6	kDefinition	beat, fight with fists, hit; to strike, brawl
+U+6BCD	kDefinition	mother; female elders; female
+U+6BCF	kDefinition	every, each
+U+6BD2	kDefinition	poison, venom; poisonous
+U+6BD4	kDefinition	to compare, liken; comparison; than; hexagram ䷇
+U+6BDB	kDefinition	hair, fur, feathers; coarse
+U+6C0F	kDefinition	clan, family; mister
+U+6C11	kDefinition	people, subjects, citizens
+U+6C23	kDefinition	air, gas, steam, vapor; spirit
+U+6C34	kDefinition	water, liquid, lotion, juice
+U+6C37	kDefinition	ice, frost, icicles; cold
+U+6C38	kDefinition	long, perpetual, eternal, forever
+U+6C3E	kDefinition	overflow, flood, inundate
+U+6C41	kDefinition	juice, liquor, fluid, sap, gravy, sauce
+U+6C42	kDefinition	seek; demand, request; beseech
+U+6C4E	kDefinition	float, drift; afloat; careless
+U+6C57	kDefinition	perspiration, sweat
+U+6C5A	kDefinition	filthy, dirty, impure, polluted
+U+6C5F	kDefinition	large river; the Yangzi; surname
+U+6C60	kDefinition	pool, pond; moat; cistern
+U+6C68	kDefinition	Mi(luo) river in Hunan province where Qu Yuan drowned himself; to sink; (used erroneously for 汩)
+U+6C70	kDefinition	excessive; scour, wash out
+U+6C72	kDefinition	draw water from well; imbibe
+U+6C7A	kDefinition	decide, determine, judge
+U+6C7D	kDefinition	steam, vapor, gas
+U+6C83	kDefinition	water, irrigate; fertile, rich
+U+6C88	kDefinition	sink, submerge; addicted to; surname
+U+6C8C	kDefinition	chaotic, confused; turbid, murky
+U+6C90	kDefinition	bathe, cleanse, wash, shampoo
+U+6C92	kDefinition	not, have not, none; to drown, sink
+U+6C99	kDefinition	sand, gravel, pebbles; granulated
+U+6CAE	kDefinition	stop, prevent; defeated, dejected
+U+6CB3	kDefinition	river; stream; the Yellow River
+U+6CB8	kDefinition	boil, bubble up, gush
+U+6CB9	kDefinition	oil, fat, grease, lard; paints
+U+6CBB	kDefinition	govern, regulate, administer
+U+6CBF	kDefinition	follow a course, go along
+U+6CC1	kDefinition	condition, situation; furthermore
+U+6CC4	kDefinition	leak; vent; flow; reveal
+U+6CC9	kDefinition	spring, fountain; wealth, money
+U+6CCA	kDefinition	anchor vessel; lie at anchor
+U+6CCC	kDefinition	to seep out, excrete
+U+6CD5	kDefinition	law, rule, regulation, statute; France, French
+U+6CDB	kDefinition	to drift, float; careless, reckless
+U+6CE1	kDefinition	bubbles, suds; blister; soak
+U+6CE2	kDefinition	waves, breakers; undulations
+U+6CE3	kDefinition	cry, sob, weep
+U+6CE8	kDefinition	concentrate, focus, direct
+U+6CF0	kDefinition	great, exalted, superior; big; hexagram ䷊
+U+6CF3	kDefinition	dive; swim
+U+6D0B	kDefinition	ocean, sea; foreign; western
+U+6D11	kDefinition	whirlpool, undercurrent
+U+6D17	kDefinition	wash, rinse; clean, purify
+U+6D1E	kDefinition	cave, grotto; ravine; hole
+U+6D25	kDefinition	ferry; saliva; ford
+U+6D29	kDefinition	leak, drip; vent or release
+U+6D2A	kDefinition	vast, immense; flood, deluge
+U+6D32	kDefinition	continent; island; islet
+U+6D36	kDefinition	the rush of water; turbulent; noisy, restless
+U+6D3B	kDefinition	live, exist, survive; lively
+U+6D3D	kDefinition	to blend with, be in harmony; to penetrate; to cover; a river in Shenxi
+U+6D3E	kDefinition	school of thought, sect, branch
+U+6D41	kDefinition	flow, circulate, drift; class
+U+6D5A	kDefinition	dredge
+U+6D66	kDefinition	bank of river, shore; surname
+U+6D69	kDefinition	great, numerous, vast, abundant
+U+6D6A	kDefinition	wave; wasteful, reckless
+U+6D6E	kDefinition	to float, drift, waft; to exceed; superfluous
+U+6D74	kDefinition	bathe, wash; bath
+U+6D77	kDefinition	sea, ocean; maritime
+U+6D78	kDefinition	soak, immerse, dip, percolate
+U+6D85	kDefinition	blacken; black mud, slime
+U+6D88	kDefinition	vanish, die out; melt away
+U+6D89	kDefinition	ford stream, wade across
+U+6DAF	kDefinition	shore, bank, water's edge
+U+6DB2	kDefinition	sap, juice, liquid, fluid
+U+6DB5	kDefinition	soak, wet; tolerate, be lenient
+U+6DBC	kDefinition	cool, cold; disheartened
+U+6DD1	kDefinition	good, pure, virtuous, charming
+U+6DD8	kDefinition	wash in a sieve; weed out
+U+6DE1	kDefinition	weak, watery; insipid, tasteless
+U+6DE8	kDefinition	pure, clean, unspoiled
+U+6DEB	kDefinition	obscene, licentious, lewd
+U+6DF1	kDefinition	deep; depth; far; very, extreme
+U+6DF5	kDefinition	gulf, abyss, deep
+U+6DF7	kDefinition	to mix, blend, mingle; to bumble along
+U+6DF8	kDefinition	clear
+U+6DFA	kDefinition	shallow, not deep; superficial
+U+6DFB	kDefinition	append, add to; increase
+U+6E1B	kDefinition	decrease, subtract, diminish
+U+6E1F	kDefinition	(of water) not flowing; clear
+U+6E21	kDefinition	cross, ferry over; ferry
+U+6E2B	kDefinition	beating of ocean; surging of water
+U+6E2C	kDefinition	measure, estimate, conjecture
+U+6E2F	kDefinition	port, harbor; small stream; bay
+U+6E34	kDefinition	thirsty, parched; yearn, pine
+U+6E38	kDefinition	to swim; float, drift; wander, roam
+U+6E3E	kDefinition	muddy, turbid; blend, merge, mix
+U+6E43	kDefinition	sound of waves; turbulent
+U+6E56	kDefinition	a lake; Hubei, Hunan; bluish-green
+U+6E67	kDefinition	well up; gush forth; rise
+U+6E6E	kDefinition	bury, sink, block up; stain
+U+6E6F	kDefinition	hot water; soup, gravy, broth
+U+6E90	kDefinition	spring; source, head; surname
+U+6E96	kDefinition	rule, guideline, standard
+U+6E9C	kDefinition	slide, glide, slip; slippery
+U+6EA2	kDefinition	overflow, brim over; full
+U+6EAA	kDefinition	mountain stream, creek
+U+6EAB	kDefinition	lukewarm, warm; tepid, mild
+U+6EB6	kDefinition	to melt, dissolve; overflowing with
+U+6EB7	kDefinition	privy, latrine; turbid, dirty
+U+6EBA	kDefinition	drown; submerge in water; indulge
+U+6EC5	kDefinition	extinguish; wipe out, exterminate
+U+6ECB	kDefinition	grow, multiply, increase; thrive
+U+6ECC	kDefinition	wash, cleanse, purify; sweep
+U+6ED1	kDefinition	slip, slide; slippery, polished
+U+6ED3	kDefinition	sediment, lees, dregs
+U+6ED4	kDefinition	overflow; rushing water, a torrent
+U+6EEF	kDefinition	block up, obstruct; stagnant
+U+6EFF	kDefinition	fill; full, satisfied
+U+6F01	kDefinition	to fish; seize; pursue; surname
+U+6F02	kDefinition	float, drift; tossed about
+U+6F06	kDefinition	varnish, lacquer, paint
+U+6F0F	kDefinition	leak, drip; funnel; hour glass
+U+6F11	kDefinition	water
+U+6F14	kDefinition	perform, put on; exercise
+U+6F20	kDefinition	desert; aloof, indifferent, cool
+U+6F22	kDefinition	the Chinese people, Chinese language
+U+6F2B	kDefinition	overflow of water; spreading
+U+6F38	kDefinition	gradually; hexagram ䷴
+U+6F51	kDefinition	pour, splash, water, sprinkle; violent, malignant
+U+6F54	kDefinition	clean, purify, pure
+U+6F5B	kDefinition	hide; hidden, secret, latent
+U+6F64	kDefinition	soft, moist; sleek; freshen
+U+6F6E	kDefinition	tide; moist, wet, damp; flow
+U+6F70	kDefinition	flooding river; militarily defeat
+U+6F8E	kDefinition	splatter
+U+6FA4	kDefinition	marsh, swamp; grace, brilliance; damp, moist; fertile
+U+6FB1	kDefinition	sediment, dregs, precipitate
+U+6FB9	kDefinition	calm, quiet, tranquil
+U+6FC0	kDefinition	arouse, excite, incite; quickly
+U+6FC1	kDefinition	muddy, turbid, dirty, filthy
+U+6FC3	kDefinition	thick, strong, concentrated
+U+6FD5	kDefinition	wet, moist, humid, damp; an illness
+U+6FDF	kDefinition	to help, aid, relieve; to ferry, cross
+U+6FE0	kDefinition	moat, trench, ditch
+U+6FE4	kDefinition	large waves
+U+6FEB	kDefinition	flood, overflow; excessive
+U+6FEF	kDefinition	wash out, rinse; cleanse
+U+6FFE	kDefinition	strain out, filter
+U+7006	kDefinition	ditch, sluice, gutter, drain
+U+7009	kDefinition	drain off, leak; flow, pour down
+U+7011	kDefinition	waterfall, cascade; heavy rain
+U+701D	kDefinition	trickle, drip; strain; dregs
+U+703E	kDefinition	overflowing; waves, ripples
+U+704C	kDefinition	pour; water; irrigate, flood
+U+7063	kDefinition	a bay, cove, inlet, bend of stream
+U+706B	kDefinition	fire, flame; burn; anger, rage
+U+7070	kDefinition	ashes; dust; lime, mortar
+U+707C	kDefinition	burn; broil; cauterize; bright
+U+707D	kDefinition	calamity, disaster, catastrophe
+U+708A	kDefinition	cook; meal
+U+708E	kDefinition	flame, blaze; hot
+U+7099	kDefinition	roast, broil; toast; cauterize
+U+70AD	kDefinition	charcoal; coal; carbon
+U+70B8	kDefinition	to fry in oil; to scald; to explode
+U+70C8	kDefinition	fiery, violent, vehement, ardent
+U+70CF	kDefinition	crow, rook, raven; black, dark
+U+70D9	kDefinition	brand, burn; branding iron
+U+70DD	kDefinition	rise, steam; many, numerous
+U+70F9	kDefinition	boil, cook; quick fry, stir fry
+U+70FD	kDefinition	signal fire; signal tower
+U+7109	kDefinition	thereupon, then; how? why? where?
+U+711A	kDefinition	burn
+U+7121	kDefinition	negative, no, not; lack, have no
+U+7126	kDefinition	burned, scorched; anxious, vexed
+U+7130	kDefinition	flame, blaze; glowing, blazing
+U+7136	kDefinition	yes, certainly; pledge, promise
+U+7149	kDefinition	smelt, refine; distill, condense
+U+714C	kDefinition	bright, shining, luminous
+U+714E	kDefinition	fry in fat or oil; boil in water
+U+7156	kDefinition	warm, genial
+U+7159	kDefinition	smoke, soot; opium; tobacco, cigarettes
+U+715E	kDefinition	malignant deity; baleful, noxious; strike dead
+U+7167	kDefinition	shine, illumine, reflect
+U+7169	kDefinition	bother, vex, trouble; troublesome
+U+717D	kDefinition	stir up, incite, agitate, provoke
+U+7184	kDefinition	put out, extinguish, quash
+U+719F	kDefinition	well-cooked; ripe; familiar with
+U+71B1	kDefinition	hot; heat; fever; restless; zeal
+U+71C3	kDefinition	burn; light fire, ignite
+U+71C8	kDefinition	lantern, lamp
+U+71D2	kDefinition	burn; bake; heat; roast
+U+71DF	kDefinition	encampment, barracks; manage
+U+71E5	kDefinition	dry, parched, arid; quick-tempered
+U+71E6	kDefinition	vivid, illuminating; bright
+U+71ED	kDefinition	candle, taper; to shine, illuminate
+U+71FB	kDefinition	smoke, fog, vapor; smoke, cure
+U+7206	kDefinition	crackle, pop, burst, explode
+U+7210	kDefinition	fireplace, stove, oven, furnace
+U+721B	kDefinition	rotten, spoiled, decayed
+U+722D	kDefinition	to dispute, fight, contend, strive
+U+7232	kDefinition	do, handle, govern, act; be
+U+7235	kDefinition	feudal title or rank
+U+7236	kDefinition	father; Kangxi radical 88
+U+723D	kDefinition	happy, cheerful; refreshing
+U+7240	kDefinition	bed, couch; bench; chassis
+U+7247	kDefinition	slice, splinter, strip; rad. 91
+U+7248	kDefinition	printing blocks; edition
+U+724C	kDefinition	signboard, placard
+U+7252	kDefinition	documents, records; dispatch
+U+7259	kDefinition	tooth, molars, teeth; serrated
+U+725B	kDefinition	cow, ox, bull; Kangxi radical 93; 9th lunar mansion, determinative star β Capricorni (Dabih)
+U+725F	kDefinition	make; seek, get; barley; low
+U+7267	kDefinition	tend cattle, shepherd
+U+7269	kDefinition	thing, substance, creature
+U+7272	kDefinition	sacrificial animal; animal
+U+7279	kDefinition	special, unique, distinguished
+U+727D	kDefinition	drag, pull, lead by hand
+U+72A7	kDefinition	sacrifice, give up; sacrificial
+U+72AC	kDefinition	dog; radical number 94
+U+72AF	kDefinition	commit crime, violate; criminal
+U+72C0	kDefinition	form; appearance; shape; official
+U+72C2	kDefinition	insane, mad; violent; wild
+U+72D0	kDefinition	fox
+U+72D7	kDefinition	dog, Canis familiaris
+U+72D9	kDefinition	an ape, monkey; to spy, watch for; to lie
+U+72E1	kDefinition	cunning, deceitful, treacherous
+U+72E9	kDefinition	winter hunting; imperial tour
+U+72F9	kDefinition	narrow, limited; narrow-minded; to pinch
+U+72FC	kDefinition	wolf
+U+72FD	kDefinition	a legendary animal with short forelegs which rode a wolf
+U+7316	kDefinition	mad, wild, reckless, unruly
+U+731B	kDefinition	violent, savage, cruel; bold
+U+731C	kDefinition	guess, conjecture, suppose; feel
+U+731D	kDefinition	abruptly, suddenly; abrupt
+U+7325	kDefinition	vulgar, low, cheap; wanton; obscene
+U+7336	kDefinition	like, similar to, just like, as
+U+733E	kDefinition	crafty, cunning, shrewd; deceitful
+U+733F	kDefinition	ape
+U+7344	kDefinition	prison, jail; case; lawsuit
+U+7345	kDefinition	lion
+U+7357	kDefinition	unruly, wild, violent, lawless
+U+7368	kDefinition	alone, single, solitary, only
+U+7372	kDefinition	obtain, get, receive; seize
+U+7375	kDefinition	hunt; field sports
+U+7378	kDefinition	beast, animal; bestial
+U+737A	kDefinition	otter
+U+737B	kDefinition	offer, present; show, display
+U+7384	kDefinition	deep, profound, abstruse; Kangxi radical 95
+U+7387	kDefinition	to lead; ratio; rate; limit
+U+7389	kDefinition	jade, precious stone, gem
+U+738B	kDefinition	king, ruler; royal; surname
+U+73A9	kDefinition	play with, joke, enjoy
+U+73CA	kDefinition	coral
+U+73CD	kDefinition	precious, valuable, rare
+U+73E0	kDefinition	precious stone, gem, jewel, pearl
+U+73ED	kDefinition	class, group, grade; squad; job
+U+73FE	kDefinition	appear, manifest, become visible
+U+7403	kDefinition	ball, sphere, globe; round
+U+7406	kDefinition	reason, logic; manage
+U+7409	kDefinition	sparkling stone; glazed, opaque
+U+7424	kDefinition	jade of jade being; tinkle
+U+7434	kDefinition	Chinese lute or guitar
+U+745A	kDefinition	coral; person of virtue
+U+745F	kDefinition	large stringed musical instrument; dignified, massive; sound of wind
+U+7464	kDefinition	precious jade
+U+7483	kDefinition	glass
+U+74A7	kDefinition	piece of jade with hole in it
+U+74B0	kDefinition	jade ring or bracelet; ring
+U+74BD	kDefinition	imperial signet, royal signet
+U+74CA	kDefinition	jade; rare, precious; elegant
+U+74E6	kDefinition	tile; earthenware pottery; girl
+U+74F7	kDefinition	crockery, porcelain, chinaware
+U+7501	kDefinition	jug
+U+7513	kDefinition	glazed tiles, bricks
+U+7515	kDefinition	earthen jar; jar for ashes
+U+7518	kDefinition	sweetness; sweet, tasty
+U+751A	kDefinition	great extent; considerably
+U+751F	kDefinition	life, living, lifetime; birth
+U+7523	kDefinition	give birth
+U+7526	kDefinition	be reborn; resuscitate, revive
+U+7528	kDefinition	use, employ, apply, operate; use
+U+7530	kDefinition	field, arable land, cultivated
+U+7531	kDefinition	cause, reason; from
+U+7532	kDefinition	armor, shell; fingernails; 1st heavenly stem
+U+7533	kDefinition	to state to a superior, report; extend; ninth earthly branch
+U+7537	kDefinition	male, man; son; baron; surname
+U+754C	kDefinition	boundary, limit; domain; society; the world
+U+754F	kDefinition	fear, dread, awe, reverence
+U+7553	kDefinition	rice field
+U+7559	kDefinition	stop, halt; stay, detain, keep
+U+755C	kDefinition	livestock, domestic animals
+U+7562	kDefinition	end, finish, conclude; completed; 19th lunar mansion, determinative star ε Tauri (Ain)
+U+7565	kDefinition	approximately, roughly; outline
+U+756A	kDefinition	to take turns; a turn, a time; to repeat
+U+756B	kDefinition	delineate, painting, picture, drawing; draw
+U+7570	kDefinition	different, unusual, strange
+U+7576	kDefinition	bear, accept, undertake; just
+U+7578	kDefinition	odd, fractional, remainder, odds
+U+7586	kDefinition	boundary, border, frontier
+U+758A	kDefinition	repeat, duplicate; repetitious
+U+758E	kDefinition	neglect; careless, lax
+U+758F	kDefinition	neglect; careless, lax
+U+7591	kDefinition	doubt, question, suspect
+U+75AB	kDefinition	epidemic, plague, pestilence
+U+75B2	kDefinition	feel tired, be exhausted; weak
+U+75B9	kDefinition	measles; rash; fever
+U+75BE	kDefinition	illness, disease, sickness; to hate
+U+75C5	kDefinition	illness, sickness, disease
+U+75C7	kDefinition	disease, illness, ailment
+U+75CD	kDefinition	wound, bruise, sore
+U+75D4	kDefinition	hemorrhoids, piles
+U+75D5	kDefinition	scar; mark; trace
+U+75D8	kDefinition	smallpox
+U+75D9	kDefinition	convulsions, fits
+U+75DB	kDefinition	pain, ache; sorry, sad; bitter
+U+75F0	kDefinition	phlegm, mucus, spittle
+U+75F2	kDefinition	pock-marked; leprosy; measles
+U+75F4	kDefinition	foolish, stupid, dumb, silly
+U+75F9	kDefinition	paralysis, numbness
+U+75FA	kDefinition	paralysis, numbness
+U+75FC	kDefinition	chronic disease
+U+760D	kDefinition	ulcers, sores; infection
+U+7620	kDefinition	thin, emaciated; barren
+U+7621	kDefinition	tumor, boil, sore, wound
+U+7642	kDefinition	be healed, cured, recover
+U+764C	kDefinition	cancer; marmoset
+U+764E	kDefinition	epilepsy, convulsions
+U+7652	kDefinition	get well, recover
+U+7656	kDefinition	craving, weakness for; indigestion
+U+7661	kDefinition	silly, foolish, idiotic
+U+7669	kDefinition	leprosy, scabies, mange; shoddy
+U+767B	kDefinition	rise, mount, board, climb
+U+767C	kDefinition	issue, dispatch, send out, emit
+U+767D	kDefinition	white; pure, unblemished; bright
+U+767E	kDefinition	one hundred; numerous, many
+U+7684	kDefinition	possessive, adjectival suffix
+U+7686	kDefinition	all, every, everybody
+U+7687	kDefinition	royal, imperial; ruler, superior
+U+76AE	kDefinition	skin, hide, fur, feather; outer
+U+76C6	kDefinition	basin, tub, pot, bowl
+U+76CA	kDefinition	profit, benefit; advantage; hexagram ䷩
+U+76DB	kDefinition	abundant, flourishing; contain; fill
+U+76DC	kDefinition	rob, steal; thief, bandit
+U+76DE	kDefinition	small cup or container; classifier for lamps, etc.
+U+76DF	kDefinition	swear; oath, covenant, alliance
+U+76E1	kDefinition	exhaust, use up; deplete
+U+76E3	kDefinition	supervise, control, direct
+U+76E4	kDefinition	tray, plate, dish; examine
+U+76EE	kDefinition	eye; look, see; division, topic; Kangxi radical 109
+U+76F2	kDefinition	blind; unperceptive, shortsighted
+U+76F4	kDefinition	straight, erect, vertical
+U+76F8	kDefinition	mutual, reciprocal, each other
+U+76FE	kDefinition	shield, shield-shaped object; currency sign for Dutch guilder
+U+7701	kDefinition	province; save, economize
+U+7708	kDefinition	gloat, stare at; to delay, to loiter, to hinder
+U+7709	kDefinition	eyebrows; upper margin of book
+U+770B	kDefinition	look, see; examine, scrutinize
+U+771E	kDefinition	real, actual, true, genuine
+U+7720	kDefinition	close eyes, sleep; hibernate
+U+7729	kDefinition	to confuse; dizzy, dazed, disoriented
+U+773A	kDefinition	look at, gaze at, scan, survey
+U+773C	kDefinition	eye; eyelet, hole, opening
+U+7740	kDefinition	make move, take action
+U+7761	kDefinition	sleep, doze
+U+7763	kDefinition	supervise, oversee, direct
+U+7766	kDefinition	friendly, amiable, peaceful
+U+778B	kDefinition	glare with anger
+U+7791	kDefinition	close eyes
+U+779E	kDefinition	deceive, lie; eyes half-closed
+U+77AC	kDefinition	wink, blink; in a wink, a flash
+U+77AD	kDefinition	bright, clear; clear-sighted
+U+77B0	kDefinition	watch, spy; overlook; look down
+U+77B3	kDefinition	pupil of eye
+U+77DB	kDefinition	spear, lance; Kangxi radical 110
+U+77DC	kDefinition	pity, feel sorry for, show sympathy
+U+77E5	kDefinition	know, perceive, comprehend
+U+77ED	kDefinition	short; brief; deficient, lacking
+U+77EE	kDefinition	short, dwarf; low
+U+77EF	kDefinition	correct, rectify, straighten out
+U+77F3	kDefinition	stone, rock, mineral; Kangxi radical 112
+U+7802	kDefinition	sand; pebbles, gravel; gritty
+U+7832	kDefinition	gun, cannon
+U+7834	kDefinition	break, ruin, destroy; rout
+U+784F	kDefinition	grind
+U+786C	kDefinition	hard, firm, strong; obstinate
+U+7881	kDefinition	chess; any game similar to chess
+U+7887	kDefinition	anchor
+U+788E	kDefinition	break, smash; broken, busted
+U+7891	kDefinition	stone tablet; gravestone
+U+78A7	kDefinition	jade; green, blue
+U+78A9	kDefinition	great, eminent; large, big
+U+78BA	kDefinition	sure, certain; real, true
+U+78C1	kDefinition	magnetic; magnetism; porcelain
+U+78D0	kDefinition	large rock, boulder; firm
+U+78E8	kDefinition	grind; polish; rub; wear out; a millstone
+U+7901	kDefinition	reef; jetty; submerged rocks
+U+790E	kDefinition	foundation stone, plinth
+U+7919	kDefinition	obstruct, hinder, block, deter
+U+793A	kDefinition	show, manifest; demonstrate; Kangxi radical 113
+U+793E	kDefinition	god of the soil and altars to him; group of families; company, society
+U+7940	kDefinition	to sacrifice, worship
+U+7948	kDefinition	pray; entreat, beseech
+U+7949	kDefinition	happiness, blessings, good luck
+U+7955	kDefinition	mysterious, secret, abstruse
+U+7956	kDefinition	ancestor, forefather; grandfather
+U+795A	kDefinition	throne; bless; blessing, happiness
+U+795D	kDefinition	pray for happiness or blessings
+U+795E	kDefinition	spirit, god, supernatural being
+U+7965	kDefinition	good luck, good omen; happiness
+U+7968	kDefinition	slip of paper or bamboo; ticket
+U+796D	kDefinition	sacrifice to, worship
+U+797F	kDefinition	blessing, happiness, prosperity
+U+7981	kDefinition	restrict, prohibit, forbid
+U+798D	kDefinition	misfortune, calamity, disaster
+U+798F	kDefinition	happiness, good fortune, blessing
+U+79A6	kDefinition	defend, resist, hold out against
+U+79AA	kDefinition	meditation, contemplation (dhyana); to level ground for altar; abdicate
+U+79AE	kDefinition	social custom; manners; courtesy; rites
+U+79B1	kDefinition	pray; entreat, beg, plead; prayer
+U+79BD	kDefinition	birds, fowl; surname; capture
+U+79C0	kDefinition	ear of grain; flowering, luxuriant; refined, elegant, graceful
+U+79C1	kDefinition	private, personal; secret
+U+79CB	kDefinition	autumn, fall; year
+U+79D1	kDefinition	section, department, science
+U+79D2	kDefinition	beard of grain or corn; a second
+U+79E9	kDefinition	order; orderly; salary; decade
+U+79FB	kDefinition	change place, shift; move about
+U+7A00	kDefinition	rare, unusual, scarce; sparse
+U+7A05	kDefinition	taxes, revenue, duty; tax
+U+7A0B	kDefinition	journey, trip; schedule, agenda
+U+7A1A	kDefinition	young, immature; childhood
+U+7A1F	kDefinition	report to, petition
+U+7A20	kDefinition	dense, crowded, packed; soupy
+U+7A2E	kDefinition	seed; race; offspring; to plant
+U+7A31	kDefinition	call; name, brand; address; say
+U+7A3C	kDefinition	sow grain; sheaves of grain
+U+7A3F	kDefinition	draft, manuscript, rough copy
+U+7A40	kDefinition	corn, grain, cereal; lucky
+U+7A4D	kDefinition	accumulate, store up, amass
+U+7A69	kDefinition	stable, firm, solid, steady
+U+7A6B	kDefinition	harvest, cut grain
+U+7A76	kDefinition	examine, investigate
+U+7A7A	kDefinition	empty, hollow, bare, deserted
+U+7A7D	kDefinition	hole; pitfall, trap
+U+7A7F	kDefinition	penetrate, pierce, drill; wear
+U+7A81	kDefinition	suddenly, abruptly, unexpectedly
+U+7A92	kDefinition	stop up, obstruct
+U+7A93	kDefinition	window
+U+7A98	kDefinition	embarrassed; hard-pressed
+U+7A9F	kDefinition	hole, cave; cellar; underground
+U+7AAE	kDefinition	poor, destitute, impoverished
+U+7ACA	kDefinition	secretly, stealthily; steal; thief
+U+7ACB	kDefinition	stand; let stand; establish, set
+U+7ADD	kDefinition	to combine, annex; also, what's more
+U+7AE0	kDefinition	composition; chapter, section
+U+7AE3	kDefinition	terminate, end, finish; quit
+U+7AE5	kDefinition	child, boy, servant boy; virgin
+U+7AEA	kDefinition	perpendicular, vertical; erect
+U+7AEF	kDefinition	end, extreme; head; beginning
+U+7AF6	kDefinition	contend, vie, compete
+U+7AF9	kDefinition	bamboo; flute; Kangxi radical 118
+U+7B0A	kDefinition	ladle, bamboo skimmer
+U+7B11	kDefinition	smile, laugh, giggle; snicker
+U+7B1B	kDefinition	bamboo flute; whistle
+U+7B26	kDefinition	i.d. tag, tally, symbol, charm
+U+7B2C	kDefinition	sequence, number; grade, degree
+U+7B46	kDefinition	writing brush; write; stroke
+U+7B49	kDefinition	rank, grade; to wait; equal, “and so forth”
+U+7B4B	kDefinition	muscles; tendons
+U+7B4D	kDefinition	bamboo shoot; joint; tendon
+U+7B52	kDefinition	thick piece of bamboo; pipe
+U+7B54	kDefinition	answer, reply; return; assent to
+U+7B56	kDefinition	scheme, plan; to whip; urge
+U+7B87	kDefinition	numerary adjunct, piece; single
+U+7B94	kDefinition	reed screen; frame for growing silkworms
+U+7B97	kDefinition	count, calculate, figure; plan
+U+7BA1	kDefinition	pipe, tube, duct; woodwind music
+U+7BB1	kDefinition	case, box, chest, trunk
+U+7BB4	kDefinition	needle, probe; warn, admonish
+U+7BC0	kDefinition	knot, node, joint; section; hexagram ䷻
+U+7BC4	kDefinition	pattern, model, rule, law
+U+7BC7	kDefinition	chapter, section, essay, article
+U+7BC9	kDefinition	build, erect; building
+U+7BE4	kDefinition	deep, true, sincere, genuine
+U+7C12	kDefinition	usurp
+U+7C21	kDefinition	simple, terse, succinct; letter
+U+7C2B	kDefinition	musical instrument like pan-pipes, bamboo flute
+U+7C3F	kDefinition	register, account book, notebook
+U+7C43	kDefinition	basket
+U+7C4C	kDefinition	chip, tally, token; raise money
+U+7C4D	kDefinition	record, register, list; census
+U+7C60	kDefinition	cage; cage-like basket
+U+7C64	kDefinition	tally; lot; marker
+U+7C6C	kDefinition	bamboo or wooden fence; hedge
+U+7C73	kDefinition	hulled or husked uncooked rice
+U+7C89	kDefinition	powder, face powder; plaster
+U+7C92	kDefinition	grain; small particle
+U+7C97	kDefinition	rough, thick, course; rude
+U+7C98	kDefinition	viscous, mucous; glutinous
+U+7CA5	kDefinition	rice gruel, congee
+U+7CA7	kDefinition	toilet; make-up; dress up; adorn
+U+7CB2	kDefinition	polish; bright, radiant; smiling
+U+7CB9	kDefinition	pure; unadulterated; select
+U+7CBE	kDefinition	essence; semen; spirit
+U+7CCA	kDefinition	paste, stick on with paste
+U+7CD6	kDefinition	sugar; candy; sweets
+U+7CDE	kDefinition	manure, dung, night soil
+U+7CE7	kDefinition	food, grain, provisions
+U+7CFB	kDefinition	system; line, link, connection
+U+7CFE	kDefinition	investigate, inspect
+U+7D00	kDefinition	record, annal, historical account
+U+7D04	kDefinition	treaty, agreement, covenant
+U+7D05	kDefinition	red, vermillion; blush, flush
+U+7D0A	kDefinition	confused, disorder
+U+7D0B	kDefinition	line, streak, stripe; wrinkle
+U+7D0D	kDefinition	admit, take, receive, accept
+U+7D10	kDefinition	knot; button; handle, knob; tie
+U+7D14	kDefinition	pure, clean, simple
+U+7D17	kDefinition	gauze, thin silk; yarn, thread
+U+7D19	kDefinition	paper
+U+7D1A	kDefinition	level, rank, class; grade
+U+7D1B	kDefinition	in disorder, scattered, tangled
+U+7D20	kDefinition	white (silk); plain; vegetarian; formerly; normally
+U+7D21	kDefinition	spin, reel, weave; reeled pongee
+U+7D22	kDefinition	large rope, cable; rules, laws; to demand, to exact; to search, inquire; isolated
+U+7D2B	kDefinition	purple, violet; amethyst; surname
+U+7D2C	kDefinition	kind of thin silk
+U+7D2F	kDefinition	tired; implicate, involve; bother
+U+7D30	kDefinition	fine, tiny; slender, thin
+U+7D33	kDefinition	girdle; tie, bind; gentry
+U+7D39	kDefinition	continue, carry on; hand down; to join
+U+7D3A	kDefinition	dark blue or reddish color
+U+7D42	kDefinition	end; finally, in the end
+U+7D43	kDefinition	string on musical instrument
+U+7D44	kDefinition	class; section, department
+U+7D50	kDefinition	knot, tie; join, connect
+U+7D55	kDefinition	cut, sever, break off, terminate
+U+7D5E	kDefinition	twist, wring; intertwine; winch
+U+7D61	kDefinition	enmesh, wrap around; web, net
+U+7D62	kDefinition	variegated, adorned; brilliant
+U+7D66	kDefinition	give; by, for
+U+7D71	kDefinition	govern, command, control; unite
+U+7D72	kDefinition	silk; fine thread; wire; strings
+U+7D79	kDefinition	kind of thick stiff silk
+U+7D93	kDefinition	classic works; pass through
+U+7D9C	kDefinition	arrange threads for weaving
+U+7DA0	kDefinition	green; chlorine
+U+7DAD	kDefinition	maintain, preserve, safeguard
+U+7DB1	kDefinition	heavy rope, hawser; main points
+U+7DB2	kDefinition	net, web; network
+U+7DB4	kDefinition	patch together, link, connect
+U+7DB8	kDefinition	green silk thread or tassel
+U+7DBB	kDefinition	ripped seam, rend, crack
+U+7DBF	kDefinition	cotton wad; wool; soft, downy
+U+7DCA	kDefinition	tense, tight, taut; firm, secure
+U+7DD6	kDefinition	end of thread; thread, clue
+U+7DD8	kDefinition	seal, close; bind; letter
+U+7DDA	kDefinition	thread, line, wire; clue
+U+7DDE	kDefinition	satin
+U+7DE0	kDefinition	tie, join, connect; connection
+U+7DE3	kDefinition	hem, margin; reason, cause; karma, fate
+U+7DE8	kDefinition	knit, weave; arrange; compile
+U+7DE9	kDefinition	slow, leisurely; to postpone, delay
+U+7DEF	kDefinition	woof; parallels of latitude
+U+7DF4	kDefinition	practice, drill, exercise, train
+U+7DFB	kDefinition	delicate, fine; dense
+U+7E1B	kDefinition	to tie
+U+7E2B	kDefinition	sew, mend
+U+7E2E	kDefinition	contract, draw in, reduce
+U+7E31	kDefinition	indulge in, give free reign to
+U+7E3D	kDefinition	collect; overall, altogether
+U+7E3E	kDefinition	spin; achievements
+U+7E41	kDefinition	complicated, complex, difficult
+U+7E43	kDefinition	bind, draw firmly, strap
+U+7E54	kDefinition	weave, knit; organize, unite
+U+7E55	kDefinition	repair, mend; rewrite, transcribe
+U+7E61	kDefinition	embroider; embroidery; ornament
+U+7E69	kDefinition	rope, string, cord; measure, restrain
+U+7E6B	kDefinition	attach, connect, unite, fasten
+U+7E79	kDefinition	to unravel or unreel silk; to interpret, explain
+U+7E7C	kDefinition	continue, maintain, carry on
+U+7E82	kDefinition	edit, compile; topknot, chignon
+U+7E8C	kDefinition	continue, carry on; succeed
+U+7E96	kDefinition	fine, delicate; minute; graceful
+U+7F38	kDefinition	earthenware jug, crock; cistern
+U+7F3A	kDefinition	be short of, lack; gap, deficit
+U+7F54	kDefinition	net; deceive; libel; negative
+U+7F6A	kDefinition	crime, sin, vice; evil; hardship
+U+7F6E	kDefinition	place, lay out; set aside
+U+7F70	kDefinition	penalty, fine; punish, penalize
+U+7F72	kDefinition	public office
+U+7F75	kDefinition	accuse, blame, curse, scold
+U+7F77	kDefinition	cease, finish, stop; give up
+U+7F85	kDefinition	net for catching birds; gauze
+U+7F8A	kDefinition	sheep, goat; Kangxi radical 123
+U+7F8E	kDefinition	beautiful, pretty; pleasing
+U+7F9E	kDefinition	disgrace, shame; ashamed; shy
+U+7FA4	kDefinition	group, crowd, multitude, mob
+U+7FA8	kDefinition	envy, admire; praise; covet
+U+7FA9	kDefinition	right conduct, righteousness
+U+7FC1	kDefinition	old man; father, father-in-law
+U+7FD2	kDefinition	practice; flapping wings
+U+7FE0	kDefinition	color green; kingfisher
+U+7FE1	kDefinition	kingfisher; emerald, jade
+U+7FFB	kDefinition	flip over, upset, capsize
+U+7FFC	kDefinition	wings; fins on fish; shelter; 27th lunar mansion, determinative star α Crateris (Alkes)
+U+8001	kDefinition	old, aged; experienced; Kangxi radical 125
+U+8003	kDefinition	examine, test; investigate
+U+8005	kDefinition	that which; he who; those who
+U+8010	kDefinition	endure, bear; resist; patient
+U+8015	kDefinition	plow, cultivate
+U+8017	kDefinition	consume, use up; waste, squander
+U+8033	kDefinition	ear; merely, only; handle; Kangxi radical 128
+U+8036	kDefinition	used in transliteration
+U+803D	kDefinition	indulge in; be negligent
+U+804A	kDefinition	somewhat, slightly, at least
+U+8056	kDefinition	holy, sacred; sage, saint
+U+8058	kDefinition	engage, employ; betroth
+U+805A	kDefinition	assemble, meet together, collect
+U+805E	kDefinition	hear; smell; make known; news
+U+806F	kDefinition	connect, join; associate, ally
+U+8070	kDefinition	intelligent, clever, bright
+U+8072	kDefinition	sound, voice, noise; tone; music
+U+8077	kDefinition	duty, profession; office, post
+U+807D	kDefinition	hear, listen; understand; obey
+U+8085	kDefinition	pay respects; reverently
+U+8089	kDefinition	flesh; meat; Kangxi radical 130
+U+808B	kDefinition	ribs; chest
+U+8096	kDefinition	look like, resemble, be like
+U+809D	kDefinition	liver
+U+80A2	kDefinition	human limbs; animal feet
+U+80A5	kDefinition	fat, plump, obese; fertile
+U+80A9	kDefinition	shoulders; to shoulder; bear
+U+80AA	kDefinition	animal fat
+U+80AF	kDefinition	willing; consent to, permit
+U+80B2	kDefinition	produce, give birth to; educate
+U+80BA	kDefinition	lungs
+U+80C3	kDefinition	stomach; gizzard of fowl; 17th lunar mansion, determinative star 35 Arietis
+U+80CC	kDefinition	back; back side; behind; betray
+U+80CE	kDefinition	unborn child, embryo, fetus
+U+80DA	kDefinition	embryo; unfinished things
+U+80DE	kDefinition	womb, placenta, fetal membrane
+U+80E1	kDefinition	recklessly, foolishly; wildly
+U+80F4	kDefinition	the large intestine; the body
+U+80F8	kDefinition	breast, bosom, chest; thorax
+U+80FD	kDefinition	to be able; can, permitted to; ability
+U+8102	kDefinition	fat, grease, lard; grease
+U+8105	kDefinition	ribs; armpits; flank; threaten
+U+8106	kDefinition	crisp; fragile, frail; brittle
+U+8108	kDefinition	blood vessels, veins, arteries
+U+810A	kDefinition	spine, backbone; ridge
+U+811A	kDefinition	leg, foot; base, leg, foundation
+U+812B	kDefinition	take off, peel off, strip
+U+812F	kDefinition	dried meat; preserved fruits
+U+8139	kDefinition	swell, inflate, expand
+U+813E	kDefinition	spleen, pancreas; disposition
+U+814E	kDefinition	kidneys; testes, gizzard
+U+8150	kDefinition	rot, decay, spoil; rotten
+U+8151	kDefinition	bowels, entrails, internal organs
+U+8155	kDefinition	wrist
+U+8166	kDefinition	brain
+U+816B	kDefinition	swell; swollen; swelling
+U+8171	kDefinition	tendons
+U+8178	kDefinition	intestines; emotions; sausage
+U+8179	kDefinition	stomach, belly, abdomen; inside
+U+817A	kDefinition	gland
+U+818F	kDefinition	grease, fat; paste, ointment
+U+819A	kDefinition	skin; superficial, shallow
+U+819C	kDefinition	membrane; to kneel and worship
+U+81A0	kDefinition	glue, gum, resin, rubber
+U+81A8	kDefinition	to swell; swollen, bloated, inflated
+U+81B3	kDefinition	meals, provisions, board
+U+81B5	kDefinition	pancreas
+U+81BA	kDefinition	breast, chest; undertake, bear
+U+81BD	kDefinition	gall bladder; bravery, courage
+U+81BE	kDefinition	minced meat or fish
+U+81BF	kDefinition	pus
+U+81DF	kDefinition	internal organs, viscera
+U+81E3	kDefinition	minister, statesman, official; Kangxi radical 131
+U+81E5	kDefinition	lie down; crouch
+U+81E8	kDefinition	draw near, approach; descend; hexagram ䷒
+U+81EA	kDefinition	self, private, personal; from; Kangxi radical 132
+U+81ED	kDefinition	smell, stink, emit foul odor
+U+81F3	kDefinition	reach, arrive; extremely, very; Kangxi radical 133
+U+81F4	kDefinition	send, deliver, present; cause
+U+81FA	kDefinition	tower, lookout; stage, platform
+U+8207	kDefinition	and; with; to; for; give, grant
+U+8208	kDefinition	thrive, prosper, flourish
+U+820A	kDefinition	old, ancient; former, past
+U+820C	kDefinition	tongue; clapper of bell; Kangxi radical 135
+U+820D	kDefinition	house, dwelling; dwell, reside
+U+821C	kDefinition	legendary ruler, last of the Five Emperors
+U+821E	kDefinition	dance, posture, prance; brandish
+U+822A	kDefinition	sail; navigate; ship, boat
+U+822C	kDefinition	sort, manner, kind, category
+U+8239	kDefinition	ship, boat, vessel
+U+8247	kDefinition	small boat, dugout, punt
+U+8266	kDefinition	warship
+U+826F	kDefinition	good, virtuous, respectable
+U+8272	kDefinition	color, tint, hue, shade; form, body; beauty, desire for beauty; Kangxi radical 139
+U+8276	kDefinition	beautiful, sexy, voluptuous
+U+82B1	kDefinition	flower; blossoms
+U+82B3	kDefinition	fragrant; virtuous; beautiful
+U+82BB	kDefinition	mow, cut grass; hay, fodder
+U+82BD	kDefinition	bud, sprout, shoot
+U+82D4	kDefinition	moss, lichen
+U+82D7	kDefinition	sprouts; Miao nationality
+U+82DB	kDefinition	small, petty; harsh, rigorous
+U+82DF	kDefinition	careless, frivolous; illicit; grammatical particle: if, but, if only; surname; grass name
+U+82E5	kDefinition	if, supposing, assuming; similar
+U+82E6	kDefinition	bitter; hardship, suffering
+U+82F1	kDefinition	petal, flower, leaf; brave, a hero; England, English
+U+8302	kDefinition	thick, lush, dense; talented
+U+832B	kDefinition	vast, boundless, widespread
+U+8336	kDefinition	tea
+U+8349	kDefinition	grass, straw, thatch, herbs
+U+8352	kDefinition	wasteland, desert; uncultivated
+U+8377	kDefinition	lotus, water lily; Holland
+U+838A	kDefinition	village, hamlet; villa; surname
+U+8396	kDefinition	stem, stalk
+U+83AB	kDefinition	do not, is not, can not; negative
+U+83C1	kDefinition	flower of leek family; turnip
+U+83CA	kDefinition	chrysanthemum
+U+83CC	kDefinition	mushroom; germ, microbe
+U+83D3	kDefinition	fruits, nuts, berries
+U+83DC	kDefinition	vegetables; dish, order; food
+U+83E9	kDefinition	herb, aromatic plant
+U+83EF	kDefinition	flowery; illustrious; Chinese
+U+8403	kDefinition	dense, thick, close-set; to collect together; hexagram ䷬
+U+8404	kDefinition	grapes
+U+840C	kDefinition	bud, sprout
+U+840D	kDefinition	duckweed; wandering, traveling
+U+840E	kDefinition	wither, wilt
+U+842C	kDefinition	ten thousand; innumerable
+U+843D	kDefinition	fall, drop; net income, surplus
+U+8449	kDefinition	leaf, petal; page of book; period
+U+8457	kDefinition	manifest; (Cant.) to wear
+U+845B	kDefinition	edible bean; surname
+U+8461	kDefinition	grapes
+U+8463	kDefinition	direct, supervise; surname
+U+846C	kDefinition	bury, inter
+U+8490	kDefinition	collect, gather, assemble; seek; spring hunt; assemble for war
+U+8499	kDefinition	cover; ignorant; suffer; Mongolia; hexagram ䷃
+U+84B8	kDefinition	steam; evaporate
+U+84BC	kDefinition	blue; green
+U+84C4	kDefinition	store, save, hoard, gather
+U+84CB	kDefinition	cover, hide, protect
+U+84EE	kDefinition	lotus, water lily; paradise
+U+8511	kDefinition	disdain, disregard; slight
+U+8513	kDefinition	creeping plants, tendrils, vines
+U+8518	kDefinition	ginseng; huge
+U+852C	kDefinition	vegetables, greens
+U+853D	kDefinition	cover, hide, conceal; shelter
+U+8543	kDefinition	foreign things
+U+8569	kDefinition	pond, pool; wash away, cleanse
+U+856D	kDefinition	common artemisia; sighing of wind; mournful; dejected
+U+8584	kDefinition	thin, slight, weak; poor, stingy
+U+8587	kDefinition	Osmunda regalis, a species of fern
+U+8591	kDefinition	ginger
+U+8594	kDefinition	rose
+U+85A6	kDefinition	offer, present; recommend
+U+85A9	kDefinition	transliteration of 'sat' in 'bodhisattva,' etc.
+U+85B0	kDefinition	a medicinal herb; to cauterize
+U+85C9	kDefinition	mat, pad; rely on; pretext
+U+85CD	kDefinition	blue; indigo plant; surname
+U+85CF	kDefinition	hide, conceal; hoard, store up
+U+85DD	kDefinition	art; talent, ability; craft
+U+85E4	kDefinition	rattan, cane; creeper plant
+U+85E5	kDefinition	drugs, pharmaceuticals, medicine
+U+85FB	kDefinition	splendid, magnificent; algae
+U+8607	kDefinition	revive, resurrect; a species of thyme; transliteration of 'Soviet'
+U+862D	kDefinition	orchid; elegant, graceful
+U+864E	kDefinition	tiger; brave, fierce; surname
+U+8650	kDefinition	cruel, harsh, oppressive
+U+8654	kDefinition	act with reverence; reverent
+U+8655	kDefinition	place, locale; department
+U+865B	kDefinition	false, worthless; empty, hollow; 11th lunar mansion, determinative star β Aquarii (Sadalsuud)
+U+865C	kDefinition	to capture, imprison, seize; a prison
+U+865E	kDefinition	concerned about, anxious, worried
+U+865F	kDefinition	mark, sign; symbol; number
+U+86C7	kDefinition	snake
+U+86CB	kDefinition	eggs; term of abuse
+U+8702	kDefinition	bee, wasp, hornet
+U+8703	kDefinition	marine monster which can change its shape; water spouts; clams
+U+871C	kDefinition	honey; sweet; nectar
+U+8755	kDefinition	nibble away; erode; eclipse
+U+878D	kDefinition	melt, fuse; blend, harmonize
+U+87A2	kDefinition	glowworm, luminous insect
+U+87BA	kDefinition	spiral shell; conch; spiral
+U+87C4	kDefinition	to hibernate
+U+87F2	kDefinition	worms; insects
+U+8831	kDefinition	poison; venom; harm; bewitch; hexagram ䷑
+U+8836	kDefinition	silkworm
+U+883B	kDefinition	barbarians; barbarous, savage
+U+8840	kDefinition	blood; Kangxi radical 143
+U+8846	kDefinition	multitude, crowd; masses, public
+U+884C	kDefinition	go; walk; move, travel; circulate; Kangxi radical 144
+U+884D	kDefinition	overflow, spill over, spread out
+U+8852	kDefinition	brag; show off, promote oneself
+U+8853	kDefinition	art, skill, special feat; method, technique
+U+8857	kDefinition	street, road, thoroughfare
+U+885B	kDefinition	guard, protect, defend
+U+885D	kDefinition	rush against, charge ahead
+U+8861	kDefinition	measure, weigh, judge, consider
+U+8863	kDefinition	clothes, clothing; cover, skin; Kangxi radical 145
+U+8868	kDefinition	show, express, manifest, display
+U+8870	kDefinition	decline, falter, decrease; weaken
+U+8877	kDefinition	heart, from bottom of one's heart
+U+887E	kDefinition	coverlet, quilt
+U+888B	kDefinition	pocket, bag, sack, pouch
+U+8896	kDefinition	sleeve; put something in sleeve
+U+88AB	kDefinition	passive indicator 'by'; bedding
+U+88C1	kDefinition	cut out; decrease
+U+88C2	kDefinition	split, crack, break open; rend
+U+88CF	kDefinition	inside, interior, within
+U+88D4	kDefinition	progeny, descendants, posterity
+U+88D5	kDefinition	abundant, rich, plentiful
+U+88DC	kDefinition	mend, patch, fix, repair, restore
+U+88DD	kDefinition	dress, clothes; decorate; fill
+U+88E1	kDefinition	inside, interior, within
+U+88F3	kDefinition	clothes; skirt; beautiful
+U+88F8	kDefinition	bare, nude; undress, strip
+U+88FD	kDefinition	make, manufacture; produce
+U+8907	kDefinition	repeat, double, overlap
+U+890A	kDefinition	cramped, narrow, crowded; mean
+U+8910	kDefinition	coarse woolen cloth; dull, dark
+U+8912	kDefinition	praise, commend, honor, cite
+U+8913	kDefinition	swaddling cloth; infancy
+U+8919	kDefinition	paper or cloth pasted together
+U+892A	kDefinition	strip, undress; fall off; fade
+U+8938	kDefinition	lapel, collar; tattered, threadbare
+U+893B	kDefinition	dirty, ragged; slight, insult, treat with disrespect
+U+8964	kDefinition	ragged, tattered, threadbare
+U+8972	kDefinition	raid, attack; inherit
+U+897F	kDefinition	west(ern); westward; occident; Kangxi radical 146
+U+8981	kDefinition	necessary, essential; necessity
+U+8986	kDefinition	cover; tip over; return; reply
+U+898B	kDefinition	see, observe, behold; perceive; Kangxi radical 147
+U+898F	kDefinition	rules, regulations, customs, law
+U+8996	kDefinition	look at, inspect, observe, see
+U+89AA	kDefinition	relatives, parents; intimate
+U+89BA	kDefinition	to wake up from sleep; conscious
+U+89BD	kDefinition	look at, inspect; perceive
+U+89C0	kDefinition	see, observe, view; appearance; hexagram ䷓
+U+89D2	kDefinition	horn; angle, corner; point; Kangxi radical 148; 1st lunar mansion, determinative star Spica
+U+89E3	kDefinition	loosen, unfasten, untie; explain; hexagram ䷧
+U+89F8	kDefinition	touch; butt, ram, gore
+U+8A00	kDefinition	words, speech; speak, say; Kangxi radical 149
+U+8A02	kDefinition	draw up agreement; arrange
+U+8A03	kDefinition	obituary; give notice of death
+U+8A08	kDefinition	plan, plot; stratagem; scheme
+U+8A0A	kDefinition	inquire; ask; examine; reproach
+U+8A0E	kDefinition	to discuss; ask for, beg; demand; dun; marry
+U+8A13	kDefinition	teach, instruct; exegesis
+U+8A17	kDefinition	entrust, rely on; commission
+U+8A18	kDefinition	record; keep in mind, remember
+U+8A1B	kDefinition	swindle, cheat; erroneous, wrong
+U+8A1D	kDefinition	express surprise, be surprised
+U+8A1F	kDefinition	accuse; argue, dispute; litigate; hexagram ䷅
+U+8A23	kDefinition	take leave of, bid farewell
+U+8A25	kDefinition	slow of speech; mumble; stammer
+U+8A2A	kDefinition	visit; ask, inquire
+U+8A2D	kDefinition	build; establish; display; particle of hypothesis, supposing
+U+8A31	kDefinition	allow, permit; promise; betroth
+U+8A34	kDefinition	accuse; sue; inform; narrate
+U+8A3A	kDefinition	examine patient, diagnose
+U+8A3B	kDefinition	explain; annotate; make entry
+U+8A50	kDefinition	cheat, defraud, swindle; trick; to feign
+U+8A55	kDefinition	appraise, criticize, evaluate
+U+8A5B	kDefinition	curse; swear, pledge
+U+8A5E	kDefinition	words; phrase, expression
+U+8A66	kDefinition	test, try, experiment
+U+8A69	kDefinition	poetry; poem, verse, ode
+U+8A70	kDefinition	question, interrogate
+U+8A71	kDefinition	speech, talk, language; dialect
+U+8A72	kDefinition	should, ought to, need to
+U+8A73	kDefinition	detailed, complete, thorough
+U+8A87	kDefinition	exaggerate; brag, boast; flaunt
+U+8A8C	kDefinition	write down; record; magazine
+U+8A8D	kDefinition	recognize, know, understand
+U+8A93	kDefinition	swear, pledge; oath
+U+8A95	kDefinition	to bear children, give birth; birth
+U+8A98	kDefinition	persuade, entice, induce; guide
+U+8A9E	kDefinition	language, words; saying, expression
+U+8AA0	kDefinition	sincere, honest; true, real
+U+8AA3	kDefinition	make false accusation; defame
+U+8AA4	kDefinition	err, make mistake; interfere
+U+8AA6	kDefinition	recite, chant, repeat
+U+8AAA	kDefinition	speak, say, talk; scold, upbraid
+U+8AB2	kDefinition	lesson; course; classwork
+U+8AB9	kDefinition	slander, vilify, condemn
+U+8ABC	kDefinition	friendship; appropriate, suitable
+U+8ABF	kDefinition	transfer, move, change; tune
+U+8AC2	kDefinition	flatter; truckle; toady
+U+8AC4	kDefinition	patient, earnest; earnestly
+U+8AC7	kDefinition	talk; conversation; surname
+U+8ACB	kDefinition	ask, request; invite; please
+U+8AD2	kDefinition	excuse, forgive; guess, presume
+U+8AD6	kDefinition	debate; discuss; discourse
+U+8ADC	kDefinition	an intelligence report; to spy; spying
+U+8AE6	kDefinition	careful, attentive
+U+8AE7	kDefinition	harmonize, agree; joke, jest
+U+8AEB	kDefinition	remonstrate, admonish
+U+8AEE	kDefinition	consult, confer; communicate in
+U+8AF7	kDefinition	recite, incant; satirize
+U+8AF8	kDefinition	several, various
+U+8AFE	kDefinition	promise; assent, approve
+U+8B00	kDefinition	plan, scheme; stratagem
+U+8B01	kDefinition	visit, pay respects to
+U+8B02	kDefinition	say, tell; call, name; be called
+U+8B04	kDefinition	copy, transcribe
+U+8B14	kDefinition	jeer
+U+8B17	kDefinition	slander, libel
+U+8B19	kDefinition	humble, modest; hexagram ䷎
+U+8B1B	kDefinition	explain; discuss; talk
+U+8B1D	kDefinition	thank; decline
+U+8B20	kDefinition	sing; folksong, ballad; rumor
+U+8B2C	kDefinition	error, exaggeration; erroneous
+U+8B33	kDefinition	to sing; songs
+U+8B39	kDefinition	prudent, cautious; attentive
+U+8B49	kDefinition	proof, evidence; testify, verify
+U+8B58	kDefinition	recognize, understand, know
+U+8B5A	kDefinition	surname; to talk
+U+8B5C	kDefinition	register, list, table; musical score
+U+8B66	kDefinition	guard, watch; alert, alarm
+U+8B6C	kDefinition	metaphor, simile, example
+U+8B6F	kDefinition	translate; decode; encode
+U+8B70	kDefinition	consult, talk over, discuss
+U+8B74	kDefinition	reprimand, scold, abuse
+U+8B77	kDefinition	protect, guard, defend, shelter
+U+8B7D	kDefinition	fame, reputation; praise
+U+8B80	kDefinition	read, study; pronounce
+U+8B8A	kDefinition	change, transform, alter; rebel
+U+8B90	kDefinition	enemy, rival, opponent
+U+8B93	kDefinition	allow, permit, yield, concede
+U+8B9A	kDefinition	praise, commend, eulogize
+U+8C37	kDefinition	valley, gorge, ravine; Kangxi radical 150
+U+8C41	kDefinition	open up, clear; exempt
+U+8C46	kDefinition	beans, peas; bean-shaped; Kangxi radical 151
+U+8C50	kDefinition	abundant, lush, bountiful, plenty; hexagram ䷶
+U+8C61	kDefinition	elephant; ivory; figure, image
+U+8C6A	kDefinition	brave, heroic, chivalrous
+U+8C6B	kDefinition	relaxed, comfortable, at ease; hexagram ䷏
+U+8C6C	kDefinition	pig, hog
+U+8C8C	kDefinition	countenance, appearance
+U+8C9E	kDefinition	virtuous, chaste, pure; loyal
+U+8CA0	kDefinition	load, burden; carry, bear
+U+8CA1	kDefinition	wealth, valuables, riches
+U+8CA2	kDefinition	offer tribute; tribute, gifts
+U+8CA7	kDefinition	poor, impoverished, needy
+U+8CA8	kDefinition	goods, commodities, products
+U+8CA9	kDefinition	peddler, hawker, street merchant
+U+8CAA	kDefinition	greedy, covet; covetous
+U+8CAB	kDefinition	a string of 1000 coins; to go through
+U+8CAC	kDefinition	one's responsibility, duty
+U+8CAF	kDefinition	store, stockpile, hoard
+U+8CB0	kDefinition	borrow; pardon; loan
+U+8CB3	kDefinition	accounting numeral for two
+U+8CB4	kDefinition	expensive, costly, valuable
+U+8CB6	kDefinition	decrease, lower; censure, criticize
+U+8CB7	kDefinition	buy, purchase; bribe, persuade
+U+8CB8	kDefinition	lend; borrow; pardon
+U+8CBB	kDefinition	expenses, expenditures, fee
+U+8CBF	kDefinition	trade, barter; mixed; rashly
+U+8CC0	kDefinition	congratulate; send present
+U+8CC2	kDefinition	bribe; give present
+U+8CC3	kDefinition	rent, hire; hired person
+U+8CC7	kDefinition	property; wealth; capital
+U+8CCA	kDefinition	thief, traitor
+U+8CD3	kDefinition	guest, visitor; surname; submit
+U+8CDC	kDefinition	give, bestow favors; appoint
+U+8CDE	kDefinition	reward, grant, bestow; appreciate
+U+8CE0	kDefinition	indemnify, suffer loss
+U+8CE2	kDefinition	virtuous, worthy, good; able
+U+8CE3	kDefinition	sell; betray; show off
+U+8CE4	kDefinition	mean, low; cheap, worthless
+U+8CE6	kDefinition	tax; give; endow; army; diffuse
+U+8CEA	kDefinition	matter, material, substance
+U+8CED	kDefinition	bet, gamble, wager; compete
+U+8CF4	kDefinition	rely, depend on; accuse falsely
+U+8CFB	kDefinition	gift of money to help pay for a funeral
+U+8CFC	kDefinition	buy, purchase; hire
+U+8D08	kDefinition	give present; bestow, confer
+U+8D0A	kDefinition	help, support, assist, aid
+U+8D13	kDefinition	booty, loot, stolen goods; bribe
+U+8D16	kDefinition	buy, redeem; ransom; atone for
+U+8D64	kDefinition	red; bare; Kangxi radical 155
+U+8D66	kDefinition	forgive, remit, pardon
+U+8D6B	kDefinition	bright, radiant, glowing
+U+8D70	kDefinition	walk, go on foot; run; leave; Kangxi radical 156
+U+8D74	kDefinition	go to; attend, be present
+U+8D77	kDefinition	rise, stand up; go up; begin
+U+8D85	kDefinition	jump over, leap over; surpass
+U+8D8A	kDefinition	exceed, go beyond; the more ...
+U+8DA3	kDefinition	what attracts one's attention
+U+8DA8	kDefinition	hasten, hurry; be attracted to
+U+8DB3	kDefinition	foot; attain, satisfy, enough; Kangxi radical 156
+U+8DCB	kDefinition	go by foot; epilogue, colophon
+U+8DDB	kDefinition	lame
+U+8DDD	kDefinition	distance; bird's spur
+U+8DE1	kDefinition	search, track, trace
+U+8DEF	kDefinition	road, path, street; journey
+U+8DF3	kDefinition	jump, leap, vault, bounce; dance
+U+8E0A	kDefinition	leap, jump
+U+8E0F	kDefinition	step on, trample, tread on, walk
+U+8E10	kDefinition	trample, tread upon, walk on
+U+8E2A	kDefinition	footprints, traces, tracks
+U+8E42	kDefinition	trample under foot, tread on
+U+8E5F	kDefinition	trace, tracks; footprints
+U+8E64	kDefinition	footprints, traces, tracks
+U+8E74	kDefinition	kick; tread on; leap; solemn
+U+8E76	kDefinition	stumble, fall down; trample
+U+8E81	kDefinition	tense, excited, irritable
+U+8E87	kDefinition	hesitate, falter, be undecided
+U+8E8A	kDefinition	hesitate, falter; smug, self-satisfied
+U+8E8D	kDefinition	skip, jump, frolic
+U+8E99	kDefinition	trample down, oppress, overrun
+U+8EAA	kDefinition	trample down, oppress, overrun
+U+8EAB	kDefinition	body; trunk, hull; Kangxi radical 158
+U+8EC0	kDefinition	body
+U+8ECA	kDefinition	cart, vehicle; carry in a cart; Kangxi radical 159
+U+8ECC	kDefinition	track, rut, path
+U+8ECD	kDefinition	army, military; soldiers, troops
+U+8EDF	kDefinition	soft, flexible, pliable; weak
+U+8EF8	kDefinition	axle, axletree; pivot; axis
+U+8F03	kDefinition	compare; comparatively, more
+U+8F09	kDefinition	load; carry; transport, convey
+U+8F13	kDefinition	mourn; pull; draw
+U+8F14	kDefinition	cheek bone; protective; assist
+U+8F15	kDefinition	light; easy, simple; gentle
+U+8F1B	kDefinition	numerary adjunct for vehicles
+U+8F1D	kDefinition	brightness, luster, brilliance
+U+8F29	kDefinition	generation, lifetime; class
+U+8F2A	kDefinition	wheel; revolve, turn; recur
+U+8F2F	kDefinition	gather up, collect; edit, compile
+U+8F38	kDefinition	transport, carry, haul
+U+8F3F	kDefinition	cart, palanquin; public opinion
+U+8F44	kDefinition	linchpin of wheel; control
+U+8F49	kDefinition	shift, move, turn
+U+8F9B	kDefinition	bitter; toilsome, laborious; 8th heavenly stem; Kangxi radical 160
+U+8F9C	kDefinition	crime, criminal offense
+U+8FA3	kDefinition	peppery, pungent, hot; cruel
+U+8FA8	kDefinition	distinguish, discriminate
+U+8FAD	kDefinition	words, speech, expression, phrase
+U+8FAF	kDefinition	dispute, argue, debate, discuss
+U+8FB0	kDefinition	early morning; fifth earthly branch; Kangxi radical 161
+U+8FB1	kDefinition	humiliate, insult, abuse
+U+8FB2	kDefinition	agriculture, farming; farmer
+U+8FC2	kDefinition	doctrinaire, abstruse, unrealistic
+U+8FC5	kDefinition	quick, hasty, rapid, sudden
+U+8FCE	kDefinition	receive, welcome, greet
+U+8FD1	kDefinition	near, close; approach; intimate
+U+8FD4	kDefinition	return, revert to, restore
+U+8FE6	kDefinition	character for transliteration
+U+8FEB	kDefinition	coerce, force, compel; urgent
+U+8FED	kDefinition	repeatedly, frequently
+U+8FF0	kDefinition	narrate, state, express
+U+8FF7	kDefinition	bewitch, charm, infatuate
+U+8FF9	kDefinition	traces, impressions, footprints
+U+8FFD	kDefinition	pursue, chase after; expel
+U+9000	kDefinition	step back, retreat, withdraw
+U+9001	kDefinition	see off, send off; dispatch, give
+U+9003	kDefinition	escape, flee; abscond, dodge
+U+9005	kDefinition	meet unexpectedly
+U+9006	kDefinition	disobey, rebel; rebel, traitor
+U+900B	kDefinition	flee, run away, leave debt unsettled
+U+900F	kDefinition	penetrate, pass through
+U+9010	kDefinition	chase, expel; one by one
+U+9014	kDefinition	way, road, path, journey; course
+U+901A	kDefinition	pass through; common; communicate
+U+901D	kDefinition	pass away; die
+U+901F	kDefinition	quick, prompt, speedy
+U+9020	kDefinition	construct, build, make, begin; prepare
+U+9022	kDefinition	come upon, happen meet; flatter
+U+9023	kDefinition	join, connect; continuous; even
+U+902E	kDefinition	seize, catch; reach, arrive
+U+9031	kDefinition	week; turn, cycle; anniversary
+U+9032	kDefinition	advance, make progress, enter
+U+9038	kDefinition	flee, escape, break loose
+U+903C	kDefinition	compel, pressure, force; bother
+U+9041	kDefinition	hide, conceal oneself; escape
+U+9042	kDefinition	comply with, follow along; thereupon
+U+9047	kDefinition	meet, come across, encounter
+U+904A	kDefinition	wander, roam, travel
+U+904B	kDefinition	luck, fortune; ship, transport
+U+904D	kDefinition	everywhere, all over, throughout
+U+904E	kDefinition	pass, pass through, go across
+U+9051	kDefinition	leisure, leisurely; hurry about
+U+9053	kDefinition	path, road, street; method, way
+U+9054	kDefinition	arrive at, reach; intelligent
+U+9055	kDefinition	disobey, violate, defy; be apart from
+U+905C	kDefinition	humble, modest; yield
+U+905E	kDefinition	hand over, deliver; substitute
+U+9060	kDefinition	distant, remote, far; profound
+U+9061	kDefinition	go upstream; trace source; formerly
+U+9063	kDefinition	send, dispatch; send off, exile
+U+9069	kDefinition	match, comfortable; just
+U+906D	kDefinition	come across, meet with, encounter
+U+906E	kDefinition	cover, shield, protect
+U+906F	kDefinition	deceive, hide, conceal; flee; hexagram ䷠
+U+9072	kDefinition	late, tardy; slow; delay
+U+9075	kDefinition	obey, comply with, follow; honor
+U+9077	kDefinition	move, shift, change; transfer
+U+9078	kDefinition	choose, select; elect; election
+U+907A	kDefinition	lose; articles lost; omit
+U+907F	kDefinition	avoid; turn aside; escape; hide
+U+9081	kDefinition	take a big stride; pass by
+U+9082	kDefinition	unexpected meeting; encounter by
+U+9084	kDefinition	still, yet, also, besides
+U+908A	kDefinition	edge, margin, side, border
+U+9091	kDefinition	area; district; city; state; Kangxi radical 163
+U+90A3	kDefinition	that, that one, those
+U+90A6	kDefinition	nation, country, state
+U+90AA	kDefinition	wrong, evil, depraved, vicious, perverse, heterodox
+U+90B8	kDefinition	official residence, residence of
+U+90CA	kDefinition	suburbs; waste land, open spaces
+U+90DE	kDefinition	gentleman
+U+90E1	kDefinition	administrative division
+U+90E8	kDefinition	part, division, section
+U+90ED	kDefinition	outer part (of a city); surname
+U+90F5	kDefinition	postal, mail; post office
+U+90FD	kDefinition	metropolis, capital; all, the whole; elegant, refined
+U+9115	kDefinition	country; rural; village
+U+9119	kDefinition	mean; low
+U+912D	kDefinition	state in today's Henan; surname
+U+9130	kDefinition	neighbor; neighborhood
+U+914A	kDefinition	drunk, intoxicated
+U+914C	kDefinition	serve wine; feast; deliberate
+U+914D	kDefinition	match, pair; equal; blend
+U+9152	kDefinition	wine, spirits, liquor, alcoholic beverage
+U+916A	kDefinition	cream, cheese; koumiss
+U+916C	kDefinition	toast; reward, recompense
+U+9172	kDefinition	hangover; uncomfortable
+U+9175	kDefinition	yeast, leaven
+U+9177	kDefinition	strong, stimulating; very
+U+9178	kDefinition	tart, sour; acid; stiff; spoiled
+U+9187	kDefinition	rich, good as wine; pure, unmixed
+U+9189	kDefinition	intoxicated, drunk; addicted to
+U+918B	kDefinition	vinegar; jealousy, envy
+U+9192	kDefinition	wake up; sober up; startle
+U+919C	kDefinition	ugly looking, homely; disgraceful
+U+91AB	kDefinition	medicine; to cure, heal; physician
+U+91AC	kDefinition	any jam-like or paste-like food
+U+91AE	kDefinition	religious service; Daoist or Buddhist ceremony
+U+91B1	kDefinition	to brew for the second time
+U+91B5	kDefinition	contribute for drinks; pool money
+U+91C7	kDefinition	collect, gather; pick, pluck
+U+91CB	kDefinition	interpret, elucidate; release
+U+91CC	kDefinition	unit of distance; village; lane; Kangxi radical 166
+U+91CD	kDefinition	heavy, weighty; double
+U+91CE	kDefinition	open country, field; wilderness
+U+91CF	kDefinition	measure, quantity, capacity
+U+91D1	kDefinition	gold; metals in general; money; Kangxi radical 167
+U+91DC	kDefinition	cauldron, pot, kettle
+U+91DD	kDefinition	needle; pin; tack; acupuncture
+U+920D	kDefinition	blunt, obtuse; dull; flat; dull-witted
+U+925B	kDefinition	lead (element 82, Pb)
+U+9262	kDefinition	earthenware basin; alms bowl (Sanskrit paatra)
+U+9280	kDefinition	silver (element 47, Ag); cash, money, wealth
+U+9283	kDefinition	ancient weapon, blunderbuss
+U+9285	kDefinition	copper (element 29, Cu); brass, bronze
+U+9298	kDefinition	inscribe, engrave; unforgettably
+U+929C	kDefinition	bit; hold in mouth, bite; gag
+U+92B3	kDefinition	sharp, keen, acute, pointed
+U+92B7	kDefinition	melt, fuse; market, sell; to pass time, finish, cancel
+U+92D2	kDefinition	point of spear, sharp point
+U+92EA	kDefinition	spread out, arrange; shop, store; place to sleep, bed
+U+92FC	kDefinition	steel; hard, strong, tough
+U+9304	kDefinition	copy, write down, record
+U+9318	kDefinition	balance weight on scale; hammer
+U+931A	kDefinition	clanging sound; small gong
+U+9320	kDefinition	spindle, slab, cake, tablet
+U+9322	kDefinition	money, currency, coins
+U+9326	kDefinition	brocade, tapestry; embroidered
+U+932F	kDefinition	error, blunder, mistake, wrong
+U+934A	kDefinition	smelt metals, forge; refine
+U+934D	kDefinition	plate, coat, gild
+U+935B	kDefinition	forge metal; temper, refine
+U+9375	kDefinition	door bolt, lock bolt; key
+U+937C	kDefinition	needle, pin, tack; prick; inject
+U+9394	kDefinition	fuse, melt, smelt; mold
+U+9396	kDefinition	lock, padlock; shackles, chains
+U+93AD	kDefinition	town, market place; suppress
+U+93C3	kDefinition	arrowhead, barb; swift, quick
+U+93E1	kDefinition	mirror; lens; glass; glasses
+U+9418	kDefinition	clock; bell
+U+9435	kDefinition	iron (element 26, Fe); strong, solid, firm
+U+9444	kDefinition	melt, cast; coin, mint
+U+9451	kDefinition	mirror, looking glass; reflect
+U+945B	kDefinition	mine; mineral, ore
+U+947F	kDefinition	chisel; bore, pierce
+U+9577	kDefinition	long; length; excel in; leader; Kangxi radical 168
+U+9580	kDefinition	gate, door, entrance, opening; Kangxi radical 169
+U+9589	kDefinition	shut, close; obstruct, block up
+U+958B	kDefinition	open; initiate, begin, start
+U+958F	kDefinition	intercalary; extra, surplus
+U+9591	kDefinition	fence, barrier; defend; idle time
+U+9593	kDefinition	interval, space; place, between
+U+95A3	kDefinition	chamber, pavilion; cabinet
+U+95A5	kDefinition	powerful and influential group
+U+95AD	kDefinition	village of twenty-five families
+U+95B1	kDefinition	examine, inspect, review, read
+U+95BB	kDefinition	village gate; surname
+U+95CA	kDefinition	broad, ample, wide; be apart
+U+95D5	kDefinition	watch tower; palace
+U+95DC	kDefinition	frontier pass; close; relation
+U+95E1	kDefinition	explain, clarify, elucidate
+U+95E2	kDefinition	open; settle, develop, open up
+U+9632	kDefinition	defend; prevent; embankment
+U+963B	kDefinition	impede, hinder, obstruct; oppose
+U+963F	kDefinition	prefix for people's names; used in transliteration
+U+9640	kDefinition	steep bank, rough terrain
+U+9644	kDefinition	adhere to, append; rely on near to
+U+964B	kDefinition	narrow; crude, coarse; ugly
+U+964D	kDefinition	descend, fall, drop; lower, down
+U+9650	kDefinition	boundary, limit, line
+U+965E	kDefinition	promote, rise, ascend
+U+965F	kDefinition	climb, scale, ascend; proceed
+U+9662	kDefinition	courtyard, yard, court; school
+U+9663	kDefinition	column, row or file of troops
+U+9664	kDefinition	eliminate, remove, except
+U+966A	kDefinition	accompany, be with, keep company
+U+9670	kDefinition	the passive, female principle in Chinese philosophy (yin); dark; secret
+U+9673	kDefinition	exhibit, display; plead; surname
+U+9675	kDefinition	hill, mound; mausoleum
+U+9676	kDefinition	pottery, ceramics
+U+9677	kDefinition	submerge, sink, plunge; trap
+U+9678	kDefinition	land, continental; army
+U+967D	kDefinition	the active, male principle in Chinese philosophy (yang); light; sun
+U+9686	kDefinition	prosperous, plentiful, abundant
+U+968A	kDefinition	team, group; army unit
+U+968E	kDefinition	stairs, steps; rank, degree
+U+9694	kDefinition	separate, partition
+U+9698	kDefinition	narrow, confined; a strategic pass
+U+9699	kDefinition	crack, split, fissure; grudge
+U+969B	kDefinition	border, boundary, juncture
+U+969C	kDefinition	separate; shield; barricade
+U+96A8	kDefinition	follow, listen to, submit; to accompany; subsequently, then; hexagram ䷐
+U+96AA	kDefinition	narrow pass, strategic point, dangerous
+U+96B1	kDefinition	hide, conceal; hidden, secret
+U+96B7	kDefinition	be subservient to; servant
+U+96C0	kDefinition	sparrow
+U+96C4	kDefinition	male of species; hero; manly
+U+96C5	kDefinition	elegant, graceful, refined
+U+96C6	kDefinition	assemble, collect together
+U+96C7	kDefinition	employ, to hire
+U+96D5	kDefinition	engrave, inlay, carve; exhaust; (same as 鵰) an eagle, vulture
+U+96D9	kDefinition	set of two, pair, couple; both
+U+96DC	kDefinition	mixed, blended; mix, mingle
+U+96E2	kDefinition	leave, depart; go away; separate; trigram ☲; hexagram ䷝
+U+96E3	kDefinition	difficult, arduous, hard; unable
+U+96E8	kDefinition	rain; rainy; Kangxi radical 173
+U+96EA	kDefinition	snow; wipe away shame, avenge
+U+96F0	kDefinition	atmosphere; mist, fog
+U+96F2	kDefinition	clouds; Yunnan province
+U+96F6	kDefinition	zero; fragment, fraction
+U+96F7	kDefinition	thunder
+U+96F9	kDefinition	hail
+U+96FB	kDefinition	electricity, electric; lightning
+U+9700	kDefinition	need, require, must; hexagram ䷄
+U+9707	kDefinition	shake, quake, tremor; excite; trigram ☳; hexagram ䷲
+U+971C	kDefinition	frost; crystallized; candied
+U+9727	kDefinition	fog, mist, vapor, fine spray
+U+9732	kDefinition	dew; bare, open, exposed
+U+9738	kDefinition	rule by might rather than right
+U+9748	kDefinition	spirit, soul; spiritual world
+U+9751	kDefinition	blue, green; young; Kangxi radical 174
+U+975C	kDefinition	quiet, still, motionless; gentle
+U+975E	kDefinition	not, negative, non-; oppose; Kangxi radical 175
+U+9762	kDefinition	face; surface; plane; side, dimension; Kangxi radical 176
+U+9769	kDefinition	leather, animal hides; Kangxi radical 177; hexagram ䷰
+U+976D	kDefinition	strong and pliable, resilient
+U+9774	kDefinition	boots
+U+978D	kDefinition	saddle; any saddle-shaped object
+U+978F	kDefinition	bind; firm, secure, strong
+U+97D3	kDefinition	fence; surname; Korea
+U+97F3	kDefinition	sound, tone, pitch, pronunciation; Kangxi radical 180
+U+97FB	kDefinition	rhyme; vowel
+U+97FF	kDefinition	make sound, make noise; sound
+U+9802	kDefinition	top, peak; carry on head; very
+U+9803	kDefinition	a moment; a measure of area equal to 100 mu or 6.7 hectares; to lean
+U+9805	kDefinition	neck, nape of neck; sum; funds
+U+9806	kDefinition	obey, submit to, go along with
+U+9808	kDefinition	must, have to, necessary; moment; whiskers
+U+9809	kDefinition	cheeks; jaw; chin; rear; nourish
+U+980C	kDefinition	laud, acclaim; hymn; ode
+U+9810	kDefinition	prepare, arrange; in advance
+U+9811	kDefinition	obstinate, stubborn; recalcitrant
+U+9812	kDefinition	confer, bestow; publish, promulgate
+U+9813	kDefinition	pause, stop; bow, kowtow; arrange
+U+9817	kDefinition	lean one side; very, rather
+U+9818	kDefinition	neck; collar; lead, guide
+U+982D	kDefinition	head; top; chief, first; boss
+U+9839	kDefinition	ruined, decayed; disintegrate
+U+983B	kDefinition	frequently, again and again
+U+9846	kDefinition	grain, kernel
+U+984C	kDefinition	forehead; title, headline; theme
+U+984D	kDefinition	forehead; tablet, plaque; fixed
+U+9853	kDefinition	good, honest; simple; respectful
+U+9854	kDefinition	face, facial appearance
+U+9858	kDefinition	desire, want; wish; ambition
+U+985A	kDefinition	top, peak, summit; upset
+U+985E	kDefinition	class, group, kind, category
+U+9867	kDefinition	look back; look at; look after
+U+986F	kDefinition	manifest, display; evident, clear
+U+98A8	kDefinition	wind; air; manners, atmosphere; Kangxi radical 182
+U+98DB	kDefinition	fly; go quickly; dart; high; Kangxi radical 183
+U+98DC	kDefinition	flip over, upset, capsize
+U+98DF	kDefinition	eat; meal; food; Kangxi radical 184
+U+98E2	kDefinition	hunger, starving; hungry; a famine
+U+98EE	kDefinition	drink; swallow; kind of drink
+U+98EF	kDefinition	cooked rice; food; meal
+U+98FC	kDefinition	raise animals; feed; nourish
+U+98FD	kDefinition	eat heartily; eat one's fill
+U+98FE	kDefinition	decorate, ornament, adorn; to deceive
+U+990A	kDefinition	raise, rear, bring up; support
+U+9910	kDefinition	eat, dine; meal; food
+U+9913	kDefinition	hungry; greedy for; hunger
+U+9918	kDefinition	surplus, excess, remainder
+U+991E	kDefinition	farewell party; see off, send off
+U+9920	kDefinition	rice-cakes, biscuits
+U+9928	kDefinition	public building
+U+9945	kDefinition	steamed bread; steamed dumplings
+U+9949	kDefinition	time of famine or crop failure
+U+994C	kDefinition	feed, support, provide for; food; fine meats, delicacies
+U+9951	kDefinition	starve, be hungry; famine
+U+9952	kDefinition	bountiful, abundant, plentiful
+U+9957	kDefinition	host banquet; banquet
+U+9996	kDefinition	head; first; leader, chief; a poem; Kangxi radical 185
+U+9999	kDefinition	fragrant, sweet-smelling; incense; Kangxi radical 186
+U+99AC	kDefinition	horse; surname; Kangxi radical 187
+U+99AD	kDefinition	drive, ride; manage, control
+U+99B3	kDefinition	go quickly or swiftly; hurry
+U+99C1	kDefinition	varicolored, variegated; mixed; contradict, argue; suddenly
+U+99D0	kDefinition	to be stationed at, reside at; to stop
+U+99DD	kDefinition	a camel; humpbacked; to carry on the back
+U+99ED	kDefinition	terrify, frighten, scare; shock
+U+9A0E	kDefinition	ride horseback; mount; cavalry
+U+9A30	kDefinition	fly; gallop; run; prance; rise
+U+9A37	kDefinition	harass, bother, annoy, disturb, agitate; sad, grieved
+U+9A45	kDefinition	spur a horse on; expel, drive away
+U+9A55	kDefinition	spirited horse; haughty
+U+9A57	kDefinition	test, examine, inspect; verify
+U+9A5A	kDefinition	frighten, surprise, startle
+U+9A5B	kDefinition	relay station
+U+9AA8	kDefinition	bone; skeleton; frame, framework; Kangxi radical 188
+U+9AB8	kDefinition	skeleton, body; leg bone
+U+9ABC	kDefinition	bone; skeleton; corpse
+U+9AD3	kDefinition	bone marrow; essences, substances
+U+9AD4	kDefinition	body; group, class, body, unit
+U+9AD8	kDefinition	high, tall; lofty, elevated; Kangxi radical 189
+U+9AE3	kDefinition	similar to, like
+U+9AE5	kDefinition	beard; mustache
+U+9AEE	kDefinition	hair
+U+9AF4	kDefinition	disheveled hair; similar to
+U+9B1A	kDefinition	beard, whiskers; whisker-like
+U+9B2A	kDefinition	struggle, fight, compete, contend
+U+9B31	kDefinition	luxuriant; dense, thick; moody
+U+9B3C	kDefinition	ghost; spirit of dead; devil; Kangxi radical 194; 23rd lunar mansion, determinative star θ Cancri
+U+9B41	kDefinition	chief; leader; best; monstrous
+U+9B42	kDefinition	soul, spirit
+U+9B44	kDefinition	vigor; body; dark part of moon
+U+9B45	kDefinition	kind of forest demon, elf
+U+9B54	kDefinition	demon, evil spirits; magic power
+U+9B5A	kDefinition	fish; surname; Kangxi radical 195
+U+9B91	kDefinition	abalone; dried fish; surname
+U+9BAE	kDefinition	fresh, new, delicious; rare, few
+U+9CE5	kDefinition	bird; Kangxi radical 196
+U+9CF3	kDefinition	male phoenix; symbol of joy
+U+9CF4	kDefinition	cry of bird or animal; make sound
+U+9CF6	kDefinition	kite; Milvus species (various)
+U+9D1B	kDefinition	male mandarin duck (Aix galericulata)
+U+9D26	kDefinition	female mandarin duck (Aix galericulata)
+U+9D60	kDefinition	target
+U+9DB4	kDefinition	crane; Grus species (various)
+U+9DC4	kDefinition	chicken
+U+9E1A	kDefinition	parrot
+U+9E7D	kDefinition	salt
+U+9E7F	kDefinition	deer; surname; Kangxi radical 198
+U+9E92	kDefinition	legendary auspicious animal
+U+9E97	kDefinition	beautiful, magnificent, elegant
+U+9E9F	kDefinition	female of Chinese unicorn
+U+9EA5	kDefinition	wheat, barley, oats; Kangxi radical 199
+U+9EB5	kDefinition	flour, dough, noodles
+U+9EBB	kDefinition	hemp, jute, flax; sesame; Kangxi radical 200
+U+9EBE	kDefinition	a pennant, flag, banner; to signal to
+U+9EC3	kDefinition	yellow; surname; Kangxi radical 201
+U+9ECE	kDefinition	surname; numerous, many; black
+U+9ED1	kDefinition	black; dark; evil, sinister; Kangxi radical 203
+U+9ED8	kDefinition	silent; quiet, still; dark
+U+9EDE	kDefinition	dot, speck, spot; point, degree
+U+9EE8	kDefinition	political party, gang, faction
+U+9F13	kDefinition	drum; beat, top, strike; Kangxi radical 207
+U+9F3B	kDefinition	nose; first; Kangxi radical 209
+U+9F4A	kDefinition	even, uniform, of equal length; Kangxi radical 210
+U+9F4B	kDefinition	vegetarian diet; study; to fast, abstain
+U+9F52	kDefinition	teeth; gears, cogs; age; Kangxi radical 211
+U+9F61	kDefinition	age; years
+U+9F6A	kDefinition	narrow, small; dirty
+U+9F77	kDefinition	narrow, small; dirty
+U+9F8D	kDefinition	dragon; Kangxi radical 212
+U+9F9C	kDefinition	turtle or tortoise; cuckold; Kangxi radical 213
+U+F90A	kDefinition	gold; metals in general; money
