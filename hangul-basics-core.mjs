@@ -9,6 +9,9 @@ export const HANGUL_DATA_PATH = "data/hangul-basics/hangul-basics-data.json";
 const CHO_JAMO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
 const JUNG_JAMO = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ";
 
+const LISTEN_VOWEL_SECTIONS = new Set(["vowels-basic", "vowels-compound"]);
+const LISTEN_CONSONANT_SECTIONS = new Set(["consonants-basic", "consonants-tense", "consonants-aspirated"]);
+
 export function jamoToSyllable(cho, jung, jong = "") {
   const ci = CHO_JAMO.indexOf(cho);
   const ji = JUNG_JAMO.indexOf(jung);
@@ -137,21 +140,59 @@ function pickRandom(arr, n) {
   return out;
 }
 
-/** Syllable or word for listen drills — avoids TTS reading jamo names (e.g. ㄱ→기역). */
+/** Whether an item may appear in listen drills; null = excluded (batchim, ㅇ, etc.). */
+export function listenItemKind(it) {
+  if (!it?.char || it.char.length !== 1) return null;
+  if (it.sectionId === "batchim") return null;
+  if (it.char === "ㅇ") return null;
+  if (LISTEN_VOWEL_SECTIONS.has(it.sectionId)) return "vowel";
+  if (LISTEN_CONSONANT_SECTIONS.has(it.sectionId)) return "consonant";
+  return null;
+}
+
+/** One entry per displayed glyph (first section wins — avoids ㄱ in basic + batchim). */
+export function uniqueListenPool(flatItems) {
+  const seen = new Set();
+  const out = [];
+  for (const it of flatItems) {
+    const kind = listenItemKind(it);
+    if (!kind) continue;
+    if (seen.has(it.char)) continue;
+    seen.add(it.char);
+    out.push({ ...it, listenKind: kind });
+  }
+  return out;
+}
+
+/** Syllable audio for listen drills — vowel: ㅇ+元音; consonant: 辅音+ㅏ (not jamo names). */
 export function listenAudioForItem(it) {
   if (it.listenKo) return it.listenKo;
+  const kind = it.listenKind || listenItemKind(it);
+  if (kind === "vowel") return jamoToSyllable("ㅇ", it.char);
+  if (kind === "consonant") return jamoToSyllable(it.char, "ㅏ");
   const ex = it.example?.ko;
   if (ex) {
     const first = Array.from(String(ex))[0];
     if (first && first >= "\uac00" && first <= "\ud7a3") return first;
   }
   if (JUNG_JAMO.includes(it.char)) return jamoToSyllable("ㅇ", it.char);
-  if (CHO_JAMO.includes(it.char)) return jamoToSyllable(it.char, "ㅏ");
+  if (CHO_JAMO.includes(it.char) && it.char !== "ㅇ") return jamoToSyllable(it.char, "ㅏ");
   return it.char;
 }
 
 export function makeListenQuestion(flatItems) {
-  const pool = flatItems.filter((it) => it.char && it.char.length === 1);
+  const all = uniqueListenPool(flatItems);
+  const vowels = all.filter((it) => it.listenKind === "vowel");
+  const consonants = all.filter((it) => it.listenKind === "consonant");
+  let pool = consonants;
+  let listenKind = "consonant";
+  if (vowels.length >= 4 && (consonants.length < 4 || Math.random() < 0.5)) {
+    pool = vowels;
+    listenKind = "vowel";
+  } else if (consonants.length < 4 && vowels.length >= 4) {
+    pool = vowels;
+    listenKind = "vowel";
+  }
   if (pool.length < 4) return null;
   const correct = pool[Math.floor(Math.random() * pool.length)];
   const distractors = pickRandom(
@@ -159,11 +200,14 @@ export function makeListenQuestion(flatItems) {
     3,
   );
   const options = pickRandom([correct, ...distractors], 4);
+  const glyphs = options.map((o) => o.char);
+  if (new Set(glyphs).size !== glyphs.length) return null;
   return {
     kind: "listen",
+    listenKind,
     promptSpeak: listenAudioForItem(correct),
     correctChar: correct.char,
-    options: options.map((o) => o.char),
+    options: glyphs,
   };
 }
 

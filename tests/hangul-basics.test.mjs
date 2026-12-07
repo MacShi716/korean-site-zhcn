@@ -2,9 +2,8 @@
  * Hangul basics panel — data, HTML safety, i18n, and deep-link smoke.
  */
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, mkdtempSync, rmSync } from "node:fs";
 import { createServer } from "node:http";
-import { mkdtempSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, extname } from "node:path";
@@ -17,6 +16,8 @@ import {
   makeListenQuestion,
   makeReadQuestion,
   listenAudioForItem,
+  listenItemKind,
+  uniqueListenPool,
   buildLetterCardHTML,
   htmlHasNestedButtons,
   HANGUL_ROMA_STORAGE_KEY,
@@ -57,6 +58,11 @@ test("hangul basics JSON validates structurally", () => {
   for (const sec of DATA.sections) {
     assert.ok(sec.titleZh && sec.titleEn && sec.titleKo);
   }
+  const eu = flat.find((it) => it.char === "ㅡ");
+  assert.equal(eu.example.ko, "음악");
+  assert.match(eu.example.zh, /音乐/);
+  const yae = flat.find((it) => it.char === "ㅒ");
+  assert.match(yae.example.zh, /이야기/);
 });
 
 test("jamoToSyllable and syllable grid", () => {
@@ -68,16 +74,34 @@ test("jamoToSyllable and syllable grid", () => {
   }
 });
 
+const VOWEL_JAMO = new Set("ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ");
+const CONS_JAMO = new Set("ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅈㅉㅊㅋㅌㅍㅎ");
+
 test("listen audio uses syllables not raw jamo when possible", () => {
   const flat = flattenItems(DATA);
-  const vowel = flat.find((it) => it.char === "ㅏ");
-  assert.equal(listenAudioForItem(vowel), "아");
+  const vowel = flat.find((it) => it.char === "ㅏ" && it.sectionId === "vowels-basic");
+  assert.equal(listenAudioForItem({ ...vowel, listenKind: "vowel" }), "아");
   const cons = flat.find((it) => it.char === "ㄱ" && it.sectionId === "consonants-basic");
-  assert.equal(listenAudioForItem(cons), "가");
-  const listen = makeListenQuestion(flat);
-  assert.ok(listen);
-  assert.notEqual(listen.promptSpeak, listen.correctChar);
-  assert.ok(listen.promptSpeak >= "\uac00" && listen.promptSpeak <= "\ud7a3");
+  assert.equal(listenAudioForItem({ ...cons, listenKind: "consonant" }), "가");
+});
+
+test("listen quiz pools vowels/consonants separately and excludes batchim and ㅇ", () => {
+  const flat = flattenItems(DATA);
+  const pool = uniqueListenPool(flat);
+  assert.equal(pool.some((it) => it.sectionId === "batchim"), false);
+  assert.equal(pool.some((it) => it.char === "ㅇ"), false);
+  assert.equal(new Set(pool.map((it) => it.char)).size, pool.length);
+  for (let i = 0; i < 40; i++) {
+    const q = makeListenQuestion(flat);
+    assert.ok(q);
+    assert.equal(new Set(q.options).size, 4);
+    for (const ch of q.options) {
+      if (q.listenKind === "vowel") assert.ok(VOWEL_JAMO.has(ch), ch);
+      else assert.ok(CONS_JAMO.has(ch), ch);
+    }
+    const correctItem = pool.find((it) => it.char === q.correctChar);
+    assert.equal(correctItem?.listenKind, q.listenKind);
+  }
 });
 
 test("exercise generators produce valid options", () => {
@@ -165,7 +189,7 @@ async function launchChrome() {
   const chrome = spawn(
     "google-chrome",
     ["--headless=new", "--disable-gpu", "--no-first-run", "--remote-debugging-port=0", `--user-data-dir=${dir}`, "about:blank"],
-    { stdio: ["ignore", "pipe", "pipe"] },
+    { detached: true, stdio: ["ignore", "pipe", "pipe"] },
   );
   let buf = "";
   const wsUrl = await new Promise((resolve, reject) => {
@@ -213,6 +237,7 @@ async function launchChrome() {
   }
   return {
     evaluate,
+    userDataDir: dir,
     async open(url) {
       await send("Page.navigate", { url }, sessionId);
       for (let i = 0; i < 80; i++) {
@@ -220,18 +245,41 @@ async function launchChrome() {
         if (ready === "complete") break;
         await new Promise((r) => setTimeout(r, 50));
       }
-      await evaluate(`new Promise((r) => {
-        const tick = (n) => {
-          if (window.__koreanSite && window.__hangulBasicsInit) return r(true);
-          if (n > 200) return r(false);
-          setTimeout(() => tick(n + 1), 50);
-        };
-        tick(0);
+      await evaluate(`new Promise((resolve, reject) => {
+        let n = 0;
+        (function tick() {
+          if (window.__koreanSite && window.__hangulBasicsInit) return resolve(true);
+          if (++n > 200) return reject(new Error('site boot timeout'));
+          setTimeout(tick, 50);
+        })();
+      })`);
+      await evaluate(`new Promise((resolve, reject) => {
+        let n = 0;
+        (function tick() {
+          const active = document.querySelector('#panel-hangul-basics.active');
+          const cards = document.querySelectorAll('#panel-hangul-basics .hangul-letter-card');
+          if (active && cards.length >= 10) return resolve(cards.length);
+          if (++n > 200) return reject(new Error('hangul cards timeout'));
+          setTimeout(tick, 50);
+        })();
       })`);
     },
     async close() {
-      browser.close();
-      chrome.kill();
+      try {
+        browser.close();
+      } catch {
+        /* noop */
+      }
+      try {
+        if (chrome.pid) process.kill(-chrome.pid, "SIGKILL");
+      } catch {
+        try {
+          chrome.kill("SIGKILL");
+        } catch {
+          /* noop */
+        }
+      }
+      rmSync(dir, { recursive: true, force: true });
     },
   };
 }
