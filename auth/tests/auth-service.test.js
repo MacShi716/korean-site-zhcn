@@ -8,7 +8,8 @@ import { loginPageView, registeredLoginPath } from "../login-view.js";
 import { assessPublicConfig, fetchAuthSettings } from "../config.js";
 import { createLegacyAuthHooks } from "../future-adapter.js";
 import { createMemoryAuthClient } from "../local-harness.js";
-import { authPageUrl, localHarnessAllowed } from "../paths.js";
+import { wireSiteHomeLinks } from "../auth-chrome.js";
+import { authPageUrl, homePagePath, homePageUrl, localHarnessAllowed } from "../paths.js";
 import { publicConfig } from "../public-config.js";
 import { createBrowserAuthClient } from "../supabase-client.js";
 import { createIsolatedAuthStorage } from "../storage-guard.js";
@@ -111,6 +112,52 @@ test("redirect URLs keep the Pages prefix and the Vercel root", () => {
     authPageUrl({ ...pages, pathname: "/korean-site-zhcn/auth/recovery.html" }, "preview"),
     "https://macshi716.github.io/korean-site-zhcn/auth/preview.html",
   );
+});
+
+test("home links honor the Pages prefix and the Vercel root", () => {
+  assert.equal(homePagePath(vercel), "/index.html");
+  assert.equal(homePageUrl(vercel), "https://korean-site-zhcn.vercel.app/index.html");
+  assert.equal(
+    homePagePath({ ...vercel, pathname: "/auth/preview.html" }),
+    "/index.html",
+  );
+  assert.equal(homePagePath(pages), "/korean-site-zhcn/index.html");
+  assert.equal(homePageUrl(pages), "https://macshi716.github.io/korean-site-zhcn/index.html");
+  assert.equal(
+    homePagePath({ ...pages, pathname: "/korean-site-zhcn/auth/recovery.html" }),
+    "/korean-site-zhcn/index.html",
+  );
+});
+
+test("auth chrome wires every data-site-home anchor in the top bar", () => {
+  function anchor(href) {
+    let current = href;
+    return {
+      get href() { return current; },
+      set href(value) { current = value; },
+    };
+  }
+  const home = anchor("../index.html");
+  const brand = anchor("../index.html");
+  const root = {
+    querySelectorAll(selector) {
+      return selector === "[data-site-home]" ? [home, brand] : [];
+    },
+  };
+  wireSiteHomeLinks({
+    origin: "https://macshi716.github.io",
+    hostname: "macshi716.github.io",
+    pathname: "/korean-site-zhcn/auth/preview.html",
+  }, root);
+  assert.equal(home.href, "/korean-site-zhcn/index.html");
+  assert.equal(brand.href, "/korean-site-zhcn/index.html");
+  wireSiteHomeLinks({
+    origin: "https://korean-site-zhcn.vercel.app",
+    hostname: "korean-site-zhcn.vercel.app",
+    pathname: "/auth/preview.html",
+  }, root);
+  assert.equal(home.href, "/index.html");
+  assert.equal(brand.href, "/index.html");
 });
 
 test("local harness cannot be enabled on the public hosts", () => {
@@ -638,7 +685,16 @@ test("source files ship no usable secret and keep the demo out of the home page"
   }
   const preview = readFileSync(join(authDir, "preview.js"), "utf8");
   const previewHtml = readFileSync(join(authDir, "preview.html"), "utf8");
-  assert.equal(preview.includes("index.html"), true);
+  const recoveryHtml = readFileSync(join(authDir, "recovery.html"), "utf8");
+  for (const html of [previewHtml, recoveryHtml]) {
+    assert.match(html, /id="auth-home-link"/);
+    assert.match(html, /data-site-home/);
+    assert.match(html, /回主页/);
+    assert.match(html, /auth-chrome\.js\?v=20261207a/);
+    assert.match(html, /preview\.js\?v=20261207a/);
+    assert.match(html, /auth-topbar-leading/);
+  }
+  assert.match(preview, /homePagePath/);
   assert.equal(preview.includes("000000"), false);
   assert.equal(preview.includes("未接入"), false);
   assert.equal(preview.includes("演示登录"), false);

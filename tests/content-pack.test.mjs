@@ -480,17 +480,33 @@ test("graded practice, video, and real sign-in entry", async (t) => {
     await fresh(page, site.origin);
     await page.evaluate(`localStorage.setItem("koreanSite_zhcn_draft_v01", JSON.stringify({ uiLang: "zh", mistakes: { p01: { count: 2 } }, reviewQueue: [], version: 1 }))`);
     await page.evaluate("document.getElementById('auth-top-btn').click()");
-    const landed = await page.evaluate(`new Promise((resolve) => {
-      const start = Date.now();
-      const tick = () => {
-        if (location.pathname.endsWith("/auth/preview.html")) resolve(location.pathname);
-        else if (Date.now() - start > 4000) resolve(location.pathname);
-        else setTimeout(tick, 40);
-      };
-      tick();
-    })`);
+    let landed = "";
+    let kept = null;
+    for (let attempt = 0; attempt < 100; attempt += 1) {
+      try {
+        const state = await page.evaluate(`(() => ({
+          path: location.pathname,
+          homeLink: document.getElementById("auth-home-link")?.getAttribute("href") || "",
+          count: (() => {
+            try {
+              return JSON.parse(localStorage.getItem("koreanSite_zhcn_draft_v01") || "{}").mistakes?.p01?.count;
+            } catch {
+              return null;
+            }
+          })(),
+        }))()`);
+        landed = state.path;
+        if (landed.endsWith("/auth/preview.html")) {
+          kept = state.count;
+          assert.equal(state.homeLink, "/index.html");
+          break;
+        }
+      } catch {
+        /* navigation replaced the execution context */
+      }
+      await new Promise((resolve) => setTimeout(resolve, 40));
+    }
     assert.equal(landed.endsWith("/auth/preview.html"), true);
-    const kept = await page.evaluate(`JSON.parse(localStorage.getItem("koreanSite_zhcn_draft_v01")).mistakes.p01.count`);
     assert.equal(kept, 2);
   });
 
