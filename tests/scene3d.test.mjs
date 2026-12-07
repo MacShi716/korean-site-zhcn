@@ -80,7 +80,7 @@ test("index.html panel renderers reference defined functions", () => {
 test("three.js is vendored locally for China-safe loading", () => {
   assert.match(read("scene3d/scene3d-panel.mjs"), /vendor\/three\/three\.module\.min\.js/);
   assert.match(read("vendor/three/LICENSE"), /MIT License/);
-  assert.ok(read("vendor/three.module.min.js").length > 1000);
+  assert.ok(read("vendor/three/three.module.min.js").length > 1000);
 });
 
 test("scene3d progress uses localStorage only", () => {
