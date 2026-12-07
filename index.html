@@ -515,8 +515,9 @@ body.draft-return-open { padding-bottom: 72px; }
 
 </style>
 <link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="golden-ratio.css?v=20261207a">
-<script src="theme.js?v=20261207a" defer></script>
+<link rel="stylesheet" href="golden-ratio.css?v=20261207b">
+<link rel="stylesheet" href="scene3d/scene3d.css?v=20261207b">
+<script src="theme.js?v=20261207b" defer></script>
 </head>
 <body>
 <div class="app-header">
@@ -572,6 +573,8 @@ body.draft-return-open { padding-bottom: 72px; }
   <section class="panel" id="panel-materials" data-panel="materials"></section>
   <!-- VIDEO -->
   <section class="panel" id="panel-video" data-panel="video"></section>
+  <!-- 3D INTERACTIVE -->
+  <section class="panel" id="panel-3d" data-panel="3d"></section>
 </main>
 <footer class="site-foot" id="site-foot"></footer>
 
@@ -1003,6 +1006,26 @@ const I18N = {
     lang_ko: "Korean",
     draftScopeNote: "Practice opens first. Sign-in stays closed until you use the account button. Dictionary grades are not TOPIK.",
     nav_video: "Video",
+    nav_3d: "3D practice",
+    scene3dTitle: "3D Korean practice",
+    scene3dLead: "Build Hangul syllables, walk a Seoul street, and explore hanja roots in 3D. Read-aloud uses your device voice — no account.",
+    scene3dTabSyllable: "Syllables",
+    scene3dTabStreet: "Seoul street",
+    scene3dTabHanja: "Hanja stars",
+    scene3dFallbackNote: "3D motion is off or WebGL is unavailable. Cards below have the same words and read-aloud.",
+    scene3dSyllableHint: "Drag or tap jamo blocks into the center ring to build the target syllable.",
+    scene3dSnapBtn: "Snap together",
+    scene3dClearBtn: "Reset slots",
+    scene3dNextLesson: "Next syllable",
+    scene3dRomaLabel: "RR",
+    scene3dStreetHint: "Drag to orbit; tap a building for Korean, meanings, and an example.",
+    scene3dHanjaHint: "Tap a star to see the hanja root and linked Korean words.",
+    scene3dHanjaEmpty: "Hanja root data did not load.",
+    scene3dProgressLabel: "On-device progress: {s} syllables, {p} places visited",
+    scene3dLoadError: "Could not load 3D lesson data.",
+    scene3dMeaningZH: "中文",
+    scene3dMeaningEN: "English",
+    scene3dExample: "Example",
     sub_choice: "Word meaning",
     modeTaskCount: "Questions in this grade",
     dictGradeBeginner: "Dictionary beginner",
@@ -1518,6 +1541,26 @@ const I18N = {
     lang_ko: "한국어",
     draftScopeNote: "연습이 먼저 열립니다. 로그인은 계정 버튼을 누를 때만 계정 페이지로 이동합니다. 사전 등급은 TOPIK이 아닙니다.",
     nav_video: "영상",
+    nav_3d: "3D 체험",
+    scene3dTitle: "3D 한국어 체험",
+    scene3dLead: "한글 음절 만들기, 서울 거리, 한자 어근 별자리를 3D로 탐색합니다. 읽기는 기기 음성을 씁니다. 계정 없이 연습합니다.",
+    scene3dTabSyllable: "음절",
+    scene3dTabStreet: "서울 거리",
+    scene3dTabHanja: "한자 별",
+    scene3dFallbackNote: "3D 모션이 꺼져 있거나 WebGL을 쓸 수 없습니다. 아래 카드에서 같은 내용과 읽기를 할 수 있습니다.",
+    scene3dSyllableHint: "자음·모음 블록을 가운데 링으로 끌거나 눌러 목표 음절을 만드세요.",
+    scene3dSnapBtn: "합치기",
+    scene3dClearBtn: "슬롯 초기화",
+    scene3dNextLesson: "다음 음절",
+    scene3dRomaLabel: "로마자",
+    scene3dStreetHint: "끌어 회전하고 건물을 눌러 뜻과 예문을 봅니다.",
+    scene3dHanjaHint: "별을 눌러 한자 어근과 연결된 한국어 단어를 봅니다.",
+    scene3dHanjaEmpty: "한자 어근 데이터를 불러오지 못했습니다.",
+    scene3dProgressLabel: "이 기기 진행: 음절 {s}개, 장소 {p}곳",
+    scene3dLoadError: "3D 학습 데이터를 불러오지 못했습니다.",
+    scene3dMeaningZH: "中文",
+    scene3dMeaningEN: "English",
+    scene3dExample: "예문",
     sub_choice: "뜻 고르기",
     modeTaskCount: "이 등급 문제",
     dictGradeBeginner: "사전 초급",
@@ -2033,6 +2076,26 @@ const I18N = {
     lang_ko: "韩语",
     draftScopeNote: "打开页面直接进入练习。登录不会自动弹出；点账号按钮才进入账号登录页。词典分级不是 TOPIK 核定。",
     nav_video: "视频学习",
+    nav_3d: "3D 互动",
+    scene3dTitle: "3D 韩语互动",
+    scene3dLead: "拼韩文音节、逛首尔街景、看汉字词根星座。点读使用设备语音，无需登录。",
+    scene3dTabSyllable: "音节拼字",
+    scene3dTabStreet: "首尔街景",
+    scene3dTabHanja: "汉字星座",
+    scene3dFallbackNote: "已关闭动效或无法使用 WebGL。下方卡片提供同样内容与朗读。",
+    scene3dSyllableHint: "拖动或点按辅音、元音块到中央圆环，拼出目标音节。",
+    scene3dSnapBtn: "合起来",
+    scene3dClearBtn: "清空卡槽",
+    scene3dNextLesson: "下一个音节",
+    scene3dRomaLabel: "罗马字",
+    scene3dStreetHint: "拖动旋转视角；点建筑物查看韩语、释义和例句。",
+    scene3dHanjaHint: "点星星查看汉字词根及相连的韩语词。",
+    scene3dHanjaEmpty: "未能加载汉字词根数据。",
+    scene3dProgressLabel: "本机进度：音节 {s} 个，地点 {p} 处",
+    scene3dLoadError: "未能加载 3D 学习数据。",
+    scene3dMeaningZH: "中文",
+    scene3dMeaningEN: "英语",
+    scene3dExample: "例句",
     sub_choice: "词义选择",
     modeTaskCount: "本档本题",
     dictGradeBeginner: "词典初级",
@@ -3541,6 +3604,7 @@ const NAV = [
   {id:'translate', icon:'💬', key:'nav_translate', href:'translate.html'},
   {id:'practice', icon:'✏️', key:'nav_practice'},
   {id:'nebula', icon:'🌌', key:'nav_nebula', href:'nebula.html'},
+  {id:'3d', icon:'🧊', key:'nav_3d'},
   {id:'video', icon:'🎬', key:'nav_video'},
   {id:'daily', icon:'📅', key:'nav_daily'},
   {id:'favorites', icon:'⭐', key:'nav_favorites'},
@@ -3581,6 +3645,7 @@ function bindPanelJumps(root) {
   });
 }
 function showPanel(id) {
+  if (currentPanel === '3d' && id !== '3d') disposeScene3d();
   if (id === 'translate') { location.replace('translate.html'); return; }
   if (id === 'dictation') { quiz = null; practiceMode = 'dictation'; id = 'practice'; }
   else if (id === 'compose') { quiz = null; practiceMode = 'tiles'; tileFocusCompose = true; id = 'practice'; }
@@ -3614,6 +3679,7 @@ function showPanel(id) {
     settings: renderSettings,
     ai: renderAI,
     video: renderVideo,
+    '3d': renderScene3d,
   };
   (renderers[id]||function(){})();
 }
@@ -6488,7 +6554,7 @@ function renderAll() {
 const KNOWN_ENTRY_PANELS = {
   about:1, features:1, 'login-help':1, 'ai-help':1, 'site-status':1,
   browse:1, 'hanja-roots':1, practice:1, dictation:1, grammar:1, compose:1, mistakes:1,
-  'grammar-ex':1, daily:1, translate:1, favorites:1, materials:1, settings:1, ai:1, video:1
+  'grammar-ex':1, daily:1, translate:1, favorites:1, materials:1, settings:1, ai:1, video:1, '3d':1
 };
 const KNOWN_ENTRY_MODES = { tiles:1, match:1, dictation:1, grammar:1, quiz:1, choice:1, reading:1, 'hanja-pick-word':1, 'hanja-pick-root':1 };
 function bootEntry() {
@@ -8230,6 +8296,103 @@ function videoDataLoadFailedHTML() {
     + ' <a href="https://krdict.korean.go.kr/" target="_blank" rel="noopener noreferrer">국립국어원 《한국어기초사전》</a>'
     + esc(t('dictCreditAfter'))+'</p></div>';
 }
+const SCENE3D_ASSET_V = '20261207b';
+let scene3dController = null;
+let scene3dImportPromise = null;
+let scene3dDataPromise = null;
+
+function disposeScene3d() {
+  if (scene3dController) {
+    scene3dController.dispose();
+    scene3dController = null;
+  }
+}
+
+function scene3dApi() {
+  return {
+    t: t,
+    romanizeHangul: romanizeHangul,
+    speakKo: speakKo,
+    glossSpeakBtnHTML: glossSpeakBtnHTML,
+    installKoSpeakDelegation: installKoSpeakDelegation,
+    siteAsset: siteAsset,
+    escape: esc,
+    getUiLang: function () { return state.uiLang; },
+    storageGet: function (key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
+    storageSet: function (key, val) { try { localStorage.setItem(key, val); } catch (e) { /* ignore */ } },
+  };
+}
+
+function renderScene3d() {
+  const el = document.getElementById('panel-3d');
+  if (!el) return;
+  disposeScene3d();
+  const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.innerHTML = '<div class="card scene3d-shell"><h2>'+esc(t('scene3dTitle'))+'</h2>'
+    +'<p class="muted">'+esc(t('scene3dLead'))+'</p>'
+    +'<div class="chip-row" role="tablist">'
+    +'<button type="button" class="chip active" data-scene3d-scene="syllable" role="tab" aria-pressed="true">'+esc(t('scene3dTabSyllable'))+'</button>'
+    +'<button type="button" class="chip" data-scene3d-scene="street" role="tab" aria-pressed="false">'+esc(t('scene3dTabStreet'))+'</button>'
+    +'<button type="button" class="chip" data-scene3d-scene="hanja" role="tab" aria-pressed="false">'+esc(t('scene3dTabHanja'))+'</button>'
+    +'</div>'
+    +'<p id="scene3d-progress" class="muted"></p>'
+    +'<div id="scene3d-stage" class="scene3d-stage"><canvas id="scene3d-canvas" role="img" aria-label="'+esc(t('scene3dTitle'))+'"></canvas></div>'
+    +'<div id="scene3d-fallback" class="scene3d-fallback" hidden></div>'
+    +'<div id="scene3d-detail" class="scene3d-detail card soft"></div>'
+    +'<div class="row">'
+    +'<button type="button" class="btn secondary" id="scene3d-clear-slots">'+esc(t('scene3dClearBtn'))+'</button>'
+    +'<button type="button" class="btn" id="scene3d-next-lesson">'+esc(t('scene3dNextLesson'))+'</button>'
+    +'</div></div>';
+
+  function mountScene3dFallback() {
+    const fb = el.querySelector('#scene3d-fallback');
+    const stage = el.querySelector('#scene3d-stage');
+    if (stage) stage.hidden = true;
+    if (!fb) return;
+    fb.hidden = false;
+    ensureScene3dData().then(function (pack) {
+      if (currentPanel !== '3d') return;
+      ensureScene3dModule().then(function (mod) {
+        if (currentPanel !== '3d') return;
+        fb.innerHTML = mod.buildScene3dFallbackHTML(pack, scene3dApi());
+        installKoSpeakDelegation();
+      });
+    });
+  }
+
+  if (reduced) {
+    mountScene3dFallback();
+    return;
+  }
+
+  ensureScene3dModule().then(function (mod) {
+    if (currentPanel !== '3d') return;
+    scene3dController = mod.createScene3D(el, scene3dApi());
+    if (!scene3dController || typeof scene3dController.dispose !== 'function') {
+      mountScene3dFallback();
+    }
+  }).catch(function () { mountScene3dFallback(); });
+}
+
+function ensureScene3dData() {
+  if (!scene3dDataPromise) {
+    scene3dDataPromise = Promise.all([
+      fetch(siteAsset('data/scene3d/syllable-lessons.json')).then(function (r) { return r.ok ? r.json() : null; }),
+      fetch(siteAsset('data/scene3d/words.json')).then(function (r) { return r.ok ? r.json() : null; }),
+    ]).then(function (rows) {
+      return { lessons: (rows[0] && rows[0].lessons) || [], places: (rows[1] && rows[1].places) || [] };
+    });
+  }
+  return scene3dDataPromise;
+}
+
+function ensureScene3dModule() {
+  if (!scene3dImportPromise) {
+    scene3dImportPromise = import(siteAsset('scene3d/scene3d-panel.mjs?v=' + SCENE3D_ASSET_V));
+  }
+  return scene3dImportPromise;
+}
+
 function renderVideo() {
   const el = document.getElementById('panel-video');
   if (!el) return;
@@ -9367,7 +9530,8 @@ window.__koreanSite = {
   speakKo, speakKoFallback, speakKoWithEngineOrDevice, speakText, siteAsset, sanitizeKoVoiceChoice, applyKoVoiceEngine,
   getKoVoiceChoice, setKoVoiceChoice, KO_VOICE_ENGINE, KO_VOICE_ENGINES, KO_VOICE_ASSET_BASE, KO_VOICE_WORKER_REL, KO_TTS_RATE, KO_AUDIO_MANIFEST,
   glossSpeakBtnHTML, koBigHTML, koTextHTML, hasHangul, handleKoSpeakActivation, installKoSpeakDelegation,
-  videoStudy, ensureVideoStudyMeta, renderVideo
+  videoStudy, ensureVideoStudyMeta, renderVideo,
+  renderScene3d, disposeScene3d, ensureScene3dModule, SCENE3D_ASSET_V
 };
 </script>
 <script type="module">
