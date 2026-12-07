@@ -687,4 +687,22 @@ test("ko-example-sentence marks context lines and keeps read-aloud buttons", asy
   })()`);
   assert.equal(cardView.hasKo, true);
   assert.equal(cardView.speak, true, "word card example should keep gloss-speak");
+
+  const browseGloss = await page.evaluate(`(() => {
+    const nodes = [...document.querySelectorAll("#panel-browse .example .en.muted, #panel-browse .example .zh.muted")];
+    const px = nodes.map((el) => parseFloat(getComputedStyle(el).fontSize));
+    return { minPx: px.length ? Math.min(...px) : null, count: px.length };
+  })()`);
+  if (browseGloss.count > 0) {
+    assert.ok(browseGloss.minPx >= 14.7, `word card EN/ZH gloss too small (${browseGloss.minPx}px)`);
+  }
+
+  await clickNav(page, "语法");
+  assert.equal(await waitFor(page, "#panel-grammar .example"), true);
+  const glossSizes = await page.evaluate(`(() => {
+    const nodes = [...document.querySelectorAll("#panel-grammar .example .en.muted, #panel-grammar .example .zh.muted")];
+    const rows = nodes.map((el) => parseFloat(getComputedStyle(el).fontSize));
+    return { minPx: rows.length ? Math.min(...rows) : 0, rows };
+  })()`);
+  assert.ok(glossSizes.minPx >= 14.7, `example EN/ZH gloss too small (${glossSizes.minPx}px)`);
 });

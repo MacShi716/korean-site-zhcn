@@ -140,10 +140,11 @@ video.gr-media-portrait {
 }
 
 .ko-example-sentence .chip.gloss-speak {
-  font-size: var(--gr-fs-sm);
+  font-size: max(0.92rem, var(--gr-fs-sm));
   font-weight: 600;
   vertical-align: middle;
   margin-left: 0.25rem;
+  white-space: nowrap;
 }
 
 .gr-pad { padding: var(--gr-space-lg); }

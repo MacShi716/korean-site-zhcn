@@ -1487,8 +1487,38 @@ h1, h2, .brand, .card h2, .card h3 {
 }
 .example .en.muted,
 .example .zh.muted {
-  font-size: inherit;
+  /* Keep gloss at legacy ~0.92rem (~14.7px); do not shrink below that. */
+  font-size: max(0.92rem, var(--gr-fs-base));
   font-weight: 400;
+}
+.practice-question #listen-result,
+.practice-question #spell-result {
+  margin-top: var(--gr-space-sm);
+}
+.practice-question #listen-result .ko-example-sentence,
+.practice-question #spell-result .ko-example-sentence {
+  margin-top: var(--gr-space-xs);
+  clear: both;
+}
+.practice-question #listen-result .ko-example-sentence .chip.gloss-speak,
+.practice-question #spell-result .ko-example-sentence .chip.gloss-speak,
+#spell-card .spell-answer .chip.gloss-speak,
+#spell-card .spell-bank .chip.gloss-speak {
+  display: inline-block;
+  vertical-align: middle;
+  margin-top: 0.15rem;
+  margin-left: 0;
+  flex-shrink: 0;
+}
+#spell-card .spell-answer,
+#spell-card .spell-bank {
+  margin-bottom: var(--gr-space-xs);
+}
+#spell-card .ko-speak-row,
+#listen-card .ko-speak-row {
+  max-width: 100%;
+  flex-wrap: wrap;
+  row-gap: 0.35rem;
 }
 .gloss-roma { font-style: normal; color: var(--muted); }
 .meaning .en,
