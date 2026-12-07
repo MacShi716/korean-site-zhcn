@@ -1,5 +1,7 @@
 /**
- * Browser helpers for hanja root browse + practice (pairs with data/hanja-roots/hanja-roots.json).
+ * Browser helpers for hanja root browse + practice.
+ * Practice: data/hanja-roots/hanja-roots-practice.json
+ * Browse: index + browse-shards/*.json
  */
 (function (global) {
   const HANGUL = /[\uAC00-\uD7A3]/;
@@ -47,6 +49,28 @@
       .filter((root) => root.wordIds.length >= 2);
   }
 
+  function preparePracticeCache(pack) {
+    if (!pack || pack._practiceCacheReady) return pack;
+    const list = practiceRoots(pack.roots, pack.words);
+    pack._practiceRoots = list;
+    pack._practiceRootByChar = {};
+    list.forEach((r) => { pack._practiceRootByChar[r.char] = r; });
+    pack._practiceRootChars = list.map((r) => r.char);
+    pack._practiceDistractorWords = [];
+    list.forEach((r) => {
+      r.wordIds.forEach((id) => {
+        const w = pack.words[id];
+        if (w) pack._practiceDistractorWords.push({ rootChar: r.char, word: w });
+      });
+    });
+    pack._practiceCacheReady = true;
+    return pack;
+  }
+
+  function cachedPracticeRoots(pack) {
+    return preparePracticeCache(pack)._practiceRoots;
+  }
+
   function resolveRootWords(root, words) {
     return (root.wordIds || []).map((id) => words[id]).filter(Boolean).sort((a, b) => a.ko.localeCompare(b.ko, "ko"));
   }
@@ -58,21 +82,20 @@
     return { char: text.slice(0, cut), wordId: text.slice(cut + 1) };
   }
 
-  function buildSessionTokens(pack, mode) {
-    const roots = practiceRoots(pack.roots, pack.words);
+  function buildSessionTokens(pack) {
+    preparePracticeCache(pack);
     const tokens = [];
-    roots.forEach((root) => {
+    pack._practiceRoots.forEach((root) => {
       root.wordIds.forEach((wordId) => tokens.push(root.char + "|" + wordId));
     });
     return tokens;
   }
 
   function buildPickRootQuestion(pack, token) {
+    preparePracticeCache(pack);
     const parsed = parseHanjaToken(token);
     const word = pack.words[parsed.wordId];
-    const roots = practiceRoots(pack.roots, pack.words);
-    const rootChars = roots.map((r) => r.char);
-    const distractors = stablePick(rootChars, "hr:" + token, 3, (c) => c === parsed.char);
+    const distractors = stablePick(pack._practiceRootChars, "hr:" + token, 3, (c) => c === parsed.char);
     return {
       mode: "hanja-pick-root",
       token: token,
@@ -84,14 +107,13 @@
   }
 
   function buildPickWordQuestion(pack, token) {
+    preparePracticeCache(pack);
     const parsed = parseHanjaToken(token);
-    const root = practiceRoots(pack.roots, pack.words).find((r) => r.char === parsed.char);
+    const root = pack._practiceRootByChar[parsed.char];
     const word = pack.words[parsed.wordId];
-    const pool = [];
-    practiceRoots(pack.roots, pack.words).forEach((r) => {
-      if (r.char === parsed.char) return;
-      r.wordIds.forEach((id) => pool.push(pack.words[id]));
-    });
+    const pool = pack._practiceDistractorWords
+      .filter((row) => row.rootChar !== parsed.char)
+      .map((row) => row.word);
     const distractors = stablePick(pool, "hw:" + token, 3, (w) => !w || w.id === parsed.wordId);
     const options = [word].concat(distractors.filter(Boolean)).sort((a, b) => a.ko.localeCompare(b.ko, "ko"));
     return {
@@ -126,12 +148,12 @@
     }
     if (rest.indexOf("word:") === 0) {
       const q = buildPickWordQuestion(pack, rest.slice(5));
-      if (!q.root || !q.word) return null;
+      if (!q.word) return null;
       return {
         id: mistakeId,
-        ko: q.root.char + (q.root.readingKo ? " " + q.root.readingKo : ""),
-        zh: q.root.zh || "",
-        hanja: q.root.char,
+        ko: q.word.ko,
+        zh: q.word.zh,
+        hanja: q.word.hanja,
         register: "daily",
         topic: "hanja",
         category: "expression",
@@ -144,7 +166,7 @@
   }
 
   function findMistake(mistakeId) {
-  if (typeof mistakeId !== "string" || mistakeId.indexOf("hanjaroot:") !== 0) return null;
+    if (typeof mistakeId !== "string" || mistakeId.indexOf("hanjaroot:") !== 0) return null;
     if (mistakeId.indexOf("hanjaroot:root:") === 0) return { mode: "hanja-pick-root", token: mistakeId.slice("hanjaroot:root:".length) };
     if (mistakeId.indexOf("hanjaroot:word:") === 0) return { mode: "hanja-pick-word", token: mistakeId.slice("hanjaroot:word:".length) };
     return null;
@@ -152,6 +174,8 @@
 
   global.__hanjaRoots = {
     practiceRoots,
+    preparePracticeCache,
+    cachedPracticeRoots,
     resolveRootWords,
     buildSessionTokens,
     buildPickRootQuestion,

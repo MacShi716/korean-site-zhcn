@@ -1,0 +1,7518 @@
+{
+  "id": "031",
+  "roots": [
+    {
+      "char": "貪",
+      "readingKo": "탐",
+      "zh": "贪",
+      "zhSource": "krdict (CC BY-SA 2.0 KR)",
+      "unihanGlossEn": "greedy, covet",
+      "wordIds": [
+        "k82626-s1",
+        "k82630-s1",
+        "k82649-s1",
+        "k82653-s1",
+        "k82735-s1",
+        "k82736-s1",
+        "k82737-s1",
+        "k82738-s1",
+        "k82739-s1",
+        "k82740-s1",
+        "k82741-s1",
+        "k82749-s1",
+        "k82785-s1",
+        "k90758-s1"
+      ]
+    },
+    {
+      "char": "搭",
+      "readingKo": "탑",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "join together, attach to",
+      "wordIds": [
+        "k601479-s1",
+        "k82754-s1",
+        "k82755-s1",
+        "k82756-s1",
+        "k82757-s1",
+        "k82758-s1",
+        "k82759-s1",
+        "k82760-s1"
+      ]
+    },
+    {
+      "char": "蕩",
+      "readingKo": "탕",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "pond, pool",
+      "wordIds": [
+        "k45315-s1",
+        "k57888-s1",
+        "k57889-s1",
+        "k60248-s1",
+        "k60248-s2",
+        "k60248-s3",
+        "k64044-s1",
+        "k64045-s1",
+        "k64048-s1",
+        "k71257-s1",
+        "k82766-s1",
+        "k82767-s1",
+        "k82768-s1",
+        "k82770-s1",
+        "k82771-s1",
+        "k82771-s2",
+        "k82773-s1",
+        "k82773-s2",
+        "k82774-s1",
+        "k82774-s2",
+        "k91953-s1",
+        "k91953-s2",
+        "k91953-s3"
+      ]
+    },
+    {
+      "char": "胎",
+      "readingKo": "태",
+      "zh": "脐带",
+      "zhSource": "krdict (CC BY-SA 2.0 KR)",
+      "unihanGlossEn": "unborn child, embryo, fetus",
+      "wordIds": [
+        "k49277-s1",
+        "k55905-s1",
+        "k55905-s2",
+        "k56040-s1",
+        "k56041-s1",
+        "k58700-s1",
+        "k58700-s2",
+        "k58723-s1",
+        "k58723-s2",
+        "k64925-s1",
+        "k64934-s1",
+        "k64935-s1",
+        "k73857-s1",
+        "k73857-s2",
+        "k73858-s1",
+        "k73858-s2",
+        "k73859-s1",
+        "k73859-s2",
+        "k80010-s1",
+        "k80013-s1",
+        "k80013-s2",
+        "k80014-s1",
+        "k80014-s2",
+        "k80029-s1",
+        "k80031-s1",
+        "k80085-s1",
+        "k80085-s2",
+        "k80640-s1",
+        "k80669-s1",
+        "k80860-s1",
+        "k82779-s1",
+        "k82780-s1"
+      ]
+    },
+    {
+      "char": "汰",
+      "readingKo": "태",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "excessive",
+      "wordIds": [
+        "k41590-s1",
+        "k46657-s1",
+        "k46657-s2",
+        "k46658-s1",
+        "k46658-s2",
+        "k46659-s1",
+        "k46659-s2",
+        "k61357-s1",
+        "k61357-s2",
+        "k61775-s1",
+        "k85421-s1"
+      ]
+    },
+    {
+      "char": "澤",
+      "readingKo": "택",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "marsh, swamp",
+      "wordIds": [
+        "k30817-s1",
+        "k30818-s1",
+        "k47420-s1",
+        "k70933-s1",
+        "k70933-s2",
+        "k70934-s1",
+        "k70934-s2",
+        "k86397-s1"
+      ]
+    },
+    {
+      "char": "攄",
+      "readingKo": "터",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "spread, disperse",
+      "wordIds": [
+        "k80413-s1",
+        "k80414-s1"
+      ]
+    },
+    {
+      "char": "討",
+      "readingKo": "토",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "to discuss",
+      "wordIds": [
+        "k15936-s1",
+        "k30084-s1",
+        "k30086-s1",
+        "k37450-s1",
+        "k49283-s1",
+        "k49284-s1",
+        "k49285-s1",
+        "k601566-s1",
+        "k76430-s1",
+        "k76431-s1",
+        "k76432-s1",
+        "k80549-s1",
+        "k80594-s1",
+        "k80858-s1",
+        "k80861-s1",
+        "k80864-s1",
+        "k85291-s1",
+        "k85293-s1",
+        "k89389-s1"
+      ]
+    },
+    {
+      "char": "筒",
+      "readingKo": "통",
+      "zh": "桶",
+      "zhSource": "krdict (CC BY-SA 2.0 KR)",
+      "unihanGlossEn": "thick piece of bamboo",
+      "wordIds": [
+        "k20826-s1",
+        "k41466-s1",
+        "k41466-s2",
+        "k58517-s1",
+        "k58709-s1",
+        "k601495-s1",
+        "k61831-s1",
+        "k65422-s1",
+        "k65552-s1",
+        "k69407-s1",
+        "k69562-s1",
+        "k74074-s1",
+        "k84661-s1",
+        "k84661-s2",
+        "k87317-s1"
+      ]
+    },
+    {
+      "char": "堆",
+      "readingKo": "퇴",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "heap, pile, crowd",
+      "wordIds": [
+        "k82113-s1",
+        "k82881-s1",
+        "k82881-s2",
+        "k82882-s1",
+        "k82882-s2",
+        "k82883-s1",
+        "k82883-s2",
+        "k82884-s1",
+        "k82885-s1",
+        "k82886-s1",
+        "k82886-s2"
+      ]
+    },
+    {
+      "char": "頹",
+      "readingKo": "퇴",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "ruined, decayed",
+      "wordIds": [
+        "k64093-s1",
+        "k64100-s1",
+        "k64102-s1",
+        "k82104-s1",
+        "k82104-s2",
+        "k82105-s1",
+        "k82105-s2",
+        "k82901-s1",
+        "k82902-s1",
+        "k82903-s1",
+        "k82904-s1",
+        "k82905-s1",
+        "k83740-s1",
+        "k83740-s2"
+      ]
+    },
+    {
+      "char": "妬",
+      "readingKo": "투",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "jealous, envious",
+      "wordIds": [
+        "k78438-s1",
+        "k78438-s2",
+        "k78439-s1",
+        "k78440-s1",
+        "k78440-s2",
+        "k91813-s1"
+      ]
+    },
+    {
+      "char": "把",
+      "readingKo": "파",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "hold, take",
+      "wordIds": [
+        "k82399-s1",
+        "k82399-s2",
+        "k82407-s1",
+        "k82408-s1",
+        "k82410-s1"
+      ]
+    },
+    {
+      "char": "波",
+      "readingKo": "파",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "waves, breakers",
+      "wordIds": [
+        "k23607-s1",
+        "k27205-s1",
+        "k45317-s1",
+        "k50299-s1",
+        "k57891-s1",
+        "k600260-s1",
+        "k601018-s1",
+        "k601156-s1",
+        "k601156-s2",
+        "k601156-s3",
+        "k601249-s1",
+        "k70673-s1",
+        "k70673-s2",
+        "k71258-s1",
+        "k71304-s1",
+        "k71304-s2",
+        "k71304-s3",
+        "k72265-s1",
+        "k73087-s1",
+        "k74821-s1",
+        "k75094-s1",
+        "k77125-s1",
+        "k77380-s1",
+        "k79647-s1",
+        "k80539-s1",
+        "k80539-s2",
+        "k82150-s1",
+        "k82150-s2",
+        "k82208-s1",
+        "k82208-s2",
+        "k82211-s1",
+        "k82211-s2",
+        "k82211-s3",
+        "k82211-s4",
+        "k82230-s1",
+        "k82230-s2",
+        "k82238-s1",
+        "k82243-s1",
+        "k82254-s1",
+        "k82340-s1",
+        "k82340-s2",
+        "k82364-s1",
+        "k82364-s2",
+        "k82366-s1",
+        "k82367-s1",
+        "k82703-s1",
+        "k82722-s1",
+        "k82725-s1",
+        "k82727-s1",
+        "k82728-s1",
+        "k83045-s1",
+        "k84040-s1",
+        "k84043-s1",
+        "k84476-s1",
+        "k84476-s2",
+        "k84476-s3",
+        "k87527-s1"
+      ]
+    },
+    {
+      "char": "跛",
+      "readingKo": "파",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "lame",
+      "wordIds": [
+        "k80665-s1",
+        "k80666-s1",
+        "k80668-s1",
+        "k80670-s1"
+      ]
+    },
+    {
+      "char": "頗",
+      "readingKo": "파",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "lean one side",
+      "wordIds": [
+        "k87902-s1",
+        "k87903-s1",
+        "k87904-s1"
+      ]
+    },
+    {
+      "char": "婆",
+      "readingKo": "파",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "old woman",
+      "wordIds": [
+        "k42932-s1",
+        "k42939-s1",
+        "k61857-s1",
+        "k61857-s2",
+        "k61858-s1",
+        "k61858-s2"
+      ]
+    },
+    {
+      "char": "販",
+      "readingKo": "판",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "peddler, hawker, street merchant",
+      "wordIds": [
+        "k14242-s1",
+        "k14245-s1",
+        "k15516-s1",
+        "k36756-s1",
+        "k600953-s1",
+        "k601250-s1",
+        "k65740-s1",
+        "k65741-s1",
+        "k65742-s1",
+        "k69158-s1",
+        "k69937-s1",
+        "k71200-s1",
+        "k71310-s1",
+        "k71311-s1",
+        "k73949-s1",
+        "k76484-s1",
+        "k76485-s1",
+        "k76486-s1",
+        "k76487-s1",
+        "k80708-s1",
+        "k80726-s1",
+        "k80729-s1",
+        "k80730-s1",
+        "k80731-s1",
+        "k80743-s1",
+        "k80744-s1",
+        "k80744-s2",
+        "k80747-s1",
+        "k80750-s1",
+        "k80752-s1",
+        "k80755-s1",
+        "k80756-s1",
+        "k80759-s1",
+        "k82822-s1",
+        "k82823-s1",
+        "k86007-s1",
+        "k90520-s1",
+        "k90671-s1"
+      ]
+    },
+    {
+      "char": "狽",
+      "readingKo": "패",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "a legendary animal with short forelegs which rode a wolf",
+      "wordIds": [
+        "k26291-s1",
+        "k41273-s1",
+        "k41277-s1",
+        "k41280-s1"
+      ]
+    },
+    {
+      "char": "牌",
+      "readingKo": "패",
+      "zh": "牌子",
+      "zhSource": "krdict (CC BY-SA 2.0 KR)",
+      "unihanGlossEn": "signboard, placard",
+      "wordIds": [
+        "k23615-s1",
+        "k32557-s1",
+        "k49920-s1",
+        "k55460-s1",
+        "k55460-s2",
+        "k55460-s3",
+        "k56946-s1",
+        "k57892-s1",
+        "k57892-s2",
+        "k57893-s1",
+        "k59081-s1",
+        "k63036-s1",
+        "k69927-s1",
+        "k80872-s1",
+        "k80872-s2",
+        "k80885-s1",
+        "k80958-s1",
+        "k81031-s1",
+        "k91479-s1",
+        "k91479-s2",
+        "k91479-s4"
+      ]
+    },
+    {
+      "char": "澎",
+      "readingKo": "팽",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "splatter",
+      "wordIds": [
+        "k81049-s1",
+        "k81053-s1"
+      ]
+    },
+    {
+      "char": "膨",
+      "readingKo": "팽",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "to swell",
+      "wordIds": [
+        "k81061-s1",
+        "k81061-s2",
+        "k81066-s1",
+        "k81066-s2",
+        "k81071-s1",
+        "k81071-s2"
+      ]
+    },
+    {
+      "char": "扁",
+      "readingKo": "편",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "flat",
+      "wordIds": [
+        "k82010-s1",
+        "k82012-s1",
+        "k87905-s1"
+      ]
+    },
+    {
+      "char": "片",
+      "readingKo": "편",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "slice, splinter, strip",
+      "wordIds": [
+        "k19985-s1",
+        "k19985-s2",
+        "k24147-s1",
+        "k600081-s1",
+        "k600082-s1",
+        "k66921-s1",
+        "k72670-s1",
+        "k73089-s1",
+        "k73091-s1",
+        "k80659-s1",
+        "k80659-s2",
+        "k82008-s1",
+        "k82026-s1",
+        "k82052-s1",
+        "k82084-s1"
+      ]
+    },
+    {
+      "char": "坪",
+      "readingKo": "평",
+      "zh": "坪",
+      "zhSource": "krdict (CC BY-SA 2.0 KR)",
+      "unihanGlossEn": "level ground",
+      "wordIds": [
+        "k25335-s1",
+        "k71335-s1",
+        "k81266-s1"
+      ]
+    },
+    {
+      "char": "閉",
+      "readingKo": "폐",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "shut, close",
+      "wordIds": [
+        "k23587-s1",
+        "k23630-s1",
+        "k23633-s1",
+        "k56662-s1",
+        "k56663-s1",
+        "k56664-s1",
+        "k600993-s1",
+        "k601808-s1",
+        "k601809-s1",
+        "k73649-s2",
+        "k73655-s1",
+        "k75099-s1",
+        "k75099-s2",
+        "k83046-s1",
+        "k83046-s2",
+        "k83046-s3",
+        "k83047-s1",
+        "k83047-s2",
+        "k83047-s3",
+        "k83048-s1",
+        "k83048-s2",
+        "k83048-s3",
+        "k83049-s1",
+        "k83050-s1",
+        "k83051-s1",
+        "k83086-s1",
+        "k83091-s1",
+        "k83092-s1",
+        "k83093-s1",
+        "k83094-s1",
+        "k83226-s1",
+        "k83227-s1",
+        "k83243-s1",
+        "k83244-s1",
+        "k83244-s2",
+        "k83245-s1",
+        "k83245-s2",
+        "k83246-s1",
+        "k83246-s2",
+        "k83278-s1",
+        "k83279-s1",
+        "k83280-s1",
+        "k83281-s1",
+        "k85678-s1",
+        "k85678-s2",
+        "k85678-s3",
+        "k91811-s1"
+      ]
+    },
+    {
+      "char": "蔽",
+      "readingKo": "폐",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "cover, hide, conceal",
+      "wordIds": [
+        "k71821-s1",
+        "k71825-s1",
+        "k71826-s1"
+      ]
+    },
+    {
+      "char": "肺",
+      "readingKo": "폐",
+      "zh": "肺",
+      "zhSource": "krdict (CC BY-SA 2.0 KR)",
+      "unihanGlossEn": "lungs",
+      "wordIds": [
+        "k600467-s1",
+        "k76159-s1",
+        "k83082-s1",
+        "k83083-s1",
+        "k83084-s1",
+        "k83089-s1",
+        "k83089-s2",
+        "k83186-s1",
+        "k83277-s1",
+        "k91901-s1"
+      ]
+    },
+    {
+      "char": "包",
+      "readingKo": "포",
+      "zh": "包",
+      "zhSource": "krdict (CC BY-SA 2.0 KR)",
+      "unihanGlossEn": "wrap, pack, bundle",
+      "wordIds": [
+        "k31351-s1",
+        "k41151-s1",
+        "k41152-s1",
+        "k41153-s1",
+        "k49257-s1",
+        "k600747-s1",
+        "k71349-s1",
+        "k71349-s2",
+        "k71350-s1",
+        "k71352-s1",
+        "k83325-s1",
+        "k83325-s2",
+        "k83337-s1",
+        "k83338-s1",
+        "k83339-s1",
+        "k83340-s1",
+        "k83371-s1",
+        "k83371-s2",
+        "k83372-s1",
+        "k83373-s1",
+        "k84587-s1",
+        "k84588-s1",
+        "k84589-s1",
+        "k84590-s1",
+        "k84591-s1",
+        "k84593-s1",
+        "k84595-s1",
+        "k84596-s1",
+        "k84603-s1",
+        "k84603-s2",
+        "k84693-s1",
+        "k84694-s1",
+        "k84696-s1",
+        "k84696-s2",
+        "k84830-s1",
+        "k91396-s1",
+        "k91859-s1"
+      ]
+    },
+    {
+      "char": "褒",
+      "readingKo": "포",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "praise, commend, honor, cite",
+      "wordIds": [
+        "k83368-s1",
+        "k83369-s1"
+      ]
+    },
+    {
+      "char": "抱",
+      "readingKo": "포",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "embrace, hold in arms, enfold",
+      "wordIds": [
+        "k83364-s1",
+        "k83367-s1",
+        "k84585-s1",
+        "k84585-s2",
+        "k84586-s1",
+        "k84586-s2",
+        "k84700-s1",
+        "k84700-s2",
+        "k90083-s1"
+      ]
+    },
+    {
+      "char": "逋",
+      "readingKo": "포",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "flee, run away, leave debt unsettled",
+      "wordIds": [
+        "k84720-s1",
+        "k84721-s1"
+      ]
+    },
+    {
+      "char": "怖",
+      "readingKo": "포",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "terror, fear",
+      "wordIds": [
+        "k15414-s1",
+        "k15418-s1",
+        "k15422-s1",
+        "k17953-s1",
+        "k25282-s1"
+      ]
+    },
+    {
+      "char": "抛",
+      "readingKo": "포",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "throw (away)",
+      "wordIds": [
+        "k71344-s1",
+        "k71344-s2",
+        "k83347-s1",
+        "k83347-s2",
+        "k83348-s1",
+        "k83348-s2",
+        "k83361-s1",
+        "k83361-s2"
+      ]
+    },
+    {
+      "char": "咆",
+      "readingKo": "포",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "roar",
+      "wordIds": [
+        "k84838-s1",
+        "k84838-s2",
+        "k84839-s1",
+        "k84839-s2"
+      ]
+    },
+    {
+      "char": "匍",
+      "readingKo": "포",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "crawl",
+      "wordIds": [
+        "k83363-s1",
+        "k83365-s1"
+      ]
+    },
+    {
+      "char": "瀑",
+      "readingKo": "폭",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "waterfall, cascade",
+      "wordIds": [
+        "k83695-s1",
+        "k83696-s1"
+      ]
+    },
+    {
+      "char": "剽",
+      "readingKo": "표",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "rob, plunder",
+      "wordIds": [
+        "k84200-s1",
+        "k88643-s1"
+      ]
+    },
+    {
+      "char": "慓",
+      "readingKo": "표",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "nimble",
+      "wordIds": [
+        "k87941-s1",
+        "k87942-s1",
+        "k87943-s1"
+      ]
+    },
+    {
+      "char": "漂",
+      "readingKo": "표",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "float, drift",
+      "wordIds": [
+        "k88021-s1",
+        "k88021-s2",
+        "k88021-s3",
+        "k88022-s1",
+        "k88022-s2",
+        "k88022-s3",
+        "k88415-s1",
+        "k88416-s1",
+        "k88626-s1",
+        "k88627-s1"
+      ]
+    },
+    {
+      "char": "楓",
+      "readingKo": "풍",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "maple tree",
+      "wordIds": [
+        "k19994-s1",
+        "k19994-s2",
+        "k28378-s1",
+        "k28378-s2",
+        "k42075-s1",
+        "k42078-s1"
+      ]
+    },
+    {
+      "char": "豐",
+      "readingKo": "풍",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "abundant, lush, bountiful, plenty",
+      "wordIds": [
+        "k46968-s1",
+        "k84375-s1",
+        "k84376-s1",
+        "k84377-s1",
+        "k84386-s1",
+        "k84386-s2",
+        "k84396-s1",
+        "k84396-s2",
+        "k84404-s1",
+        "k84405-s1",
+        "k84409-s1",
+        "k84410-s1",
+        "k84411-s1",
+        "k84463-s1",
+        "k84467-s1",
+        "k84468-s1",
+        "k90431-s1"
+      ]
+    },
+    {
+      "char": "諷",
+      "readingKo": "풍",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "recite, incant",
+      "wordIds": [
+        "k84458-s1",
+        "k84458-s2",
+        "k84459-s1",
+        "k84460-s1",
+        "k84461-s1",
+        "k84462-s1",
+        "k84462-s2"
+      ]
+    },
+    {
+      "char": "被",
+      "readingKo": "피",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "passive indicator 'by'",
+      "wordIds": [
+        "k600772-s1",
+        "k601501-s1",
+        "k83792-s1",
+        "k83793-s1",
+        "k83794-s1",
+        "k83795-s1",
+        "k83797-s1",
+        "k83862-s1",
+        "k83862-s2",
+        "k83863-s1",
+        "k83864-s1",
+        "k83865-s1",
+        "k83949-s1",
+        "k83950-s1",
+        "k84046-s1",
+        "k84047-s1",
+        "k84062-s1",
+        "k84063-s1",
+        "k84065-s1",
+        "k84066-s1",
+        "k84107-s1",
+        "k84125-s1",
+        "k84136-s1",
+        "k84137-s1",
+        "k85330-s1",
+        "k85331-s1",
+        "k85432-s1",
+        "k85434-s1",
+        "k85435-s1",
+        "k85544-s1",
+        "k85545-s1",
+        "k85548-s1",
+        "k85549-s1",
+        "k85550-s1",
+        "k85551-s1"
+      ]
+    },
+    {
+      "char": "疲",
+      "readingKo": "피",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "feel tired, be exhausted",
+      "wordIds": [
+        "k52893-s1",
+        "k60291-s1",
+        "k73271-s1",
+        "k83798-s1",
+        "k83973-s1",
+        "k83975-s1",
+        "k85542-s1",
+        "k85543-s1"
+      ]
+    },
+    {
+      "char": "匹",
+      "readingKo": "필",
+      "zh": "匹",
+      "zhSource": "krdict (CC BY-SA 2.0 KR)",
+      "unihanGlossEn": "bolt of cloth",
+      "wordIds": [
+        "k58312-s1",
+        "k84655-s1",
+        "k84656-s1",
+        "k85878-s1",
+        "k86151-s1",
+        "k86151-s2",
+        "k86152-s1",
+        "k86152-s2"
+      ]
+    },
+    {
+      "char": "逼",
+      "readingKo": "핍",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "compel, pressure, force",
+      "wordIds": [
+        "k84665-s2",
+        "k84666-s1"
+      ]
+    },
+    {
+      "char": "乏",
+      "readingKo": "핍",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "lack",
+      "wordIds": [
+        "k20344-s1",
+        "k27690-s1",
+        "k30374-s1",
+        "k30375-s1",
+        "k30376-s1",
+        "k30377-s1",
+        "k37296-s1",
+        "k37298-s1",
+        "k89166-s1",
+        "k91389-s1"
+      ]
+    },
+    {
+      "char": "幫",
+      "readingKo": "하",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "to help, assist",
+      "wordIds": [
+        "k58136-s1",
+        "k58453-s1"
+      ]
+    },
+    {
+      "char": "褊",
+      "readingKo": "하",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "cramped, narrow, crowded",
+      "wordIds": [
+        "k88040-s1",
+        "k88042-s1"
+      ]
+    },
+    {
+      "char": "嗔",
+      "readingKo": "하",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "be angry at, scold, rebuke",
+      "wordIds": [
+        "k76514-s1",
+        "k76515-s1"
+      ]
+    },
+    {
+      "char": "髣",
+      "readingKo": "하",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "similar to, like",
+      "wordIds": [
+        "k57840-s1",
+        "k57840-s2",
+        "k57840-s3"
+      ]
+    },
+    {
+      "char": "賀",
+      "readingKo": "하",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "congratulate",
+      "wordIds": [
+        "k26069-s1",
+        "k33509-s1",
+        "k63664-s1",
+        "k67790-s1",
+        "k72137-s1",
+        "k80606-s1",
+        "k80609-s1",
+        "k82807-s1",
+        "k82808-s1",
+        "k84344-s1",
+        "k85220-s1"
+      ]
+    },
+    {
+      "char": "兇",
+      "readingKo": "하",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "atrocious, ferocious, brutal",
+      "wordIds": [
+        "k69601-s1",
+        "k87839-s1",
+        "k87845-s1",
+        "k87856-s1",
+        "k87856-s2",
+        "k87865-s1",
+        "k87867-s1",
+        "k87867-s2",
+        "k87867-s3",
+        "k87867-s4",
+        "k87870-s1",
+        "k87871-s1",
+        "k87871-s2",
+        "k87871-s3",
+        "k87871-s4",
+        "k87872-s1",
+        "k87872-s2",
+        "k87872-s3",
+        "k87873-s1",
+        "k87875-s1",
+        "k87876-s1",
+        "k90493-s1"
+      ]
+    },
+    {
+      "char": "謔",
+      "readingKo": "학",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "jeer",
+      "wordIds": [
+        "k84929-s1",
+        "k84930-s1",
+        "k84931-s1"
+      ]
+    },
+    {
+      "char": "諧",
+      "readingKo": "해",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "harmonize, agree",
+      "wordIds": [
+        "k84929-s1",
+        "k84930-s1",
+        "k84931-s1"
+      ]
+    },
+    {
+      "char": "邂",
+      "readingKo": "해",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "unexpected meeting",
+      "wordIds": [
+        "k84933-s1",
+        "k84934-s1"
+      ]
+    },
+    {
+      "char": "享",
+      "readingKo": "향",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "enjoy",
+      "wordIds": [
+        "k85077-s1",
+        "k85078-s1",
+        "k85079-s1",
+        "k85082-s1",
+        "k85094-s1",
+        "k85096-s1"
+      ]
+    },
+    {
+      "char": "饗",
+      "readingKo": "향",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "host banquet",
+      "wordIds": [
+        "k85093-s1",
+        "k85097-s1",
+        "k85098-s1"
+      ]
+    },
+    {
+      "char": "賢",
+      "readingKo": "현",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "virtuous, worthy, good",
+      "wordIds": [
+        "k63187-s1",
+        "k68833-s2",
+        "k70746-s1",
+        "k83430-s1",
+        "k86874-s1",
+        "k86876-s1",
+        "k87130-s1",
+        "k87154-s1",
+        "k87155-s1",
+        "k87156-s1",
+        "k87157-s1",
+        "k87659-s1",
+        "k87913-s1"
+      ]
+    },
+    {
+      "char": "玄",
+      "readingKo": "현",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "deep, profound, abstruse",
+      "wordIds": [
+        "k73070-s1",
+        "k87129-s1",
+        "k87159-s1",
+        "k87160-s1",
+        "k87914-s1"
+      ]
+    },
+    {
+      "char": "懸",
+      "readingKo": "현",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "hang, suspend, hoist",
+      "wordIds": [
+        "k86871-s1",
+        "k86890-s1",
+        "k86891-s1",
+        "k87127-s1",
+        "k87128-s1",
+        "k87165-s1",
+        "k87166-s1",
+        "k87658-s1",
+        "k87658-s2"
+      ]
+    },
+    {
+      "char": "眩",
+      "readingKo": "현",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "to confuse",
+      "wordIds": [
+        "k86901-s1",
+        "k86902-s1",
+        "k86903-s1",
+        "k87135-s1"
+      ]
+    },
+    {
+      "char": "衒",
+      "readingKo": "현",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "brag",
+      "wordIds": [
+        "k86894-s1",
+        "k86895-s1",
+        "k86896-s1"
+      ]
+    },
+    {
+      "char": "嫌",
+      "readingKo": "혐",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "hate, detest",
+      "wordIds": [
+        "k55203-s1",
+        "k90496-s1",
+        "k90497-s1",
+        "k90498-s1",
+        "k90499-s1",
+        "k90500-s1",
+        "k90501-s2",
+        "k90502-s1"
+      ]
+    },
+    {
+      "char": "峽",
+      "readingKo": "협",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "gorge, strait, ravine",
+      "wordIds": [
+        "k84932-s1",
+        "k90503-s1"
+      ]
+    },
+    {
+      "char": "狹",
+      "readingKo": "협",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "narrow, limited",
+      "wordIds": [
+        "k88040-s1",
+        "k88041-s1",
+        "k88042-s1",
+        "k90506-s1",
+        "k90616-s1",
+        "k90616-s2",
+        "k90617-s1",
+        "k90624-s1"
+      ]
+    },
+    {
+      "char": "挾",
+      "readingKo": "협",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "clasp under arm",
+      "wordIds": [
+        "k90504-s1",
+        "k90505-s1",
+        "k90628-s1",
+        "k90629-s1",
+        "k90630-s1"
+      ]
+    },
+    {
+      "char": "脅",
+      "readingKo": "협",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "ribs",
+      "wordIds": [
+        "k26765-s1",
+        "k69515-s1",
+        "k69516-s1",
+        "k69904-s1",
+        "k69906-s1",
+        "k90589-s1",
+        "k90590-s1",
+        "k90591-s1"
+      ]
+    },
+    {
+      "char": "亨",
+      "readingKo": "형",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "smoothly, progressing, no trouble",
+      "wordIds": [
+        "k50369-s1",
+        "k86386-s1",
+        "k86387-s1",
+        "k91102-s1"
+      ]
+    },
+    {
+      "char": "螢",
+      "readingKo": "형",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "glowworm, luminous insect",
+      "wordIds": [
+        "k85699-s1",
+        "k85706-s1",
+        "k85706-s2"
+      ]
+    },
+    {
+      "char": "彗",
+      "readingKo": "혜",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "broomstick",
+      "wordIds": [
+        "k86395-s1",
+        "k86395-s2"
+      ]
+    },
+    {
+      "char": "慧",
+      "readingKo": "혜",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "bright, intelligent",
+      "wordIds": [
+        "k28952-s1",
+        "k83772-s1",
+        "k86396-s1"
+      ]
+    },
+    {
+      "char": "浩",
+      "readingKo": "호",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "great, numerous, vast, abundant",
+      "wordIds": [
+        "k86654-s1",
+        "k86657-s1"
+      ]
+    },
+    {
+      "char": "胡",
+      "readingKo": "호",
+      "zh": "黑麦",
+      "zhSource": "krdict (CC BY-SA 2.0 KR)",
+      "unihanGlossEn": "recklessly, foolishly",
+      "wordIds": [
+        "k601780-s1",
+        "k85885-s1",
+        "k86771-s1"
+      ]
+    },
+    {
+      "char": "糊",
+      "readingKo": "호",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "paste, stick on with paste",
+      "wordIds": [
+        "k55829-s1",
+        "k55830-s1",
+        "k66617-s1",
+        "k85869-s1",
+        "k85870-s1",
+        "k86415-s1",
+        "k86416-s1"
+      ]
+    },
+    {
+      "char": "互",
+      "readingKo": "호",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "mutually, reciprocally",
+      "wordIds": [
+        "k83487-s1",
+        "k83489-s1",
+        "k83493-s1",
+        "k88271-s1",
+        "k88272-s1",
+        "k88273-s1",
+        "k88327-s1",
+        "k88328-s1",
+        "k88329-s1",
+        "k88330-s1",
+        "k88330-s2"
+      ]
+    },
+    {
+      "char": "昏",
+      "readingKo": "혼",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "dusk, nightfall, twilight, dark",
+      "wordIds": [
+        "k85686-s1",
+        "k87205-s1",
+        "k87336-s1",
+        "k87803-s1",
+        "k87803-s2",
+        "k87804-s2",
+        "k89017-s1",
+        "k89017-s2",
+        "k89017-s3",
+        "k89018-s1",
+        "k89018-s2",
+        "k89018-s3",
+        "k89029-s1",
+        "k89029-s2"
+      ]
+    },
+    {
+      "char": "渾",
+      "readingKo": "혼",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "muddy, turbid",
+      "wordIds": [
+        "k87234-s1",
+        "k87236-s1",
+        "k87256-s1",
+        "k87256-s2",
+        "k87260-s1",
+        "k87260-s2",
+        "k87969-s1",
+        "k87969-s2",
+        "k87970-s1",
+        "k87976-s1"
+      ]
+    },
+    {
+      "char": "忽",
+      "readingKo": "홀",
+      "zh": "",
+      "zhSource": null,
+      "unihanGlossEn": "suddenly, abruptly",
+      "wordIds": [
+        "k49260-s1",
+        "k64083-s1",
+        "k64085-s1",
+        "k87289-s1",
+        "k87291-s1",
+        "k87613-s1",
+        "k87614-s1"
+      ]
+    }
+  ],
+  "words": {
+    "k82626-s1": {
+      "id": "k82626-s1",
+      "ko": "탐",
+      "hanja": "貪",
+      "zh": "贪，贪婪，贪欲",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82630-s1": {
+      "id": "k82630-s1",
+      "ko": "탐관오리",
+      "hanja": "貪官汚吏",
+      "zh": "贪官污吏",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82649-s1": {
+      "id": "k82649-s1",
+      "ko": "탐나다",
+      "hanja": "貪",
+      "zh": "眼馋，垂涎，起贪心",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82653-s1": {
+      "id": "k82653-s1",
+      "ko": "탐내다",
+      "hanja": "貪",
+      "zh": "眼馋，垂涎，起贪心",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82735-s1": {
+      "id": "k82735-s1",
+      "ko": "탐스럽다",
+      "hanja": "貪",
+      "zh": "令人喜爱，讨人喜欢",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82736-s1": {
+      "id": "k82736-s1",
+      "ko": "탐식",
+      "hanja": "貪食",
+      "zh": "贪食，贪吃",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82737-s1": {
+      "id": "k82737-s1",
+      "ko": "탐식하다",
+      "hanja": "貪食",
+      "zh": "贪食，贪吃",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82738-s1": {
+      "id": "k82738-s1",
+      "ko": "탐욕",
+      "hanja": "貪慾",
+      "zh": "贪心，贪欲",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82739-s1": {
+      "id": "k82739-s1",
+      "ko": "탐욕스럽다",
+      "hanja": "貪慾",
+      "zh": "贪婪，贪心",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82740-s1": {
+      "id": "k82740-s1",
+      "ko": "탐욕적",
+      "hanja": "貪慾的",
+      "zh": "贪心的，贪欲的，贪婪的",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82741-s1": {
+      "id": "k82741-s1",
+      "ko": "탐욕적",
+      "hanja": "貪慾的",
+      "zh": "贪心的，贪欲的，贪婪的",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82749-s1": {
+      "id": "k82749-s1",
+      "ko": "탐하다",
+      "hanja": "貪",
+      "zh": "贪图，贪求，贪恋",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82785-s1": {
+      "id": "k82785-s1",
+      "ko": "탐관",
+      "hanja": "貪官",
+      "zh": "贪官污吏",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90758-s1": {
+      "id": "k90758-s1",
+      "ko": "식탐",
+      "hanja": "食貪",
+      "zh": "贪食，贪吃",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k601479-s1": {
+      "id": "k601479-s1",
+      "ko": "탑승권",
+      "hanja": "搭乘券",
+      "zh": "登机牌，船票，车票，乘坐券",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k82754-s1": {
+      "id": "k82754-s1",
+      "ko": "탑승",
+      "hanja": "搭乘",
+      "zh": "搭乘",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k82755-s1": {
+      "id": "k82755-s1",
+      "ko": "탑승객",
+      "hanja": "搭乘客",
+      "zh": "乘客",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k82756-s1": {
+      "id": "k82756-s1",
+      "ko": "탑승구",
+      "hanja": "搭乘口",
+      "zh": "登机口",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82757-s1": {
+      "id": "k82757-s1",
+      "ko": "탑승자",
+      "hanja": "搭乘者",
+      "zh": "乘客",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k82758-s1": {
+      "id": "k82758-s1",
+      "ko": "탑승하다",
+      "hanja": "搭乘",
+      "zh": "搭乘，乘坐",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k82759-s1": {
+      "id": "k82759-s1",
+      "ko": "탑재",
+      "hanja": "搭載",
+      "zh": "运载，装载，搭载",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82760-s1": {
+      "id": "k82760-s1",
+      "ko": "탑재하다",
+      "hanja": "搭載",
+      "zh": "运载，装载，搭载",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k45315-s1": {
+      "id": "k45315-s1",
+      "ko": "뇌진탕",
+      "hanja": "腦震蕩",
+      "zh": "脑震荡",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k57888-s1": {
+      "id": "k57888-s1",
+      "ko": "방탕",
+      "hanja": "放蕩",
+      "zh": "放荡，花天酒地，灯红酒绿",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k57889-s1": {
+      "id": "k57889-s1",
+      "ko": "방탕하다",
+      "hanja": "放蕩",
+      "zh": "放荡，花天酒地，灯红酒绿",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k60248-s1": {
+      "id": "k60248-s1",
+      "ko": "분탕질",
+      "hanja": "焚蕩",
+      "zh": "闹腾，折腾",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k60248-s2": {
+      "id": "k60248-s2",
+      "ko": "분탕질",
+      "hanja": "焚蕩",
+      "zh": "偷盗",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k60248-s3": {
+      "id": "k60248-s3",
+      "ko": "분탕질",
+      "hanja": "焚蕩",
+      "zh": "荡尽，挥霍",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k64044-s1": {
+      "id": "k64044-s1",
+      "ko": "소탕",
+      "hanja": "掃蕩",
+      "zh": "扫荡",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k64045-s1": {
+      "id": "k64045-s1",
+      "ko": "소탕되다",
+      "hanja": "掃蕩",
+      "zh": "被扫荡",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k64048-s1": {
+      "id": "k64048-s1",
+      "ko": "소탕하다",
+      "hanja": "掃蕩",
+      "zh": "扫荡",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k71257-s1": {
+      "id": "k71257-s1",
+      "ko": "음탕하다",
+      "hanja": "淫蕩",
+      "zh": "淫荡，淫秽",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82766-s1": {
+      "id": "k82766-s1",
+      "ko": "탕감",
+      "hanja": "蕩減",
+      "zh": "减免",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82767-s1": {
+      "id": "k82767-s1",
+      "ko": "탕감되다",
+      "hanja": "蕩減",
+      "zh": "被减免",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82768-s1": {
+      "id": "k82768-s1",
+      "ko": "탕감하다",
+      "hanja": "蕩減",
+      "zh": "减免",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82770-s1": {
+      "id": "k82770-s1",
+      "ko": "탕아",
+      "hanja": "蕩兒",
+      "zh": "浪子，浪荡子",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82771-s1": {
+      "id": "k82771-s1",
+      "ko": "탕진",
+      "hanja": "蕩盡",
+      "zh": "耗尽，耗光，用尽",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82771-s2": {
+      "id": "k82771-s2",
+      "ko": "탕진",
+      "hanja": "蕩盡",
+      "zh": "耗尽，耗光，用尽",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82773-s1": {
+      "id": "k82773-s1",
+      "ko": "탕진되다",
+      "hanja": "蕩盡",
+      "zh": "被耗尽，被耗光，被用尽",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82773-s2": {
+      "id": "k82773-s2",
+      "ko": "탕진되다",
+      "hanja": "蕩盡",
+      "zh": "被耗尽，被耗光，被用尽",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82774-s1": {
+      "id": "k82774-s1",
+      "ko": "탕진하다",
+      "hanja": "蕩盡",
+      "zh": "耗尽，耗光，用尽",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82774-s2": {
+      "id": "k82774-s2",
+      "ko": "탕진하다",
+      "hanja": "蕩盡",
+      "zh": "耗尽，耗光，用尽",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k91953-s1": {
+      "id": "k91953-s1",
+      "ko": "분탕질하다",
+      "hanja": "焚蕩",
+      "zh": "荡尽，挥霍",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k91953-s2": {
+      "id": "k91953-s2",
+      "ko": "분탕질하다",
+      "hanja": "焚蕩",
+      "zh": "闹腾，折腾",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k91953-s3": {
+      "id": "k91953-s3",
+      "ko": "분탕질하다",
+      "hanja": "焚蕩",
+      "zh": "偷盗",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k49277-s1": {
+      "id": "k49277-s1",
+      "ko": "태아",
+      "hanja": "胎兒",
+      "zh": "胎儿",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k55905-s1": {
+      "id": "k55905-s1",
+      "ko": "모태",
+      "hanja": "母胎",
+      "zh": "母胎，娘胎",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k55905-s2": {
+      "id": "k55905-s2",
+      "ko": "모태",
+      "hanja": "母胎",
+      "zh": "原型，基础，母胎",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k56040-s1": {
+      "id": "k56040-s1",
+      "ko": "낙태",
+      "hanja": "落胎",
+      "zh": "堕胎，人工流产，人流",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k56041-s1": {
+      "id": "k56041-s1",
+      "ko": "낙태하다",
+      "hanja": "落胎",
+      "zh": "堕胎，人工流产，人流",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k58700-s1": {
+      "id": "k58700-s1",
+      "ko": "배태하다",
+      "hanja": "胚胎",
+      "zh": "怀胎，受孕",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k58700-s2": {
+      "id": "k58700-s2",
+      "ko": "배태하다",
+      "hanja": "胚胎",
+      "zh": "孕育，酝酿",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k58723-s1": {
+      "id": "k58723-s1",
+      "ko": "배태",
+      "hanja": "胚胎",
+      "zh": "怀胎，受孕",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k58723-s2": {
+      "id": "k58723-s2",
+      "ko": "배태",
+      "hanja": "胚胎",
+      "zh": "孕育，酝酿",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k64925-s1": {
+      "id": "k64925-s1",
+      "ko": "수태",
+      "hanja": "受胎",
+      "zh": "受孕",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k64934-s1": {
+      "id": "k64934-s1",
+      "ko": "수태되다",
+      "hanja": "受胎",
+      "zh": "受孕",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k64935-s1": {
+      "id": "k64935-s1",
+      "ko": "수태하다",
+      "hanja": "受胎",
+      "zh": "受孕",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k73857-s1": {
+      "id": "k73857-s1",
+      "ko": "잉태",
+      "hanja": "孕胎",
+      "zh": "怀孕，怀胎",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k73857-s2": {
+      "id": "k73857-s2",
+      "ko": "잉태",
+      "hanja": "孕胎",
+      "zh": "滋生，孕育",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k73858-s1": {
+      "id": "k73858-s1",
+      "ko": "잉태되다",
+      "hanja": "孕胎",
+      "zh": "怀孕，怀胎",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k73858-s2": {
+      "id": "k73858-s2",
+      "ko": "잉태되다",
+      "hanja": "孕胎",
+      "zh": "滋生，孕育",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k73859-s1": {
+      "id": "k73859-s1",
+      "ko": "잉태하다",
+      "hanja": "孕胎",
+      "zh": "怀孕，怀胎",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k73859-s2": {
+      "id": "k73859-s2",
+      "ko": "잉태하다",
+      "hanja": "孕胎",
+      "zh": "滋生，孕育",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80010-s1": {
+      "id": "k80010-s1",
+      "ko": "태기",
+      "hanja": "胎氣",
+      "zh": "胎气",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80013-s1": {
+      "id": "k80013-s1",
+      "ko": "태동",
+      "hanja": "胎動",
+      "zh": "胎动",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80013-s2": {
+      "id": "k80013-s2",
+      "ko": "태동",
+      "hanja": "胎動",
+      "zh": "萌芽，萌生，萌动",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80014-s1": {
+      "id": "k80014-s1",
+      "ko": "태동하다",
+      "hanja": "胎動",
+      "zh": "胎动",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80014-s2": {
+      "id": "k80014-s2",
+      "ko": "태동하다",
+      "hanja": "胎動",
+      "zh": "萌芽，萌生，萌动",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80029-s1": {
+      "id": "k80029-s1",
+      "ko": "태몽",
+      "hanja": "胎夢",
+      "zh": "胎梦",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80031-s1": {
+      "id": "k80031-s1",
+      "ko": "태반",
+      "hanja": "胎盤",
+      "zh": "胎盘",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80085-s1": {
+      "id": "k80085-s1",
+      "ko": "태생",
+      "hanja": "胎生",
+      "zh": "出生，籍贯",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80085-s2": {
+      "id": "k80085-s2",
+      "ko": "태생",
+      "hanja": "胎生",
+      "zh": "胎生",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80640-s1": {
+      "id": "k80640-s1",
+      "ko": "태엽",
+      "hanja": "胎葉",
+      "zh": "发条",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80669-s1": {
+      "id": "k80669-s1",
+      "ko": "태중",
+      "hanja": "胎中",
+      "zh": "怀孕期间",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80860-s1": {
+      "id": "k80860-s1",
+      "ko": "탯줄",
+      "hanja": "胎",
+      "zh": "脐带",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82779-s1": {
+      "id": "k82779-s1",
+      "ko": "태교",
+      "hanja": "胎敎",
+      "zh": "胎教",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82780-s1": {
+      "id": "k82780-s1",
+      "ko": "태교하다",
+      "hanja": "胎敎",
+      "zh": "做胎教",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k41590-s1": {
+      "id": "k41590-s1",
+      "ko": "눈사태",
+      "hanja": "沙汰",
+      "zh": "雪崩",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k46657-s1": {
+      "id": "k46657-s1",
+      "ko": "도태",
+      "hanja": "淘汰/陶汰",
+      "zh": "淘汰",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k46657-s2": {
+      "id": "k46657-s2",
+      "ko": "도태",
+      "hanja": "淘汰/陶汰",
+      "zh": "淘汰",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k46658-s1": {
+      "id": "k46658-s1",
+      "ko": "도태되다",
+      "hanja": "淘汰/陶汰",
+      "zh": "被淘汰",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k46658-s2": {
+      "id": "k46658-s2",
+      "ko": "도태되다",
+      "hanja": "淘汰/陶汰",
+      "zh": "被淘汰",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k46659-s1": {
+      "id": "k46659-s1",
+      "ko": "도태하다",
+      "hanja": "淘汰/陶汰",
+      "zh": "淘汰",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k46659-s2": {
+      "id": "k46659-s2",
+      "ko": "도태하다",
+      "hanja": "淘汰/陶汰",
+      "zh": "淘汰",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k61357-s1": {
+      "id": "k61357-s1",
+      "ko": "사태",
+      "hanja": "沙汰/砂汰",
+      "zh": "崩，塌方",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k61357-s2": {
+      "id": "k61357-s2",
+      "ko": "사태",
+      "hanja": "沙汰/砂汰",
+      "zh": "蜂拥，成堆，成山",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k61775-s1": {
+      "id": "k61775-s1",
+      "ko": "산사태",
+      "hanja": "山沙汰",
+      "zh": "山崩，泥石流",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85421-s1": {
+      "id": "k85421-s1",
+      "ko": "도태시키다",
+      "hanja": "淘汰/陶汰",
+      "zh": "淘汰",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k30817-s1": {
+      "id": "k30817-s1",
+      "ko": "광택",
+      "hanja": "光澤",
+      "zh": "光泽",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k30818-s1": {
+      "id": "k30818-s1",
+      "ko": "광택제",
+      "hanja": "光澤劑",
+      "zh": "光泽剂",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k47420-s1": {
+      "id": "k47420-s1",
+      "ko": "덕택",
+      "hanja": "德澤",
+      "zh": "多亏，(托……的)福",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k70933-s1": {
+      "id": "k70933-s1",
+      "ko": "윤택",
+      "hanja": "潤澤",
+      "zh": "润泽",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k70933-s2": {
+      "id": "k70933-s2",
+      "ko": "윤택",
+      "hanja": "潤澤",
+      "zh": "滋润，富裕",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k70934-s1": {
+      "id": "k70934-s1",
+      "ko": "윤택하다",
+      "hanja": "潤澤",
+      "zh": "润泽",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k70934-s2": {
+      "id": "k70934-s2",
+      "ko": "윤택하다",
+      "hanja": "潤澤",
+      "zh": "滋润，富裕",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k86397-s1": {
+      "id": "k86397-s1",
+      "ko": "혜택",
+      "hanja": "惠澤",
+      "zh": "惠泽，恩泽，恩惠，优惠，实惠",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k80413-s1": {
+      "id": "k80413-s1",
+      "ko": "터득",
+      "hanja": "攄得",
+      "zh": "领悟，领会",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80414-s1": {
+      "id": "k80414-s1",
+      "ko": "터득하다",
+      "hanja": "攄得",
+      "zh": "领悟 ，领会",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k15936-s1": {
+      "id": "k15936-s1",
+      "ko": "검토",
+      "hanja": "檢討",
+      "zh": "研究，考虑",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k30084-s1": {
+      "id": "k30084-s1",
+      "ko": "검토되다",
+      "hanja": "檢討",
+      "zh": "被检讨，被研究，被研讨",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k30086-s1": {
+      "id": "k30086-s1",
+      "ko": "검토하다",
+      "hanja": "檢討",
+      "zh": "检讨，研究，研讨",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k37450-s1": {
+      "id": "k37450-s1",
+      "ko": "난상 토론",
+      "hanja": "爛商討論",
+      "zh": "充分讨论",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k49283-s1": {
+      "id": "k49283-s1",
+      "ko": "토론자",
+      "hanja": "討論者",
+      "zh": "讨论者",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k49284-s1": {
+      "id": "k49284-s1",
+      "ko": "토론하다",
+      "hanja": "討論",
+      "zh": "讨论",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k49285-s1": {
+      "id": "k49285-s1",
+      "ko": "토론회",
+      "hanja": "討論會",
+      "zh": "讨论会",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k601566-s1": {
+      "id": "k601566-s1",
+      "ko": "끝장 토론",
+      "hanja": "討論",
+      "zh": "马拉松式讨论，终极讨论，彻底讨论",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k76430-s1": {
+      "id": "k76430-s1",
+      "ko": "재검토",
+      "hanja": "再檢討",
+      "zh": "重新研究，重新审查，复审，复查",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k76431-s1": {
+      "id": "k76431-s1",
+      "ko": "재검토되다",
+      "hanja": "再檢討",
+      "zh": "重新研究，重新审查，复审，复查",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k76432-s1": {
+      "id": "k76432-s1",
+      "ko": "재검토하다",
+      "hanja": "再檢討",
+      "zh": "重新研究，重新审查，复审，复查",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80549-s1": {
+      "id": "k80549-s1",
+      "ko": "토론되다",
+      "hanja": "討論",
+      "zh": "被讨论",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k80594-s1": {
+      "id": "k80594-s1",
+      "ko": "토벌",
+      "hanja": "討伐",
+      "zh": "讨伐 ，征讨 ，征伐",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80858-s1": {
+      "id": "k80858-s1",
+      "ko": "토의",
+      "hanja": "討議",
+      "zh": "讨论，商讨，商榷",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k80861-s1": {
+      "id": "k80861-s1",
+      "ko": "토의되다",
+      "hanja": "討議",
+      "zh": "被讨论，被商讨，被商榷",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k80864-s1": {
+      "id": "k80864-s1",
+      "ko": "토의하다",
+      "hanja": "討議",
+      "zh": "讨论，商讨，商榷",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k85291-s1": {
+      "id": "k85291-s1",
+      "ko": "성토",
+      "hanja": "聲討",
+      "zh": "声讨",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85293-s1": {
+      "id": "k85293-s1",
+      "ko": "성토하다",
+      "hanja": "聲討",
+      "zh": "声讨",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k89389-s1": {
+      "id": "k89389-s1",
+      "ko": "토론",
+      "hanja": "討論",
+      "zh": "讨论",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k20826-s1": {
+      "id": "k20826-s1",
+      "ko": "연통",
+      "hanja": "煙筒",
+      "zh": "烟筒",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k41466-s1": {
+      "id": "k41466-s1",
+      "ko": "깡통",
+      "hanja": "筒",
+      "zh": "桶，罐，易拉罐",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k41466-s2": {
+      "id": "k41466-s2",
+      "ko": "깡통",
+      "hanja": "筒",
+      "zh": "空脑壳",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k58517-s1": {
+      "id": "k58517-s1",
+      "ko": "벙어리저금통",
+      "hanja": "貯金筒",
+      "zh": "储蓄罐",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k58709-s1": {
+      "id": "k58709-s1",
+      "ko": "배기통",
+      "hanja": "排氣筒",
+      "zh": "排气筒",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k601495-s1": {
+      "id": "k601495-s1",
+      "ko": "통기타",
+      "hanja": "筒guitar",
+      "zh": "原声吉他",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k61831-s1": {
+      "id": "k61831-s1",
+      "ko": "산통",
+      "hanja": "算筒",
+      "zh": "签筒，卦筒",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k65422-s1": {
+      "id": "k65422-s1",
+      "ko": "숨통",
+      "hanja": "筒",
+      "zh": "气管，咽喉",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k65552-s1": {
+      "id": "k65552-s1",
+      "ko": "수저통",
+      "hanja": "筒",
+      "zh": "勺子筷子盒",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k69407-s1": {
+      "id": "k69407-s1",
+      "ko": "우체통",
+      "hanja": "郵遞筒",
+      "zh": "邮筒，邮箱，信箱，信筒",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k69562-s1": {
+      "id": "k69562-s1",
+      "ko": "원통형",
+      "hanja": "圓筒形",
+      "zh": "圆筒形",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k74074-s1": {
+      "id": "k74074-s1",
+      "ko": "저금통",
+      "hanja": "貯金筒",
+      "zh": "存钱罐，储蓄罐",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k84661-s1": {
+      "id": "k84661-s1",
+      "ko": "필통",
+      "hanja": "筆筒",
+      "zh": "笔筒",
+      "grade": "beginner",
+      "source": "krdict"
+    },
+    "k84661-s2": {
+      "id": "k84661-s2",
+      "ko": "필통",
+      "hanja": "筆筒",
+      "zh": "笔盒，笔匣",
+      "grade": "beginner",
+      "source": "krdict"
+    },
+    "k87317-s1": {
+      "id": "k87317-s1",
+      "ko": "환기통",
+      "hanja": "換氣筒",
+      "zh": "换气孔，通风口",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82113-s1": {
+      "id": "k82113-s1",
+      "ko": "퇴비",
+      "hanja": "堆肥",
+      "zh": "堆肥，粪肥，农家肥",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82881-s1": {
+      "id": "k82881-s1",
+      "ko": "퇴적",
+      "hanja": "堆積",
+      "zh": "堆积，积累",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82881-s2": {
+      "id": "k82881-s2",
+      "ko": "퇴적",
+      "hanja": "堆積",
+      "zh": "堆积，沉积",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82882-s1": {
+      "id": "k82882-s1",
+      "ko": "퇴적되다",
+      "hanja": "堆積",
+      "zh": "堆积，积累",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82882-s2": {
+      "id": "k82882-s2",
+      "ko": "퇴적되다",
+      "hanja": "堆積",
+      "zh": "堆积，沉积",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82883-s1": {
+      "id": "k82883-s1",
+      "ko": "퇴적물",
+      "hanja": "堆積物",
+      "zh": "堆积物",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82883-s2": {
+      "id": "k82883-s2",
+      "ko": "퇴적물",
+      "hanja": "堆積物",
+      "zh": "沉积物",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82884-s1": {
+      "id": "k82884-s1",
+      "ko": "퇴적암",
+      "hanja": "堆積巖",
+      "zh": "堆积岩，沉积岩",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82885-s1": {
+      "id": "k82885-s1",
+      "ko": "퇴적층",
+      "hanja": "堆積層",
+      "zh": "堆积层，沉积层",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82886-s1": {
+      "id": "k82886-s1",
+      "ko": "퇴적하다",
+      "hanja": "堆積",
+      "zh": "堆积，积累",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82886-s2": {
+      "id": "k82886-s2",
+      "ko": "퇴적하다",
+      "hanja": "堆積",
+      "zh": "堆积，沉积",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k64093-s1": {
+      "id": "k64093-s1",
+      "ko": "쇠퇴",
+      "hanja": "衰退/衰頹",
+      "zh": "衰退，衰亡",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k64100-s1": {
+      "id": "k64100-s1",
+      "ko": "쇠퇴되다",
+      "hanja": "衰退/衰頹",
+      "zh": "衰退，衰亡",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k64102-s1": {
+      "id": "k64102-s1",
+      "ko": "쇠퇴하다",
+      "hanja": "衰退/衰頹",
+      "zh": "衰退，衰亡",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82104-s1": {
+      "id": "k82104-s1",
+      "ko": "퇴락",
+      "hanja": "頹落",
+      "zh": "颓残，坍塌，破败",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82104-s2": {
+      "id": "k82104-s2",
+      "ko": "퇴락",
+      "hanja": "頹落",
+      "zh": "降低，下降",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82105-s1": {
+      "id": "k82105-s1",
+      "ko": "퇴락하다",
+      "hanja": "頹落",
+      "zh": "颓残，坍塌，破败",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82105-s2": {
+      "id": "k82105-s2",
+      "ko": "퇴락하다",
+      "hanja": "頹落",
+      "zh": "降低，下降",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82901-s1": {
+      "id": "k82901-s1",
+      "ko": "퇴폐",
+      "hanja": "頹廢",
+      "zh": "颓废，颓唐",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82902-s1": {
+      "id": "k82902-s1",
+      "ko": "퇴폐적",
+      "hanja": "頹廢的",
+      "zh": "颓废的，颓唐的",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82903-s1": {
+      "id": "k82903-s1",
+      "ko": "퇴폐적",
+      "hanja": "頹廢的",
+      "zh": "颓废的，颓唐的",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82904-s1": {
+      "id": "k82904-s1",
+      "ko": "퇴폐주의",
+      "hanja": "頹廢主義",
+      "zh": "颓废主义",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82905-s1": {
+      "id": "k82905-s1",
+      "ko": "퇴폐하다",
+      "hanja": "頹廢",
+      "zh": "颓废，颓唐",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83740-s1": {
+      "id": "k83740-s1",
+      "ko": "퇴락되다",
+      "hanja": "頹落",
+      "zh": "颓残，坍塌，破败",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83740-s2": {
+      "id": "k83740-s2",
+      "ko": "퇴락되다",
+      "hanja": "頹落",
+      "zh": "降低，下降",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k78438-s1": {
+      "id": "k78438-s1",
+      "ko": "질투",
+      "hanja": "嫉妬/嫉妒",
+      "zh": "吃醋，妒忌",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k78438-s2": {
+      "id": "k78438-s2",
+      "ko": "질투",
+      "hanja": "嫉妬/嫉妒",
+      "zh": "嫉妒，妒忌",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k78439-s1": {
+      "id": "k78439-s1",
+      "ko": "질투심",
+      "hanja": "嫉妬心",
+      "zh": "忌妒心，醋意",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k78440-s1": {
+      "id": "k78440-s1",
+      "ko": "질투하다",
+      "hanja": "嫉妬/嫉妒",
+      "zh": "嫉妒，吃醋",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k78440-s2": {
+      "id": "k78440-s2",
+      "ko": "질투하다",
+      "hanja": "嫉妬/嫉妒",
+      "zh": "嫉妒，妒忌",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k91813-s1": {
+      "id": "k91813-s1",
+      "ko": "투기",
+      "hanja": "妬忌",
+      "zh": "吃醋，妒忌",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82399-s1": {
+      "id": "k82399-s1",
+      "ko": "파수꾼",
+      "hanja": "把守",
+      "zh": "守望者，哨兵",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82399-s2": {
+      "id": "k82399-s2",
+      "ko": "파수꾼",
+      "hanja": "把守",
+      "zh": "守卫者，守护者",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82407-s1": {
+      "id": "k82407-s1",
+      "ko": "파악",
+      "hanja": "把握",
+      "zh": "掌握，把握，了解",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82408-s1": {
+      "id": "k82408-s1",
+      "ko": "파악되다",
+      "hanja": "把握",
+      "zh": "掌握，把握，了解",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82410-s1": {
+      "id": "k82410-s1",
+      "ko": "파악하다",
+      "hanja": "把握",
+      "zh": "掌握，把握，了解",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k23607-s1": {
+      "id": "k23607-s1",
+      "ko": "공중파",
+      "hanja": "公衆波",
+      "zh": "公共电视广播",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k27205-s1": {
+      "id": "k27205-s1",
+      "ko": "고주파",
+      "hanja": "高周波",
+      "zh": "高频，高频率",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k45317-s1": {
+      "id": "k45317-s1",
+      "ko": "뇌파",
+      "hanja": "腦波",
+      "zh": "脑波，脑电波",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k50299-s1": {
+      "id": "k50299-s1",
+      "ko": "만경창파",
+      "hanja": "萬頃蒼波",
+      "zh": "波涛万顷，碧波万顷，茫茫大海",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k57891-s1": {
+      "id": "k57891-s1",
+      "ko": "방파제",
+      "hanja": "防波堤",
+      "zh": "防波堤，海堤",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k600260-s1": {
+      "id": "k600260-s1",
+      "ko": "전자파",
+      "hanja": "電磁波",
+      "zh": "电磁波, 电波",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k601018-s1": {
+      "id": "k601018-s1",
+      "ko": "지상파 방송",
+      "hanja": "地上波放送",
+      "zh": "地面波电视",
+      "grade": null,
+      "source": "krdict"
+    },
+    "k601156-s1": {
+      "id": "k601156-s1",
+      "ko": "파도치다",
+      "hanja": "波濤",
+      "zh": "起浪",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k601156-s2": {
+      "id": "k601156-s2",
+      "ko": "파도치다",
+      "hanja": "波濤",
+      "zh": "波涛起伏",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k601156-s3": {
+      "id": "k601156-s3",
+      "ko": "파도치다",
+      "hanja": "波濤",
+      "zh": "滚荡",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k601249-s1": {
+      "id": "k601249-s1",
+      "ko": "파급력",
+      "hanja": "波及力",
+      "zh": "影响力，杀伤力",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k70673-s1": {
+      "id": "k70673-s1",
+      "ko": "여파",
+      "hanja": "餘波",
+      "zh": "余波",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k70673-s2": {
+      "id": "k70673-s2",
+      "ko": "여파",
+      "hanja": "餘波",
+      "zh": "余波，影响",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k71258-s1": {
+      "id": "k71258-s1",
+      "ko": "음파",
+      "hanja": "音波",
+      "zh": "声波",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k71304-s1": {
+      "id": "k71304-s1",
+      "ko": "파도",
+      "hanja": "波濤",
+      "zh": "波涛，浪涛，波浪",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k71304-s2": {
+      "id": "k71304-s2",
+      "ko": "파도",
+      "hanja": "波濤",
+      "zh": "潮流，浪潮",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k71304-s3": {
+      "id": "k71304-s3",
+      "ko": "파도",
+      "hanja": "波濤",
+      "zh": "波涛，波浪，浪涛",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k72265-s1": {
+      "id": "k72265-s1",
+      "ko": "인파",
+      "hanja": "人波",
+      "zh": "人流",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k73087-s1": {
+      "id": "k73087-s1",
+      "ko": "일파만파",
+      "hanja": "一波萬波",
+      "zh": "轩然大波",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k74821-s1": {
+      "id": "k74821-s1",
+      "ko": "세파",
+      "hanja": "世波",
+      "zh": "风霜，磨难",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k75094-s1": {
+      "id": "k75094-s1",
+      "ko": "전파",
+      "hanja": "電波",
+      "zh": "电波",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k77125-s1": {
+      "id": "k77125-s1",
+      "ko": "주파수",
+      "hanja": "周波數",
+      "zh": "频率",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k77380-s1": {
+      "id": "k77380-s1",
+      "ko": "지진파",
+      "hanja": "地震波",
+      "zh": "地震波，震波",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k79647-s1": {
+      "id": "k79647-s1",
+      "ko": "초음파",
+      "hanja": "超音波",
+      "zh": "超声波",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80539-s1": {
+      "id": "k80539-s1",
+      "ko": "파장",
+      "hanja": "波長",
+      "zh": "波长",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80539-s2": {
+      "id": "k80539-s2",
+      "ko": "파장",
+      "hanja": "波長",
+      "zh": "轩然大波",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82150-s1": {
+      "id": "k82150-s1",
+      "ko": "추파",
+      "hanja": "秋波",
+      "zh": "秋波，媚眼",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82150-s2": {
+      "id": "k82150-s2",
+      "ko": "추파",
+      "hanja": "秋波",
+      "zh": "秋波，媚眼",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82208-s1": {
+      "id": "k82208-s1",
+      "ko": "파도타기",
+      "hanja": "波濤",
+      "zh": "冲浪运动，冲浪",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82208-s2": {
+      "id": "k82208-s2",
+      "ko": "파도타기",
+      "hanja": "波濤",
+      "zh": "人浪",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82211-s1": {
+      "id": "k82211-s1",
+      "ko": "파동",
+      "hanja": "波動",
+      "zh": "波动",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82211-s2": {
+      "id": "k82211-s2",
+      "ko": "파동",
+      "hanja": "波動",
+      "zh": "浪潮，风波，动荡，风潮，震荡",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82211-s3": {
+      "id": "k82211-s3",
+      "ko": "파동",
+      "hanja": "波動",
+      "zh": "内心波动",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82211-s4": {
+      "id": "k82211-s4",
+      "ko": "파동",
+      "hanja": "波動",
+      "zh": "波动",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82230-s1": {
+      "id": "k82230-s1",
+      "ko": "파란",
+      "hanja": "波瀾",
+      "zh": "波澜",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82230-s2": {
+      "id": "k82230-s2",
+      "ko": "파란",
+      "hanja": "波瀾",
+      "zh": "波澜，波折",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82238-s1": {
+      "id": "k82238-s1",
+      "ko": "파란만장",
+      "hanja": "波瀾萬丈",
+      "zh": "波澜万丈，波澜起伏，波澜万丈，跌宕起伏",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82243-s1": {
+      "id": "k82243-s1",
+      "ko": "파란만장하다",
+      "hanja": "波瀾萬丈",
+      "zh": "波澜万丈，波澜起伏，波澜万丈，跌宕起伏",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82254-s1": {
+      "id": "k82254-s1",
+      "ko": "파랑",
+      "hanja": "波浪",
+      "zh": "波澜",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82340-s1": {
+      "id": "k82340-s1",
+      "ko": "파문",
+      "hanja": "波紋",
+      "zh": "波纹，涟漪",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82340-s2": {
+      "id": "k82340-s2",
+      "ko": "파문",
+      "hanja": "波紋",
+      "zh": "风波",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82364-s1": {
+      "id": "k82364-s1",
+      "ko": "파상",
+      "hanja": "波狀",
+      "zh": "波状",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82364-s2": {
+      "id": "k82364-s2",
+      "ko": "파상",
+      "hanja": "波狀",
+      "zh": "波浪式，连续",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82366-s1": {
+      "id": "k82366-s1",
+      "ko": "파상적",
+      "hanja": "波狀的",
+      "zh": "波浪式，连续",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82367-s1": {
+      "id": "k82367-s1",
+      "ko": "파상적",
+      "hanja": "波狀的",
+      "zh": "波浪式，连续",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82703-s1": {
+      "id": "k82703-s1",
+      "ko": "파고",
+      "hanja": "波高",
+      "zh": "浪高，波高",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82722-s1": {
+      "id": "k82722-s1",
+      "ko": "파급",
+      "hanja": "波及",
+      "zh": "波及",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82725-s1": {
+      "id": "k82725-s1",
+      "ko": "파급되다",
+      "hanja": "波及",
+      "zh": "波及",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82727-s1": {
+      "id": "k82727-s1",
+      "ko": "파급하다",
+      "hanja": "波及",
+      "zh": "波及",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82728-s1": {
+      "id": "k82728-s1",
+      "ko": "파급 효과",
+      "hanja": "波及效果",
+      "zh": "连锁反应，波及效应",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83045-s1": {
+      "id": "k83045-s1",
+      "ko": "평지풍파",
+      "hanja": "平地風波",
+      "zh": "平地风波",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84040-s1": {
+      "id": "k84040-s1",
+      "ko": "한파",
+      "hanja": "寒波",
+      "zh": "寒潮，寒流，冷空气",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84043-s1": {
+      "id": "k84043-s1",
+      "ko": "한파 주의보",
+      "hanja": "寒波注意報",
+      "zh": "寒潮预警",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84476-s1": {
+      "id": "k84476-s1",
+      "ko": "풍파",
+      "hanja": "風波",
+      "zh": "风浪",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84476-s2": {
+      "id": "k84476-s2",
+      "ko": "풍파",
+      "hanja": "風波",
+      "zh": "风波，风浪",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84476-s3": {
+      "id": "k84476-s3",
+      "ko": "풍파",
+      "hanja": "風波",
+      "zh": "风险，风波，风浪",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87527-s1": {
+      "id": "k87527-s1",
+      "ko": "저주파",
+      "hanja": "低周波",
+      "zh": "低频，低频率",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80665-s1": {
+      "id": "k80665-s1",
+      "ko": "파행",
+      "hanja": "跛行",
+      "zh": "停滞不前，搁浅",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80666-s1": {
+      "id": "k80666-s1",
+      "ko": "파행성",
+      "hanja": "跛行性",
+      "zh": "停滞不前，搁浅",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80668-s1": {
+      "id": "k80668-s1",
+      "ko": "파행적",
+      "hanja": "跛行的",
+      "zh": "停滞不前，搁浅",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80670-s1": {
+      "id": "k80670-s1",
+      "ko": "파행적",
+      "hanja": "跛行的",
+      "zh": "停滞不前，搁浅",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87902-s1": {
+      "id": "k87902-s1",
+      "ko": "편파",
+      "hanja": "偏頗",
+      "zh": "偏向，偏袒，不公正，偏颇",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87903-s1": {
+      "id": "k87903-s1",
+      "ko": "편파적",
+      "hanja": "偏頗的",
+      "zh": "偏向的，偏袒的，不公正的，偏颇的",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87904-s1": {
+      "id": "k87904-s1",
+      "ko": "편파적",
+      "hanja": "偏頗的",
+      "zh": "偏向的，偏袒的，不公正的，偏颇的",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k42932-s1": {
+      "id": "k42932-s1",
+      "ko": "노파심",
+      "hanja": "老婆心",
+      "zh": "苦口婆心，忧心，忧虑",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k42939-s1": {
+      "id": "k42939-s1",
+      "ko": "노파",
+      "hanja": "老婆",
+      "zh": "老太婆，老太太",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k61857-s1": {
+      "id": "k61857-s1",
+      "ko": "산파",
+      "hanja": "産婆",
+      "zh": "接生婆，接生员",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k61857-s2": {
+      "id": "k61857-s2",
+      "ko": "산파",
+      "hanja": "産婆",
+      "zh": "说和人，出力的人",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k61858-s1": {
+      "id": "k61858-s1",
+      "ko": "산파역",
+      "hanja": "産婆役",
+      "zh": "助产，产婆",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k61858-s2": {
+      "id": "k61858-s2",
+      "ko": "산파역",
+      "hanja": "産婆役",
+      "zh": "助产，说合人",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k14242-s1": {
+      "id": "k14242-s1",
+      "ko": "가판",
+      "hanja": "街販",
+      "zh": "街头销售，摊位",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k14245-s1": {
+      "id": "k14245-s1",
+      "ko": "가판대",
+      "hanja": "街販臺",
+      "zh": "摊位，路边摊",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k15516-s1": {
+      "id": "k15516-s1",
+      "ko": "공판장",
+      "hanja": "共販場",
+      "zh": "联合市场",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k36756-s1": {
+      "id": "k36756-s1",
+      "ko": "구판장",
+      "hanja": "購販場",
+      "zh": "转销商店",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k600953-s1": {
+      "id": "k600953-s1",
+      "ko": "완판",
+      "hanja": "完販",
+      "zh": "售空, 售罄",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k601250-s1": {
+      "id": "k601250-s1",
+      "ko": "판매율",
+      "hanja": "販賣率",
+      "zh": "销售量，销售率",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k65740-s1": {
+      "id": "k65740-s1",
+      "ko": "시판",
+      "hanja": "市販",
+      "zh": "上市销售",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k65741-s1": {
+      "id": "k65741-s1",
+      "ko": "시판되다",
+      "hanja": "市販",
+      "zh": "被销售",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k65742-s1": {
+      "id": "k65742-s1",
+      "ko": "시판하다",
+      "hanja": "市販",
+      "zh": "销售",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k69158-s1": {
+      "id": "k69158-s1",
+      "ko": "외판원",
+      "hanja": "外販員",
+      "zh": "推销员",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k69937-s1": {
+      "id": "k69937-s1",
+      "ko": "위탁 판매",
+      "hanja": "委託販賣",
+      "zh": "佣金代理",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k71200-s1": {
+      "id": "k71200-s1",
+      "ko": "자판기",
+      "hanja": "自販機",
+      "zh": "自贩机",
+      "grade": "beginner",
+      "source": "krdict"
+    },
+    "k71310-s1": {
+      "id": "k71310-s1",
+      "ko": "판매",
+      "hanja": "販賣",
+      "zh": "销售",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k71311-s1": {
+      "id": "k71311-s1",
+      "ko": "판매하다",
+      "hanja": "販賣",
+      "zh": "销售，经销",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k73949-s1": {
+      "id": "k73949-s1",
+      "ko": "자동판매기",
+      "hanja": "自動販賣機",
+      "zh": "自动贩卖机",
+      "grade": "beginner",
+      "source": "krdict"
+    },
+    "k76484-s1": {
+      "id": "k76484-s1",
+      "ko": "직판",
+      "hanja": "直販",
+      "zh": "直销",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k76485-s1": {
+      "id": "k76485-s1",
+      "ko": "직판되다",
+      "hanja": "直販",
+      "zh": "被直销",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k76486-s1": {
+      "id": "k76486-s1",
+      "ko": "직판장",
+      "hanja": "直販場",
+      "zh": "直销市场",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k76487-s1": {
+      "id": "k76487-s1",
+      "ko": "직판하다",
+      "hanja": "直販",
+      "zh": "直销",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80708-s1": {
+      "id": "k80708-s1",
+      "ko": "판금",
+      "hanja": "販禁",
+      "zh": "禁售",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80726-s1": {
+      "id": "k80726-s1",
+      "ko": "판로",
+      "hanja": "販路",
+      "zh": "销路",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80729-s1": {
+      "id": "k80729-s1",
+      "ko": "판매대",
+      "hanja": "販賣臺",
+      "zh": "柜台，陈列台，货架",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80730-s1": {
+      "id": "k80730-s1",
+      "ko": "판매되다",
+      "hanja": "販賣",
+      "zh": "出售，销售",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k80731-s1": {
+      "id": "k80731-s1",
+      "ko": "판매량",
+      "hanja": "販賣量",
+      "zh": "销售量",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80743-s1": {
+      "id": "k80743-s1",
+      "ko": "판매망",
+      "hanja": "販賣網",
+      "zh": "销售网",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80744-s1": {
+      "id": "k80744-s1",
+      "ko": "판매소",
+      "hanja": "販賣所",
+      "zh": "销售处",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80744-s2": {
+      "id": "k80744-s2",
+      "ko": "판매소",
+      "hanja": "販賣所",
+      "zh": "商店，销售店",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80747-s1": {
+      "id": "k80747-s1",
+      "ko": "판매액",
+      "hanja": "販賣額",
+      "zh": "销售额",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80750-s1": {
+      "id": "k80750-s1",
+      "ko": "판매업자",
+      "hanja": "販賣業者",
+      "zh": "销售商",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80752-s1": {
+      "id": "k80752-s1",
+      "ko": "판매원",
+      "hanja": "販賣員",
+      "zh": "售货员，营业员",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80755-s1": {
+      "id": "k80755-s1",
+      "ko": "판매자",
+      "hanja": "販賣者",
+      "zh": "销售方，经销商，卖方",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k80756-s1": {
+      "id": "k80756-s1",
+      "ko": "판매점",
+      "hanja": "販賣店",
+      "zh": "销售店，经销店，商店",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k80759-s1": {
+      "id": "k80759-s1",
+      "ko": "판매처",
+      "hanja": "販賣處",
+      "zh": "销售处",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82822-s1": {
+      "id": "k82822-s1",
+      "ko": "판촉",
+      "hanja": "販促",
+      "zh": "促销",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82823-s1": {
+      "id": "k82823-s1",
+      "ko": "판촉물",
+      "hanja": "販促物",
+      "zh": "促销品",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k86007-s1": {
+      "id": "k86007-s1",
+      "ko": "통신 판매",
+      "hanja": "通信販賣",
+      "zh": "通讯销售",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90520-s1": {
+      "id": "k90520-s1",
+      "ko": "시중 판매",
+      "hanja": "市中販賣",
+      "zh": "销售",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90671-s1": {
+      "id": "k90671-s1",
+      "ko": "통판",
+      "hanja": "通販",
+      "zh": "邮售，邮购",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k26291-s1": {
+      "id": "k26291-s1",
+      "ko": "낭패감",
+      "hanja": "狼狽感",
+      "zh": "狼狈感，失败感",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k41273-s1": {
+      "id": "k41273-s1",
+      "ko": "낭패",
+      "hanja": "狼狽",
+      "zh": "狼狈，糟糕，失败",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k41277-s1": {
+      "id": "k41277-s1",
+      "ko": "낭패스럽다",
+      "hanja": "狼狽",
+      "zh": "狼狈，糟糕，失败",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k41280-s1": {
+      "id": "k41280-s1",
+      "ko": "낭패하다",
+      "hanja": "狼狽",
+      "zh": "狼狈，糟糕，失败",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k23615-s1": {
+      "id": "k23615-s1",
+      "ko": "건달패",
+      "hanja": "乾達牌",
+      "zh": "流氓团伙",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k32557-s1": {
+      "id": "k32557-s1",
+      "ko": "깡패",
+      "hanja": "牌",
+      "zh": "流氓，痞子",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k49920-s1": {
+      "id": "k49920-s1",
+      "ko": "마패",
+      "hanja": "馬牌",
+      "zh": "马牌",
+      "grade": null,
+      "source": "krdict"
+    },
+    "k55460-s1": {
+      "id": "k55460-s1",
+      "ko": "명패",
+      "hanja": "名牌",
+      "zh": "名牌",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k55460-s2": {
+      "id": "k55460-s2",
+      "ko": "명패",
+      "hanja": "名牌",
+      "zh": "名牌，胸牌",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k55460-s3": {
+      "id": "k55460-s3",
+      "ko": "명패",
+      "hanja": "名牌",
+      "zh": "门牌",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k56946-s1": {
+      "id": "k56946-s1",
+      "ko": "문패",
+      "hanja": "門牌",
+      "zh": "门牌",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k57892-s1": {
+      "id": "k57892-s1",
+      "ko": "방패",
+      "hanja": "防牌/旁牌",
+      "zh": "盾牌",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k57892-s2": {
+      "id": "k57892-s2",
+      "ko": "방패",
+      "hanja": "防牌/旁牌",
+      "zh": "盾牌",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k57893-s1": {
+      "id": "k57893-s1",
+      "ko": "방패막이",
+      "hanja": "防牌",
+      "zh": "挡箭牌",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k59081-s1": {
+      "id": "k59081-s1",
+      "ko": "번호패",
+      "hanja": "番號牌",
+      "zh": "号牌",
+      "grade": null,
+      "source": "krdict"
+    },
+    "k63036-s1": {
+      "id": "k63036-s1",
+      "ko": "상패",
+      "hanja": "賞牌",
+      "zh": "奖牌",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k69927-s1": {
+      "id": "k69927-s1",
+      "ko": "위패",
+      "hanja": "位牌",
+      "zh": "灵牌，牌位",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80872-s1": {
+      "id": "k80872-s1",
+      "ko": "패",
+      "hanja": "牌",
+      "zh": "帮，伙，派",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80872-s2": {
+      "id": "k80872-s2",
+      "ko": "패",
+      "hanja": "牌",
+      "zh": "帮，伙",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80885-s1": {
+      "id": "k80885-s1",
+      "ko": "패거리",
+      "hanja": "牌",
+      "zh": "团伙，党羽",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80958-s1": {
+      "id": "k80958-s1",
+      "ko": "패싸움",
+      "hanja": "牌",
+      "zh": "群架",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k81031-s1": {
+      "id": "k81031-s1",
+      "ko": "팻말",
+      "hanja": "牌",
+      "zh": "木牌，牌子",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k91479-s1": {
+      "id": "k91479-s1",
+      "ko": "패",
+      "hanja": "牌",
+      "zh": "牌子",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k91479-s2": {
+      "id": "k91479-s2",
+      "ko": "패",
+      "hanja": "牌",
+      "zh": "绰号",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k91479-s4": {
+      "id": "k91479-s4",
+      "ko": "패",
+      "hanja": "牌",
+      "zh": "牌",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k81049-s1": {
+      "id": "k81049-s1",
+      "ko": "팽배",
+      "hanja": "澎湃/彭湃",
+      "zh": "澎湃，汹涌",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k81053-s1": {
+      "id": "k81053-s1",
+      "ko": "팽배하다",
+      "hanja": "澎湃/彭湃",
+      "zh": "澎湃，汹涌",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k81061-s1": {
+      "id": "k81061-s1",
+      "ko": "팽창",
+      "hanja": "膨脹",
+      "zh": "膨胀",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k81061-s2": {
+      "id": "k81061-s2",
+      "ko": "팽창",
+      "hanja": "膨脹",
+      "zh": "扩张，膨胀",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k81066-s1": {
+      "id": "k81066-s1",
+      "ko": "팽창되다",
+      "hanja": "膨脹",
+      "zh": "膨胀",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k81066-s2": {
+      "id": "k81066-s2",
+      "ko": "팽창되다",
+      "hanja": "膨脹",
+      "zh": "扩张，膨胀",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k81071-s1": {
+      "id": "k81071-s1",
+      "ko": "팽창하다",
+      "hanja": "膨脹",
+      "zh": "膨胀",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k81071-s2": {
+      "id": "k81071-s2",
+      "ko": "팽창하다",
+      "hanja": "膨脹",
+      "zh": "扩张，膨胀",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82010-s1": {
+      "id": "k82010-s1",
+      "ko": "편도선",
+      "hanja": "扁桃腺",
+      "zh": "扁桃腺，扁桃体",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82012-s1": {
+      "id": "k82012-s1",
+      "ko": "편도선염",
+      "hanja": "扁桃腺炎",
+      "zh": "扁桃腺炎",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87905-s1": {
+      "id": "k87905-s1",
+      "ko": "편평하다",
+      "hanja": "扁平",
+      "zh": "扁平，平坦",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k19985-s1": {
+      "id": "k19985-s1",
+      "ko": "단편",
+      "hanja": "斷片",
+      "zh": "断片，碎片",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k19985-s2": {
+      "id": "k19985-s2",
+      "ko": "단편",
+      "hanja": "斷片",
+      "zh": "断章，残篇",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k24147-s1": {
+      "id": "k24147-s1",
+      "ko": "편지",
+      "hanja": "便紙/片紙",
+      "zh": "信，书信，信件",
+      "grade": "beginner",
+      "source": "krdict"
+    },
+    "k600081-s1": {
+      "id": "k600081-s1",
+      "ko": "단편적",
+      "hanja": "斷片的",
+      "zh": "片面的，片段的",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k600082-s1": {
+      "id": "k600082-s1",
+      "ko": "단편적",
+      "hanja": "斷片的",
+      "zh": "片段的，片面的，零碎的，局部的",
+      "grade": null,
+      "source": "krdict"
+    },
+    "k66921-s1": {
+      "id": "k66921-s1",
+      "ko": "아편",
+      "hanja": "阿片/鴉片",
+      "zh": "鸦片",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k72670-s1": {
+      "id": "k72670-s1",
+      "ko": "일엽편주",
+      "hanja": "一葉片舟",
+      "zh": "一叶扁舟",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k73089-s1": {
+      "id": "k73089-s1",
+      "ko": "일편",
+      "hanja": "一片",
+      "zh": "一片",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k73091-s1": {
+      "id": "k73091-s1",
+      "ko": "일편단심",
+      "hanja": "一片丹心",
+      "zh": "一片丹心",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80659-s1": {
+      "id": "k80659-s1",
+      "ko": "파편",
+      "hanja": "破片",
+      "zh": "碎片",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80659-s2": {
+      "id": "k80659-s2",
+      "ko": "파편",
+      "hanja": "破片",
+      "zh": "断片",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82008-s1": {
+      "id": "k82008-s1",
+      "ko": "편도",
+      "hanja": "片道",
+      "zh": "单程",
+      "grade": "beginner",
+      "source": "krdict"
+    },
+    "k82026-s1": {
+      "id": "k82026-s1",
+      "ko": "편린",
+      "hanja": "片鱗",
+      "zh": "片鳞，片段",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82052-s1": {
+      "id": "k82052-s1",
+      "ko": "편육",
+      "hanja": "片肉",
+      "zh": "肉片",
+      "grade": null,
+      "source": "krdict"
+    },
+    "k82084-s1": {
+      "id": "k82084-s1",
+      "ko": "편지하다",
+      "hanja": "便紙/片紙",
+      "zh": "寄信",
+      "grade": "beginner",
+      "source": "krdict"
+    },
+    "k25335-s1": {
+      "id": "k25335-s1",
+      "ko": "건평",
+      "hanja": "建坪",
+      "zh": "建筑面积",
+      "grade": null,
+      "source": "krdict"
+    },
+    "k71335-s1": {
+      "id": "k71335-s1",
+      "ko": "평",
+      "hanja": "坪",
+      "zh": "坪",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k81266-s1": {
+      "id": "k81266-s1",
+      "ko": "평수",
+      "hanja": "坪數",
+      "zh": "坪数，面积",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k23587-s1": {
+      "id": "k23587-s1",
+      "ko": "개폐",
+      "hanja": "開閉",
+      "zh": "开闭，开关，开合",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k23630-s1": {
+      "id": "k23630-s1",
+      "ko": "개폐되다",
+      "hanja": "開閉",
+      "zh": "开闭，开关",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k23633-s1": {
+      "id": "k23633-s1",
+      "ko": "개폐하다",
+      "hanja": "開閉",
+      "zh": "开闭，开关，开合",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k56662-s1": {
+      "id": "k56662-s1",
+      "ko": "밀폐",
+      "hanja": "密閉",
+      "zh": "密封，封闭",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k56663-s1": {
+      "id": "k56663-s1",
+      "ko": "밀폐되다",
+      "hanja": "密閉",
+      "zh": "被密封，被封闭",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k56664-s1": {
+      "id": "k56664-s1",
+      "ko": "밀폐하다",
+      "hanja": "密閉",
+      "zh": "密封，封闭",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k600993-s1": {
+      "id": "k600993-s1",
+      "ko": "자폐증",
+      "hanja": "自閉症",
+      "zh": "自闭症",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k601808-s1": {
+      "id": "k601808-s1",
+      "ko": "폐강되다",
+      "hanja": "閉講",
+      "zh": "取消讲课",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k601809-s1": {
+      "id": "k601809-s1",
+      "ko": "폐강하다",
+      "hanja": "閉講",
+      "zh": "取消讲课",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k73649-s2": {
+      "id": "k73649-s2",
+      "ko": "자폐",
+      "hanja": "自閉",
+      "zh": "自闭",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k73655-s1": {
+      "id": "k73655-s1",
+      "ko": "자폐아",
+      "hanja": "自閉兒",
+      "zh": "自闭症儿童",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k75099-s1": {
+      "id": "k75099-s1",
+      "ko": "전폐하다",
+      "hanja": "全閉",
+      "zh": "荒废，完全放弃",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k75099-s2": {
+      "id": "k75099-s2",
+      "ko": "전폐하다",
+      "hanja": "全閉",
+      "zh": "全废，俱废",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83046-s1": {
+      "id": "k83046-s1",
+      "ko": "폐쇄",
+      "hanja": "閉鎖",
+      "zh": "关闭，封闭",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83046-s2": {
+      "id": "k83046-s2",
+      "ko": "폐쇄",
+      "hanja": "閉鎖",
+      "zh": "关闭，关停，停用",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83046-s3": {
+      "id": "k83046-s3",
+      "ko": "폐쇄",
+      "hanja": "閉鎖",
+      "zh": "闭关锁国，封闭",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83047-s1": {
+      "id": "k83047-s1",
+      "ko": "폐쇄되다",
+      "hanja": "閉鎖",
+      "zh": "关闭，封闭",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83047-s2": {
+      "id": "k83047-s2",
+      "ko": "폐쇄되다",
+      "hanja": "閉鎖",
+      "zh": "关闭，关停，停用",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83047-s3": {
+      "id": "k83047-s3",
+      "ko": "폐쇄되다",
+      "hanja": "閉鎖",
+      "zh": "闭关锁国，封闭",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83048-s1": {
+      "id": "k83048-s1",
+      "ko": "폐쇄하다",
+      "hanja": "閉鎖",
+      "zh": "关闭，封闭",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83048-s2": {
+      "id": "k83048-s2",
+      "ko": "폐쇄하다",
+      "hanja": "閉鎖",
+      "zh": "关闭，关停，停用",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83048-s3": {
+      "id": "k83048-s3",
+      "ko": "폐쇄하다",
+      "hanja": "閉鎖",
+      "zh": "闭关锁国，封闭",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83049-s1": {
+      "id": "k83049-s1",
+      "ko": "폐쇄적",
+      "hanja": "閉鎖的",
+      "zh": "封闭的，封闭性",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83050-s1": {
+      "id": "k83050-s1",
+      "ko": "폐쇄적",
+      "hanja": "閉鎖的",
+      "zh": "封闭的，封闭性",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83051-s1": {
+      "id": "k83051-s1",
+      "ko": "폐쇄성",
+      "hanja": "閉鎖性",
+      "zh": "封闭性",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83086-s1": {
+      "id": "k83086-s1",
+      "ko": "폐교",
+      "hanja": "閉校",
+      "zh": "关闭学校",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83091-s1": {
+      "id": "k83091-s1",
+      "ko": "폐막식",
+      "hanja": "閉幕式",
+      "zh": "闭幕式",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83092-s1": {
+      "id": "k83092-s1",
+      "ko": "폐막",
+      "hanja": "閉幕",
+      "zh": "闭幕",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83093-s1": {
+      "id": "k83093-s1",
+      "ko": "폐막되다",
+      "hanja": "閉幕",
+      "zh": "闭幕",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83094-s1": {
+      "id": "k83094-s1",
+      "ko": "폐막하다",
+      "hanja": "閉幕",
+      "zh": "闭幕",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83226-s1": {
+      "id": "k83226-s1",
+      "ko": "폐장",
+      "hanja": "閉場",
+      "zh": "闭门，关门，停业，关闭",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83227-s1": {
+      "id": "k83227-s1",
+      "ko": "폐장되다",
+      "hanja": "閉場",
+      "zh": "关闭，关门",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83243-s1": {
+      "id": "k83243-s1",
+      "ko": "폐장하다",
+      "hanja": "閉場",
+      "zh": "关闭，关门",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83244-s1": {
+      "id": "k83244-s1",
+      "ko": "폐점",
+      "hanja": "閉店",
+      "zh": "关店，关门",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83244-s2": {
+      "id": "k83244-s2",
+      "ko": "폐점",
+      "hanja": "閉店",
+      "zh": "关门，打烊",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83245-s1": {
+      "id": "k83245-s1",
+      "ko": "폐점되다",
+      "hanja": "閉店",
+      "zh": "关店，关门",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83245-s2": {
+      "id": "k83245-s2",
+      "ko": "폐점되다",
+      "hanja": "閉店",
+      "zh": "关门，打烊",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83246-s1": {
+      "id": "k83246-s1",
+      "ko": "폐점하다",
+      "hanja": "閉店",
+      "zh": "关店，关门",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83246-s2": {
+      "id": "k83246-s2",
+      "ko": "폐점하다",
+      "hanja": "閉店",
+      "zh": "关门，打烊",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83278-s1": {
+      "id": "k83278-s1",
+      "ko": "폐회",
+      "hanja": "閉會",
+      "zh": "闭会，闭幕",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83279-s1": {
+      "id": "k83279-s1",
+      "ko": "폐회되다",
+      "hanja": "閉會",
+      "zh": "闭幕，休会",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83280-s1": {
+      "id": "k83280-s1",
+      "ko": "폐회식",
+      "hanja": "閉會式",
+      "zh": "闭会式，闭幕式",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83281-s1": {
+      "id": "k83281-s1",
+      "ko": "폐회하다",
+      "hanja": "閉會",
+      "zh": "闭幕，休会",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85678-s1": {
+      "id": "k85678-s1",
+      "ko": "폐쇄시키다",
+      "hanja": "閉鎖",
+      "zh": "关闭，封闭",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85678-s2": {
+      "id": "k85678-s2",
+      "ko": "폐쇄시키다",
+      "hanja": "閉鎖",
+      "zh": "关闭，关停，停用",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85678-s3": {
+      "id": "k85678-s3",
+      "ko": "폐쇄시키다",
+      "hanja": "閉鎖",
+      "zh": "闭关锁国，封闭",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k91811-s1": {
+      "id": "k91811-s1",
+      "ko": "폐경",
+      "hanja": "閉經",
+      "zh": "闭经",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k71821-s1": {
+      "id": "k71821-s1",
+      "ko": "은폐",
+      "hanja": "隱蔽",
+      "zh": "隐蔽，暗藏",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k71825-s1": {
+      "id": "k71825-s1",
+      "ko": "은폐되다",
+      "hanja": "隱蔽",
+      "zh": "被隐蔽，被暗藏",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k71826-s1": {
+      "id": "k71826-s1",
+      "ko": "은폐하다",
+      "hanja": "隱蔽",
+      "zh": "隐蔽，暗藏",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k600467-s1": {
+      "id": "k600467-s1",
+      "ko": "심폐 소생술",
+      "hanja": "心肺蘇生術",
+      "zh": "心肺复苏术",
+      "grade": null,
+      "source": "krdict"
+    },
+    "k76159-s1": {
+      "id": "k76159-s1",
+      "ko": "진폐증",
+      "hanja": "塵肺症",
+      "zh": "尘肺病",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83082-s1": {
+      "id": "k83082-s1",
+      "ko": "폐렴",
+      "hanja": "肺炎▽",
+      "zh": "肺炎",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83083-s1": {
+      "id": "k83083-s1",
+      "ko": "폐결핵",
+      "hanja": "肺結核",
+      "zh": "肺结核",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83084-s1": {
+      "id": "k83084-s1",
+      "ko": "폐",
+      "hanja": "肺",
+      "zh": "肺",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83089-s1": {
+      "id": "k83089-s1",
+      "ko": "폐병",
+      "hanja": "肺病",
+      "zh": "肺结核",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83089-s2": {
+      "id": "k83089-s2",
+      "ko": "폐병",
+      "hanja": "肺病",
+      "zh": "肺病",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83186-s1": {
+      "id": "k83186-s1",
+      "ko": "폐암",
+      "hanja": "肺癌",
+      "zh": "肺癌",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83277-s1": {
+      "id": "k83277-s1",
+      "ko": "폐활량",
+      "hanja": "肺活量",
+      "zh": "肺活量",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k91901-s1": {
+      "id": "k91901-s1",
+      "ko": "심폐",
+      "hanja": "心肺",
+      "zh": "心肺",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k31351-s1": {
+      "id": "k31351-s1",
+      "ko": "겉포장",
+      "hanja": "包裝",
+      "zh": "外包装",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k41151-s1": {
+      "id": "k41151-s1",
+      "ko": "내포",
+      "hanja": "內包",
+      "zh": "内含",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k41152-s1": {
+      "id": "k41152-s1",
+      "ko": "내포되다",
+      "hanja": "內包",
+      "zh": "内含",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k41153-s1": {
+      "id": "k41153-s1",
+      "ko": "내포하다",
+      "hanja": "內包",
+      "zh": "内含",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k49257-s1": {
+      "id": "k49257-s1",
+      "ko": "소포",
+      "hanja": "小包",
+      "zh": "包裹",
+      "grade": "beginner",
+      "source": "krdict"
+    },
+    "k600747-s1": {
+      "id": "k600747-s1",
+      "ko": "포장재",
+      "hanja": "包裝材",
+      "zh": "包装材料",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k71349-s1": {
+      "id": "k71349-s1",
+      "ko": "포장",
+      "hanja": "包裝",
+      "zh": "包装，打包",
+      "grade": "beginner",
+      "source": "krdict"
+    },
+    "k71349-s2": {
+      "id": "k71349-s2",
+      "ko": "포장",
+      "hanja": "包裝",
+      "zh": "包装",
+      "grade": "beginner",
+      "source": "krdict"
+    },
+    "k71350-s1": {
+      "id": "k71350-s1",
+      "ko": "포함되다",
+      "hanja": "包含",
+      "zh": "包括，被包含",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k71352-s1": {
+      "id": "k71352-s1",
+      "ko": "포함하다",
+      "hanja": "包含",
+      "zh": "包含，包括",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k83325-s1": {
+      "id": "k83325-s1",
+      "ko": "포",
+      "hanja": "包",
+      "zh": "包",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83325-s2": {
+      "id": "k83325-s2",
+      "ko": "포",
+      "hanja": "包",
+      "zh": "袋",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83337-s1": {
+      "id": "k83337-s1",
+      "ko": "포괄되다",
+      "hanja": "包括",
+      "zh": "包括",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83338-s1": {
+      "id": "k83338-s1",
+      "ko": "포괄적",
+      "hanja": "包括的",
+      "zh": "广义的，总括的，总体的，整体的",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83339-s1": {
+      "id": "k83339-s1",
+      "ko": "포괄적",
+      "hanja": "包括的",
+      "zh": "广义的，总括的，总体的，整体的",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83340-s1": {
+      "id": "k83340-s1",
+      "ko": "포괄하다",
+      "hanja": "包括",
+      "zh": "包括",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83371-s1": {
+      "id": "k83371-s1",
+      "ko": "포섭",
+      "hanja": "包攝",
+      "zh": "笼络，拉拢，招揽",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83371-s2": {
+      "id": "k83371-s2",
+      "ko": "포섭",
+      "hanja": "包攝",
+      "zh": "包含，包摄",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83372-s1": {
+      "id": "k83372-s1",
+      "ko": "포섭되다",
+      "hanja": "包攝",
+      "zh": "收买，笼络",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83373-s1": {
+      "id": "k83373-s1",
+      "ko": "포섭하다",
+      "hanja": "包攝",
+      "zh": "收买，笼络",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84587-s1": {
+      "id": "k84587-s1",
+      "ko": "포용",
+      "hanja": "包容",
+      "zh": "包容，宽容",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84588-s1": {
+      "id": "k84588-s1",
+      "ko": "포용력",
+      "hanja": "包容力",
+      "zh": "包容力，宽容的风度 ，度量",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84589-s1": {
+      "id": "k84589-s1",
+      "ko": "포용성",
+      "hanja": "包容性",
+      "zh": "包容性，包涵性，宽容性",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84590-s1": {
+      "id": "k84590-s1",
+      "ko": "포용하다",
+      "hanja": "包容",
+      "zh": "接纳",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84591-s1": {
+      "id": "k84591-s1",
+      "ko": "포위",
+      "hanja": "包圍",
+      "zh": "包围",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84593-s1": {
+      "id": "k84593-s1",
+      "ko": "포위되다",
+      "hanja": "包圍",
+      "zh": "包围",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84595-s1": {
+      "id": "k84595-s1",
+      "ko": "포위망",
+      "hanja": "包圍網",
+      "zh": "包围圈",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84596-s1": {
+      "id": "k84596-s1",
+      "ko": "포위하다",
+      "hanja": "包圍",
+      "zh": "包围",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84603-s1": {
+      "id": "k84603-s1",
+      "ko": "포장되다",
+      "hanja": "包裝",
+      "zh": "包装，打包",
+      "grade": "beginner",
+      "source": "krdict"
+    },
+    "k84603-s2": {
+      "id": "k84603-s2",
+      "ko": "포장되다",
+      "hanja": "包裝",
+      "zh": "包装",
+      "grade": "beginner",
+      "source": "krdict"
+    },
+    "k84693-s1": {
+      "id": "k84693-s1",
+      "ko": "포장 이사",
+      "hanja": "包裝移徙",
+      "zh": "包装搬家服务",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k84694-s1": {
+      "id": "k84694-s1",
+      "ko": "포장지",
+      "hanja": "包裝紙",
+      "zh": "包装纸",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k84696-s1": {
+      "id": "k84696-s1",
+      "ko": "포장하다",
+      "hanja": "包裝",
+      "zh": "包装，打包",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84696-s2": {
+      "id": "k84696-s2",
+      "ko": "포장하다",
+      "hanja": "包裝",
+      "zh": "包装",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84830-s1": {
+      "id": "k84830-s1",
+      "ko": "포함",
+      "hanja": "包含",
+      "zh": "包含，包括",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k91396-s1": {
+      "id": "k91396-s1",
+      "ko": "포경",
+      "hanja": "包莖",
+      "zh": "包皮",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k91859-s1": {
+      "id": "k91859-s1",
+      "ko": "포대",
+      "hanja": "包袋",
+      "zh": "袋，袋子",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83368-s1": {
+      "id": "k83368-s1",
+      "ko": "포상",
+      "hanja": "褒賞",
+      "zh": "奖赏，嘉奖",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83369-s1": {
+      "id": "k83369-s1",
+      "ko": "포상금",
+      "hanja": "褒賞金",
+      "zh": "奖金",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83364-s1": {
+      "id": "k83364-s1",
+      "ko": "포복절도하다",
+      "hanja": "抱腹絕倒",
+      "zh": "前仰后合，捧腹大笑",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83367-s1": {
+      "id": "k83367-s1",
+      "ko": "포부",
+      "hanja": "抱負",
+      "zh": "抱负，志向，理想",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84585-s1": {
+      "id": "k84585-s1",
+      "ko": "포옹",
+      "hanja": "抱擁",
+      "zh": "拥抱，搂抱",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84585-s2": {
+      "id": "k84585-s2",
+      "ko": "포옹",
+      "hanja": "抱擁",
+      "zh": "包容，宽容",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84586-s1": {
+      "id": "k84586-s1",
+      "ko": "포옹하다",
+      "hanja": "抱擁",
+      "zh": "拥抱，搂抱",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84586-s2": {
+      "id": "k84586-s2",
+      "ko": "포옹하다",
+      "hanja": "抱擁",
+      "zh": "包容，宽容",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84700-s1": {
+      "id": "k84700-s1",
+      "ko": "포주",
+      "hanja": "抱主",
+      "zh": "男老鸨，妓夫",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84700-s2": {
+      "id": "k84700-s2",
+      "ko": "포주",
+      "hanja": "抱主",
+      "zh": "老鸨",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90083-s1": {
+      "id": "k90083-s1",
+      "ko": "회포",
+      "hanja": "懷抱",
+      "zh": "心情，心里话，心境，心怀",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84720-s1": {
+      "id": "k84720-s1",
+      "ko": "포탈",
+      "hanja": "逋脫",
+      "zh": "漏税，逃税",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84721-s1": {
+      "id": "k84721-s1",
+      "ko": "포탈하다",
+      "hanja": "逋脫",
+      "zh": "避税，逃税，漏税",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k15414-s1": {
+      "id": "k15414-s1",
+      "ko": "공포감",
+      "hanja": "恐怖感",
+      "zh": "恐惧感",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k15418-s1": {
+      "id": "k15418-s1",
+      "ko": "공포심",
+      "hanja": "恐怖心",
+      "zh": "恐惧心理",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k15422-s1": {
+      "id": "k15422-s1",
+      "ko": "공포증",
+      "hanja": "恐怖症",
+      "zh": "恐惧症",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k17953-s1": {
+      "id": "k17953-s1",
+      "ko": "고소 공포증",
+      "hanja": "高所恐怖症",
+      "zh": "恐高症",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k25282-s1": {
+      "id": "k25282-s1",
+      "ko": "공포",
+      "hanja": "恐怖",
+      "zh": "恐怖",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k71344-s1": {
+      "id": "k71344-s1",
+      "ko": "포기하다",
+      "hanja": "抛棄",
+      "zh": "放弃",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k71344-s2": {
+      "id": "k71344-s2",
+      "ko": "포기하다",
+      "hanja": "抛棄",
+      "zh": "放弃",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k83347-s1": {
+      "id": "k83347-s1",
+      "ko": "포기",
+      "hanja": "抛棄",
+      "zh": "放弃",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k83347-s2": {
+      "id": "k83347-s2",
+      "ko": "포기",
+      "hanja": "抛棄",
+      "zh": "放弃",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k83348-s1": {
+      "id": "k83348-s1",
+      "ko": "포기되다",
+      "hanja": "抛棄",
+      "zh": "放弃",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k83348-s2": {
+      "id": "k83348-s2",
+      "ko": "포기되다",
+      "hanja": "抛棄",
+      "zh": "放弃",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k83361-s1": {
+      "id": "k83361-s1",
+      "ko": "포물선",
+      "hanja": "抛物線",
+      "zh": "抛物线",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83361-s2": {
+      "id": "k83361-s2",
+      "ko": "포물선",
+      "hanja": "抛物線",
+      "zh": "抛物线",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84838-s1": {
+      "id": "k84838-s1",
+      "ko": "포효",
+      "hanja": "咆哮",
+      "zh": "咆哮",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84838-s2": {
+      "id": "k84838-s2",
+      "ko": "포효",
+      "hanja": "咆哮",
+      "zh": "怒吼，咆哮",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84839-s1": {
+      "id": "k84839-s1",
+      "ko": "포효하다",
+      "hanja": "咆哮",
+      "zh": "咆哮",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84839-s2": {
+      "id": "k84839-s2",
+      "ko": "포효하다",
+      "hanja": "咆哮",
+      "zh": "怒吼，咆哮",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83363-s1": {
+      "id": "k83363-s1",
+      "ko": "포복",
+      "hanja": "匍匐",
+      "zh": "匍匐",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83365-s1": {
+      "id": "k83365-s1",
+      "ko": "포복하다",
+      "hanja": "匍匐",
+      "zh": "匍匐",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83695-s1": {
+      "id": "k83695-s1",
+      "ko": "폭포",
+      "hanja": "瀑布",
+      "zh": "瀑布",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k83696-s1": {
+      "id": "k83696-s1",
+      "ko": "폭포수",
+      "hanja": "瀑布水",
+      "zh": "瀑布",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k84200-s1": {
+      "id": "k84200-s1",
+      "ko": "표절하다",
+      "hanja": "剽竊",
+      "zh": "剽窃，抄袭",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k88643-s1": {
+      "id": "k88643-s1",
+      "ko": "표절",
+      "hanja": "剽竊",
+      "zh": "剽窃，抄袭",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87941-s1": {
+      "id": "k87941-s1",
+      "ko": "표독",
+      "hanja": "慓毒",
+      "zh": "恶毒 ，歹毒，泼辣",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87942-s1": {
+      "id": "k87942-s1",
+      "ko": "표독스럽다",
+      "hanja": "慓毒",
+      "zh": "狠毒，恶狠狠",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87943-s1": {
+      "id": "k87943-s1",
+      "ko": "표독하다",
+      "hanja": "慓毒",
+      "zh": "恶狠狠，凶狠",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k88021-s1": {
+      "id": "k88021-s1",
+      "ko": "표류",
+      "hanja": "漂流",
+      "zh": "漂流",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k88021-s2": {
+      "id": "k88021-s2",
+      "ko": "표류",
+      "hanja": "漂流",
+      "zh": "漂泊，流浪",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k88021-s3": {
+      "id": "k88021-s3",
+      "ko": "표류",
+      "hanja": "漂流",
+      "zh": "摇摆，飘忽不定",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k88022-s1": {
+      "id": "k88022-s1",
+      "ko": "표류하다",
+      "hanja": "漂流",
+      "zh": "漂流",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k88022-s2": {
+      "id": "k88022-s2",
+      "ko": "표류하다",
+      "hanja": "漂流",
+      "zh": "漂泊，流浪",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k88022-s3": {
+      "id": "k88022-s3",
+      "ko": "표류하다",
+      "hanja": "漂流",
+      "zh": "摇摆，飘忽不定",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k88415-s1": {
+      "id": "k88415-s1",
+      "ko": "표백",
+      "hanja": "漂白",
+      "zh": "漂白",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k88416-s1": {
+      "id": "k88416-s1",
+      "ko": "표백되다",
+      "hanja": "漂白",
+      "zh": "漂白",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k88626-s1": {
+      "id": "k88626-s1",
+      "ko": "표백제",
+      "hanja": "漂白劑",
+      "zh": "漂白剂",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k88627-s1": {
+      "id": "k88627-s1",
+      "ko": "표백하다",
+      "hanja": "漂白",
+      "zh": "漂白",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k19994-s1": {
+      "id": "k19994-s1",
+      "ko": "단풍잎",
+      "hanja": "丹楓",
+      "zh": "枫叶",
+      "grade": "beginner",
+      "source": "krdict"
+    },
+    "k19994-s2": {
+      "id": "k19994-s2",
+      "ko": "단풍잎",
+      "hanja": "丹楓",
+      "zh": "枫叶",
+      "grade": "beginner",
+      "source": "krdict"
+    },
+    "k28378-s1": {
+      "id": "k28378-s1",
+      "ko": "단풍",
+      "hanja": "丹楓",
+      "zh": "红叶，枫叶",
+      "grade": "beginner",
+      "source": "krdict"
+    },
+    "k28378-s2": {
+      "id": "k28378-s2",
+      "ko": "단풍",
+      "hanja": "丹楓",
+      "zh": "枫树",
+      "grade": "beginner",
+      "source": "krdict"
+    },
+    "k42075-s1": {
+      "id": "k42075-s1",
+      "ko": "단풍나무",
+      "hanja": "丹楓",
+      "zh": "枫树",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k42078-s1": {
+      "id": "k42078-s1",
+      "ko": "단풍놀이",
+      "hanja": "丹楓",
+      "zh": "赏枫",
+      "grade": "beginner",
+      "source": "krdict"
+    },
+    "k46968-s1": {
+      "id": "k46968-s1",
+      "ko": "대풍",
+      "hanja": "大豐",
+      "zh": "大丰收，丰收年",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84375-s1": {
+      "id": "k84375-s1",
+      "ko": "풍요",
+      "hanja": "豐饒",
+      "zh": "丰饶，富饶，富裕",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84376-s1": {
+      "id": "k84376-s1",
+      "ko": "풍요롭다",
+      "hanja": "豐饒",
+      "zh": "丰饶，丰盛",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84377-s1": {
+      "id": "k84377-s1",
+      "ko": "풍요하다",
+      "hanja": "豐饒",
+      "zh": "丰饶，丰盛，丰富",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84386-s1": {
+      "id": "k84386-s1",
+      "ko": "풍년",
+      "hanja": "豐年",
+      "zh": "丰年，丰收年",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84386-s2": {
+      "id": "k84386-s2",
+      "ko": "풍년",
+      "hanja": "豐年",
+      "zh": "收获颇丰，大丰收",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84396-s1": {
+      "id": "k84396-s1",
+      "ko": "풍만하다",
+      "hanja": "豐滿",
+      "zh": "丰盛，充沛，充足",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84396-s2": {
+      "id": "k84396-s2",
+      "ko": "풍만하다",
+      "hanja": "豐滿",
+      "zh": "丰满，丰腴",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84404-s1": {
+      "id": "k84404-s1",
+      "ko": "풍부하다",
+      "hanja": "豐富",
+      "zh": "丰富",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k84405-s1": {
+      "id": "k84405-s1",
+      "ko": "풍부히",
+      "hanja": "豐富",
+      "zh": "丰富地",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84409-s1": {
+      "id": "k84409-s1",
+      "ko": "풍성",
+      "hanja": "豐盛",
+      "zh": "丰盛，充裕",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84410-s1": {
+      "id": "k84410-s1",
+      "ko": "풍성하다",
+      "hanja": "豐盛",
+      "zh": "丰盛，浓密",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84411-s1": {
+      "id": "k84411-s1",
+      "ko": "풍성히",
+      "hanja": "豐盛",
+      "zh": "丰盛地",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84463-s1": {
+      "id": "k84463-s1",
+      "ko": "풍작",
+      "hanja": "豐作",
+      "zh": "丰收，丰产",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84467-s1": {
+      "id": "k84467-s1",
+      "ko": "풍족하다",
+      "hanja": "豐足",
+      "zh": "丰足，充足，富裕",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84468-s1": {
+      "id": "k84468-s1",
+      "ko": "풍족히",
+      "hanja": "豐足",
+      "zh": "充足地，充裕地，丰足地，富足地，殷实地",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90431-s1": {
+      "id": "k90431-s1",
+      "ko": "대풍년",
+      "hanja": "大豐年",
+      "zh": "丰收年",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84458-s1": {
+      "id": "k84458-s1",
+      "ko": "풍자",
+      "hanja": "諷刺",
+      "zh": "讽刺",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84458-s2": {
+      "id": "k84458-s2",
+      "ko": "풍자",
+      "hanja": "諷刺",
+      "zh": "讽刺",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84459-s1": {
+      "id": "k84459-s1",
+      "ko": "풍자성",
+      "hanja": "諷刺性",
+      "zh": "讽刺性",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84460-s1": {
+      "id": "k84460-s1",
+      "ko": "풍자적",
+      "hanja": "諷刺的",
+      "zh": "讽刺的",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84461-s1": {
+      "id": "k84461-s1",
+      "ko": "풍자적",
+      "hanja": "諷刺的",
+      "zh": "讽刺的",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84462-s1": {
+      "id": "k84462-s1",
+      "ko": "풍자하다",
+      "hanja": "諷刺",
+      "zh": "讽刺",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84462-s2": {
+      "id": "k84462-s2",
+      "ko": "풍자하다",
+      "hanja": "諷刺",
+      "zh": "讽刺",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k600772-s1": {
+      "id": "k600772-s1",
+      "ko": "피동사",
+      "hanja": "被動詞",
+      "zh": "被动词",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k601501-s1": {
+      "id": "k601501-s1",
+      "ko": "피해 의식",
+      "hanja": "被害意識",
+      "zh": "受害者心态，受害者心理",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83792-s1": {
+      "id": "k83792-s1",
+      "ko": "피격",
+      "hanja": "被擊",
+      "zh": "受攻击，遭袭击，被袭，遭枪击",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83793-s1": {
+      "id": "k83793-s1",
+      "ko": "피격되다",
+      "hanja": "被擊",
+      "zh": "被攻击，遇袭",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83794-s1": {
+      "id": "k83794-s1",
+      "ko": "피격하다",
+      "hanja": "被擊",
+      "zh": "被攻击，遇袭",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83795-s1": {
+      "id": "k83795-s1",
+      "ko": "피고",
+      "hanja": "被告",
+      "zh": "被告",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83797-s1": {
+      "id": "k83797-s1",
+      "ko": "피고인",
+      "hanja": "被告人",
+      "zh": "被告，被告人",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83862-s1": {
+      "id": "k83862-s1",
+      "ko": "피동",
+      "hanja": "被動",
+      "zh": "被动",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83862-s2": {
+      "id": "k83862-s2",
+      "ko": "피동",
+      "hanja": "被動",
+      "zh": "被动，被动式",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83863-s1": {
+      "id": "k83863-s1",
+      "ko": "피동적",
+      "hanja": "被動的",
+      "zh": "被动，被动的",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83864-s1": {
+      "id": "k83864-s1",
+      "ko": "피동적",
+      "hanja": "被動的",
+      "zh": "被动，被动的",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83865-s1": {
+      "id": "k83865-s1",
+      "ko": "피동문",
+      "hanja": "被動文",
+      "zh": "被动句",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83949-s1": {
+      "id": "k83949-s1",
+      "ko": "피랍",
+      "hanja": "被拉",
+      "zh": "被劫持，被绑架",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83950-s1": {
+      "id": "k83950-s1",
+      "ko": "피랍되다",
+      "hanja": "被拉",
+      "zh": "被绑架，被劫持，被劫",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84046-s1": {
+      "id": "k84046-s1",
+      "ko": "피보험자",
+      "hanja": "被保險者",
+      "zh": "投保人，保险受益人",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84047-s1": {
+      "id": "k84047-s1",
+      "ko": "피복",
+      "hanja": "被服",
+      "zh": "衣服，衣物，衣裳",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84062-s1": {
+      "id": "k84062-s1",
+      "ko": "피사체",
+      "hanja": "被寫體",
+      "zh": "拍摄对象",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84063-s1": {
+      "id": "k84063-s1",
+      "ko": "피살",
+      "hanja": "被殺",
+      "zh": "被杀，被害",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84065-s1": {
+      "id": "k84065-s1",
+      "ko": "피살되다",
+      "hanja": "被殺",
+      "zh": "被害，被杀",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84066-s1": {
+      "id": "k84066-s1",
+      "ko": "피살자",
+      "hanja": "被殺者",
+      "zh": "被杀者 ，被害人",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84107-s1": {
+      "id": "k84107-s1",
+      "ko": "피선거권",
+      "hanja": "被選擧權",
+      "zh": "被选举权",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84125-s1": {
+      "id": "k84125-s1",
+      "ko": "피선되다",
+      "hanja": "被選",
+      "zh": "当选",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84136-s1": {
+      "id": "k84136-s1",
+      "ko": "피습",
+      "hanja": "被襲",
+      "zh": "受袭击，遭袭击，被袭击，被袭",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84137-s1": {
+      "id": "k84137-s1",
+      "ko": "피습되다",
+      "hanja": "被襲",
+      "zh": "遇袭，被攻击，遭袭击",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85330-s1": {
+      "id": "k85330-s1",
+      "ko": "피의",
+      "hanja": "被疑",
+      "zh": "涉嫌犯罪，犯罪嫌疑",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85331-s1": {
+      "id": "k85331-s1",
+      "ko": "피의자",
+      "hanja": "被疑者",
+      "zh": "嫌疑人，疑犯",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85432-s1": {
+      "id": "k85432-s1",
+      "ko": "피조물",
+      "hanja": "被造物",
+      "zh": "创造物",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85434-s1": {
+      "id": "k85434-s1",
+      "ko": "피지배",
+      "hanja": "被支配",
+      "zh": "被统治",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85435-s1": {
+      "id": "k85435-s1",
+      "ko": "피지배층",
+      "hanja": "被支配層",
+      "zh": "被统治阶层",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85544-s1": {
+      "id": "k85544-s1",
+      "ko": "피폭",
+      "hanja": "被曝/被暴",
+      "zh": "受核武器伤害，被核辐射照射",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85545-s1": {
+      "id": "k85545-s1",
+      "ko": "피폭",
+      "hanja": "被爆",
+      "zh": "被炸",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85548-s1": {
+      "id": "k85548-s1",
+      "ko": "피해",
+      "hanja": "被害",
+      "zh": "被害，受害，遇害",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k85549-s1": {
+      "id": "k85549-s1",
+      "ko": "피해액",
+      "hanja": "被害額",
+      "zh": "受损额，损失额，受害额",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85550-s1": {
+      "id": "k85550-s1",
+      "ko": "피해자",
+      "hanja": "被害者",
+      "zh": "受害人，受害者，被害人，被害者",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k85551-s1": {
+      "id": "k85551-s1",
+      "ko": "피험자",
+      "hanja": "被驗者",
+      "zh": "试验对象，实验对象",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k52893-s1": {
+      "id": "k52893-s1",
+      "ko": "만성 피로",
+      "hanja": "慢性疲勞",
+      "zh": "慢性疲劳",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k60291-s1": {
+      "id": "k60291-s1",
+      "ko": "피곤하다",
+      "hanja": "疲困",
+      "zh": "疲倦，疲惫，困",
+      "grade": "beginner",
+      "source": "krdict"
+    },
+    "k73271-s1": {
+      "id": "k73271-s1",
+      "ko": "피로",
+      "hanja": "疲勞",
+      "zh": "疲劳，疲倦，疲乏，劳累",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k83798-s1": {
+      "id": "k83798-s1",
+      "ko": "피곤",
+      "hanja": "疲困",
+      "zh": "疲惫，疲劳，疲倦",
+      "grade": "beginner",
+      "source": "krdict"
+    },
+    "k83973-s1": {
+      "id": "k83973-s1",
+      "ko": "피로감",
+      "hanja": "疲勞感",
+      "zh": "疲劳，疲劳感，疲乏",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83975-s1": {
+      "id": "k83975-s1",
+      "ko": "피로하다",
+      "hanja": "疲勞",
+      "zh": "疲劳",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k85542-s1": {
+      "id": "k85542-s1",
+      "ko": "피폐하다",
+      "hanja": "疲弊",
+      "zh": "疲惫",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85543-s1": {
+      "id": "k85543-s1",
+      "ko": "피폐",
+      "hanja": "疲弊",
+      "zh": "衰退，衰微，衰竭，疲惫",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k58312-s1": {
+      "id": "k58312-s1",
+      "ko": "배필",
+      "hanja": "配匹",
+      "zh": "配偶",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84655-s1": {
+      "id": "k84655-s1",
+      "ko": "필적",
+      "hanja": "匹敵",
+      "zh": "匹敌，比肩",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84656-s1": {
+      "id": "k84656-s1",
+      "ko": "필적하다",
+      "hanja": "匹敵",
+      "zh": "匹敌，旗鼓相当",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85878-s1": {
+      "id": "k85878-s1",
+      "ko": "필",
+      "hanja": "匹",
+      "zh": "匹，头",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k86151-s1": {
+      "id": "k86151-s1",
+      "ko": "필부",
+      "hanja": "匹夫",
+      "zh": "匹夫",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k86151-s2": {
+      "id": "k86151-s2",
+      "ko": "필부",
+      "hanja": "匹夫",
+      "zh": "匹夫，俗子",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k86152-s1": {
+      "id": "k86152-s1",
+      "ko": "필부",
+      "hanja": "匹婦",
+      "zh": "匹妇",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k86152-s2": {
+      "id": "k86152-s2",
+      "ko": "필부",
+      "hanja": "匹婦",
+      "zh": "匹妇",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84665-s2": {
+      "id": "k84665-s2",
+      "ko": "핍박",
+      "hanja": "逼迫",
+      "zh": "逼迫，强迫",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84666-s1": {
+      "id": "k84666-s1",
+      "ko": "핍박하다",
+      "hanja": "逼迫",
+      "zh": "逼迫，强迫",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k20344-s1": {
+      "id": "k20344-s1",
+      "ko": "내핍",
+      "hanja": "耐乏",
+      "zh": "紧缩",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k27690-s1": {
+      "id": "k27690-s1",
+      "ko": "곤핍하다",
+      "hanja": "困乏",
+      "zh": "困乏",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k30374-s1": {
+      "id": "k30374-s1",
+      "ko": "결핍",
+      "hanja": "缺乏",
+      "zh": "缺乏",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k30375-s1": {
+      "id": "k30375-s1",
+      "ko": "결핍되다",
+      "hanja": "缺乏",
+      "zh": "缺乏",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k30376-s1": {
+      "id": "k30376-s1",
+      "ko": "결핍증",
+      "hanja": "缺乏症",
+      "zh": "缺乏症",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k30377-s1": {
+      "id": "k30377-s1",
+      "ko": "결핍하다",
+      "hanja": "缺乏",
+      "zh": "缺乏",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k37296-s1": {
+      "id": "k37296-s1",
+      "ko": "궁핍",
+      "hanja": "窮乏",
+      "zh": "穷困，困窘",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k37298-s1": {
+      "id": "k37298-s1",
+      "ko": "궁핍하다",
+      "hanja": "窮乏",
+      "zh": "穷困，困窘",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k89166-s1": {
+      "id": "k89166-s1",
+      "ko": "후천성 면역 결핍증",
+      "hanja": "後天性免疫缺乏症",
+      "zh": "后天性免疫缺陷症",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k91389-s1": {
+      "id": "k91389-s1",
+      "ko": "후천 면역 결핍증",
+      "hanja": "後天免疫缺乏症",
+      "zh": "后天性免疫缺陷症",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k58136-s1": {
+      "id": "k58136-s1",
+      "ko": "방조",
+      "hanja": "幇助/幫助",
+      "zh": "协同，胁从",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k58453-s1": {
+      "id": "k58453-s1",
+      "ko": "방조하다",
+      "hanja": "幇助/幫助",
+      "zh": "协同，胁从",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k88040-s1": {
+      "id": "k88040-s1",
+      "ko": "편협",
+      "hanja": "偏狹/褊狹",
+      "zh": "偏狭，狭隘",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k88042-s1": {
+      "id": "k88042-s1",
+      "ko": "편협하다",
+      "hanja": "偏狹/褊狹",
+      "zh": "偏狭，狭隘",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k76514-s1": {
+      "id": "k76514-s1",
+      "ko": "진노",
+      "hanja": "瞋怒/嗔怒",
+      "zh": "嗔怒，恼怒，震怒",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k76515-s1": {
+      "id": "k76515-s1",
+      "ko": "진노하다",
+      "hanja": "瞋怒/嗔怒",
+      "zh": "震怒，恼怒，嗔怒",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k57840-s1": {
+      "id": "k57840-s1",
+      "ko": "방불하다",
+      "hanja": "彷彿/髣髴",
+      "zh": "仿佛，就像",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k57840-s2": {
+      "id": "k57840-s2",
+      "ko": "방불하다",
+      "hanja": "彷彿/髣髴",
+      "zh": "模糊，依稀，隐约",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k57840-s3": {
+      "id": "k57840-s3",
+      "ko": "방불하다",
+      "hanja": "彷彿/髣髴",
+      "zh": "好似，犹如",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k26069-s1": {
+      "id": "k26069-s1",
+      "ko": "경하하다",
+      "hanja": "慶賀",
+      "zh": "庆贺，祝贺",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k33509-s1": {
+      "id": "k33509-s1",
+      "ko": "근하신년",
+      "hanja": "謹賀新年",
+      "zh": "祝贺新年，谨贺新年",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k63664-s1": {
+      "id": "k63664-s1",
+      "ko": "축하하다",
+      "hanja": "祝賀",
+      "zh": "祝贺，庆贺，道贺",
+      "grade": "beginner",
+      "source": "krdict"
+    },
+    "k67790-s1": {
+      "id": "k67790-s1",
+      "ko": "연하장",
+      "hanja": "年賀狀",
+      "zh": "新年贺卡",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k72137-s1": {
+      "id": "k72137-s1",
+      "ko": "축하",
+      "hanja": "祝賀",
+      "zh": "祝贺，庆贺，道贺",
+      "grade": "beginner",
+      "source": "krdict"
+    },
+    "k80606-s1": {
+      "id": "k80606-s1",
+      "ko": "치하",
+      "hanja": "致賀",
+      "zh": "祝贺，称赞，表扬",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k80609-s1": {
+      "id": "k80609-s1",
+      "ko": "치하하다",
+      "hanja": "致賀",
+      "zh": "祝贺，称赞，表扬",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k82807-s1": {
+      "id": "k82807-s1",
+      "ko": "축하객",
+      "hanja": "祝賀客",
+      "zh": "贺客",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k82808-s1": {
+      "id": "k82808-s1",
+      "ko": "축하연",
+      "hanja": "祝賀宴",
+      "zh": "贺宴",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84344-s1": {
+      "id": "k84344-s1",
+      "ko": "하례",
+      "hanja": "賀禮",
+      "zh": "贺礼，祝福",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85220-s1": {
+      "id": "k85220-s1",
+      "ko": "하객",
+      "hanja": "賀客",
+      "zh": "贺客，宾客",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k69601-s1": {
+      "id": "k69601-s1",
+      "ko": "원흉",
+      "hanja": "元兇",
+      "zh": "元凶，首恶，祸首",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87839-s1": {
+      "id": "k87839-s1",
+      "ko": "흉계",
+      "hanja": "凶計/兇計",
+      "zh": "凶险的计谋",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87845-s1": {
+      "id": "k87845-s1",
+      "ko": "흉기",
+      "hanja": "凶器/兇器",
+      "zh": "凶器",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87856-s1": {
+      "id": "k87856-s1",
+      "ko": "흉물",
+      "hanja": "凶物/兇物",
+      "zh": "阴险的人",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87856-s2": {
+      "id": "k87856-s2",
+      "ko": "흉물",
+      "hanja": "凶物/兇物",
+      "zh": "怪物，怪人",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87865-s1": {
+      "id": "k87865-s1",
+      "ko": "흉악",
+      "hanja": "凶惡/兇惡",
+      "zh": "凶恶，歹毒",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87867-s1": {
+      "id": "k87867-s1",
+      "ko": "흉악하다",
+      "hanja": "凶惡/兇惡",
+      "zh": "凶恶",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87867-s2": {
+      "id": "k87867-s2",
+      "ko": "흉악하다",
+      "hanja": "凶惡/兇惡",
+      "zh": "凶恶",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87867-s3": {
+      "id": "k87867-s3",
+      "ko": "흉악하다",
+      "hanja": "凶惡/兇惡",
+      "zh": "凶",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87867-s4": {
+      "id": "k87867-s4",
+      "ko": "흉악하다",
+      "hanja": "凶惡/兇惡",
+      "zh": "凶",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87870-s1": {
+      "id": "k87870-s1",
+      "ko": "흉측",
+      "hanja": "凶測/兇測",
+      "zh": "歹毒，穷凶极恶",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87871-s1": {
+      "id": "k87871-s1",
+      "ko": "흉측하다",
+      "hanja": "凶測/兇測",
+      "zh": "凶恶，凶狠",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87871-s2": {
+      "id": "k87871-s2",
+      "ko": "흉측하다",
+      "hanja": "凶測/兇測",
+      "zh": "凶恶，歹毒",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87871-s3": {
+      "id": "k87871-s3",
+      "ko": "흉측하다",
+      "hanja": "凶測/兇測",
+      "zh": "凶",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87871-s4": {
+      "id": "k87871-s4",
+      "ko": "흉측하다",
+      "hanja": "凶測/兇測",
+      "zh": "凶",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87872-s1": {
+      "id": "k87872-s1",
+      "ko": "흉측히",
+      "hanja": "凶測/兇測",
+      "zh": "难看地",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87872-s2": {
+      "id": "k87872-s2",
+      "ko": "흉측히",
+      "hanja": "凶測/兇測",
+      "zh": "丑陋地",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87872-s3": {
+      "id": "k87872-s3",
+      "ko": "흉측히",
+      "hanja": "凶測/兇測",
+      "zh": "阴险地",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87873-s1": {
+      "id": "k87873-s1",
+      "ko": "흉탄",
+      "hanja": "凶彈/兇彈",
+      "zh": "行凶的子弹",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87875-s1": {
+      "id": "k87875-s1",
+      "ko": "흉포",
+      "hanja": "凶暴/兇暴",
+      "zh": "凶暴，残暴",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87876-s1": {
+      "id": "k87876-s1",
+      "ko": "흉포하다",
+      "hanja": "凶暴/兇暴",
+      "zh": "凶残，残暴",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90493-s1": {
+      "id": "k90493-s1",
+      "ko": "흉조",
+      "hanja": "凶鳥/兇鳥",
+      "zh": "不祥之鸟",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84929-s1": {
+      "id": "k84929-s1",
+      "ko": "해학",
+      "hanja": "諧謔",
+      "zh": "诙谐，幽默",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84930-s1": {
+      "id": "k84930-s1",
+      "ko": "해학적",
+      "hanja": "諧謔的",
+      "zh": "诙谐的，幽默的",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84931-s1": {
+      "id": "k84931-s1",
+      "ko": "해학적",
+      "hanja": "諧謔的",
+      "zh": "诙谐的，幽默的",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84933-s1": {
+      "id": "k84933-s1",
+      "ko": "해후",
+      "hanja": "邂逅",
+      "zh": "邂逅，不期而遇，偶遇",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84934-s1": {
+      "id": "k84934-s1",
+      "ko": "해후하다",
+      "hanja": "邂逅",
+      "zh": "邂逅",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85077-s1": {
+      "id": "k85077-s1",
+      "ko": "향년",
+      "hanja": "享年",
+      "zh": "享年，终年",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85078-s1": {
+      "id": "k85078-s1",
+      "ko": "향락",
+      "hanja": "享樂",
+      "zh": "享乐",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85079-s1": {
+      "id": "k85079-s1",
+      "ko": "향락적",
+      "hanja": "享樂的",
+      "zh": "享乐的",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85082-s1": {
+      "id": "k85082-s1",
+      "ko": "향락적",
+      "hanja": "享樂的",
+      "zh": "享乐的",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85094-s1": {
+      "id": "k85094-s1",
+      "ko": "향유",
+      "hanja": "享有",
+      "zh": "享有",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85096-s1": {
+      "id": "k85096-s1",
+      "ko": "향유하다",
+      "hanja": "享有",
+      "zh": "享有",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85093-s1": {
+      "id": "k85093-s1",
+      "ko": "향연",
+      "hanja": "饗宴",
+      "zh": "宴会，筵席",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85097-s1": {
+      "id": "k85097-s1",
+      "ko": "향응",
+      "hanja": "饗應",
+      "zh": "隆重接待，隆重设宴款待",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85098-s1": {
+      "id": "k85098-s1",
+      "ko": "향응하다",
+      "hanja": "饗應",
+      "zh": "设宴款待",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k63187-s1": {
+      "id": "k63187-s1",
+      "ko": "선현",
+      "hanja": "先賢",
+      "zh": "先贤",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k68833-s2": {
+      "id": "k68833-s2",
+      "ko": "집현전",
+      "hanja": "集賢殿",
+      "zh": "集贤殿",
+      "grade": null,
+      "source": "krdict"
+    },
+    "k70746-s1": {
+      "id": "k70746-s1",
+      "ko": "우문현답",
+      "hanja": "愚問賢答",
+      "zh": "愚问贤答",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83430-s1": {
+      "id": "k83430-s1",
+      "ko": "성현",
+      "hanja": "聖賢",
+      "zh": "圣贤",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k86874-s1": {
+      "id": "k86874-s1",
+      "ko": "현인",
+      "hanja": "賢人",
+      "zh": "贤人，贤者，贤才",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k86876-s1": {
+      "id": "k86876-s1",
+      "ko": "현자",
+      "hanja": "賢者",
+      "zh": "闲人，贤者",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87130-s1": {
+      "id": "k87130-s1",
+      "ko": "현군",
+      "hanja": "賢君",
+      "zh": "明君，贤君，明主",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87154-s1": {
+      "id": "k87154-s1",
+      "ko": "현명하다",
+      "hanja": "賢明",
+      "zh": "贤明，英明，明智",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87155-s1": {
+      "id": "k87155-s1",
+      "ko": "현명히",
+      "hanja": "賢明",
+      "zh": "贤明地，明智地",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87156-s1": {
+      "id": "k87156-s1",
+      "ko": "현모",
+      "hanja": "賢母",
+      "zh": "贤母，良母",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87157-s1": {
+      "id": "k87157-s1",
+      "ko": "현모양처",
+      "hanja": "賢母良妻",
+      "zh": "良母贤妻",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87659-s1": {
+      "id": "k87659-s1",
+      "ko": "현숙하다",
+      "hanja": "賢淑",
+      "zh": "贤淑",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87913-s1": {
+      "id": "k87913-s1",
+      "ko": "현명",
+      "hanja": "賢明",
+      "zh": "贤明",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k73070-s1": {
+      "id": "k73070-s1",
+      "ko": "현관",
+      "hanja": "玄關",
+      "zh": "玄关",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k87129-s1": {
+      "id": "k87129-s1",
+      "ko": "현관문",
+      "hanja": "玄關門",
+      "zh": "玄关门",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k87159-s1": {
+      "id": "k87159-s1",
+      "ko": "현무암",
+      "hanja": "玄武巖",
+      "zh": "玄武岩",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87160-s1": {
+      "id": "k87160-s1",
+      "ko": "현미",
+      "hanja": "玄米",
+      "zh": "糙米，粗米",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k87914-s1": {
+      "id": "k87914-s1",
+      "ko": "현무",
+      "hanja": "玄武",
+      "zh": "玄武",
+      "grade": null,
+      "source": "krdict"
+    },
+    "k86871-s1": {
+      "id": "k86871-s1",
+      "ko": "현안",
+      "hanja": "懸案",
+      "zh": "悬案，悬而未决的问题",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k86890-s1": {
+      "id": "k86890-s1",
+      "ko": "현판",
+      "hanja": "懸板",
+      "zh": "牌匾，匾额",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k86891-s1": {
+      "id": "k86891-s1",
+      "ko": "현판식",
+      "hanja": "懸板式",
+      "zh": "挂牌仪式，揭牌仪式，挂匾仪式",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87127-s1": {
+      "id": "k87127-s1",
+      "ko": "현격하다",
+      "hanja": "懸隔",
+      "zh": "悬殊，差得远",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87128-s1": {
+      "id": "k87128-s1",
+      "ko": "현격히",
+      "hanja": "懸隔",
+      "zh": "明显地",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87165-s1": {
+      "id": "k87165-s1",
+      "ko": "현상",
+      "hanja": "懸賞",
+      "zh": "悬赏，有奖",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87166-s1": {
+      "id": "k87166-s1",
+      "ko": "현상금",
+      "hanja": "懸賞金",
+      "zh": "悬赏金",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87658-s1": {
+      "id": "k87658-s1",
+      "ko": "현수막",
+      "hanja": "懸垂幕",
+      "zh": "垂幕，幕布",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87658-s2": {
+      "id": "k87658-s2",
+      "ko": "현수막",
+      "hanja": "懸垂幕",
+      "zh": "横幅，宣传条幅",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k86901-s1": {
+      "id": "k86901-s1",
+      "ko": "현혹",
+      "hanja": "眩惑",
+      "zh": "迷惑，眩惑",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k86902-s1": {
+      "id": "k86902-s1",
+      "ko": "현혹되다",
+      "hanja": "眩惑",
+      "zh": "迷惑，眩惑",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k86903-s1": {
+      "id": "k86903-s1",
+      "ko": "현혹하다",
+      "hanja": "眩惑",
+      "zh": "迷惑，诱惑，眩惑",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87135-s1": {
+      "id": "k87135-s1",
+      "ko": "현기증",
+      "hanja": "眩氣症",
+      "zh": "眩晕症，晕眩症，眩晕，晕眩",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k86894-s1": {
+      "id": "k86894-s1",
+      "ko": "현학",
+      "hanja": "衒學",
+      "zh": "炫耀学识",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k86895-s1": {
+      "id": "k86895-s1",
+      "ko": "현학적",
+      "hanja": "衒學的",
+      "zh": "炫耀学识的",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k86896-s1": {
+      "id": "k86896-s1",
+      "ko": "현학적",
+      "hanja": "衒學的",
+      "zh": "炫耀学识的",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k55203-s1": {
+      "id": "k55203-s1",
+      "ko": "무혐의",
+      "hanja": "無嫌疑",
+      "zh": "无嫌疑",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90496-s1": {
+      "id": "k90496-s1",
+      "ko": "혐오",
+      "hanja": "嫌惡",
+      "zh": "憎恶，厌恶，嫌恶",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90497-s1": {
+      "id": "k90497-s1",
+      "ko": "혐오감",
+      "hanja": "嫌惡感",
+      "zh": "厌恶感，憎恶感",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90498-s1": {
+      "id": "k90498-s1",
+      "ko": "혐오스럽다",
+      "hanja": "嫌惡",
+      "zh": "让人厌恶，遭厌恨",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90499-s1": {
+      "id": "k90499-s1",
+      "ko": "혐오증",
+      "hanja": "嫌惡症",
+      "zh": "厌恶症",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90500-s1": {
+      "id": "k90500-s1",
+      "ko": "혐오하다",
+      "hanja": "嫌惡",
+      "zh": "厌恶",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90501-s2": {
+      "id": "k90501-s2",
+      "ko": "혐의",
+      "hanja": "嫌疑",
+      "zh": "嫌疑",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90502-s1": {
+      "id": "k90502-s1",
+      "ko": "혐의자",
+      "hanja": "嫌疑者",
+      "zh": "嫌疑人，嫌疑犯",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k84932-s1": {
+      "id": "k84932-s1",
+      "ko": "해협",
+      "hanja": "海峽",
+      "zh": "海峡",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90503-s1": {
+      "id": "k90503-s1",
+      "ko": "협곡",
+      "hanja": "峽谷",
+      "zh": "峡谷",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k88041-s1": {
+      "id": "k88041-s1",
+      "ko": "편협성",
+      "hanja": "偏狹性",
+      "zh": "狭隘性，偏狭性",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90506-s1": {
+      "id": "k90506-s1",
+      "ko": "협궤",
+      "hanja": "狹軌",
+      "zh": "窄轨",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90616-s1": {
+      "id": "k90616-s1",
+      "ko": "협소하다",
+      "hanja": "狹小",
+      "zh": "狭小",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90616-s2": {
+      "id": "k90616-s2",
+      "ko": "협소하다",
+      "hanja": "狹小",
+      "zh": "狭隘，狭小，偏窄",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90617-s1": {
+      "id": "k90617-s1",
+      "ko": "협심증",
+      "hanja": "狹心症",
+      "zh": "狭心症",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90624-s1": {
+      "id": "k90624-s1",
+      "ko": "협의",
+      "hanja": "狹義",
+      "zh": "狭义",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90504-s1": {
+      "id": "k90504-s1",
+      "ko": "협공",
+      "hanja": "挾攻",
+      "zh": "夹击，夹攻",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90505-s1": {
+      "id": "k90505-s1",
+      "ko": "협공하다",
+      "hanja": "挾攻",
+      "zh": "夹击，两面夹击",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90628-s1": {
+      "id": "k90628-s1",
+      "ko": "협잡",
+      "hanja": "挾雜",
+      "zh": "欺骗，欺诈，诈骗",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90629-s1": {
+      "id": "k90629-s1",
+      "ko": "협잡하다",
+      "hanja": "挾雜",
+      "zh": "诈骗，欺诈",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90630-s1": {
+      "id": "k90630-s1",
+      "ko": "협잡꾼",
+      "hanja": "挾雜",
+      "zh": "骗子，诈骗者",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k26765-s1": {
+      "id": "k26765-s1",
+      "ko": "위협",
+      "hanja": "威脅",
+      "zh": "威胁",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k69515-s1": {
+      "id": "k69515-s1",
+      "ko": "위협조",
+      "hanja": "威脅調",
+      "zh": "威胁的语气，威胁的口气",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k69516-s1": {
+      "id": "k69516-s1",
+      "ko": "위협하다",
+      "hanja": "威脅",
+      "zh": "威胁",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k69904-s1": {
+      "id": "k69904-s1",
+      "ko": "위협적",
+      "hanja": "威脅的",
+      "zh": "威胁性的，威胁的",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k69906-s1": {
+      "id": "k69906-s1",
+      "ko": "위협적",
+      "hanja": "威脅的",
+      "zh": "威胁性的，威胁的",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90589-s1": {
+      "id": "k90589-s1",
+      "ko": "협박",
+      "hanja": "脅迫",
+      "zh": "胁迫，逼迫",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90590-s1": {
+      "id": "k90590-s1",
+      "ko": "협박하다",
+      "hanja": "脅迫",
+      "zh": "胁迫",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k90591-s1": {
+      "id": "k90591-s1",
+      "ko": "협박조",
+      "hanja": "脅迫調",
+      "zh": "胁迫意味，威胁语气",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k50369-s1": {
+      "id": "k50369-s1",
+      "ko": "만사형통",
+      "hanja": "萬事亨通",
+      "zh": "万事亨通，万事如意",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k86386-s1": {
+      "id": "k86386-s1",
+      "ko": "형통",
+      "hanja": "亨通",
+      "zh": "亨通，如意，顺利",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k86387-s1": {
+      "id": "k86387-s1",
+      "ko": "형통하다",
+      "hanja": "亨通",
+      "zh": "亨通，如意",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k91102-s1": {
+      "id": "k91102-s1",
+      "ko": "만사형통하다",
+      "hanja": "萬事亨通",
+      "zh": "万事亨通，万事如意",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85699-s1": {
+      "id": "k85699-s1",
+      "ko": "형광",
+      "hanja": "螢光",
+      "zh": "荧光",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85706-s1": {
+      "id": "k85706-s1",
+      "ko": "형광등",
+      "hanja": "螢光燈",
+      "zh": "荧光灯，日光灯",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85706-s2": {
+      "id": "k85706-s2",
+      "ko": "형광등",
+      "hanja": "螢光燈",
+      "zh": "迟钝的人",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k86395-s1": {
+      "id": "k86395-s1",
+      "ko": "혜성",
+      "hanja": "彗星",
+      "zh": "彗星",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k86395-s2": {
+      "id": "k86395-s2",
+      "ko": "혜성",
+      "hanja": "彗星",
+      "zh": "新星",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k28952-s1": {
+      "id": "k28952-s1",
+      "ko": "지혜",
+      "hanja": "智慧/知慧",
+      "zh": "智慧",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k83772-s1": {
+      "id": "k83772-s1",
+      "ko": "지혜롭다",
+      "hanja": "智慧",
+      "zh": "智慧，聪明，聪慧",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k86396-s1": {
+      "id": "k86396-s1",
+      "ko": "혜안",
+      "hanja": "慧眼",
+      "zh": "慧眼",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k86654-s1": {
+      "id": "k86654-s1",
+      "ko": "호연지기",
+      "hanja": "浩然之氣",
+      "zh": "浩然之气",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k86657-s1": {
+      "id": "k86657-s1",
+      "ko": "호연하다",
+      "hanja": "浩然",
+      "zh": "浩然",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k601780-s1": {
+      "id": "k601780-s1",
+      "ko": "호밀",
+      "hanja": "胡",
+      "zh": "黑麦",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85885-s1": {
+      "id": "k85885-s1",
+      "ko": "호떡",
+      "hanja": "胡",
+      "zh": "油煎糖饼",
+      "grade": null,
+      "source": "krdict"
+    },
+    "k86771-s1": {
+      "id": "k86771-s1",
+      "ko": "호주머니",
+      "hanja": "胡",
+      "zh": "口袋",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k55829-s1": {
+      "id": "k55829-s1",
+      "ko": "모호성",
+      "hanja": "模糊性",
+      "zh": "模糊性",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k55830-s1": {
+      "id": "k55830-s1",
+      "ko": "모호하다",
+      "hanja": "模糊",
+      "zh": "模糊",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k66617-s1": {
+      "id": "k66617-s1",
+      "ko": "애매모호하다",
+      "hanja": "曖昧模糊",
+      "zh": "模棱两可，模糊不清",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85869-s1": {
+      "id": "k85869-s1",
+      "ko": "호도",
+      "hanja": "糊塗",
+      "zh": "糊弄，掩饰",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85870-s1": {
+      "id": "k85870-s1",
+      "ko": "호도하다",
+      "hanja": "糊塗",
+      "zh": "糊弄，掩饰",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k86415-s1": {
+      "id": "k86415-s1",
+      "ko": "호구",
+      "hanja": "糊口/餬口",
+      "zh": "糊口",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k86416-s1": {
+      "id": "k86416-s1",
+      "ko": "호구지책",
+      "hanja": "糊口之策",
+      "zh": "糊口之计，户口之策",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83487-s1": {
+      "id": "k83487-s1",
+      "ko": "상호",
+      "hanja": "相互",
+      "zh": "相互，双方",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83489-s1": {
+      "id": "k83489-s1",
+      "ko": "상호",
+      "hanja": "相互",
+      "zh": "相互，双方",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k83493-s1": {
+      "id": "k83493-s1",
+      "ko": "상호 작용",
+      "hanja": "相互作用",
+      "zh": "相互作用",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k88271-s1": {
+      "id": "k88271-s1",
+      "ko": "호혜",
+      "hanja": "互惠",
+      "zh": "互惠，互利",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k88272-s1": {
+      "id": "k88272-s1",
+      "ko": "호혜적",
+      "hanja": "互惠的",
+      "zh": "互惠的",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k88273-s1": {
+      "id": "k88273-s1",
+      "ko": "호혜적",
+      "hanja": "互惠的",
+      "zh": "互惠的",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k88327-s1": {
+      "id": "k88327-s1",
+      "ko": "호환",
+      "hanja": "互換",
+      "zh": "互换",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k88328-s1": {
+      "id": "k88328-s1",
+      "ko": "호환되다",
+      "hanja": "互換",
+      "zh": "互换",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k88329-s1": {
+      "id": "k88329-s1",
+      "ko": "호환하다",
+      "hanja": "互換",
+      "zh": "互换",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k88330-s1": {
+      "id": "k88330-s1",
+      "ko": "호환성",
+      "hanja": "互換性",
+      "zh": "互换性，兼容性",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k88330-s2": {
+      "id": "k88330-s2",
+      "ko": "호환성",
+      "hanja": "互換性",
+      "zh": "兼容性",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k85686-s1": {
+      "id": "k85686-s1",
+      "ko": "혼란시키다",
+      "hanja": "昏亂",
+      "zh": "搅乱，弄乱",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87205-s1": {
+      "id": "k87205-s1",
+      "ko": "혼절하다",
+      "hanja": "昏絕",
+      "zh": "晕厥，昏厥",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87336-s1": {
+      "id": "k87336-s1",
+      "ko": "혼수상태",
+      "hanja": "昏睡狀態",
+      "zh": "昏迷状态",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87803-s1": {
+      "id": "k87803-s1",
+      "ko": "황혼",
+      "hanja": "黃昏",
+      "zh": "黄昏，暮色，迟暮",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87803-s2": {
+      "id": "k87803-s2",
+      "ko": "황혼",
+      "hanja": "黃昏",
+      "zh": "暮年，迟暮之年，夕阳十分，衰退期",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87804-s2": {
+      "id": "k87804-s2",
+      "ko": "황혼기",
+      "hanja": "黃昏期",
+      "zh": "暮年，黄昏，迟暮，末期",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k89017-s1": {
+      "id": "k89017-s1",
+      "ko": "혼미",
+      "hanja": "昏迷",
+      "zh": "昏迷",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k89017-s2": {
+      "id": "k89017-s2",
+      "ko": "혼미",
+      "hanja": "昏迷",
+      "zh": "昏头",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k89017-s3": {
+      "id": "k89017-s3",
+      "ko": "혼미",
+      "hanja": "昏迷",
+      "zh": "混乱",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k89018-s1": {
+      "id": "k89018-s1",
+      "ko": "혼미하다",
+      "hanja": "昏迷",
+      "zh": "昏迷",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k89018-s2": {
+      "id": "k89018-s2",
+      "ko": "혼미하다",
+      "hanja": "昏迷",
+      "zh": "不成熟，昏头",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k89018-s3": {
+      "id": "k89018-s3",
+      "ko": "혼미하다",
+      "hanja": "昏迷",
+      "zh": "混乱",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k89029-s1": {
+      "id": "k89029-s1",
+      "ko": "혼수",
+      "hanja": "昏睡",
+      "zh": "昏睡",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k89029-s2": {
+      "id": "k89029-s2",
+      "ko": "혼수",
+      "hanja": "昏睡",
+      "zh": "昏迷",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87234-s1": {
+      "id": "k87234-s1",
+      "ko": "혼신",
+      "hanja": "渾身",
+      "zh": "浑身",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87236-s1": {
+      "id": "k87236-s1",
+      "ko": "혼연일체",
+      "hanja": "渾然一體",
+      "zh": "浑然一体，拧成一股绳",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87256-s1": {
+      "id": "k87256-s1",
+      "ko": "혼탁",
+      "hanja": "混濁/渾濁/溷濁",
+      "zh": "混浊，污浊",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87256-s2": {
+      "id": "k87256-s2",
+      "ko": "혼탁",
+      "hanja": "混濁/渾濁/溷濁",
+      "zh": "混乱，乌烟瘴气",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87260-s1": {
+      "id": "k87260-s1",
+      "ko": "혼탁하다",
+      "hanja": "混濁/渾濁/溷濁",
+      "zh": "浑浊，污浊",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87260-s2": {
+      "id": "k87260-s2",
+      "ko": "혼탁하다",
+      "hanja": "混濁/渾濁/溷濁",
+      "zh": "浑浊，污浊",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87969-s1": {
+      "id": "k87969-s1",
+      "ko": "혼돈",
+      "hanja": "混沌/渾沌",
+      "zh": "混乱，无秩序",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87969-s2": {
+      "id": "k87969-s2",
+      "ko": "혼돈",
+      "hanja": "混沌/渾沌",
+      "zh": "混沌",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87970-s1": {
+      "id": "k87970-s1",
+      "ko": "혼돈되다",
+      "hanja": "混沌/渾沌",
+      "zh": "混沌",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87976-s1": {
+      "id": "k87976-s1",
+      "ko": "혼돈하다",
+      "hanja": "混沌/渾沌",
+      "zh": "混沌",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k49260-s1": {
+      "id": "k49260-s1",
+      "ko": "소홀히",
+      "hanja": "疏忽",
+      "zh": "疏忽地，大意地",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k64083-s1": {
+      "id": "k64083-s1",
+      "ko": "소홀",
+      "hanja": "疏忽",
+      "zh": "疏忽，忽视",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k64085-s1": {
+      "id": "k64085-s1",
+      "ko": "소홀하다",
+      "hanja": "疏忽",
+      "zh": "疏忽，忽视",
+      "grade": "intermediate",
+      "source": "krdict"
+    },
+    "k87289-s1": {
+      "id": "k87289-s1",
+      "ko": "홀대",
+      "hanja": "忽待",
+      "zh": "慢待，冷待，冷遇",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87291-s1": {
+      "id": "k87291-s1",
+      "ko": "홀대하다",
+      "hanja": "忽待",
+      "zh": "薄待，亏待",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87613-s1": {
+      "id": "k87613-s1",
+      "ko": "홀연",
+      "hanja": "忽然",
+      "zh": "忽然",
+      "grade": "advanced",
+      "source": "krdict"
+    },
+    "k87614-s1": {
+      "id": "k87614-s1",
+      "ko": "홀연히",
+      "hanja": "忽然",
+      "zh": "忽然",
+      "grade": "advanced",
+      "source": "krdict"
+    }
+  }
+}

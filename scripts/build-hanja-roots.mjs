@@ -1,52 +1,66 @@
 #!/usr/bin/env node
 /**
  * Build hanja root groups from krdict shards, graded vocab, and site sample words.
- * Chinese glosses for single characters come from Unicode Unihan kDefinition when available.
+ * Outputs a small practice pack plus sharded browse data (lazy-loaded in the app).
  */
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import {
-  buildHanjaPack,
+  buildBrowseBundles,
+  buildHanjaManifest,
   buildHanjaRoots,
+  buildPracticePack,
   collectAllWords,
   defaultPaths,
   parseUnihanDefinitions,
+  practiceRoots,
+  wordsToMap,
 } from "./hanja-roots-lib.mjs";
 
 function fetchUnihanForChars(chars) {
   const zipUrl = "https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip";
-  const res = fetch(zipUrl);
-  return Promise.resolve(res).then((response) => {
-    if (!response.ok) throw new Error(`Unihan zip fetch failed: ${response.status}`);
-    return response.arrayBuffer();
-  }).then((buf) => {
-    const dir = mkdtempSync(join(tmpdir(), "unihan-"));
-    const zipPath = join(dir, "Unihan.zip");
-    writeFileSync(zipPath, Buffer.from(buf));
-    const raw = execFileSync("unzip", ["-p", zipPath, "Unihan_Readings.txt"], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
-    rmSync(dir, { recursive: true, force: true });
-    const need = new Set(chars);
-    const lines = ["# Snapshot subset of Unicode Unihan kDefinition"];
-    for (const line of raw.split(/\r?\n/)) {
-      if (!line || line.startsWith("#")) continue;
-      const [cp, field, value] = line.split("\t");
-      if (field !== "kDefinition") continue;
-      const ch = String.fromCodePoint(parseInt(cp.replace("U+", ""), 16));
-      if (need.has(ch)) lines.push(`${cp}\tkDefinition\t${value}`);
-    }
-    return lines.join("\n") + "\n";
-  });
+  return fetch(zipUrl)
+    .then((response) => {
+      if (!response.ok) throw new Error(`Unihan zip fetch failed: ${response.status}`);
+      return response.arrayBuffer();
+    })
+    .then((buf) => {
+      const dir = mkdtempSync(join(tmpdir(), "unihan-"));
+      const zipPath = join(dir, "Unihan.zip");
+      writeFileSync(zipPath, Buffer.from(buf));
+      const raw = execFileSync("unzip", ["-p", zipPath, "Unihan_Readings.txt"], {
+        encoding: "utf8",
+        maxBuffer: 64 * 1024 * 1024,
+      });
+      rmSync(dir, { recursive: true, force: true });
+      const need = new Set(chars);
+      const lines = ["# Snapshot subset of Unicode Unihan kDefinition"];
+      for (const line of raw.split(/\r?\n/)) {
+        if (!line || line.startsWith("#")) continue;
+        const [cp, field, value] = line.split("\t");
+        if (field !== "kDefinition") continue;
+        const ch = String.fromCodePoint(parseInt(cp.replace("U+", ""), 16));
+        if (need.has(ch)) lines.push(`${cp}\tkDefinition\t${value}`);
+      }
+      return lines.join("\n") + "\n";
+    });
+}
+
+function byteLen(text) {
+  return Buffer.byteLength(text, "utf8");
 }
 
 async function main() {
   const paths = defaultPaths();
+  const outDir = paths.outDir;
+  const shardDir = join(outDir, "browse-shards");
   const words = collectAllWords(paths);
+  const wordMap = wordsToMap(words);
+
   let unihanText = "";
-  if (existsSync(paths.unihan)) {
-    unihanText = readFileSync(paths.unihan, "utf8");
-  }
+  if (existsSync(paths.unihan)) unihanText = readFileSync(paths.unihan, "utf8");
 
   const provisional = buildHanjaRoots(words, new Map());
   const chars = provisional.map((r) => r.char);
@@ -58,23 +72,59 @@ async function main() {
     writeFileSync(paths.unihan, unihanText, "utf8");
   }
 
-  const unihanDefs = parseUnihanDefinitions(unihanText);
-  const roots = buildHanjaRoots(words, unihanDefs);
-  const pack = buildHanjaPack({
-    words,
-    roots,
-    meta: {
-      id: "hanja-roots-krdict-site-20261206",
-      generatedAt: new Date().toISOString(),
-      sources: [
-        { id: "krdict-shards", path: "dict/shards/*.json", licenseId: "CC-BY-SA-2.0-KR" },
-        { id: "krdict-graded-300", path: "data/krdict-graded-300/graded-vocab-300.json", licenseId: "CC-BY-SA-2.0-KR" },
-        { id: "site-sample", path: "index.html PERSON_ITEMS", licenseId: "site" },
-      ],
+  const roots = buildHanjaRoots(words, parseUnihanDefinitions(unihanText));
+  const meta = {
+    id: "hanja-roots-krdict-site-20261206",
+    generatedAt: new Date().toISOString(),
+    sources: [
+      { id: "krdict-shards", path: "dict/shards/*.json", licenseId: "CC-BY-SA-2.0-KR" },
+      { id: "krdict-graded-300", path: "data/krdict-graded-300/graded-vocab-300.json", licenseId: "CC-BY-SA-2.0-KR" },
+      { id: "site-sample", path: "index.html PERSON_ITEMS", licenseId: "site" },
+    ],
+  };
+
+  const practicePack = buildPracticePack(roots, wordMap, meta);
+  const browse = buildBrowseBundles(roots, wordMap, 80);
+
+  mkdirSync(shardDir, { recursive: true });
+
+  const practicePath = join(outDir, "hanja-roots-practice.json");
+  const indexPath = join(outDir, "hanja-roots-browse-index.json");
+  writeFileSync(practicePath, JSON.stringify(practicePack, null, 2) + "\n", "utf8");
+  writeFileSync(indexPath, JSON.stringify(browse.indexPack, null, 2) + "\n", "utf8");
+
+  const shardFiles = [];
+  for (const shard of browse.shards) {
+    const rel = `browse-shards/${shard.id}.json`;
+    const full = join(outDir, rel);
+    writeFileSync(full, JSON.stringify(shard, null, 2) + "\n", "utf8");
+    shardFiles.push({ path: rel, bytes: byteLen(readFileSync(full)) });
+  }
+
+  const fileSizes = {
+    practice: byteLen(readFileSync(practicePath)),
+    browseIndex: byteLen(readFileSync(indexPath)),
+    shardsTotal: shardFiles.reduce((n, f) => n + f.bytes, 0),
+    unihan: existsSync(paths.unihan) ? byteLen(readFileSync(paths.unihan)) : 0,
+  };
+
+  const manifest = buildHanjaManifest({
+    meta,
+    counts: {
+      words: words.length,
+      roots: roots.length,
+      rootsWithZh: roots.filter((r) => r.zh).length,
+      practiceRoots: practiceRoots(roots, wordMap).length,
+      browseShards: browse.shards.length,
+    },
+    files: {
+      practice: "hanja-roots-practice.json",
+      browseIndex: "hanja-roots-browse-index.json",
+      browseShardsDir: "browse-shards/",
+      ...fileSizes,
     },
   });
-  mkdirSync(dirname(paths.out), { recursive: true });
-  writeFileSync(paths.out, JSON.stringify(pack, null, 2) + "\n", "utf8");
+  writeFileSync(join(outDir, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n", "utf8");
 
   const attribution = {
     krdict: {
@@ -89,9 +139,13 @@ async function main() {
       terms: "https://www.unicode.org/copyright.html",
     },
   };
-  writeFileSync(join(dirname(paths.out), "ATTRIBUTION.json"), JSON.stringify(attribution, null, 2) + "\n", "utf8");
+  writeFileSync(join(outDir, "ATTRIBUTION.json"), JSON.stringify(attribution, null, 2) + "\n", "utf8");
 
-  console.log(JSON.stringify(pack.counts, null, 2));
+  // Remove legacy monolith if present
+  const legacy = join(outDir, "hanja-roots.json");
+  if (existsSync(legacy)) rmSync(legacy);
+
+  console.log(JSON.stringify({ counts: manifest.counts, bytes: fileSizes }, null, 2));
 }
 
 main().catch((err) => {

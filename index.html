@@ -675,6 +675,7 @@ const I18N = {
     pmHanjaPickRoot: "Word → root",
     hanjaPackLoading: "Loading hanja root data…",
     hanjaPackError: "Could not load hanja roots.",
+    hanjaLoadMore: "Load more",
     filterCategory: "Category",
     filterRegister: "Register",
     filterDiff: "TOPIK level",
@@ -1191,6 +1192,7 @@ const I18N = {
     pmHanjaPickRoot: "단어→어근",
     hanjaPackLoading: "어근 데이터 불러오는 중…",
     hanjaPackError: "어근 데이터를 불러오지 못했습니다.",
+    hanjaLoadMore: "더 보기",
     filterCategory: "분류",
     filterRegister: "사용역",
     filterDiff: "TOPIK 등급",
@@ -1704,6 +1706,7 @@ const I18N = {
     pmHanjaPickRoot: "选词根",
     hanjaPackLoading: "正在加载词根数据…",
     hanjaPackError: "词根数据加载失败。",
+    hanjaLoadMore: "加载更多",
     filterCategory: "分类",
     filterRegister: "语域",
     filterDiff: "TOPIK 等级",
@@ -2609,8 +2612,8 @@ function getItem(id) {
   if (reading) return readingReviewItem(reading);
   const newMode = findNewModeMistakeId(id);
   if (newMode) return newModeReviewItem(newMode);
-  if (window.__hanjaRoots && hanjaPack) {
-    const hr = window.__hanjaRoots.reviewItemFromMistake(hanjaPack, id);
+  if (window.__hanjaRoots && hanjaPracticePack) {
+    const hr = window.__hanjaRoots.reviewItemFromMistake(hanjaPracticePack, id);
     if (hr) return hr;
   }
   const local = ALL_ITEMS.find(x => x.id === id);
@@ -3859,85 +3862,222 @@ function renderBrowse() {
 function hanjaRootsHelper() {
   return window.__hanjaRoots || null;
 }
-function hanjaRootRows() {
-  if (!hanjaPack || !hanjaRootsHelper()) return [];
-  return hanjaPack.roots || [];
-}
-function hanjaRootMatches(root, q) {
-  if (!q) return true;
-  const needle = q.trim().toLowerCase();
-  if (!needle) return true;
-  if ((root.char || '').indexOf(q.trim()) >= 0) return true;
-  if ((root.readingKo || '').toLowerCase().indexOf(needle) >= 0) return true;
-  const words = hanjaRootsHelper().resolveRootWords(root, hanjaPack.words);
-  return words.some(function (w) {
-    return (w.ko || '').toLowerCase().indexOf(needle) >= 0
-      || (w.hanja || '').indexOf(q.trim()) >= 0
-      || (w.zh || '').indexOf(q.trim()) >= 0;
+function hanjaBrowseRowsFiltered() {
+  if (!hanjaBrowseIndex || !Array.isArray(hanjaBrowseIndex.roots)) return [];
+  const q = (hanjaSearchDebounced || '').trim().toLowerCase();
+  if (!q) return hanjaBrowseIndex.roots;
+  return hanjaBrowseIndex.roots.filter(function (row) {
+    return row.searchKey && row.searchKey.indexOf(q) >= 0;
   });
 }
-function renderHanjaRoots() {
-  const el = document.getElementById('panel-hanja-roots');
-  if (!el) return;
-  if (hanjaStatus === 'loading') {
-    el.innerHTML = '<div class="card"><p>'+esc(t('hanjaPackLoading'))+'</p></div>';
-    return;
-  }
-  if (hanjaStatus === 'error' || !hanjaPack) {
-    el.innerHTML = '<div class="card"><p>'+esc(t('hanjaPackError'))+'</p>'
-      +'<button type="button" class="btn" id="hanja-retry">'+esc(t('packRetry'))+'</button></div>';
-    const retry = document.getElementById('hanja-retry');
-    if (retry) retry.onclick = function () { loadHanjaPack().then(function () { renderHanjaRoots(); }); };
-    return;
-  }
+function ensureHanjaPractice() {
+  if (hanjaPracticeStatus === 'ready' && hanjaPracticePack) return Promise.resolve(true);
+  if (hanjaPracticeStatus === 'error') return Promise.resolve(false);
+  if (hanjaPracticePromise) return hanjaPracticePromise;
+  hanjaPracticeStatus = 'loading';
+  hanjaPracticePromise = fetchJsonOk(siteAsset('data/hanja-roots/hanja-roots-practice.json')).then(function (row) {
+    if (!row || row.kind !== 'practice' || !Array.isArray(row.roots) || !row.words) {
+      hanjaPracticePack = null;
+      hanjaPracticeStatus = 'error';
+      return false;
+    }
+    hanjaPracticePack = row;
+    if (hanjaRootsHelper()) hanjaRootsHelper().preparePracticeCache(hanjaPracticePack);
+    hanjaPracticeStatus = 'ready';
+    return true;
+  }).catch(function () {
+    hanjaPracticePack = null;
+    hanjaPracticeStatus = 'error';
+    return false;
+  });
+  return hanjaPracticePromise;
+}
+function ensureHanjaBrowseIndex() {
+  if (hanjaBrowseStatus === 'ready' && hanjaBrowseIndex) return Promise.resolve(true);
+  if (hanjaBrowseStatus === 'error') return Promise.resolve(false);
+  if (hanjaBrowsePromise) return hanjaBrowsePromise;
+  hanjaBrowseStatus = 'loading';
+  hanjaBrowsePromise = fetchJsonOk(siteAsset('data/hanja-roots/hanja-roots-browse-index.json')).then(function (row) {
+    if (!row || row.kind !== 'browse-index' || !Array.isArray(row.roots)) {
+      hanjaBrowseIndex = null;
+      hanjaBrowseStatus = 'error';
+      return false;
+    }
+    hanjaBrowseIndex = row;
+    hanjaBrowseStatus = 'ready';
+    return true;
+  }).catch(function () {
+    hanjaBrowseIndex = null;
+    hanjaBrowseStatus = 'error';
+    return false;
+  });
+  return hanjaBrowsePromise;
+}
+function fetchHanjaBrowseShard(shardId) {
+  if (hanjaShardCache[shardId]) return Promise.resolve(hanjaShardCache[shardId]);
+  return fetchJsonOk(siteAsset('data/hanja-roots/browse-shards/' + shardId + '.json')).then(function (row) {
+    if (row && row.roots && row.words) hanjaShardCache[shardId] = row;
+    return row;
+  });
+}
+function hanjaRootDetailFromShards(indexRow, shardsById) {
+  const shard = shardsById[indexRow.shard];
+  if (!shard) return { root: indexRow, words: [] };
   const helper = hanjaRootsHelper();
-  const roots = hanjaRootRows().filter(function (root) { return hanjaRootMatches(root, hanjaSearch); });
-  let body = '<div class="card"><h2>'+esc(t('hanjaRootsTitle'))+'</h2>'
+  const root = shard.roots.find(function (r) { return r.char === indexRow.char; }) || indexRow;
+  const words = helper ? helper.resolveRootWords(root, shard.words) : [];
+  return { root: root, words: words };
+}
+function scheduleHanjaSearchRefresh() {
+  if (hanjaSearchTimer) clearTimeout(hanjaSearchTimer);
+  hanjaSearchTimer = setTimeout(function () {
+    hanjaSearchTimer = null;
+    hanjaSearchDebounced = hanjaSearch;
+    hanjaBrowseVisible = 50;
+    paintHanjaRootList();
+  }, 200);
+}
+function bindHanjaSearchInput() {
+  const search = document.getElementById('hanja-search');
+  if (!search || hanjaSearchBound) return;
+  hanjaSearchBound = true;
+  search.addEventListener('compositionstart', function () { hanjaSearchComposing = true; });
+  search.addEventListener('compositionend', function () {
+    hanjaSearchComposing = false;
+    hanjaSearch = search.value;
+    scheduleHanjaSearchRefresh();
+  });
+  search.addEventListener('input', function () {
+    hanjaSearch = search.value;
+    if (hanjaSearchComposing) return;
+    scheduleHanjaSearchRefresh();
+  });
+}
+function mountHanjaBrowseShell(el) {
+  el.innerHTML =
+    '<div class="card" id="hanja-roots-head">'
+    +'<h2>'+esc(t('hanjaRootsTitle'))+'</h2>'
     +'<p class="muted">'+esc(t('hanjaRootsHint'))+'</p>'
     +'<p class="muted">'+esc(t('hanjaRootZhFromKrdict'))+' '+esc(t('hanjaUnihanNote'))+'</p>'
     +'<p class="dict-credit">'+dictCreditHTML()+'</p>'
     +'<div class="field"><label for="hanja-search">'+esc(t('dictSearch'))+'</label>'
     +'<input id="hanja-search" type="search" value="'+esc(hanjaSearch)+'" placeholder="'+esc(t('hanjaRootSearchPh'))+'" autocomplete="off"></div>'
-    +'<div class="muted">'+esc(tf('itemsCount', { n: roots.length }))+'</div>'
+    +'<div class="muted" id="hanja-roots-count"></div>'
     +'<div class="row" style="margin-top:10px">'
     +'<button type="button" class="btn" id="hanja-practice-word">'+esc(t('pmHanjaPickWord'))+'</button>'
     +'<button type="button" class="btn secondary" id="hanja-practice-root">'+esc(t('pmHanjaPickRoot'))+'</button>'
-    +'</div></div>';
-  roots.forEach(function (root) {
-    const words = helper.resolveRootWords(root, hanjaPack.words);
-    const head = '<span class="badge hanja" style="font-size:1.1rem">'+esc(root.char)+'</span>'
-      + (root.readingKo ? ' <strong>'+esc(root.readingKo)+'</strong>' : '')
-      + (root.zh ? ' <span class="muted">'+esc(t('hanjaRootCharZh'))+'：'+esc(root.zh)+'</span>' : '')
-      + (root.unihanGlossEn && state.showEN ? ' <span class="muted">('+esc(root.unihanGlossEn)+')</span>' : '');
-    const list = words.map(function (w) {
-      return '<li><strong>'+esc(w.ko)+'</strong>'
-        +(w.hanja ? ' <span class="gloss-hanja">'+esc(w.hanja)+'</span>' : '')
-        +' <span class="muted">'+esc(w.zh || '')+'</span></li>';
-    }).join('');
-    body += '<div class="card"><h3 style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">'+head
-      +' <span class="muted">'+esc(tf('hanjaRootWordCount', { n: words.length }))+'</span></h3>'
-      +'<ul style="margin:8px 0 0;padding-left:18px">'+list+'</ul></div>';
+    +'</div></div>'
+    +'<div id="hanja-roots-list"></div>'
+    +'<div class="row" style="margin-top:10px"><button type="button" class="btn secondary" id="hanja-load-more" hidden>'+esc(t('hanjaLoadMore'))+'</button></div>';
+  hanjaBrowseShellReady = true;
+  hanjaSearchBound = false;
+  bindHanjaSearchInput();
+  document.getElementById('hanja-practice-word').onclick = function () {
+    ensureHanjaPractice().then(function (ok) {
+      if (!ok) { toast(t('hanjaPackError')); return; }
+      draftLevel = 'hanja';
+      practiceMode = 'hanja-pick-word';
+      showPanel('practice');
+      startPracticeSession('hanja-pick-word', 'hanja');
+      renderPractice();
+    });
+  };
+  document.getElementById('hanja-practice-root').onclick = function () {
+    ensureHanjaPractice().then(function (ok) {
+      if (!ok) { toast(t('hanjaPackError')); return; }
+      draftLevel = 'hanja';
+      practiceMode = 'hanja-pick-root';
+      showPanel('practice');
+      startPracticeSession('hanja-pick-root', 'hanja');
+      renderPractice();
+    });
+  };
+  const more = document.getElementById('hanja-load-more');
+  if (more) more.onclick = function () {
+    hanjaBrowseVisible += 50;
+    paintHanjaRootList();
+  };
+}
+function paintHanjaRootList() {
+  const listEl = document.getElementById('hanja-roots-list');
+  const countEl = document.getElementById('hanja-roots-count');
+  const moreBtn = document.getElementById('hanja-load-more');
+  if (!listEl || hanjaBrowseStatus !== 'ready' || !hanjaBrowseIndex) return;
+  const filtered = hanjaBrowseRowsFiltered();
+  if (countEl) countEl.textContent = tf('itemsCount', { n: filtered.length });
+  const slice = filtered.slice(0, hanjaBrowseVisible);
+  if (moreBtn) moreBtn.hidden = slice.length >= filtered.length;
+  listEl.innerHTML = '<div class="card"><p class="muted">'+esc(t('hanjaPackLoading'))+'</p></div>';
+  const shardIds = [];
+  slice.forEach(function (row) {
+    if (shardIds.indexOf(row.shard) < 0) shardIds.push(row.shard);
   });
-  el.innerHTML = body;
-  const search = document.getElementById('hanja-search');
-  if (search) search.oninput = function () { hanjaSearch = search.value; renderHanjaRoots(); };
-  const pw = document.getElementById('hanja-practice-word');
-  if (pw) pw.onclick = function () {
-    draftLevel = 'hanja';
-    practiceMode = 'hanja-pick-word';
-    showPanel('practice');
-    startPracticeSession('hanja-pick-word', 'hanja');
-    renderPractice();
-  };
-  const pr = document.getElementById('hanja-practice-root');
-  if (pr) pr.onclick = function () {
-    draftLevel = 'hanja';
-    practiceMode = 'hanja-pick-root';
-    showPanel('practice');
-    startPracticeSession('hanja-pick-root', 'hanja');
-    renderPractice();
-  };
-  bindGlossSpeak(el);
+  Promise.all(shardIds.map(fetchHanjaBrowseShard)).then(function (shards) {
+    if (currentPanel !== 'hanja-roots') return;
+    const shardsById = {};
+    shards.forEach(function (s) { if (s && s.id) shardsById[s.id] = s; });
+    let html = '';
+    slice.forEach(function (indexRow) {
+      const detail = hanjaRootDetailFromShards(indexRow, shardsById);
+      const root = detail.root;
+      const words = detail.words;
+      const head = '<span class="badge hanja" style="font-size:1.1rem">'+esc(root.char)+'</span>'
+        + (root.readingKo ? ' <strong>'+esc(root.readingKo)+'</strong>' : '')
+        + (root.zh ? ' <span class="muted">'+esc(t('hanjaRootCharZh'))+'：'+esc(root.zh)+'</span>' : '')
+        + (root.unihanGlossEn && state.showEN ? ' <span class="muted">('+esc(root.unihanGlossEn)+')</span>' : '');
+      const list = words.map(function (w) {
+        return '<li><strong>'+esc(w.ko)+'</strong>'
+          +(w.hanja ? ' <span class="gloss-hanja">'+esc(w.hanja)+'</span>' : '')
+          +' <span class="muted">'+esc(w.zh || '')+'</span></li>';
+      }).join('');
+      html += '<div class="card"><h3 style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">'+head
+        +' <span class="muted">'+esc(tf('hanjaRootWordCount', { n: words.length }))+'</span></h3>'
+        +'<ul style="margin:8px 0 0;padding-left:18px">'+list+'</ul></div>';
+    });
+    listEl.innerHTML = html || '<div class="card empty">'+esc(t('none'))+'</div>';
+    bindGlossSpeak(listEl);
+  }).catch(function () {
+    listEl.innerHTML = '<div class="card" role="alert"><p>'+esc(t('hanjaPackError'))+'</p></div>';
+  });
+}
+function renderHanjaRoots() {
+  const el = document.getElementById('panel-hanja-roots');
+  if (!el) return;
+  if (hanjaBrowseStatus === 'idle') {
+    el.innerHTML = '<div class="card"><p>'+esc(t('hanjaPackLoading'))+'</p></div>';
+    ensureHanjaBrowseIndex().then(function () { if (currentPanel === 'hanja-roots') renderHanjaRoots(); });
+    return;
+  }
+  if (hanjaBrowseStatus === 'loading') {
+    el.innerHTML = '<div class="card"><p>'+esc(t('hanjaPackLoading'))+'</p></div>';
+    return;
+  }
+  if (hanjaBrowseStatus === 'error' || !hanjaBrowseIndex) {
+    hanjaBrowseShellReady = false;
+    el.innerHTML = '<div class="card"><p>'+esc(t('hanjaPackError'))+'</p>'
+      +'<button type="button" class="btn" id="hanja-retry">'+esc(t('packRetry'))+'</button></div>';
+    const retry = document.getElementById('hanja-retry');
+    if (retry) retry.onclick = function () {
+      hanjaBrowseStatus = 'idle';
+      hanjaBrowsePromise = null;
+      renderHanjaRoots();
+    };
+    return;
+  }
+  if (!hanjaBrowseShellReady || !document.getElementById('hanja-roots-head')) {
+    mountHanjaBrowseShell(el);
+    hanjaSearchDebounced = hanjaSearch;
+  }
+  paintHanjaRootList();
+}
+function mistakesNeedHanjaPractice() {
+  return Object.keys(state.mistakes || {}).some(function (id) {
+    return typeof id === 'string' && id.indexOf('hanjaroot:') === 0;
+  });
+}
+function ensureHanjaPracticeForMistakes() {
+  if (!mistakesNeedHanjaPractice() || hanjaPracticeStatus === 'ready') return Promise.resolve(true);
+  return ensureHanjaPractice();
 }
 
 function cardHTML(it, revealable) {
@@ -4669,6 +4809,13 @@ let mistakeFilter = { stage:'all', part:'all', sort:'count' };
 
 function renderMistakes() {
   const el = document.getElementById('mistakes-mount') || document.getElementById('panel-mistakes');
+  ensureHanjaPracticeForMistakes().then(function () {
+    if (currentPanel === 'daily' || currentPanel === 'mistakes') paintMistakesPanel(el);
+  });
+  paintMistakesPanel(el);
+}
+function paintMistakesPanel(el) {
+  if (!el) return;
   let entries = Object.keys(state.mistakes).map(id => ({ id, ...state.mistakes[id] }));
   entries = entries.filter(e => {
     if (mistakeFilter.stage !== 'all' && !(e.stages && e.stages[mistakeFilter.stage])) return false;
@@ -6310,10 +6457,21 @@ let gradedVocab = null;
 let readingPack = null;
 let imageManifest = null;
 let practiceModesPack = null;
-let hanjaPack = null;
-let hanjaStatus = 'loading';
+let hanjaPracticePack = null;
+let hanjaPracticeStatus = 'idle';
+let hanjaPracticePromise = null;
+let hanjaBrowseIndex = null;
+let hanjaBrowseStatus = 'idle';
+let hanjaBrowsePromise = null;
+let hanjaShardCache = {};
+let hanjaBrowseShellReady = false;
+let hanjaBrowseVisible = 50;
 let hanjaRound = null;
 let hanjaSearch = '';
+let hanjaSearchDebounced = '';
+let hanjaSearchComposing = false;
+let hanjaSearchTimer = null;
+let hanjaSearchBound = false;
 let packStatus = 'loading';
 let readingStatus = 'loading';
 let imageStatus = 'loading';
@@ -6482,7 +6640,11 @@ function startDueReview(plan) {
     const rest = plan.hanjaModes.filter(function (row) { return row.mode !== first.mode; });
     const thenPlan = withoutReviewKind(plan, 'hanjaModes');
     thenPlan.hanjaModes = rest;
-    return startHanjaModeReview(first.mode, same.map(function (row) { return row.token; }), thenPlan);
+    ensureHanjaPractice().then(function (ok) {
+      if (!ok) { toast(t('hanjaPackError')); return; }
+      startHanjaModeReview(first.mode, same.map(function (row) { return row.token; }), thenPlan);
+    });
+    return;
   }
   if (plan.readings && plan.readings.length) return startReadingReview(plan.readings, withoutReviewKind(plan, 'readings'));
   if (plan.tiles && plan.tiles.length) return startTileReview(plan.tiles, withoutReviewKind(plan, 'tiles'));
@@ -6937,22 +7099,9 @@ function isNewMode(mode) { return NEW_MODE_KEYS.indexOf(mode) >= 0; }
 function isImageMode(mode) { return IMAGE_MODE_KEYS.indexOf(mode) >= 0; }
 const HANJA_MODE_KEYS = ['hanja-pick-word', 'hanja-pick-root'];
 function isHanjaMode(mode) { return HANJA_MODE_KEYS.indexOf(mode) >= 0; }
-function hanjaSessionTokens(mode) {
-  if (!hanjaPack || hanjaStatus !== 'ready' || !hanjaRootsHelper()) return [];
-  return hanjaRootsHelper().buildSessionTokens(hanjaPack, mode || practiceMode);
-}
-function loadHanjaPack() {
-  hanjaStatus = 'loading';
-  return fetchJsonOk(siteAsset('data/hanja-roots/hanja-roots.json')).then(function (row) {
-    if (!row || !Array.isArray(row.roots) || !row.words) {
-      hanjaPack = null;
-      hanjaStatus = 'error';
-      return false;
-    }
-    hanjaPack = row;
-    hanjaStatus = 'ready';
-    return true;
-  });
+function hanjaSessionTokens() {
+  if (!hanjaPracticePack || hanjaPracticeStatus !== 'ready' || !hanjaRootsHelper()) return [];
+  return hanjaRootsHelper().buildSessionTokens(hanjaPracticePack);
 }
 function startHanjaModeReview(mode, tokens, thenPlan) {
   draftLevel = 'hanja';
@@ -6979,11 +7128,11 @@ function startHanjaModeReview(mode, tokens, thenPlan) {
 function renderHanjaExercise() {
   const body = document.getElementById('practice-body');
   const helper = hanjaRootsHelper();
-  if (!body || !session || !helper || !hanjaPack) return;
+  if (!body || !session || !helper || !hanjaPracticePack) return;
   const token = session.order[session.index];
   const q = session.mode === 'hanja-pick-root'
-    ? helper.buildPickRootQuestion(hanjaPack, token)
-    : helper.buildPickWordQuestion(hanjaPack, token);
+    ? helper.buildPickRootQuestion(hanjaPracticePack, token)
+    : helper.buildPickWordQuestion(hanjaPracticePack, token);
   if (!hanjaRound || hanjaRound.token !== token || hanjaRound.mode !== session.mode) {
     hanjaRound = { mode: session.mode, token: token, picked: null, checked: false, ok: false, question: q };
   }
@@ -7175,7 +7324,6 @@ function loadGradedPack() {
     if (practiceModesPack && practiceModesPack.modeConfig && practiceModesPack.modeConfig.timedMatch && practiceModesPack.modeConfig.timedMatch.seconds) {
       matchTimedSeconds = practiceModesPack.modeConfig.timedMatch.seconds;
     }
-    return loadHanjaPack();
   }).catch(function () {
     gradedPack = null;
     gradedVocab = null;
@@ -7185,9 +7333,6 @@ function loadGradedPack() {
     packStatus = 'error';
     readingStatus = 'error';
     imageStatus = 'error';
-    hanjaPack = null;
-    hanjaStatus = 'error';
-    return loadHanjaPack();
   });
 }
 function reviewShell(ko, zh) {
@@ -8402,6 +8547,14 @@ function onPickMode(mode) {
   quiz = null;
   setupPane = null;
   practiceHold = null;
+  if (isHanjaMode(mode)) {
+    ensureHanjaPractice().then(function (ok) {
+      if (!ok) { toast(t('hanjaPackError')); renderPractice(); return; }
+      startPracticeSession(practiceMode, draftLevel);
+      renderPractice();
+    });
+    return;
+  }
   startPracticeSession(practiceMode, draftLevel);
   renderPractice();
 }
@@ -8552,11 +8705,22 @@ function renderPractice() {
     document.getElementById('pack-retry').onclick = retryPack;
     return;
   }
-  if (isHanjaMode(mode) && hanjaStatus !== 'ready') {
-    body.innerHTML = '<div class="card" role="alert"><p>'+esc(t('hanjaPackError'))+'</p>'
-      + '<button type="button" class="btn" id="hanja-pack-retry">'+esc(t('packRetry'))+'</button></div>';
-    document.getElementById('hanja-pack-retry').onclick = function () { loadHanjaPack().then(function () { renderPractice(); }); };
-    return;
+  if (isHanjaMode(mode)) {
+    if (hanjaPracticeStatus === 'idle' || hanjaPracticeStatus === 'loading') {
+      body.innerHTML = '<div class="card"><p>'+esc(t('hanjaPackLoading'))+'</p></div>';
+      ensureHanjaPractice().then(function () { if (currentPanel === 'practice') renderPractice(); });
+      return;
+    }
+    if (hanjaPracticeStatus !== 'ready') {
+      body.innerHTML = '<div class="card" role="alert"><p>'+esc(t('hanjaPackError'))+'</p>'
+        + '<button type="button" class="btn" id="hanja-pack-retry">'+esc(t('packRetry'))+'</button></div>';
+      document.getElementById('hanja-pack-retry').onclick = function () {
+        hanjaPracticeStatus = 'idle';
+        hanjaPracticePromise = null;
+        ensureHanjaPractice().then(function () { renderPractice(); });
+      };
+      return;
+    }
   }
   if ((quiz && quiz.fromDue) || setupPane === 'quiz' || practiceMode === 'quiz') {
     body.innerHTML = '<div id="practice-quiz-mount"></div>';
@@ -9062,8 +9226,9 @@ window.__koreanSite = {
   romanizeHangul, translate, renderTranslate, addUtterance,
   AI_ENDPOINT, TRANSLATE_ENDPOINT, apiEndpointForHost, EXAMPLE_AI_MODELS, callAI, renderAI, filteredAiModels, getSelectedAiModel,
   aiConversationPlainText, saveAiConversation, readTutorSession, aiErrorText, startAiMic, stopAiMic, speakTutorText, aiSttLang, TUTOR_AUTH_STORAGE_KEY, renderAbout, renderFeatures, renderLoginHelp, renderAiHelp, renderSiteStatus, renderDaily, renderFavorites, renderMaterials,
-  glossKo, meaningLabel, meaningHTML, buildMeaningChoices, startItemQuiz, loadHanjaPack,
-  get hanjaPack() { return hanjaPack; }, get hanjaStatus() { return hanjaStatus; },
+  glossKo, meaningLabel, meaningHTML, buildMeaningChoices, startItemQuiz, ensureHanjaPractice, ensureHanjaBrowseIndex,
+  get hanjaPracticePack() { return hanjaPracticePack; }, get hanjaPracticeStatus() { return hanjaPracticeStatus; },
+  get hanjaBrowseStatus() { return hanjaBrowseStatus; },
   STORAGE_KEY, ACCOUNTS_KEY, SITE_AUTH_STORAGE_KEY, DOMAIN_PLACEHOLDER, isAuthed, loginWithDemoCode, syncAuthGate, setSiteAuthSession, readSiteAuthSessionNow,
   openAuthPanel, closeAuthPanel, currentAccount, activeStorageKey, getAccounts: () => accounts,
   speakKo, speakKoFallback, speakKoWithEngineOrDevice, siteAsset, sanitizeKoVoiceChoice, applyKoVoiceEngine,

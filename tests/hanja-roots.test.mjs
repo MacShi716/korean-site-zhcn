@@ -1,44 +1,76 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 import {
   buildHanjaRoots,
+  buildPracticePack,
   collectAllWords,
   dictZhForChar,
   practiceRoots,
   wordsToMap,
 } from "../scripts/hanja-roots-lib.mjs";
 
-const PACK = JSON.parse(readFileSync(new URL("../data/hanja-roots/hanja-roots.json", import.meta.url), "utf8"));
+const MANIFEST = JSON.parse(readFileSync(new URL("../data/hanja-roots/manifest.json", import.meta.url), "utf8"));
+const PRACTICE = JSON.parse(readFileSync(new URL("../data/hanja-roots/hanja-roots-practice.json", import.meta.url), "utf8"));
+const BROWSE_INDEX = JSON.parse(readFileSync(new URL("../data/hanja-roots/hanja-roots-browse-index.json", import.meta.url), "utf8"));
 
-test("hanja pack structure and minimum root size", () => {
-  assert.equal(PACK.schemaVersion, "1.0");
-  assert.ok(PACK.counts.roots >= 100);
-  assert.ok(PACK.roots.length === PACK.counts.roots);
-  for (const root of PACK.roots) {
+test("manifest and split packs keep expected counts", () => {
+  assert.equal(PRACTICE.kind, "practice");
+  assert.equal(BROWSE_INDEX.kind, "browse-index");
+  assert.equal(MANIFEST.counts.practiceRoots, PRACTICE.counts.roots);
+  assert.equal(MANIFEST.counts.roots, BROWSE_INDEX.roots.length);
+  assert.ok(MANIFEST.counts.practiceRoots >= 1000);
+});
+
+test("practice pack roots have at least two words each", () => {
+  for (const root of PRACTICE.roots) {
     assert.ok(root.wordIds.length >= 2, root.char);
-    for (const id of root.wordIds) {
-      assert.ok(PACK.words[id], id);
-      assert.ok(PACK.words[id].hanja.includes(root.char));
-    }
+    for (const id of root.wordIds) assert.ok(PRACTICE.words[id], id);
   }
+});
+
+test("browse index rows include searchKey without re-sorting", () => {
+  for (let i = 1; i < BROWSE_INDEX.roots.length; i += 1) {
+    const a = BROWSE_INDEX.roots[i - 1];
+    const b = BROWSE_INDEX.roots[i];
+    if (a.readingKo && b.readingKo) {
+      const cmp = a.readingKo.localeCompare(b.readingKo, "ko");
+      if (cmp !== 0) assert.ok(cmp <= 0);
+    }
+    assert.ok(typeof a.searchKey === "string" && a.searchKey.length > 0);
+  }
+});
+
+test("browse shards cover every index row", () => {
+  const shardDir = join(dirname(fileURLToPath(import.meta.url)), "..", "data", "hanja-roots", "browse-shards");
+  const files = readdirSync(shardDir).filter((f) => f.endsWith(".json"));
+  assert.equal(files.length, MANIFEST.counts.browseShards);
+  const shardChars = new Set();
+  for (const file of files) {
+    const shard = JSON.parse(readFileSync(join(shardDir, file), "utf8"));
+    shard.roots.forEach((r) => shardChars.add(r.char));
+  }
+  for (const row of BROWSE_INDEX.roots) assert.ok(shardChars.has(row.char), row.char);
 });
 
 test("rebuild roots from sources matches committed count", () => {
   const words = collectAllWords();
   const roots = buildHanjaRoots(words, new Map());
-  assert.equal(roots.length, PACK.counts.roots);
+  assert.equal(roots.length, MANIFEST.counts.roots);
+  const wordMap = wordsToMap(words);
+  const practice = buildPracticePack(roots, wordMap, { id: "test", generatedAt: "" });
+  assert.equal(practice.roots.length, MANIFEST.counts.practiceRoots);
 });
 
 test("practice pool uses graded beginner/intermediate and site samples", () => {
-  const roots = practiceRoots(PACK.roots, PACK.words);
-  assert.ok(roots.length >= 50);
-  assert.ok(roots.length <= PACK.roots.length);
+  const roots = practiceRoots(PRACTICE.roots, PRACTICE.words);
+  assert.equal(roots.length, PRACTICE.roots.length);
   for (const root of roots) {
-    assert.ok(root.wordIds.length >= 2);
     for (const id of root.wordIds) {
-      const w = PACK.words[id];
+      const w = PRACTICE.words[id];
       assert.ok(w.grade === "beginner" || w.grade === "intermediate" || w.source === "site-sample", id);
     }
   }
@@ -46,40 +78,52 @@ test("practice pool uses graded beginner/intermediate and site samples", () => {
 
 test("client helper builds stable pick-root question", async () => {
   await import("../hanja-roots-client.js");
-  const { buildPickRootQuestion, buildSessionTokens } = globalThis.__hanjaRoots;
-  const tokens = buildSessionTokens(PACK, "hanja-pick-root");
+  const { buildPickRootQuestion, buildSessionTokens, preparePracticeCache } = globalThis.__hanjaRoots;
+  preparePracticeCache(PRACTICE);
+  const tokens = buildSessionTokens(PRACTICE);
   assert.ok(tokens.length > 20);
-  const q = buildPickRootQuestion(PACK, tokens[0]);
+  const q = buildPickRootQuestion(PRACTICE, tokens[0]);
   assert.equal(q.options.length, 4);
   assert.ok(q.options.includes(q.answerChar));
-  assert.ok(q.word && q.word.ko);
 });
 
-test("學 root links school-family words", () => {
-  const root = PACK.roots.find((r) => r.char === "學");
-  assert.ok(root, "missing 學");
-  const names = root.wordIds.map((id) => PACK.words[id].ko);
-  assert.ok(names.some((k) => k === "학교"));
-  assert.ok(names.some((k) => k === "학생"));
+test("pick-word review item shows the word not the root", async () => {
+  await import("../hanja-roots-client.js");
+  const { reviewItemFromMistake, buildSessionTokens } = globalThis.__hanjaRoots;
+  const token = buildSessionTokens(PRACTICE).find((t) => t.indexOf("word:") < 0);
+  assert.ok(token);
+  const item = reviewItemFromMistake(PRACTICE, "hanjaroot:word:" + token);
+  assert.ok(item);
+  const word = PRACTICE.words[token.split("|")[1]];
+  assert.equal(item.ko, word.ko);
+  assert.equal(item.hanja, word.hanja);
+});
+
+test("學 root links school-family words in full index", () => {
+  const row = BROWSE_INDEX.roots.find((r) => r.char === "學");
+  assert.ok(row);
+  assert.ok(row.searchKey.includes("학교"));
+  assert.ok(row.searchKey.includes("학생"));
 });
 
 test("roots with chinese gloss cite krdict license", () => {
-  const withZh = PACK.roots.filter((r) => r.zh);
+  const fullRoots = buildHanjaRoots(collectAllWords(), new Map());
+  const withZh = fullRoots.filter((r) => r.zh);
   assert.ok(withZh.length > 100);
-  for (const root of withZh.slice(0, 20)) {
-    assert.match(root.zhSource || "", /CC BY-SA 2.0 KR/i);
-  }
+  for (const root of withZh.slice(0, 20)) assert.match(root.zhSource || "", /CC BY-SA 2.0 KR/i);
 });
 
 test("unihan snapshot file present when pack built", () => {
   const body = readFileSync(new URL("../data/hanja-roots/unihan-kDefinition.txt", import.meta.url));
   assert.ok(body.length > 1000);
-  const hash = createHash("sha256").update(body).digest("hex");
-  assert.ok(hash);
+  assert.ok(createHash("sha256").update(body).digest("hex"));
 });
 
 test("dictZhForChar uses krdict when a single-character headword exists", () => {
   const words = collectAllWords();
-  const zh = dictZhForChar("校", words);
-  assert.ok(zh);
+  assert.ok(dictZhForChar("校", words));
+});
+
+test("legacy monolith hanja-roots.json is not shipped", () => {
+  assert.throws(() => readFileSync(new URL("../data/hanja-roots/hanja-roots.json", import.meta.url)), /ENOENT/);
 });

@@ -290,27 +290,123 @@ export function buildPracticeTokens(roots, wordMap, mode) {
   return tokens;
 }
 
-export function buildHanjaPack({ words, roots, meta }) {
+function slimWord(w) {
+  if (!w) return null;
+  return {
+    id: w.id,
+    ko: w.ko,
+    hanja: w.hanja,
+    zh: w.zh,
+    grade: w.grade || null,
+    source: w.source || null,
+  };
+}
+
+export function buildPracticePack(roots, wordMap, meta) {
+  const practRoots = practiceRoots(roots, wordMap);
+  const words = {};
+  for (const root of practRoots) {
+    for (const id of root.wordIds) {
+      const slim = slimWord(wordMap[id]);
+      if (slim) words[id] = slim;
+    }
+  }
+  return {
+    schemaVersion: "1.0",
+    kind: "practice",
+    id: meta.id + "-practice",
+    generatedAt: meta.generatedAt,
+    licenseId: "CC-BY-SA-2.0-KR",
+    attributionFile: "ATTRIBUTION.json",
+    counts: {
+      roots: practRoots.length,
+      words: Object.keys(words).length,
+    },
+    roots: practRoots,
+    words,
+  };
+}
+
+export function buildBrowseBundles(roots, wordMap, shardSize = 80) {
+  const indexRoots = [];
+  const shardPayloads = [];
+  for (let offset = 0; offset < roots.length; offset += shardSize) {
+    const chunk = roots.slice(offset, offset + shardSize);
+    const shardId = String(shardPayloads.length).padStart(3, "0");
+    const words = {};
+    const shardRoots = [];
+    for (const root of chunk) {
+      const searchParts = [root.char, root.readingKo, root.zh];
+      for (const id of root.wordIds) {
+        const slim = slimWord(wordMap[id]);
+        if (slim) {
+          words[id] = slim;
+          searchParts.push(slim.ko, slim.hanja, slim.zh);
+        }
+      }
+      indexRoots.push({
+        char: root.char,
+        readingKo: root.readingKo,
+        zh: root.zh,
+        zhSource: root.zhSource,
+        unihanGlossEn: root.unihanGlossEn,
+        wordCount: root.wordIds.length,
+        shard: shardId,
+        searchKey: searchParts.filter(Boolean).join(" ").toLowerCase(),
+      });
+      shardRoots.push({
+        char: root.char,
+        readingKo: root.readingKo,
+        zh: root.zh,
+        zhSource: root.zhSource,
+        unihanGlossEn: root.unihanGlossEn,
+        wordIds: root.wordIds,
+      });
+    }
+    shardPayloads.push({ id: shardId, roots: shardRoots, words });
+  }
+  return {
+    indexPack: {
+      schemaVersion: "1.0",
+      kind: "browse-index",
+      shardSize,
+      shardCount: shardPayloads.length,
+      roots: indexRoots,
+    },
+    shards: shardPayloads,
+  };
+}
+
+export function buildHanjaManifest({ meta, counts, files }) {
   return {
     schemaVersion: "1.0",
     id: meta.id,
     generatedAt: meta.generatedAt,
     licenseId: "CC-BY-SA-2.0-KR",
     attributionFile: "ATTRIBUTION.json",
-    unihan: {
-      source: "https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip",
-      field: "kDefinition",
-      license: "Unicode Terms of Use",
-    },
+    counts,
+    files,
+  };
+}
+
+/** @deprecated legacy monolith helper for tests comparing full rebuild */
+export function buildHanjaPack({ words, roots, meta }) {
+  const wordMap = wordsToMap(words);
+  return {
+    schemaVersion: "1.0",
+    id: meta.id,
+    generatedAt: meta.generatedAt,
+    licenseId: "CC-BY-SA-2.0-KR",
+    attributionFile: "ATTRIBUTION.json",
     sources: meta.sources,
     counts: {
       words: words.length,
       roots: roots.length,
       rootsWithZh: roots.filter((r) => r.zh).length,
       rootsWithUnihanEn: roots.filter((r) => r.unihanGlossEn).length,
-      practiceRoots: practiceRoots(roots, wordsToMap(words)).length,
+      practiceRoots: practiceRoots(roots, wordMap).length,
     },
-    words: wordsToMap(words),
+    words: wordMap,
     roots,
   };
 }
@@ -322,7 +418,7 @@ export function defaultPaths() {
     graded: join(REPO, "data", "krdict-graded-300", "graded-vocab-300.json"),
     indexHtml: join(REPO, "index.html"),
     unihan: join(REPO, "data", "hanja-roots", "unihan-kDefinition.txt"),
-    out: join(REPO, "data", "hanja-roots", "hanja-roots.json"),
+    outDir: join(REPO, "data", "hanja-roots"),
   };
 }
 
