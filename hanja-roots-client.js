@@ -243,4 +243,10 @@
     failedShardsForSlice,
     rootDetailFromShards,
   };
+
+  try {
+    global.dispatchEvent(new Event("hanja-roots-ready"));
+  } catch {
+    /* non-browser */
+  }
 })(typeof window !== "undefined" ? window : globalThis);

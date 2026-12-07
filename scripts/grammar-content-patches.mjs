@@ -14,14 +14,14 @@ export function patchGrammarPoints(points) {
   gp01.exercises = [
     choice("「我是学生」主题助词选？", "저는", ["저가", "저을", "저이"]),
     choice("「책」有收音，主题助词？", "책은", ["책는", "책이", "책을"]),
-    fill("비가 ___ 와요。（有收音主语）", "이", []),
+    fill("placeholder", "가", []),
   ];
 
   const gp02 = byId.gp02;
   gp02.exercises = [
     choice("「朋友来了」主语助词？", "친구가", ["친구이", "친구는", "친구를"]),
     choice("「사과」无收音，主语助词？", "사과가", ["사과이", "사과는", "사과를"]),
-    fill("물이 ___ 맑아요。", "이", []),
+    fill("placeholder", "이", []),
   ];
 
   byId.gp04.exercises = [
@@ -60,7 +60,7 @@ export function patchGrammarPoints(points) {
     choice("终点助词？", "까지", ["부터", "에서", "만"]),
   ];
 
-  byId.gp11.explanationZh[2] = "书面可连用：한국 역사 책 等。";
+  byId.gp11.explanationZh[2] = "多个「的」可连用，但日常宜简化，如「韩国历史书」不必写成 한국의 역사의 책。";
   byId.gp11.examples[2] = ex("선생님 설명이 좋아요.", "老师的说明很好。");
 
   byId.gp12.explanationZh[0] = "表示动作涉及的对象（人），类似「对……」。";
@@ -106,23 +106,28 @@ export function patchGrammarPoints(points) {
     "与 -아/어요 相比，更强调「此刻正在」。",
   ];
 
-  byId.gp25.examples[0] = ex("선생님이 오세요.", "老师请您来。（敬语，非过去）");
+  byId.gp25.examples[0] = ex("선생님이 오세요.", "老师来了。（敬语陈述）");
   byId.gp25.exercises[0] = fill("老师来了（主语助词，口语/正式均可）", "선생님이", ["선생님께서"]);
 
-  byId.gp27.exercises[1] = fill("물 좀 ___ 주세요。（请给）", "주세요", ["주십시오"]);
+  byId.gp27.exercises[1] = fill("placeholder", "물 좀 주세요", []);
 
   byId.gp28.explanationZh.push("形容词「있다/없다」作定语时常用 있는/없는（如 맛있는）。");
   byId.gp28.exercises = [
-    choice("맛있는 음식 的定语来自？", "있는", ["는", "은", "고"]),
-    choice("动词定语「在读的人」？", "읽는 사람", ["읽은 사람", "읽을 사람", "읽고 사람"]),
-    choice("「要见的人」？", "만날 사람", ["만나는 사람", "만난 사람", "만나 사람"]),
+    choice("动词「读」修饰「书」：___ 책", "읽는", ["읽은", "읽을", "읽고"]),
+    choice("있다/없다 类形容词定语「好吃的」？", "맛있는", ["맛있은", "맛있을", "맛있고"]),
+    choice("「要见的人」（将来修饰）？", "만날 사람", ["만나는 사람", "만난 사람", "만나 사람"]),
   ];
 
-  byId.gp29.explanationZh[2] = "맛있는、작은、본（보다 的过去形）等。";
+  byId.gp29.explanationZh[2] = "形容词 작다→작은、크다→큰；动词过去 본（보다）等。";
+  byId.gp29.examples = [
+    ex("작은 방", "小的房间"),
+    ex("어제 본 영화", "昨天看的电影"),
+    ex("큰 집", "大的房子"),
+  ];
   byId.gp29.exercises = [
     choice("크다 → 大的房子", "큰 집", ["크는 집", "클 집", "크을 집"]),
     choice("작다 有收音？", "작은", ["작ㄴ", "작는", "작을"]),
-    choice("맛있다 → 好吃的", "맛있는", ["맛있은", "맛있을", "맛있는데"]),
+    choice("보다 的过去定语：어제 ___ 영화", "본", ["보는", "볼", "봐"]),
   ];
 
   byId.gp30.exercises = [
@@ -156,9 +161,14 @@ export function patchGrammarPoints(points) {
   byId.gp39.conjugation.zh = "动词词干 + 게 되다（+-었/았/어요 等）";
   byId.gp39.explanationZh[2] = "直接接动词词干，不用 -아/어。";
 
+  byId.gp44.explanationZh = [
+    "书面/公告体「正在……中」，动词修饰 + 중이다。",
+    "口语更常说 -고 있다。",
+    "标牌、通知常见 공사 중、점검 중；不用于完成体或单纯习惯。",
+  ];
   byId.gp44.exercises = [
-    fill("正在学习（-고 있다 / -는 중）", "공부하고 있어요", ["공부하는 중이에요"]),
-    fill("점검 ___。（检修中）", "중입니다", ["하고 있습니다"]),
+    fill("placeholder", "공부하고 있어요", []),
+    fill("placeholder", "중입니다", []),
     choice("公告体常见词：준비___", "중", ["하고", "면", "서"]),
   ];
 
@@ -178,8 +188,9 @@ export function patchGrammarPoints(points) {
 
   byId.gp47.exercises[0] = fill("这里禁止吸烟（规则/劝阻均可）", "피우면 안 돼요", ["피우지 마세요"]);
 
-  byId.gp48.explanationZh[3] = "前面多用修饰形（관형사형）。";
-  byId.gp48.exercises[2] = fill("배운 ___ 많아요。", "것이", ["게", "수가"]);
+  byId.gp48.conjugation.zh = "관형사형（修饰形）+ 것 / 수 / 때";
+  byId.gp48.explanationZh[3] = "前面接动词或形容词的修饰形（관형사형），再接依存名词。";
+  byId.gp48.exercises[2] = fill("placeholder", "것이", []);
 
   byId.gp49.explanationZh = [
     "熟人之间非正式疑问。",
@@ -196,14 +207,12 @@ export function patchGrammarPoints(points) {
     fill("걷다 → 걸___。（해요体）", "어요", []),
   ];
 
-  // gp17 ex2 multiple: 배고파서
   byId.gp17.exercises = [
     choice("饿所以吃：배가 고파___", "서", ["고", "니까", "면"]),
-    fill("배고파___ 밥 먹어요。（原因，니까/아서）", "니까", ["아서", "서"]),
-    fill("피곤해___ 집에 갔어요。", "서", ["니까"]),
+    fill("placeholder", "니까", []),
+    fill("placeholder", "서", []),
+    fill("placeholder", "서", []),
   ];
-
-  // gp13-ex1/ex2 - specify speech level in prompt - already done in patches
 
   return points;
 }

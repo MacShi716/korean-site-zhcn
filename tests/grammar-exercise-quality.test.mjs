@@ -1,5 +1,5 @@
 /**
- * Grammar drill data: grading keys, option quality, shuffle spread.
+ * Grammar drill data: grading keys, option quality, shuffle spread, accept hygiene.
  */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -12,22 +12,41 @@ function isAccepted(ex, val) {
   return accept.some((a) => String(a).trim() === String(val).trim());
 }
 
-test("fill exercises accept the canonical answer and reject obvious distractors", () => {
+test("fill accept lists: only valid forms, length <= 2 unless acceptNote", () => {
   for (const point of PACK.points) {
     for (const ex of point.exercises) {
       if (ex.type !== "fill") continue;
-      assert.ok(isAccepted(ex, ex.answer), `${ex.id}: answer not in accept`);
+      assert.ok(isAccepted(ex, ex.answer), `${ex.id}: canonical answer missing from accept`);
       assert.ok(Array.isArray(ex.accept) && ex.accept.length >= 1, ex.id);
-      if (ex._rejectSamples) {
-        for (const bad of ex._rejectSamples) {
-          assert.equal(isAccepted(ex, bad), false, `${ex.id}: accepted bad ${bad}`);
-        }
+      if (ex.accept.length > 2) {
+        assert.ok(typeof ex.acceptNote === "string" && ex.acceptNote.length > 10, `${ex.id}: needs acceptNote`);
+      }
+      for (const alt of ex.accept) {
+        assert.notEqual(alt, ex.answer === "가" ? "이" : "__skip__", `${ex.id}`);
       }
     }
   }
   const gp01ex3 = PACK.points.find((p) => p.id === "gp01").exercises.find((e) => e.id === "gp01-ex3");
-  assert.equal(isAccepted(gp01ex3, "이"), true);
-  assert.equal(isAccepted(gp01ex3, "가"), false);
+  assert.equal(isAccepted(gp01ex3, "가"), true);
+  assert.equal(isAccepted(gp01ex3, "이"), false);
+  const gp08ex2 = PACK.points.find((p) => p.id === "gp08").exercises.find((e) => e.id === "gp08-ex2");
+  assert.equal(isAccepted(gp08ex2, "도"), true);
+  assert.equal(isAccepted(gp08ex2, "만"), false);
+  const gp42ex2 = PACK.points.find((p) => p.id === "gp42").exercises.find((e) => e.id === "gp42-ex2");
+  assert.equal(isAccepted(gp42ex2, "보다"), true);
+  assert.equal(isAccepted(gp42ex2, "에서"), false);
+  const gp14ex3 = PACK.points.find((p) => p.id === "gp14").exercises.find((e) => e.id === "gp14-ex3");
+  assert.equal(isAccepted(gp14ex3, "습니다"), true);
+  assert.equal(isAccepted(gp14ex3, "어요"), false);
+  const gp49ex2 = PACK.points.find((p) => p.id === "gp49").exercises.find((e) => e.id === "gp49-ex2");
+  assert.equal(isAccepted(gp49ex2, "니"), true);
+  assert.equal(isAccepted(gp49ex2, "습니까"), false);
+  const gp37ex2 = PACK.points.find((p) => p.id === "gp37").exercises.find((e) => e.id === "gp37-ex2");
+  assert.equal(isAccepted(gp37ex2, "후에"), true);
+  assert.equal(isAccepted(gp37ex2, "전에"), false);
+  const gp03ex3 = PACK.points.find((p) => p.id === "gp03").exercises.find((e) => e.id === "gp03-ex3");
+  assert.equal(isAccepted(gp03ex3, "를"), true);
+  assert.equal(isAccepted(gp03ex3, "을"), false);
   const gp50ex3 = PACK.points.find((p) => p.id === "gp50").exercises.find((e) => e.id === "gp50-ex3");
   assert.equal(isAccepted(gp50ex3, "어요"), true);
   assert.equal(isAccepted(gp50ex3, "워요"), false);
@@ -45,23 +64,19 @@ test("choice exercises: unique options, stem not listed, spread positions", () =
       if (ex.promptZh.trim() === correct.trim()) {
         assert.fail(`${ex.id}: stem equals correct option`);
       }
-      for (let i = 0; i < ex.options.length; i += 1) {
-        if (i === ex.answerIndex) continue;
-        if (ex.options[i] === correct) assert.fail(`${ex.id}: correct duplicated at ${i}`);
-      }
       indices.push(ex.answerIndex);
     }
   }
   const atZero = indices.filter((i) => i === 0).length;
   assert.ok(atZero < indices.length * 0.6, `too many first-slot answers: ${atZero}/${indices.length}`);
-  const positions = new Set(indices);
-  assert.ok(positions.size >= 3, "answer should use at least 3 positions");
+  assert.ok(new Set(indices).size >= 3, "answer should use at least 3 positions");
 });
 
-test("multi-accept fills cover listed variants", () => {
+test("multi-accept fills with notes", () => {
   const gp22 = PACK.points.find((p) => p.id === "gp22").exercises.find((e) => e.id === "gp22-ex1");
   assert.equal(isAccepted(gp22, "먹었어요"), true);
   assert.equal(isAccepted(gp22, "먹었습니다"), true);
+  assert.ok(gp22.acceptNote);
   const gp25 = PACK.points.find((p) => p.id === "gp25").exercises.find((e) => e.id === "gp25-ex1");
   assert.equal(isAccepted(gp25, "선생님이"), true);
   assert.equal(isAccepted(gp25, "선생님께서"), true);

@@ -6,6 +6,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { patchGrammarPoints } from "./grammar-content-patches.mjs";
+import { applyFillRegistry } from "./grammar-fill-registry.mjs";
 
 const OUT_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "data", "grammar");
 
@@ -821,7 +822,14 @@ function finalizeExercises(pack) {
       }
       if (raw.type === "fill") {
         const accept = raw.accept && raw.accept.length ? raw.accept : [raw.answer];
-        return { type: "fill", id, promptZh: raw.promptZh, answer: raw.answer, accept };
+        return {
+          type: "fill",
+          id,
+          promptZh: raw.promptZh,
+          answer: raw.answer,
+          accept,
+          ...(raw.acceptNote ? { acceptNote: raw.acceptNote } : {}),
+        };
       }
       throw new Error(`unknown exercise ${id}`);
     });
@@ -878,6 +886,7 @@ const pack = {
   points: patchGrammarPoints(POINTS),
 };
 
+applyFillRegistry(pack);
 finalizeExercises(pack);
 
 mkdirSync(OUT_DIR, { recursive: true });

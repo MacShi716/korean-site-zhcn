@@ -127,6 +127,15 @@ test("dictZhForChar uses krdict when a single-character headword exists", () => 
   assert.ok(dictZhForChar("校", words));
 });
 
+test("hanja browse word markup includes gloss-speak controls", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /glossSpeakBtnHTML\(w\.ko\)/);
+  assert.match(html, /koBigHTML\(q\.word \? q\.word\.ko/);
+  assert.match(html, /glossSpeakBtnHTML\(label\)/);
+  assert.doesNotMatch(html, /bindGlossSpeak\s*\(/);
+  assert.match(html, /function ensureHanjaRootsRuntime/);
+});
+
 test("legacy monolith hanja-roots.json is not shipped", () => {
   assert.throws(() => readFileSync(new URL("../data/hanja-roots/hanja-roots.json", import.meta.url)), /ENOENT/);
 });
