@@ -59,11 +59,14 @@ function saveStore() {
   }
 }
 
-function onPracticeAnswer() {
-  const now = Date.now();
+function applyPracticeAnswer(detail) {
+  const at = detail && detail.at ? detail.at : Date.now();
+  const now = at;
   if (lastActivityAt > 0) {
     const gap = Math.min(now - lastActivityAt, MAX_IDLE_GAP_MS);
-    if (gap >= 60000) recordPracticeSeconds(store, Math.floor(gap / 1000), { now: new Date(now) });
+    if (gap >= 60000) {
+      recordPracticeSeconds(store, Math.floor(gap / 1000), { now: new Date(now) });
+    }
   }
   lastActivityAt = now;
   recordQuestionAnswered(store, { now: new Date(now) });
@@ -211,6 +214,32 @@ function bindGoalEditor(root) {
   }
 }
 
+function compactProgressText(p) {
+  if (p.kind === "minutes") {
+    return tf("dailyGoalInlineMinutes", { current: p.current, target: p.target });
+  }
+  return tf("dailyGoalInlineQuestions", { current: p.current, target: p.target });
+}
+
+function paintInlineProgress() {
+  const el = document.getElementById("daily-goal-inline");
+  if (!el) return;
+  const api = window.__koreanSite;
+  const active =
+    api &&
+    typeof api.isPracticeActiveForDailyGoal === "function" &&
+    api.isPracticeActiveForDailyGoal();
+  if (!active) {
+    el.innerHTML = "";
+    el.hidden = true;
+    return;
+  }
+  const p = progressForDay(store);
+  el.hidden = false;
+  el.textContent = p.completed ? t("dailyGoalDone") : compactProgressText(p);
+  el.setAttribute("aria-label", progressLabel(p));
+}
+
 function paintHomeBanner() {
   const el = document.getElementById("daily-goal-home");
   if (!el) return;
@@ -263,9 +292,10 @@ function paintSettingsCard() {
 }
 
 function refreshAllMounts() {
-  paintHomeBanner();
-  if (document.getElementById("daily-goal-settings")?.innerHTML) paintDailyPanel();
-  if (document.getElementById("daily-goal-settings-clear")?.innerHTML) paintSettingsCard();
+  paintInlineProgress();
+  if (document.getElementById("daily-goal-home")) paintHomeBanner();
+  if (document.getElementById("daily-goal-settings")) paintDailyPanel();
+  if (document.getElementById("daily-goal-settings-clear")) paintSettingsCard();
 }
 
 function onPanelRender() {
@@ -274,7 +304,6 @@ function onPanelRender() {
 
 function init() {
   loadStore();
-  window.addEventListener("koreansite-practice-answer", onPracticeAnswer);
   window.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") tickActiveTime();
   });
@@ -289,7 +318,11 @@ function init() {
     reload: loadStore,
     onPanelRender,
     refresh: refreshAllMounts,
+    recordAnswer: applyPracticeAnswer,
   };
+  const pending = window.__koreanSitePendingPracticeAnswers || [];
+  window.__koreanSitePendingPracticeAnswers = [];
+  for (const detail of pending) applyPracticeAnswer(detail);
   onPanelRender();
 }
 

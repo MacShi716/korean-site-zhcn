@@ -1,3 +1,18 @@
+.daily-goal-inline {
+  flex: 0 1 auto;
+  max-width: 42%;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  color: var(--muted, #555);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.practice-topline .daily-goal-inline { margin-right: 2px; }
+@media (max-width: 420px) {
+  .daily-goal-inline { font-size: 0.72rem; max-width: 38%; }
+  .practice-topline .session-progress span { font-size: 0.72rem; }
+}
 .daily-goal-card { margin-bottom: 10px; }
 .daily-goal-card .goal-progress-label { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.9rem; }
 .daily-goal-card .goal-streak-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 0.88rem; }
