@@ -539,7 +539,11 @@ async function boot() {
     }
   });
   const restored = await service.restoreSession();
-  show(restored);
+  if (restored.signedIn || restored.status === "recovery_ready") {
+    show(restored);
+  } else if (!restored.ok && restored.code) {
+    show(restored);
+  }
   if (!restored.signedIn) showLoggedOutLogin(registered);
 }
 

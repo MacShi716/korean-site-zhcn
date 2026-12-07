@@ -259,7 +259,7 @@ export function createAuthService({ config, client, location, loadAuthSettings }
         }
         const user = publicUser(data?.user);
         if (error || !user?.id) {
-          return { ok: true, status: "signed_out", signedIn: false, mode: "guest", user: null, message: userMessage("signed_out") };
+          return { ok: true, status: "guest", signedIn: false, mode: "guest", user: null, message: userMessage("guest") };
         }
         return {
           ok: true,
