@@ -64,7 +64,7 @@
 2. 找回密码：自备发信域名和自定义 SMTP，再把 `customSmtpConfigured` 改成 `true`。在那之前不要期待任意邮箱能收到重置信。默认 SMTP 大约每小时 2 封，且只发给组织成员，错误码是 `email_address_not_authorized`。
 3. 配好自定义 SMTP 后：打开 Confirm email 的正式流程，删除 `autoconfirm_email_user` 触发器，再按真实邮件确认路径联调。
 4. 手机：在 Twilio、MessageBird、Vonage 或 TextLocal 开通并写入 Dashboard 之后，才把 `smsProviderConfigured` 改成 `true`。官方测试号码是另一套 Dashboard 配置，不能用 `000000` 代替。
-5. Kakao：在 Kakao Developers 创建应用，把 REST API key / Client Secret 填进 Supabase 的 Kakao 提供方，回调是 `https://<项目>.supabase.co/auth/v1/callback`，不是 Pages 或 Vercel 地址。完成后再改 `social.kakao.configured`。微信和 QQ 需要你自己的开放平台应用，而且不是 Supabase 内置提供方。
+5. Kakao / 短信 / 微信 / QQ / SMTP 的逐步说明见仓库根目录 [`docs/auth-setup.md`](../docs/auth-setup.md)。微信与 QQ 使用 Supabase Edge Function 中转，不是内置提供方。
 
 ## 本地预览与测试
 

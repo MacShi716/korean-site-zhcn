@@ -17,7 +17,7 @@
 | GitHub Pages 找回 | `https://macshi716.github.io/korean-site-zhcn/auth/forgot.html` |
 | GitHub Pages 重置 | `https://macshi716.github.io/korean-site-zhcn/auth/recovery.html` |
 
-本地预览（可选）：`http://127.0.0.1:8765/auth/preview.html`、`/auth/forgot.html`、`/auth/recovery.html`
+本地预览（可选，需 Edge Function 设 `ALLOW_LOCAL_REDIRECTS=true`）：`http://127.0.0.1:8765/auth/preview.html`、`/auth/forgot.html`、`/auth/recovery.html`
 
 **Site URL** 可先设主站之一（例如 Vercel 首页或 `.../auth/preview.html`），与上面 Redirect 保持一致即可。
 
@@ -36,9 +36,9 @@
 3. Supabase Dashboard → **Project Settings** → **Authentication** → **SMTP Settings**：
    - 启用 **Custom SMTP**
    - 填入服务商给的 Host / Port / User / Password / Sender email
-4. 在 Dashboard 打开 **Confirm email**（让 `mailer_autoconfirm` 与正式发信策略一致）。
+4. 在 Dashboard **打开 Confirm email**（此时 `mailer_autoconfirm` 为 **false**：用户要靠确认信完成验证）。若关闭 Confirm email，则 `mailer_autoconfirm` 为 true，注册无需点信。
 5. 仓库中把 `auth/public-config.js` 的 `customSmtpConfigured` 改为 `true` 并部署静态站。
-6. SMTP 与确认策略都就绪后，在 SQL Editor **手动执行** `supabase/migrations/20261207120000_remove_autoconfirm_when_smtp_ready.sql`，删除自动确认触发器（此文件不会被 CI 自动执行）。
+6. SMTP 与确认策略都就绪后，在 SQL Editor **手动执行** `api/sql/remove-autoconfirm-when-smtp-ready.sql`，删除自动确认触发器（故意不在 `supabase/migrations/`，避免 `supabase db push` 误执行）。
 
 ### 用户流程
 
@@ -72,26 +72,32 @@
 
 微信 **不是** Supabase 内置 Provider。仓库提供 Edge Function `oauth-wechat`：
 
-1. [微信开放平台](https://open.weixin.qq.com/) → **网站应用**，拿到 **AppID**、**AppSecret**。
-2. **授权回调域** 填：`fehowefhgzjmdlpaoqig.supabase.co`（OAuth 回调落在  
+1. 在 SQL Editor **先执行** `api/sql/oauth-provider-identity.sql`（OAuth 用户映射表，仅 service_role 可写）。
+2. [微信开放平台](https://open.weixin.qq.com/) → **网站应用**，拿到 **AppID**、**AppSecret**。
+3. **授权回调域** 填：`fehowefhgzjmdlpaoqig.supabase.co`（OAuth 回调落在  
    `https://fehowefhgzjmdlpaoqig.supabase.co/functions/v1/oauth-wechat/callback`）。
-3. 部署函数后，在 Supabase → **Edge Functions** → Secrets 设置（不要进仓库）：
+4. 部署函数后，在 Supabase → **Edge Functions** → Secrets 设置（不要进仓库）：
    - `WECHAT_APP_ID`
    - `WECHAT_APP_SECRET`
+   - `OAUTH_STATE_HMAC_KEY`（随机长字符串，用于签名 OAuth `state` 并绑定 CSRF cookie）
+   - 可选：`ALLOW_LOCAL_REDIRECTS=true`（仅本地调试，允许 `http://127.0.0.1` / `localhost` 回跳；生产默认关闭）
    - （`SUPABASE_URL`、`SUPABASE_SERVICE_ROLE_KEY` 一般由平台注入）
-4. `auth/public-config.js` → `social.wechat.configured: true`。
+5. `auth/public-config.js` → `social.wechat.configured: true`。
 
 会话方式：回调里用 **service role** 调用 `admin.generateLink`（magiclink）生成一次性 `token_hash`，重定向回站点的 `auth/preview.html`，与邮件 PKCE 兑换路径一致。未使用自签 JWT，便于跟 Supabase Auth 轮换策略对齐。
 
 ## 6. QQ 登录（Edge Function 中转）
 
-1. [QQ 互联](https://connect.qq.com/) 创建 **网站应用**，记下 **AppID**、**AppKey**。
-2. **网站回调地址**：  
+1. 确认已执行 `api/sql/oauth-provider-identity.sql`（与微信共用映射表）。
+2. [QQ 互联](https://connect.qq.com/) 创建 **网站应用**，记下 **AppID**、**AppKey**。
+3. **网站回调地址**：  
    `https://fehowefhgzjmdlpaoqig.supabase.co/functions/v1/oauth-qq/callback`
-3. Edge Function Secrets：
+4. Edge Function Secrets：
    - `QQ_APP_ID`
    - `QQ_APP_SECRET`（即 AppKey）
-4. `auth/public-config.js` → `social.qq.configured: true`。
+   - `OAUTH_STATE_HMAC_KEY`（与微信函数共用同一密钥即可）
+   - 可选：`ALLOW_LOCAL_REDIRECTS=true`（同上）
+5. `auth/public-config.js` → `social.qq.configured: true`。
 
 部署命令示例（在已安装 Supabase CLI 的机器上，且已 `supabase link`）：
 
@@ -123,12 +129,15 @@ supabase functions deploy oauth-qq --no-verify-jwt
 - [ ] Redirect URLs 已含两个站点的 preview / forgot / recovery
 - [ ] SMTP 测通后再改 `customSmtpConfigured` 并删 autoconfirm 触发器
 - [ ] Kakao / 短信 / 微信 / QQ 的凭据只在 Dashboard 或 Function Secrets
+- [ ] 已执行 `api/sql/oauth-provider-identity.sql`
+- [ ] 已设置 `OAUTH_STATE_HMAC_KEY`
 - [ ] 微信/QQ 回调域与互联平台登记一致
 
 ## 已知限制
 
 - 默认 Supabase 邮件在未配 SMTP 时仅限组织成员，不适合公网找回密码。
 - 微信网站应用需开放平台审核；QQ 互联需应用审核。
-- OAuth 中转用户邮箱为合成地址（`wechat+…@users.oauth.korean-site.local`），用户平时用第三方按钮登录，不依赖该邮箱收信。
-- Edge Function 的 `listUsers` 查找在极大用户量下可能需要改为按 metadata 查询；当前学习站规模足够。
+- **备案**：微信开放平台与 QQ 互联通常要求网站域名与 OAuth 回调域已完成 **ICP 备案**。当前回调落在 `*.supabase.co`，不一定能通过审核；若被拒，可考虑为 Edge Functions 配置 **自定义域名**（或在 Supabase 项目上使用自定义 Auth/API 域名），并把备案过的域名登记为回调域。
+- OAuth 中转用户邮箱为合成地址（`wechat+…@users.oauth.korean-site.local`），用户平时用第三方按钮登录，不依赖该邮箱收信；外部 id 与 `auth.users` 的对应关系保存在 `oauth_provider_identity` 表。
+- Edge Function 对外错误只返回通用码（如 `oauth_failed`），细节仅在服务端日志。
 - 短信到中国的合规与费率因服务商而异，需你方账号自行确认。

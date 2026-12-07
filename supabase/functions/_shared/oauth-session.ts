@@ -1,11 +1,22 @@
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import {
+  clearCsrfCookieHeader,
+  csrfCookieHeader,
+  parseCookieHeader,
+  signOAuthState,
+  validateRedirectTo,
+  verifyOAuthState,
+  OAUTH_CSRF_COOKIE,
+} from "./oauth-policy.ts";
+import { logOAuthError, oauthErrorResponse } from "./oauth-errors.ts";
 
-const ALLOWED_SITE_PREFIXES = [
-  "https://korean-site-zhcn.vercel.app/",
-  "https://macshi716.github.io/korean-site-zhcn/",
-  "http://127.0.0.1:",
-  "http://localhost:",
-];
+export { validateRedirectTo, signOAuthState, verifyOAuthState, csrfCookieHeader, clearCsrfCookieHeader, parseCookieHeader, OAUTH_CSRF_COOKIE, oauthErrorResponse, logOAuthError };
+
+export function stateHmacSecret(): string {
+  const secret = Deno.env.get("OAUTH_STATE_HMAC_KEY") ?? "";
+  if (!secret) throw new Error("missing_state_secret");
+  return secret;
+}
 
 export function adminClient(): SupabaseClient {
   const url = Deno.env.get("SUPABASE_URL") ?? "";
@@ -14,25 +25,40 @@ export function adminClient(): SupabaseClient {
   return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 }
 
-export function validateRedirectTo(raw: string | null): string {
-  const value = String(raw || "").trim();
-  if (!value) throw new Error("missing_redirect_to");
-  let url: URL;
-  try {
-    url = new URL(value);
-  } catch {
-    throw new Error("bad_redirect_to");
-  }
-  if (url.protocol !== "https:" && url.protocol !== "http:") throw new Error("bad_redirect_to");
-  const href = url.toString();
-  const allowed = ALLOWED_SITE_PREFIXES.some((prefix) => href.startsWith(prefix));
-  if (!allowed) throw new Error("redirect_not_allowed");
-  return href;
-}
-
 export function syntheticEmail(provider: string, providerId: string) {
   const safe = providerId.replace(/[^a-zA-Z0-9._-]/g, "_");
   return `${provider}+${safe}@users.oauth.korean-site.local`;
+}
+
+const IDENTITY_TABLE = "oauth_provider_identity";
+
+export async function findMappedUserId(
+  admin: SupabaseClient,
+  provider: string,
+  providerId: string,
+): Promise<string | null> {
+  const { data, error } = await admin
+    .from(IDENTITY_TABLE)
+    .select("user_id")
+    .eq("provider", provider)
+    .eq("provider_id", providerId)
+    .maybeSingle();
+  if (error) throw error;
+  return data?.user_id ?? null;
+}
+
+export async function insertMapping(
+  admin: SupabaseClient,
+  provider: string,
+  providerId: string,
+  userId: string,
+) {
+  const { error } = await admin.from(IDENTITY_TABLE).insert({
+    provider,
+    provider_id: providerId,
+    user_id: userId,
+  });
+  if (error) throw error;
 }
 
 export async function findOrCreateOAuthUser(
@@ -42,30 +68,47 @@ export async function findOrCreateOAuthUser(
   metadata: Record<string, unknown>,
 ) {
   const email = syntheticEmail(provider, providerId);
+  const existingId = await findMappedUserId(admin, provider, providerId);
+  if (existingId) {
+    const { data, error } = await admin.auth.admin.getUserById(existingId);
+    if (error) throw error;
+    const resolvedEmail = data?.user?.email || email;
+    return { email: resolvedEmail, userId: existingId };
+  }
+
   const { data: created, error: createError } = await admin.auth.admin.createUser({
     email,
     email_confirm: true,
     user_metadata: { ...metadata, oauth_provider: provider, oauth_provider_id: providerId },
     app_metadata: { provider, provider_id: providerId },
   });
+
   if (!createError && created?.user?.id) {
+    try {
+      await insertMapping(admin, provider, providerId, created.user.id);
+    } catch (mapError) {
+      const raced = await findMappedUserId(admin, provider, providerId);
+      if (raced && raced !== created.user.id) {
+        await admin.auth.admin.deleteUser(created.user.id);
+        const { data } = await admin.auth.admin.getUserById(raced);
+        return { email: data?.user?.email || email, userId: raced };
+      }
+      throw mapError;
+    }
     return { email, userId: created.user.id };
   }
-  if (createError && !String(createError.message || "").toLowerCase().includes("already")) {
-    throw createError;
+
+  if (createError && String(createError.message || "").toLowerCase().includes("already")) {
+    const raced = await findMappedUserId(admin, provider, providerId);
+    if (raced) {
+      const { data } = await admin.auth.admin.getUserById(raced);
+      return { email: data?.user?.email || email, userId: raced };
+    }
   }
-  const { data: listed, error: listError } = await admin.auth.admin.listUsers({ page: 1, perPage: 1000 });
-  if (listError) throw listError;
-  const existing = listed?.users?.find((user) => user.email === email);
-  if (!existing?.id) throw new Error("oauth_user_lookup_failed");
-  return { email, userId: existing.id };
+  if (createError) throw createError;
+  throw new Error("oauth_user_lookup_failed");
 }
 
-/**
- * Returns a browser-safe one-time token. We use admin.generateLink (magiclink) instead
- * of self-signed JWTs so rotation stays on Supabase Auth and the browser redeems via
- * the same verifyOtp path as email links.
- */
 export async function browserSessionRedirect(
   admin: SupabaseClient,
   email: string,
@@ -86,15 +129,22 @@ export async function browserSessionRedirect(
   return target.toString();
 }
 
-export function encodeState(payload: Record<string, string>) {
-  return btoa(JSON.stringify(payload)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+export async function beginOAuthStart(redirectToRaw: string | null, provider: string) {
+  const redirectTo = validateRedirectTo(redirectToRaw);
+  const secret = stateHmacSecret();
+  const nonce = crypto.randomUUID();
+  const state = await signOAuthState({ redirectTo, nonce, issuedAtMs: Date.now() }, secret);
+  return { redirectTo, state, cookie: csrfCookieHeader(nonce, provider) };
 }
 
-export function decodeState(raw: string | null) {
-  if (!raw) throw new Error("missing_state");
-  const padded = raw.replace(/-/g, "+").replace(/_/g, "/");
-  const json = atob(padded.padEnd(Math.ceil(padded.length / 4) * 4, "="));
-  const parsed = JSON.parse(json);
-  if (!parsed || typeof parsed !== "object") throw new Error("bad_state");
-  return parsed as Record<string, string>;
+export async function finishOAuthCallback(
+  req: Request,
+  provider: string,
+  stateParam: string | null,
+) {
+  const secret = stateHmacSecret();
+  const cookieNonce = parseCookieHeader(req.headers.get("cookie"), OAUTH_CSRF_COOKIE);
+  const { redirectTo } = await verifyOAuthState(stateParam, secret, cookieNonce);
+  const clearCookie = clearCsrfCookieHeader(provider);
+  return { redirectTo, clearCookie };
 }

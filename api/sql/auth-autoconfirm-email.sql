@@ -15,8 +15,9 @@
 --   and signInWithPassword works for that user. Test users were deleted.
 --
 -- Removal
---   When custom SMTP is configured AND the dashboard "Confirm email" switch is
---   turned back on (mailer_autoconfirm becomes true), remove this trigger:
+--   When custom SMTP is configured AND you want real confirmation emails, keep
+--   the dashboard "Confirm email" switch ON (mailer_autoconfirm stays false),
+--   then remove this trigger:
 --
 --     drop trigger if exists autoconfirm_email_user on auth.users;
 --     drop function if exists internal_auth.autoconfirm_email_user();

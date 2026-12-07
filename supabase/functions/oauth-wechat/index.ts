@@ -1,10 +1,10 @@
 import {
   adminClient,
+  beginOAuthStart,
   browserSessionRedirect,
-  decodeState,
-  encodeState,
   findOrCreateOAuthUser,
-  validateRedirectTo,
+  finishOAuthCallback,
+  oauthErrorResponse,
 } from "../_shared/oauth-session.ts";
 
 const cors = {
@@ -24,24 +24,29 @@ Deno.serve(async (req) => {
 
   try {
     if (segment === "start") {
-      const redirectTo = validateRedirectTo(url.searchParams.get("redirect_to"));
       const appId = Deno.env.get("WECHAT_APP_ID") ?? "";
       if (!appId) throw new Error("wechat_not_configured");
-      const state = encodeState({ redirect_to: redirectTo, n: crypto.randomUUID() });
+      const { state, cookie } = await beginOAuthStart(url.searchParams.get("redirect_to"), "wechat");
       const authorize = new URL("https://open.weixin.qq.com/connect/qrconnect");
       authorize.searchParams.set("appid", appId);
       authorize.searchParams.set("redirect_uri", callbackUrl(req));
       authorize.searchParams.set("response_type", "code");
       authorize.searchParams.set("scope", "snsapi_login");
       authorize.searchParams.set("state", state);
-      return Response.redirect(`${authorize.toString()}#wechat_redirect`, 302);
+      return new Response(null, {
+        status: 302,
+        headers: {
+          ...cors,
+          Location: `${authorize.toString()}#wechat_redirect`,
+          "Set-Cookie": cookie,
+        },
+      });
     }
 
     if (segment === "callback") {
       const code = url.searchParams.get("code");
       if (!code) throw new Error("missing_code");
-      const state = decodeState(url.searchParams.get("state"));
-      const redirectTo = validateRedirectTo(state.redirect_to);
+      const { redirectTo, clearCookie } = await finishOAuthCallback(req, "wechat", url.searchParams.get("state"));
       const appId = Deno.env.get("WECHAT_APP_ID") ?? "";
       const secret = Deno.env.get("WECHAT_APP_SECRET") ?? "";
       if (!appId || !secret) throw new Error("wechat_not_configured");
@@ -59,12 +64,18 @@ Deno.serve(async (req) => {
       const admin = adminClient();
       const { email } = await findOrCreateOAuthUser(admin, "wechat", unionid, { wechat_openid: openid, wechat_unionid: unionid });
       const next = await browserSessionRedirect(admin, email, redirectTo);
-      return Response.redirect(next, 302);
+      return new Response(null, {
+        status: 302,
+        headers: {
+          ...cors,
+          Location: next,
+          "Set-Cookie": clearCookie,
+        },
+      });
     }
 
-    return new Response("not_found", { status: 404, headers: cors });
+    return new Response("oauth_failed", { status: 404, headers: cors });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "oauth_failed";
-    return new Response(message, { status: 400, headers: cors });
+    return oauthErrorResponse(`wechat:${segment}`, error, cors);
   }
 });
