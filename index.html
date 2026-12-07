@@ -127,7 +127,10 @@ a { color: var(--primary); }
 .meaning .zh { color: var(--ink); }
 .gloss-hanja { font-family: "Noto Serif SC", "Songti SC", serif; color: #6a5430; }
 .gloss-roma { color: #5a5348; font-style: italic; letter-spacing: .02em; }
-.chip.gloss-speak { min-height: 28px; padding: 2px 8px; font-size: .8rem; vertical-align: middle; cursor: pointer; }
+.chip.gloss-speak { min-height: 36px; min-width: 36px; padding: 4px 10px; font-size: .8rem; vertical-align: middle; cursor: pointer; touch-action: manipulation; }
+.ko-speak-row { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; vertical-align: middle; }
+.ko-speak-row.match-row { display: flex; width: 100%; }
+.ko-speak-row.match-row > .match-item { flex: 1 1 auto; min-width: 0; }
 .example { margin-top: 10px; padding: 10px; background: var(--bg); border-radius: 10px; font-size: .92rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "Noto Sans SC", "Apple SD Gothic Neo", "Noto Sans KR", monospace; letter-spacing: -0.01em; }
 .example-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .compose-word-list { display: grid; gap: 8px; max-height: 50vh; overflow: auto; margin-top: 8px; }
@@ -510,7 +513,8 @@ body.draft-return-open { padding-bottom: 72px; }
 .cue-row .lang-off { display: none; }
 @media (min-width: 900px) { .draft-return { left: 200px; } }
 .hangul-letter-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 10px; }
-.hangul-letter-card { text-align: left; border: 1px solid var(--border); border-radius: 12px; padding: 10px; background: var(--surface); cursor: pointer; width: 100%; }
+.hangul-letter-card { text-align: left; border: 1px solid var(--border); border-radius: 12px; padding: 10px; background: var(--surface); cursor: pointer; width: 100%; display: block; }
+.hangul-letter-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .hangul-letter-card:hover { background: var(--primary-soft); }
 .hangul-letter-big { font-size: 2rem; font-weight: 700; line-height: 1.2; }
 .hangul-roma-line { font-size: 0.85rem; color: var(--muted); }
@@ -526,8 +530,8 @@ body.draft-return-open { padding-bottom: 72px; }
 
 </style>
 <link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="golden-ratio.css">
-<script src="theme.js" defer></script>
+<link rel="stylesheet" href="golden-ratio.css?v=20261207a">
+<script src="theme.js?v=20261207a" defer></script>
 </head>
 <body>
 <div class="app-header">
@@ -558,6 +562,7 @@ body.draft-return-open { padding-bottom: 72px; }
   <section class="panel" id="panel-site-status" data-panel="site-status"></section>
   <!-- HOME / BROWSE -->
   <section class="panel" id="panel-browse" data-panel="browse"></section>
+  <section class="panel" id="panel-hanja-roots" data-panel="hanja-roots"></section>
   <!-- PRACTICE -->
   <section class="panel active" id="panel-practice" data-panel="practice"></section>
   <!-- DICTATION -->
@@ -591,6 +596,8 @@ body.draft-return-open { padding-bottom: 72px; }
 <div class="toast" id="toast"></div>
 <div class="auth-gate" id="auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden></div>
 
+<script type="module" src="hanja-roots-browse-search-loader.mjs"></script>
+<script defer src="hanja-roots-client.js"></script>
 <script>
 
 /********************
@@ -658,6 +665,7 @@ const I18N = {
     settingsProfileHint: "Same fields as first-run setup. Change anytime — saved in this browser.",
     saveProfile: "Save profile",
     nav_browse: "Browse",
+    nav_hanja_roots: "Hanja roots",
     nav_nebula: "Learning nebula",
     nav_practice: "Practice",
     nav_dictation: "Dictation",
@@ -674,6 +682,20 @@ const I18N = {
     estimateLevel: "teaching estimate",
     browseTitle: "Word list",
     browseHint: "Built-in teaching items plus the official Basic Korean Dictionary. Search the dictionary; cards are paged.",
+    hanjaRootsTitle: "Hanja roots",
+    hanjaRootsHint: "Words grouped by shared Chinese characters. Only roots with at least two words are shown.",
+    hanjaRootSearchPh: "Hanja, reading, or Korean word",
+    hanjaRootReading: "Reading",
+    hanjaRootCharZh: "Gloss (ZH)",
+    hanjaRootZhFromKrdict: "Chinese gloss from the Basic Korean Dictionary (CC BY-SA 2.0 KR).",
+    hanjaUnihanNote: "English gloss from Unicode Unihan kDefinition when shown.",
+    hanjaPracticeBtn: "Practice roots",
+    hanjaRootWordCount: "{n} words",
+    pmHanjaPickWord: "Root → word",
+    pmHanjaPickRoot: "Word → root",
+    hanjaPackLoading: "Loading hanja root data…",
+    hanjaPackError: "Could not load hanja roots.",
+    hanjaLoadMore: "Load more",
     filterCategory: "Category",
     filterRegister: "Register",
     filterDiff: "TOPIK level",
@@ -1010,6 +1032,7 @@ const I18N = {
     hangulExListen: "Listen · pick the letter",
     hangulExRead: "Read the syllable",
     hangulExListenHint: "Listen, then tap the jamo you heard.",
+    hangulExListenNote: "Audio plays a syllable or example word, not the jamo letter name (e.g. ㄱ is not read as \"giyeok\").",
     hangulExReadHint: "Combine the two jamo into one syllable block.",
     hangulExPlay: "Play audio",
     hangulExNext: "Next question",
@@ -1023,6 +1046,7 @@ const I18N = {
     topikOfficialZero: "Official TOPIK 1–6: 0 (waiting for an authorized word list)",
     dictGradeSource: "Source: National Institute of Korean Language Basic Korean Dictionary (국립국어원 한국어기초사전), CC BY-SA 2.0 KR. Not an official TOPIK grade.",
     videoFallback: "This museum video cannot be opened on the current network. The 25 trilingual lines and Korean read-aloud still work.",
+    videoDataLoadFailed: "Could not load the sentence list for this video. Check your connection and refresh.",
     videoReplay: "Replay this line",
     videoRead: "Read Korean",
     videoSpeed: "Speed",
@@ -1178,6 +1202,7 @@ const I18N = {
     settingsProfileHint: "처음 설정과 같은 항목입니다. 언제든 수정할 수 있으며 이 브라우저에 저장됩니다.",
     saveProfile: "프로필 저장",
     nav_browse: "목록",
+    nav_hanja_roots: "한자 어근",
     nav_nebula: "학습 성운",
     nav_practice: "연습",
     nav_dictation: "받아쓰기",
@@ -1194,6 +1219,20 @@ const I18N = {
     estimateLevel: "학습 추정",
     browseTitle: "단어장",
     browseHint: "교재용 기본 항목과 공식 한국어기초사전. 사전은 검색 후 페이지로 보여 줍니다.",
+    hanjaRootsTitle: "한자 어근",
+    hanjaRootsHint: "같은 한자를 공유하는 단어를 묶었습니다. 단어가 두 개 이상인 어근만 표시합니다.",
+    hanjaRootSearchPh: "한자, 읽기, 한국어 단어",
+    hanjaRootReading: "음",
+    hanjaRootCharZh: "뜻(중국어)",
+    hanjaRootZhFromKrdict: "한자 뜻(중국어)은 《한국어기초사전》(CC BY-SA 2.0 KR)에서 가져옵니다.",
+    hanjaUnihanNote: "영문 뜻은 Unicode Unihan kDefinition 출처입니다.",
+    hanjaPracticeBtn: "어근 연습",
+    hanjaRootWordCount: "단어 {n}개",
+    pmHanjaPickWord: "어근→단어",
+    pmHanjaPickRoot: "단어→어근",
+    hanjaPackLoading: "어근 데이터 불러오는 중…",
+    hanjaPackError: "어근 데이터를 불러오지 못했습니다.",
+    hanjaLoadMore: "더 보기",
     filterCategory: "분류",
     filterRegister: "사용역",
     filterDiff: "TOPIK 등급",
@@ -1527,6 +1566,7 @@ const I18N = {
     hangulExListen: "듣고 글자 고르기",
     hangulExRead: "음절 맞히기",
     hangulExListenHint: "소리를 듣고 맞는 자모를 고르세요.",
+    hangulExListenNote: "듣기는 음절·예시어로 재생합니다. 자모 이름(예: ㄱ→기역)은 읽지 않습니다.",
     hangulExReadHint: "두 자모를 합친 한글 음절을 고르세요.",
     hangulExPlay: "듣기",
     hangulExNext: "다음",
@@ -1540,6 +1580,7 @@ const I18N = {
     topikOfficialZero: "TOPIK 1–6 공식 검정: 0 (공식 어휘 목록 대기)",
     dictGradeSource: "출처: 국립국어원 한국어기초사전, CC BY-SA 2.0 KR. TOPIK 공식 등급이 아닙니다.",
     videoFallback: "지금 네트워크에서는 박물관 영상을 열 수 없습니다. 25개 3개 언어 문장과 한국어 읽기는 계속할 수 있습니다.",
+    videoDataLoadFailed: "영상 문장 데이터를 불러오지 못했습니다. 네트워크를 확인한 뒤 새로고침해 주세요.",
     videoReplay: "이 문장 다시",
     videoRead: "한국어 읽기",
     videoSpeed: "속도",
@@ -1695,6 +1736,7 @@ const I18N = {
     settingsProfileHint: "与首次设置相同的字段，可随时修改，保存在本浏览器。",
     saveProfile: "保存档案",
     nav_browse: "词库",
+    nav_hanja_roots: "汉字词根",
     nav_nebula: "学习星云",
     nav_practice: "练习",
     nav_dictation: "听写",
@@ -1711,6 +1753,20 @@ const I18N = {
     estimateLevel: "教学估计",
     browseTitle: "词库",
     browseHint: "内置教学条目，以及官方《韩国语基础词典》。词典需搜索，词卡分页显示。",
+    hanjaRootsTitle: "汉字词根记忆",
+    hanjaRootsHint: "共用同一汉字的词归为一组；仅展示至少 2 个词共用的词根。",
+    hanjaRootSearchPh: "汉字、读音或韩语词",
+    hanjaRootReading: "读音",
+    hanjaRootCharZh: "字义（中文）",
+    hanjaRootZhFromKrdict: "单字中文释义来自《韩国语基础词典》（CC BY-SA 2.0 KR）。",
+    hanjaUnihanNote: "若有英文释义，来自 Unicode Unihan kDefinition。",
+    hanjaPracticeBtn: "词根练习",
+    hanjaRootWordCount: "{n} 个词",
+    pmHanjaPickWord: "词根选词",
+    pmHanjaPickRoot: "选词根",
+    hanjaPackLoading: "正在加载词根数据…",
+    hanjaPackError: "词根数据加载失败。",
+    hanjaLoadMore: "加载更多",
     filterCategory: "分类",
     filterRegister: "语域",
     filterDiff: "TOPIK 等级",
@@ -2044,6 +2100,7 @@ const I18N = {
     hangulExListen: "听音选字母",
     hangulExRead: "看字母拼读",
     hangulExListenHint: "听发音，从四个韩字母中选出你听到的那个。",
+    hangulExListenNote: "播放的是音节或例词，不是字母名（例如不会把 ㄱ 读成「기역」）。",
     hangulExReadHint: "把展示的辅音与元音合成音节，选择正确韩字。",
     hangulExPlay: "播放",
     hangulExNext: "下一题",
@@ -2057,6 +2114,7 @@ const I18N = {
     topikOfficialZero: "TOPIK 1–6 官方核定：0（待官方授权词表）",
     dictGradeSource: "来源：国立国语院韩国语基础词典（국립국어원 한국어기초사전），CC BY-SA 2.0 KR。这不是 TOPIK 官方核定。",
     videoFallback: "这段韩国博物馆视频在当前网络打不开。下面的 25 句三语对照和韩语朗读仍可以学习。",
+    videoDataLoadFailed: "未能加载本视频的句子数据，请检查网络后刷新页面。",
     videoReplay: "重播这一句",
     videoRead: "韩语跟读",
     videoSpeed: "倍速",
@@ -2634,6 +2692,10 @@ function getItem(id) {
   if (reading) return readingReviewItem(reading);
   const newMode = findNewModeMistakeId(id);
   if (newMode) return newModeReviewItem(newMode);
+  if (window.__hanjaRoots && hanjaPracticePack) {
+    const hr = window.__hanjaRoots.reviewItemFromMistake(hanjaPracticePack, id);
+    if (hr) return hr;
+  }
   const local = ALL_ITEMS.find(x => x.id === id);
   if (local) return local;
   return dictItemCache[id] || null;
@@ -3043,23 +3105,44 @@ function speakKo(text) {
   }
   return speakKoWithEngineOrDevice(text);
 }
-function bindGlossSpeak(root) {
-  (root || document).querySelectorAll('.gloss-speak').forEach(btn => {
-    if (btn.dataset.glossBound === '1') return;
-    btn.dataset.glossBound = '1';
-    btn.addEventListener('click', ev => {
-      ev.preventDefault();
-      ev.stopPropagation();
-      speakKo(btn.getAttribute('data-ko') || '');
-    });
+function hasHangul(text) {
+  return /[\uAC00-\uD7A3]/.test(String(text || ''));
+}
+function handleKoSpeakActivation(btn, ev) {
+  if (!btn || btn.disabled) return;
+  if (ev) {
+    ev.preventDefault();
+    ev.stopPropagation();
+  }
+  if (btn.classList.contains('gloss-speak')) {
+    const speak = (window.__koreanSite && typeof window.__koreanSite.speakKo === 'function')
+      ? window.__koreanSite.speakKo
+      : speakKo;
+    speak(btn.getAttribute('data-ko') || '');
+    return;
+  }
+  if (btn.classList.contains('tr-speak')) {
+    const say = (window.__koreanSite && typeof window.__koreanSite.speakText === 'function')
+      ? window.__koreanSite.speakText
+      : speakText;
+    say(btn.getAttribute('data-text') || '', btn.getAttribute('data-lang') || 'ko');
+  }
+}
+function installKoSpeakDelegation() {
+  if (installKoSpeakDelegation._on) return;
+  installKoSpeakDelegation._on = true;
+  document.addEventListener('click', function (ev) {
+    const btn = ev.target && ev.target.closest && ev.target.closest('.gloss-speak, .tr-speak');
+    if (!btn) return;
+    handleKoSpeakActivation(btn, ev);
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' && ev.key !== ' ') return;
+    const btn = ev.target && ev.target.closest && ev.target.closest('.gloss-speak, .tr-speak');
+    if (!btn) return;
+    handleKoSpeakActivation(btn, ev);
   });
 }
-document.addEventListener('click', ev => {
-  const btn = ev.target && ev.target.closest && ev.target.closest('.gloss-speak');
-  if (!btn || btn.dataset.glossBound === '1') return;
-  ev.preventDefault();
-  speakKo(btn.getAttribute('data-ko') || '');
-});
 
 
 /********************
@@ -3092,8 +3175,23 @@ function meaningLabel(item) {
   return parts.filter(Boolean).join(' / ') || item.en || '';
 }
 function glossSpeakBtnHTML(ko) {
-  if (!ko) return '';
-  return ' <button type="button" class="chip gloss-speak" data-ko="'+esc(ko)+'" aria-label="'+esc(t('trSpeak'))+'">🔊 '+esc(t('trSpeak'))+'</button>';
+  const text = String(ko == null ? '' : ko).trim();
+  if (!text) return '';
+  return ' <button type="button" class="chip gloss-speak" data-ko="'+esc(text)+'" aria-label="'+esc(t('trSpeak'))+'">🔊 '+esc(t('trSpeak'))+'</button>';
+}
+function koBigHTML(ko, style) {
+  const text = String(ko == null ? '' : ko).trim();
+  if (!text) return '';
+  const extra = style ? ' style="'+esc(style)+'"' : '';
+  return '<div class="ko-big"'+extra+'>'+esc(text)+glossSpeakBtnHTML(text)+'</div>';
+}
+function koTextHTML(ko, opts) {
+  opts = opts || {};
+  const text = String(ko == null ? '' : ko).trim();
+  if (!text) return '';
+  let h = opts.strong ? '<strong>'+esc(text)+'</strong>' : esc(text);
+  if (!opts.noSpeak) h += glossSpeakBtnHTML(text);
+  return h;
 }
 function zhGlossLineHTML(item) {
   const zh = item && item.zh;
@@ -3113,7 +3211,11 @@ function meaningHTML(item, opts) {
   const showZH = opts.forceZH != null ? opts.forceZH : state.showZH;
   const showKO = opts.forceKO != null ? opts.forceKO : state.showKO;
   let h = '<div class="meaning">';
-  if (showKO) h += '<div class="ko">'+esc(glossKo(item) || item.ko)+'</div>';
+  if (showKO) {
+    const koShown = glossKo(item) || item.ko;
+    const koSpeak = item && item.ko ? item.ko : koShown;
+    h += '<div class="ko">'+esc(koShown || '')+glossSpeakBtnHTML(koSpeak)+'</div>';
+  }
   if (showEN && item && item.en) h += '<div class="en">'+esc(item.en)+'</div>';
   if (showZH) h += '<div class="zh">'+(zhGlossLineHTML(item) || (item && item.zh ? esc(item.zh) : ''))+'</div>';
   if (!showKO && !showEN && !showZH) h += '<div class="muted">'+esc(t('none'))+'</div>';
@@ -3521,6 +3623,7 @@ const NAV = [
   {spacer:true},
   {id:'grammar', icon:'🧩', key:'nav_grammar'},
   {id:'browse', icon:'📚', key:'nav_browse'},
+  {id:'hanja-roots', icon:'🀄', key:'nav_hanja_roots'},
 ];
 let currentPanel = 'practice';
 
@@ -3572,6 +3675,7 @@ function showPanel(id) {
     'ai-help': renderAiHelp,
     'site-status': renderSiteStatus,
     browse: renderBrowse,
+    'hanja-roots': renderHanjaRoots,
     practice: renderPractice,
     dictation: renderDictation,
     grammar: renderGrammar,
@@ -3587,7 +3691,6 @@ function showPanel(id) {
     'hangul-basics': renderHangulBasics,
   };
   (renderers[id]||function(){})();
-  bindGlossSpeak(document.getElementById('panel-'+id) || document);
 }
 
 
@@ -3818,7 +3921,6 @@ function fillDictBrowse() {
     const ready = slice.map(function (r) { return dictItemCache[r[0]] || normalizeDictItem(r); });
     cards.innerHTML = ready.map(function (it) { return cardHTML(it, true); }).join('');
     bindReveal(cards);
-    bindGlossSpeak(cards);
     if (typeof focusDraftEntry === 'function') focusDraftEntry();
   }).catch(fail);
 }
@@ -3872,14 +3974,285 @@ function renderBrowse() {
   document.getElementById('d-pos').onchange = function (e) { browseDict.pos = e.target.value; browseDict.page = 1; fillDictBrowse(); };
   document.getElementById('d-unit').onchange = function (e) { browseDict.unit = e.target.value; browseDict.page = 1; fillDictBrowse(); };
   bindReveal(el);
-  bindGlossSpeak(el);
   fillDictBrowse();
   if (typeof focusDraftEntry === 'function') focusDraftEntry();
 }
 
+function hanjaRootsHelper() {
+  const base = window.__hanjaRoots || null;
+  const browse = window.__hanjaRootsBrowseSearch || null;
+  if (!base) return null;
+  if (!browse) return base;
+  return Object.assign({}, base, browse);
+}
+function hanjaBrowseRowsFiltered() {
+  if (!hanjaBrowseIndex || !Array.isArray(hanjaBrowseIndex.roots)) return [];
+  const helper = hanjaRootsHelper();
+  const q = (hanjaSearchDebounced || '').trim();
+  if (!q) return hanjaBrowseIndex.roots;
+  if (helper && helper.filterAndSortBrowseRows) {
+    return helper.filterAndSortBrowseRows(hanjaBrowseIndex.roots, q, hanjaVariantMap);
+  }
+  const qLower = q.toLowerCase();
+  return hanjaBrowseIndex.roots.filter(function (row) {
+    return row.searchKey && row.searchKey.indexOf(qLower) >= 0;
+  });
+}
+function ensureHanjaPractice() {
+  if (hanjaPracticeStatus === 'ready' && hanjaPracticePack) return Promise.resolve(true);
+  if (hanjaPracticeStatus === 'error') return Promise.resolve(false);
+  if (hanjaPracticePromise) return hanjaPracticePromise;
+  hanjaPracticeStatus = 'loading';
+  hanjaPracticePromise = fetchJsonOk(siteAsset('data/hanja-roots/hanja-roots-practice.json')).then(function (row) {
+    if (!row || row.kind !== 'practice' || !Array.isArray(row.roots) || !row.words) {
+      hanjaPracticePack = null;
+      hanjaPracticeStatus = 'error';
+      return false;
+    }
+    hanjaPracticePack = row;
+    if (hanjaRootsHelper()) hanjaRootsHelper().preparePracticeCache(hanjaPracticePack);
+    hanjaPracticeStatus = 'ready';
+    return true;
+  }).catch(function () {
+    hanjaPracticePack = null;
+    hanjaPracticeStatus = 'error';
+    return false;
+  });
+  return hanjaPracticePromise;
+}
+function ensureHanjaBrowseIndex() {
+  if (hanjaBrowseStatus === 'ready' && hanjaBrowseIndex) return Promise.resolve(true);
+  if (hanjaBrowseStatus === 'error') return Promise.resolve(false);
+  if (hanjaBrowsePromise) return hanjaBrowsePromise;
+  hanjaBrowseStatus = 'loading';
+  const indexUrl = siteAsset('data/hanja-roots/hanja-roots-browse-index.json');
+  const variantsUrl = siteAsset('data/hanja-roots/hanja-roots-variants.json');
+  hanjaBrowsePromise = Promise.all([
+    fetchJsonOk(indexUrl),
+    fetchJsonOk(variantsUrl).catch(function () { return null; }),
+  ]).then(function (pair) {
+    const row = pair[0];
+    const variantRow = pair[1];
+    if (!row || row.kind !== 'browse-index' || !Array.isArray(row.roots)) {
+      hanjaBrowseIndex = null;
+      hanjaBrowseStatus = 'error';
+      return false;
+    }
+    hanjaBrowseIndex = row;
+    hanjaVariantMap = variantRow && variantRow.simpToTrad ? variantRow : null;
+    hanjaBrowseStatus = 'ready';
+    return true;
+  }).catch(function () {
+    hanjaBrowseIndex = null;
+    hanjaBrowseStatus = 'error';
+    return false;
+  });
+  return hanjaBrowsePromise;
+}
+function fetchHanjaBrowseShard(shardId) {
+  if (hanjaShardCache[shardId]) return Promise.resolve(hanjaShardCache[shardId]);
+  return fetchJsonOk(siteAsset('data/hanja-roots/browse-shards/' + shardId + '.json')).then(function (row) {
+    if (row && row.roots && row.words) hanjaShardCache[shardId] = row;
+    return row;
+  });
+}
+function hanjaRootDetailFromShards(indexRow, shardsById, searchQuery) {
+  const helper = hanjaRootsHelper();
+  if (helper && helper.rootDetailFromShards) return helper.rootDetailFromShards(indexRow, shardsById);
+  void searchQuery;
+  return { root: indexRow, words: [], ok: false };
+}
+function renderHanjaRootCardsHtml(slice, shardsById) {
+  const helper = hanjaRootsHelper();
+  const searchQ = (hanjaSearchDebounced || '').trim();
+  let html = '';
+  slice.forEach(function (indexRow) {
+    const detail = hanjaRootDetailFromShards(indexRow, shardsById, searchQ);
+    const root = detail.root;
+    let words = detail.words;
+    if (searchQ && helper && helper.sortWordsForBrowseSearch) {
+      words = helper.sortWordsForBrowseSearch(words, searchQ, hanjaVariantMap);
+    }
+    const head = '<span class="badge hanja" style="font-size:1.1rem">'+esc(root.char)+'</span>'
+      + (root.readingKo ? ' <strong>'+esc(root.readingKo)+'</strong>' : '')
+      + (root.zh ? ' <span class="muted">'+esc(t('hanjaRootCharZh'))+'：'+esc(root.zh)+'</span>' : '')
+      + (root.unihanGlossEn && state.showEN ? ' <span class="muted">('+esc(root.unihanGlossEn)+')</span>' : '');
+    const list = words.map(function (w) {
+      return '<li><strong>'+esc(w.ko)+'</strong>'
+        +(w.hanja ? ' <span class="gloss-hanja">'+esc(w.hanja)+'</span>' : '')
+        +' <span class="muted">'+esc(w.zh || '')+'</span></li>';
+    }).join('');
+    html += '<div class="card"><h3 style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">'+head
+      +' <span class="muted">'+esc(tf('hanjaRootWordCount', { n: words.length }))+'</span></h3>'
+      +'<ul style="margin:8px 0 0;padding-left:18px">'+list+'</ul></div>';
+  });
+  return html;
+}
+function bindHanjaShardRetry(failedShardIds) {
+  const btn = document.getElementById('hanja-shard-retry');
+  if (!btn) return;
+  btn.onclick = function () {
+    (failedShardIds || []).forEach(function (id) { delete hanjaShardCache[id]; });
+    paintHanjaRootList();
+  };
+}
+function showHanjaShardError(listEl, failedShardIds) {
+  listEl.innerHTML = '<div class="card" role="alert"><p>'+esc(t('hanjaPackError'))+'</p>'
+    +'<button type="button" class="btn" id="hanja-shard-retry">'+esc(t('packRetry'))+'</button></div>';
+  bindHanjaShardRetry(failedShardIds);
+}
+function scheduleHanjaSearchRefresh() {
+  if (hanjaSearchTimer) clearTimeout(hanjaSearchTimer);
+  hanjaSearchTimer = setTimeout(function () {
+    hanjaSearchTimer = null;
+    hanjaSearchDebounced = hanjaSearch;
+    hanjaBrowseVisible = 50;
+    paintHanjaRootList();
+  }, 200);
+}
+function bindHanjaSearchInput() {
+  const search = document.getElementById('hanja-search');
+  if (!search || hanjaSearchBound) return;
+  hanjaSearchBound = true;
+  search.addEventListener('compositionstart', function () { hanjaSearchComposing = true; });
+  search.addEventListener('compositionend', function () {
+    hanjaSearchComposing = false;
+    hanjaSearch = search.value;
+    scheduleHanjaSearchRefresh();
+  });
+  search.addEventListener('input', function () {
+    hanjaSearch = search.value;
+    if (hanjaSearchComposing) return;
+    scheduleHanjaSearchRefresh();
+  });
+}
+function mountHanjaBrowseShell(el) {
+  el.innerHTML =
+    '<div class="card" id="hanja-roots-head">'
+    +'<h2>'+esc(t('hanjaRootsTitle'))+'</h2>'
+    +'<p class="muted">'+esc(t('hanjaRootsHint'))+'</p>'
+    +'<p class="muted">'+esc(t('hanjaRootZhFromKrdict'))+' '+esc(t('hanjaUnihanNote'))+'</p>'
+    +'<p class="dict-credit">'+dictCreditHTML()+'</p>'
+    +'<div class="field"><label for="hanja-search">'+esc(t('dictSearch'))+'</label>'
+    +'<input id="hanja-search" type="search" value="'+esc(hanjaSearch)+'" placeholder="'+esc(t('hanjaRootSearchPh'))+'" autocomplete="off"></div>'
+    +'<div class="muted" id="hanja-roots-count"></div>'
+    +'<div class="row" style="margin-top:10px">'
+    +'<button type="button" class="btn" id="hanja-practice-word">'+esc(t('pmHanjaPickWord'))+'</button>'
+    +'<button type="button" class="btn secondary" id="hanja-practice-root">'+esc(t('pmHanjaPickRoot'))+'</button>'
+    +'</div></div>'
+    +'<div id="hanja-roots-list"></div>'
+    +'<div class="row" style="margin-top:10px"><button type="button" class="btn secondary" id="hanja-load-more" hidden>'+esc(t('hanjaLoadMore'))+'</button></div>';
+  hanjaBrowseShellReady = true;
+  hanjaSearchBound = false;
+  bindHanjaSearchInput();
+  document.getElementById('hanja-practice-word').onclick = function () {
+    ensureHanjaPractice().then(function (ok) {
+      if (!ok) { toast(t('hanjaPackError')); return; }
+      draftLevel = 'hanja';
+      practiceMode = 'hanja-pick-word';
+      showPanel('practice');
+      startPracticeSession('hanja-pick-word', 'hanja');
+      renderPractice();
+    });
+  };
+  document.getElementById('hanja-practice-root').onclick = function () {
+    ensureHanjaPractice().then(function (ok) {
+      if (!ok) { toast(t('hanjaPackError')); return; }
+      draftLevel = 'hanja';
+      practiceMode = 'hanja-pick-root';
+      showPanel('practice');
+      startPracticeSession('hanja-pick-root', 'hanja');
+      renderPractice();
+    });
+  };
+  const more = document.getElementById('hanja-load-more');
+  if (more) more.onclick = function () {
+    hanjaBrowseVisible += 50;
+    paintHanjaRootList();
+  };
+}
+function paintHanjaRootList() {
+  const listEl = document.getElementById('hanja-roots-list');
+  const countEl = document.getElementById('hanja-roots-count');
+  const moreBtn = document.getElementById('hanja-load-more');
+  const helper = hanjaRootsHelper();
+  if (!listEl || hanjaBrowseStatus !== 'ready' || !hanjaBrowseIndex || !helper) return;
+  hanjaRootPaintSeq += 1;
+  const paintId = hanjaRootPaintSeq;
+  const filtered = hanjaBrowseRowsFiltered();
+  if (countEl) countEl.textContent = tf('itemsCount', { n: filtered.length });
+  const slice = filtered.slice(0, hanjaBrowseVisible);
+  if (moreBtn) moreBtn.hidden = slice.length >= filtered.length;
+  const plan = helper.shardFetchPlan(slice, hanjaShardCache);
+  function finishPaint(shardsById) {
+    if (!helper.shouldApplyHanjaPaint(paintId, hanjaRootPaintSeq)) return;
+    if (currentPanel !== 'hanja-roots') return;
+    const failed = helper.failedShardsForSlice(slice, shardsById);
+    if (failed.length) {
+      showHanjaShardError(listEl, failed);
+      return;
+    }
+    const html = renderHanjaRootCardsHtml(slice, shardsById);
+    listEl.innerHTML = html || '<div class="card empty">'+esc(t('none'))+'</div>';
+  }
+  if (plan.allCached) {
+    const shardsById = {};
+    plan.shardIds.forEach(function (id) { shardsById[id] = hanjaShardCache[id]; });
+    finishPaint(shardsById);
+    return;
+  }
+  listEl.innerHTML = '<div class="card"><p class="muted">'+esc(t('hanjaPackLoading'))+'</p></div>';
+  Promise.all(plan.shardIds.map(fetchHanjaBrowseShard)).then(function (shards) {
+    const shardsById = helper.shardsByIdFromResults(plan.shardIds, shards, hanjaShardCache);
+    finishPaint(shardsById);
+  }).catch(function () {
+    if (!helper.shouldApplyHanjaPaint(paintId, hanjaRootPaintSeq)) return;
+    showHanjaShardError(listEl, plan.uncachedIds);
+  });
+}
+function renderHanjaRoots() {
+  const el = document.getElementById('panel-hanja-roots');
+  if (!el) return;
+  if (hanjaBrowseStatus === 'idle') {
+    el.innerHTML = '<div class="card"><p>'+esc(t('hanjaPackLoading'))+'</p></div>';
+    ensureHanjaBrowseIndex().then(function () { if (currentPanel === 'hanja-roots') renderHanjaRoots(); });
+    return;
+  }
+  if (hanjaBrowseStatus === 'loading') {
+    el.innerHTML = '<div class="card"><p>'+esc(t('hanjaPackLoading'))+'</p></div>';
+    return;
+  }
+  if (hanjaBrowseStatus === 'error' || !hanjaBrowseIndex) {
+    hanjaBrowseShellReady = false;
+    el.innerHTML = '<div class="card"><p>'+esc(t('hanjaPackError'))+'</p>'
+      +'<button type="button" class="btn" id="hanja-retry">'+esc(t('packRetry'))+'</button></div>';
+    const retry = document.getElementById('hanja-retry');
+    if (retry) retry.onclick = function () {
+      hanjaBrowseStatus = 'idle';
+      hanjaBrowsePromise = null;
+      renderHanjaRoots();
+    };
+    return;
+  }
+  if (!hanjaBrowseShellReady || !document.getElementById('hanja-roots-head')) {
+    mountHanjaBrowseShell(el);
+    hanjaSearchDebounced = hanjaSearch;
+  }
+  paintHanjaRootList();
+}
+function mistakesNeedHanjaPractice() {
+  return Object.keys(state.mistakes || {}).some(function (id) {
+    return typeof id === 'string' && id.indexOf('hanjaroot:') === 0;
+  });
+}
+function ensureHanjaPracticeForMistakes() {
+  if (!mistakesNeedHanjaPractice() || hanjaPracticeStatus === 'ready') return Promise.resolve(true);
+  return ensureHanjaPractice();
+}
+
 function cardHTML(it, revealable) {
   const body =
-    (state.revealFields.ko !== false ? '<div class="ko-big">'+esc(it.ko)+'</div>' : '')
+    (state.revealFields.ko !== false ? koBigHTML(it.ko) : '')
     + meaningHTML(it)
     + '<div style="margin-top:8px">'+badgesHTML(it)+'</div>'
     + (state.revealFields.example !== false ? exampleHTML(it.example) : '');
@@ -3974,7 +4347,7 @@ function renderPracticeQuiz() {
       + due.map(q => {
           const it = getItem(q.id); if (!it) return '';
           return '<div class="row space" style="padding:8px 0;border-bottom:1px solid var(--border)">'
-            +'<div><strong>'+esc(it.ko)+'</strong> <span class="muted">'+esc(q.due)+'</span></div>'
+            +'<div class="ko-speak-row"><strong>'+esc(it.ko)+'</strong>'+glossSpeakBtnHTML(it.ko)+' <span class="muted">'+esc(q.due)+'</span></div>'
             +'<button type="button" class="btn ghost mark-due" data-id="'+esc(it.id)+'">'+esc(t('markKnown'))+'</button></div>';
         }).join('')
       : '<p class="muted">'+esc(blocked ? (noneTopics?t('noTopicsSelected'):t('noTypesSelected')) : t('queueEmpty'))+'</p>')
@@ -4102,7 +4475,7 @@ function renderQuizView(el) {
     +'<button type="button" class="btn ghost" id="q-exit">'+esc(t('back'))+'</button></div>';
 
   if (useUsage) {
-    body += '<div class="quiz-prompt"><div class="ko-big">'+esc(it.ko)+'</div>'
+    body += '<div class="quiz-prompt">'+koBigHTML(it.ko)
       + meaningHTML(it)
       +'<p class="muted">'+esc(t('typeQuestion'))+'</p></div>';
     const regs = REGISTERS.slice();
@@ -4116,7 +4489,7 @@ function renderQuizView(el) {
     quiz._choices = choices;
     quiz._usage = true;
   } else if (!useSpelling) {
-    body += '<div class="quiz-prompt"><div class="ko-big">'+esc(it.ko)+'</div>'
+    body += '<div class="quiz-prompt">'+koBigHTML(it.ko)
       +(it.hanja?'<div class="badge hanja">'+esc(it.hanja)+'</div>':'')
       +'<p class="muted">'+esc(t('chooseMeaning'))+'</p></div>';
     const choices = buildMeaningChoices(it);
@@ -4378,7 +4751,7 @@ function renderGrammar() {
     + GRAMMAR.map(g => {
       const mine = state.grammarExamples[g.id] || [];
       return '<div class="card" data-gid="'+esc(g.id)+'">'
-        +'<h3>'+esc(g.pattern)+' <span class="badge diff">'+esc(topikLabel(g.difficulty, g))+'</span>'
+        +'<h3>'+esc(g.pattern)+glossSpeakBtnHTML(g.pattern)+' <span class="badge diff">'+esc(topikLabel(g.difficulty, g))+'</span>'
         +(g.estimated?' <span class="badge">'+esc(t('estimated'))+'</span>':'')+'</h3>'
         + meaningHTML({en:g.en, zh:g.zh})
         + exampleHTML(g.example)
@@ -4449,7 +4822,7 @@ function composeItemLabelHTML(it) {
   let extra = '';
   if (state.uiLang === 'en' && it.en) extra = '<div class="en muted">'+esc(it.en)+'</div>';
   else if (state.uiLang === 'ko' && glossKo(it)) extra = '<div class="muted">'+esc(glossKo(it))+'</div>';
-  return '<span class="ko-form">'+esc(it.ko)+'</span>'
+  return '<span class="ko-speak-row"><span class="ko-form">'+esc(it.ko)+'</span>'+glossSpeakBtnHTML(it.ko)+'</span>'
     + (zh ? '<span class="zh">'+zh+'</span>' : '')
     + extra;
 }
@@ -4518,7 +4891,7 @@ function renderCompose() {
     +'<div class="card"><h3>'+esc(t('composePick'))+'</h3>'
     +'<div class="field"><label for="compose-search">'+esc(t('composeSearch'))+'</label>'
     +'<input id="compose-search" type="search" value="'+esc(composeQuery)+'" placeholder="'+esc(t('dictSearchPh'))+'" autocomplete="off"></div>'
-    + (selectedItems.length ? '<p class="muted">'+esc(t('composeWordsLabel'))+': '+esc(selectedItems.map(function(it){return it.ko;}).join(' · '))+'</p>' : '')
+    + (selectedItems.length ? '<p class="muted">'+esc(t('composeWordsLabel'))+': '+selectedItems.map(function(it){ return '<span class="ko-speak-row">'+esc(it.ko)+glossSpeakBtnHTML(it.ko)+'</span>'; }).join(' · ')+'</p>' : '')
     +'<div class="compose-word-list" id="compose-word-list"></div></div>'
     +'<div class="card"><h3>'+esc(t('composeWrite'))+'</h3>'
     +'<div class="field"><textarea id="compose-text" placeholder="'+esc(t('composePlaceholder'))+'">'+esc(composeDraft)+'</textarea></div>'
@@ -4576,8 +4949,6 @@ function renderCompose() {
       renderCompose();
     };
   });
-  bindGlossSpeak(el);
-
   const COMPOSE_DICT_LIMIT = 40;
   if (q) {
     if (!dictIndex) {
@@ -4606,6 +4977,13 @@ let mistakeFilter = { stage:'all', part:'all', sort:'count' };
 
 function renderMistakes() {
   const el = document.getElementById('mistakes-mount') || document.getElementById('panel-mistakes');
+  ensureHanjaPracticeForMistakes().then(function () {
+    if (currentPanel === 'daily' || currentPanel === 'mistakes') paintMistakesPanel(el);
+  });
+  paintMistakesPanel(el);
+}
+function paintMistakesPanel(el) {
+  if (!el) return;
   let entries = Object.keys(state.mistakes).map(id => ({ id, ...state.mistakes[id] }));
   entries = entries.filter(e => {
     if (mistakeFilter.stage !== 'all' && !(e.stages && e.stages[mistakeFilter.stage])) return false;
@@ -4650,7 +5028,7 @@ function renderMistakes() {
         const stageBits = STAGES.filter(s => e.stages && e.stages[s]).map(s => stageLabel(s)+'×'+e.stages[s]).join(', ');
         const partBits = PARTS.filter(p => e.parts && e.parts[p]).map(p => t('part_'+p)+'×'+e.parts[p]).join(', ');
         return '<div class="card mistake-item">'
-          +'<div class="row space"><div class="ko-big" style="font-size:1.3rem">'+esc(it.ko)+'</div>'
+          +'<div class="row space">'+koBigHTML(it.ko, 'font-size:1.3rem')
           +'<span class="badge">'+esc(t('count'))+': '+e.count+'</span></div>'
           + meaningHTML(it)
           +'<div style="margin-top:6px">'+badgesHTML(it)+'</div>'
@@ -5348,9 +5726,6 @@ function renderTranslateConversation(el) {
   el.querySelectorAll('.tr-hon').forEach(btn => {
     btn.onclick = () => toggleHonorific(btn.dataset.side, btn.dataset.uid);
   });
-  el.querySelectorAll('.tr-speak').forEach(btn => {
-    btn.onclick = () => speakText(btn.dataset.text, btn.dataset.lang || 'ko');
-  });
   el.querySelectorAll('.tr-copy').forEach(btn => {
     btn.onclick = () => copyText(btn.dataset.text);
   });
@@ -5727,6 +6102,7 @@ function renderAI() {
       } else if (role === 'user') {
         msgsHtml +=
           '<div class="ai-msg-actions">'
+          +(hasHangul(m.content) ? '<button type="button" class="chip gloss-speak" data-ko="'+esc(String(m.content || '').trim())+'">🔊 '+esc(t('trSpeak'))+'</button>' : '')
           +'<button type="button" class="chip" data-ai-copy-msg="'+esc(m.id)+'">'+esc(t('aiCopyMsg'))+'</button>'
           +'<button type="button" class="chip soft'+(isAiFav(m.id) ? ' active' : '')+'" data-ai-fav-msg="'+esc(m.id)+'">'+(isAiFav(m.id) ? '★ ' : '☆ ')+esc(isAiFav(m.id) ? t('trUnfav') : t('trFav'))+'</button>'
           +'</div>';
@@ -5942,16 +6318,24 @@ function renderHangulBasics() {
     return;
   }
   el.innerHTML = '<div class="card"><p class="muted">' + esc(t('packLoading')) + '</p></div>';
+  function showHangulBootError() {
+    el.innerHTML = '<div class="card" role="alert"><p>' + esc(t('hangulLoadError')) + '</p>'
+      + '<button type="button" class="btn" id="hangul-boot-retry">' + esc(t('packRetry')) + '</button></div>';
+    const retry = document.getElementById('hangul-boot-retry');
+    if (retry) retry.onclick = function () { hangulBasicsPanel = null; renderHangulBasics(); };
+  }
   function bootPanel(tries) {
     if (window.__hangulBasicsInit) {
       window.__hangulBasicsInit().then(function (panel) {
         hangulBasicsPanel = panel;
         panel.render(el);
+      }).catch(function () {
+        showHangulBootError();
       });
       return;
     }
-    if (tries < 40) setTimeout(function () { bootPanel(tries + 1); }, 50);
-    else el.innerHTML = '<div class="card" role="alert"><p>' + esc(t('hangulLoadError')) + '</p></div>';
+    if (tries < 200) setTimeout(function () { bootPanel(tries + 1); }, 50);
+    else showHangulBootError();
   }
   bootPanel(0);
 }
@@ -6021,7 +6405,7 @@ function renderDaily() {
           const m = state.mistakes[q.id]||{};
           const partBits = PARTS.filter(p => m.parts && m.parts[p]).map(p => t('part_'+p)+'×'+m.parts[p]).join(', ');
           return '<div class="card">'
-            +'<div class="row space"><div class="ko-big" style="font-size:1.25rem">'+esc(it.ko)+'</div>'
+            +'<div class="row space">'+koBigHTML(it.ko, 'font-size:1.25rem')
             +'<span class="badge">'+esc(q.due)+'</span></div>'
             + meaningHTML(it)
             +'<div style="margin-top:6px">'+badgesHTML(it)+'</div>'
@@ -6055,7 +6439,7 @@ function renderDaily() {
   document.getElementById('daily-start').onclick = () => {
     if (!due.length) { toast(t('dailyEmpty')); return; }
     const plan = splitReviewIds(due.map(function (x) { return x.id; }));
-    if (planHasWork(plan) && (plan.tiles.length || plan.matches.length || plan.grammars.length || plan.gradedTiles.length || plan.gradedMatches.length || plan.gradedChoices.length || plan.gradedDictations.length || plan.readings.length || plan.newModes.length)) { startDueReview(plan); return; }
+    if (planHasWork(plan) && (plan.tiles.length || plan.matches.length || plan.grammars.length || plan.gradedTiles.length || plan.gradedMatches.length || plan.gradedChoices.length || plan.gradedDictations.length || plan.readings.length || plan.newModes.length || plan.hanjaModes.length)) { startDueReview(plan); return; }
     if (!plan.words.length) { toast(t('dailyEmpty')); return; }
     if (!enabledTopics().length) { toast(t('noTopicsSelected')); return; }
     if (!enabledRegisters().length) { toast(t('noTypesSelected')); return; }
@@ -6121,8 +6505,8 @@ function renderFavorites() {
       body += tr.map(f =>
         '<div class="card">'
         +'<div class="muted">'+esc(t('favSource'))+': Translate · '+(f.from||'')+' → '+(f.to||'')+'</div>'
-        +'<div class="ko-big" style="font-size:1.15rem;margin-top:4px">'+esc(f.original||'')+'</div>'
-        +(f.translation ? '<div class="muted" style="margin-top:4px">'+esc(f.translation)+'</div>' : '')
+        +koBigHTML(f.original || '', 'font-size:1.15rem;margin-top:4px')
+        +(f.translation ? '<div class="muted" style="margin-top:4px">'+esc(f.translation)+(hasHangul(f.translation) ? glossSpeakBtnHTML(f.translation) : '')+'</div>' : '')
         +(f.roma ? '<div class="tr-roma">'+esc(f.roma)+'</div>' : '')
         +'<div class="row" style="margin-top:8px">'
         +'<button type="button" class="btn secondary fav-copy" data-text="'+esc(f.original||'')+'">'+esc(t('trCopy'))+'</button>'
@@ -6135,7 +6519,7 @@ function renderFavorites() {
       body += ai.map(f =>
         '<div class="card">'
         +'<div class="muted">'+esc(t('favSource'))+': AI · '+esc(f.role||'')+(f.model?' · '+esc(f.model):'')+'</div>'
-        +'<div style="margin-top:6px;white-space:pre-wrap">'+esc(f.content||'')+'</div>'
+        +'<div style="margin-top:6px;white-space:pre-wrap">'+esc(f.content||'')+(hasHangul(f.content) ? glossSpeakBtnHTML(f.content) : '')+'</div>'
         +'<div class="row" style="margin-top:8px">'
         +'<button type="button" class="btn secondary fav-copy" data-text="'+esc(f.content||'')+'">'+esc(t('trCopy'))+'</button>'
         +'<button type="button" class="btn ghost fav-del-ai" data-fid="'+esc(f.id)+'">'+esc(t('delete'))+'</button>'
@@ -6209,11 +6593,10 @@ function renderAll() {
 
 const KNOWN_ENTRY_PANELS = {
   about:1, features:1, 'login-help':1, 'ai-help':1, 'site-status':1,
-  browse:1, practice:1, dictation:1, grammar:1, compose:1, mistakes:1,
+  browse:1, 'hanja-roots':1, 'hangul-basics':1, practice:1, dictation:1, grammar:1, compose:1, mistakes:1,
   'grammar-ex':1, daily:1, translate:1, favorites:1, materials:1, settings:1, ai:1, video:1,
-  'hangul-basics':1
 };
-const KNOWN_ENTRY_MODES = { tiles:1, match:1, dictation:1, grammar:1, quiz:1, choice:1, reading:1 };
+const KNOWN_ENTRY_MODES = { tiles:1, match:1, dictation:1, grammar:1, quiz:1, choice:1, reading:1, 'hanja-pick-word':1, 'hanja-pick-root':1 };
 function bootEntry() {
   authOpen = false;
   // Saved learning data is kept. A stored last page, if any older copy has one, is not used as the homepage.
@@ -6246,6 +6629,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 function startSite() {
   try {
+    installKoSpeakDelegation();
     applyKoVoiceEngine();
     renderAll();
     initKrdict();
@@ -6271,6 +6655,23 @@ let gradedVocab = null;
 let readingPack = null;
 let imageManifest = null;
 let practiceModesPack = null;
+let hanjaPracticePack = null;
+let hanjaPracticeStatus = 'idle';
+let hanjaPracticePromise = null;
+let hanjaBrowseIndex = null;
+let hanjaBrowseStatus = 'idle';
+let hanjaBrowsePromise = null;
+let hanjaShardCache = {};
+let hanjaRootPaintSeq = 0;
+let hanjaVariantMap = null;
+let hanjaBrowseShellReady = false;
+let hanjaBrowseVisible = 50;
+let hanjaRound = null;
+let hanjaSearch = '';
+let hanjaSearchDebounced = '';
+let hanjaSearchComposing = false;
+let hanjaSearchTimer = null;
+let hanjaSearchBound = false;
 let packStatus = 'loading';
 let readingStatus = 'loading';
 let imageStatus = 'loading';
@@ -6377,11 +6778,11 @@ function grammarReviewItem(item) {
   };
 }
 function emptyReviewPlan() {
-  return { tiles: [], matches: [], grammars: [], words: [], gradedTiles: [], gradedMatches: [], gradedChoices: [], gradedDictations: [], readings: [], newModes: [] };
+  return { tiles: [], matches: [], grammars: [], words: [], gradedTiles: [], gradedMatches: [], gradedChoices: [], gradedDictations: [], readings: [], newModes: [], hanjaModes: [] };
 }
 function planHasWork(plan) {
   if (!plan) return false;
-  return ['tiles', 'matches', 'grammars', 'words', 'gradedTiles', 'gradedMatches', 'gradedChoices', 'gradedDictations', 'readings', 'newModes'].some(function (key) {
+  return ['tiles', 'matches', 'grammars', 'words', 'gradedTiles', 'gradedMatches', 'gradedChoices', 'gradedDictations', 'readings', 'newModes', 'hanjaModes'].some(function (key) {
     return plan[key] && plan[key].length;
   });
 }
@@ -6405,6 +6806,10 @@ function splitReviewIds(ids) {
     if (reading) { plan.readings.push(reading.id); return; }
     const newMode = findNewModeMistakeId(id);
     if (newMode) { plan.newModes.push(newMode); return; }
+    if (window.__hanjaRoots) {
+      const hm = window.__hanjaRoots.findMistake(id);
+      if (hm) { plan.hanjaModes.push(hm); return; }
+    }
     if (getItem(id)) plan.words.push(id);
   });
   return plan;
@@ -6428,6 +6833,18 @@ function startDueReview(plan) {
     const thenPlan = withoutReviewKind(plan, 'newModes');
     thenPlan.newModes = rest;
     return startNewModeReview(first.mode, same.map(function (row) { return row.key; }), thenPlan);
+  }
+  if (plan.hanjaModes && plan.hanjaModes.length) {
+    const first = plan.hanjaModes[0];
+    const same = plan.hanjaModes.filter(function (row) { return row.mode === first.mode; });
+    const rest = plan.hanjaModes.filter(function (row) { return row.mode !== first.mode; });
+    const thenPlan = withoutReviewKind(plan, 'hanjaModes');
+    thenPlan.hanjaModes = rest;
+    ensureHanjaPractice().then(function (ok) {
+      if (!ok) { toast(t('hanjaPackError')); return; }
+      startHanjaModeReview(first.mode, same.map(function (row) { return row.token; }), thenPlan);
+    });
+    return;
   }
   if (plan.readings && plan.readings.length) return startReadingReview(plan.readings, withoutReviewKind(plan, 'readings'));
   if (plan.tiles && plan.tiles.length) return startTileReview(plan.tiles, withoutReviewKind(plan, 'tiles'));
@@ -6596,7 +7013,7 @@ function fieldOrMissing(label, value, placeholder) {
   return '';
 }
 function entryBodyHTML(it) {
-  let h = '<div class="ko-big">'+esc(it.ko || '')+glossSpeakBtnHTML(it.ko || '')+'</div>';
+  let h = koBigHTML(it.ko || '');
   const roma = it.ko ? romanizeHangul(it.ko) : '';
   if (roma) h += '<div class="gloss-roma">'+esc(roma)+'</div>';
   else h += fieldOrMissing(t('trRoma'), '', '');
@@ -6668,7 +7085,7 @@ function explainListHTML(hits, leadId, leadToken, source) {
       + (source.en ? '<div class="en">'+esc(source.en)+'</div>' : '')
       + '<p class="muted">'+esc(t('tileCredit'))+'</p>'
       + '<p class="muted"><a href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(source.url)+'</a></p>'
-      + '<p class="muted">'+esc(source.ko)+'</p>'
+      + '<p class="muted">'+koTextHTML(source.ko)+'</p>'
       + '</div>';
   }
   if (missing.length) h += '<p class="muted">'+esc(t('explainMissing'))+' '+esc(missing.join(' · '))+'</p>';
@@ -6704,7 +7121,6 @@ function bindExplainRoot(root, fill) {
       }
     };
   });
-  bindGlossSpeak(root);
 }
 function bindExplainActions(root) {
   if (!root) return;
@@ -6726,7 +7142,6 @@ function bindExplainActions(root) {
       if (card) card.scrollIntoView({ block: 'center' });
     };
   });
-  bindGlossSpeak(root);
 }
 function rememberBrowse() {
   if (savedBrowse) return;
@@ -6806,7 +7221,6 @@ function focusDraftEntry() {
       + entryBodyHTML(it)
       + '</div>';
     panel.insertAdjacentHTML('afterbegin', card);
-    bindGlossSpeak(document.getElementById('entry-drill'));
   }
   panel.querySelectorAll('.card').forEach(function (card) {
     if (card.getAttribute('data-id') !== browseFocusId || card.id === 'entry-drill') return;
@@ -6880,6 +7294,99 @@ const NEW_MODE_KEYS = ['pic-word', 'pic-word-reverse', 'listen-meaning', 'spelli
 const IMAGE_MODE_KEYS = ['pic-word', 'pic-word-reverse'];
 function isNewMode(mode) { return NEW_MODE_KEYS.indexOf(mode) >= 0; }
 function isImageMode(mode) { return IMAGE_MODE_KEYS.indexOf(mode) >= 0; }
+const HANJA_MODE_KEYS = ['hanja-pick-word', 'hanja-pick-root'];
+function isHanjaMode(mode) { return HANJA_MODE_KEYS.indexOf(mode) >= 0; }
+function hanjaSessionTokens() {
+  if (!hanjaPracticePack || hanjaPracticeStatus !== 'ready' || !hanjaRootsHelper()) return [];
+  return hanjaRootsHelper().buildSessionTokens(hanjaPracticePack);
+}
+function startHanjaModeReview(mode, tokens, thenPlan) {
+  draftLevel = 'hanja';
+  practiceMode = mode;
+  quiz = null;
+  setupPane = null;
+  practiceHold = null;
+  resetPracticeRounds();
+  session = {
+    mode: mode,
+    level: 'hanja',
+    graded: false,
+    order: tokens.slice(),
+    total: tokens.length,
+    index: 0,
+    done: 0,
+    recorded: {},
+    phase: 'question',
+    fromDue: true,
+    thenPlan: thenPlan || emptyReviewPlan()
+  };
+  showPanel('practice');
+}
+function renderHanjaExercise() {
+  const body = document.getElementById('practice-body');
+  const helper = hanjaRootsHelper();
+  if (!body || !session || !helper || !hanjaPracticePack) return;
+  const token = session.order[session.index];
+  const q = session.mode === 'hanja-pick-root'
+    ? helper.buildPickRootQuestion(hanjaPracticePack, token)
+    : helper.buildPickWordQuestion(hanjaPracticePack, token);
+  if (!hanjaRound || hanjaRound.token !== token || hanjaRound.mode !== session.mode) {
+    hanjaRound = { mode: session.mode, token: token, picked: null, checked: false, ok: false, question: q };
+  }
+  let html = '<div class="card practice-question"><h3>'+esc(session.mode === 'hanja-pick-root' ? t('pmHanjaPickRoot') : t('pmHanjaPickWord'))+'</h3>';
+  if (session.mode === 'hanja-pick-root') {
+    html += '<p class="ko-big">'+esc(q.word ? q.word.ko : '')+'</p>'
+      + (q.word && q.word.hanja ? '<div class="badge hanja">'+esc(q.word.hanja)+'</div>' : '')
+      + '<p class="muted">'+esc(q.word ? q.word.zh : '')+'</p>';
+  } else {
+    html += '<p><span class="badge hanja" style="font-size:1.2rem">'+esc(q.root ? q.root.char : '')+'</span>'
+      + (q.root && q.root.readingKo ? ' <strong>'+esc(q.root.readingKo)+'</strong>' : '')+'</p>'
+      + (q.root && q.root.zh ? '<p class="muted">'+esc(q.root.zh)+'</p>' : '');
+  }
+  html += '<div class="row" id="hanja-options">';
+  if (session.mode === 'hanja-pick-root') {
+    html += q.options.map(function (ch) {
+      const on = hanjaRound.picked === ch;
+      return '<button type="button" class="btn '+(on ? '' : 'secondary')+' choice-opt hanja-opt" data-pick="'+esc(ch)+'"'+(hanjaRound.checked ? ' disabled' : '')+'><span class="badge hanja">'+esc(ch)+'</span></button>';
+    }).join('');
+  } else {
+    html += (q.options || []).map(function (w) {
+      if (!w) return '';
+      const on = hanjaRound.picked === w.id;
+      return '<button type="button" class="btn '+(on ? '' : 'secondary')+' choice-opt" data-pick="'+esc(w.id)+'"'+(hanjaRound.checked ? ' disabled' : '')+'>'+esc(w.ko)+'</button>';
+    }).join('');
+  }
+  html += '</div><div class="row" style="margin-top:10px">'
+    +'<button type="button" class="btn" id="hanja-check"'+(hanjaRound.picked && !hanjaRound.checked ? '' : ' disabled')+'>'+esc(t('check'))+'</button>'
+    +(hanjaRound.checked ? '<button type="button" class="btn" id="hanja-next">'+esc(t('tileNext'))+'</button>' : '')
+    +'</div><div id="hanja-result"></div></div>';
+  body.innerHTML = html;
+  body.querySelectorAll('.hanja-opt, .choice-opt').forEach(function (btn) {
+    btn.onclick = function () {
+      if (hanjaRound.checked) return;
+      hanjaRound.picked = btn.getAttribute('data-pick');
+      renderPractice();
+    };
+  });
+  const check = document.getElementById('hanja-check');
+  if (check) check.onclick = function () {
+    if (!hanjaRound.picked || hanjaRound.checked) return;
+    hanjaRound.checked = true;
+    if (session.mode === 'hanja-pick-root') hanjaRound.ok = hanjaRound.picked === q.answerChar;
+    else hanjaRound.ok = hanjaRound.picked === q.answerWordId;
+    const first = sessionRecord();
+    if (!hanjaRound.ok && first) recordMistake(q.mistakeId, 'recognition', null, hanjaRound.picked, session.mode === 'hanja-pick-root' ? q.answerChar : q.answerWordId);
+    const fb = document.getElementById('hanja-result');
+    if (fb) fb.innerHTML = resultBarHTML(hanjaRound.ok);
+    renderPractice();
+  };
+  const next = document.getElementById('hanja-next');
+  if (next) next.onclick = function () { sessionNext(); };
+  if (hanjaRound.checked) {
+    const fb = document.getElementById('hanja-result');
+    if (fb && !fb.innerHTML) fb.innerHTML = resultBarHTML(hanjaRound.ok);
+  }
+}
 function vocabForGrade(grade) {
   const items = gradedVocab && gradedVocab.items;
   if (!Array.isArray(items)) return [];
@@ -7166,8 +7673,8 @@ function renderGradedChoice() {
   }).filter(Boolean);
   body.innerHTML = '<div class="card practice-question"><h3>'+esc(t('sub_choice'))+'</h3>'
     + '<p>'+esc(item.promptZh || '')+'</p>'
-    + '<p class="ko-big" id="question-stem">'+esc(item.targetKo || '')+'</p>'
-    + (item.contextKo ? '<p class="muted">'+esc(item.contextKo)+'</p>' : '')
+    + '<div id="question-stem" data-ko="'+esc(item.targetKo || '')+'">'+koBigHTML(item.targetKo || '')+'</div>'
+    + (item.contextKo ? '<p class="muted">'+koTextHTML(item.contextKo)+'</p>' : '')
     + '<div class="row" id="choice-options">'
     + options.map(function (opt) {
         const on = choiceRound.picked === opt.id;
@@ -7200,7 +7707,7 @@ function renderGradedChoice() {
     const chosen = item.options.find(function (opt) { return opt.id === choiceRound.picked; });
     result.innerHTML = '<p class="'+(choiceRound.ok ? 'result-ok' : 'result-bad')+'">'+esc(choiceRound.ok ? t('correct') : t('incorrect'))+'</p>'
       + (chosen ? '<p>'+esc(chosen.textZh || '')+'</p>' : '')
-      + (item.explanationKo ? '<p class="muted">'+esc(item.explanationKo)+'</p>' : '');
+      + (item.explanationKo ? '<p class="muted">'+koTextHTML(item.explanationKo)+'</p>' : '');
   }
 }
 function renderReading() {
@@ -7214,8 +7721,8 @@ function renderReading() {
     return item.options.find(function (opt) { return opt.id === id; });
   }).filter(Boolean);
   body.innerHTML = '<div class="card practice-question" id="reading-card"><h3>'+esc(t('readingGrade'))+'</h3>'
-    + '<p class="ko-big" id="question-stem">'+esc(item.contextKo || '')+'</p>'
-    + '<p id="reading-prompt">'+esc(item.promptKo || '')+'</p>'
+    + '<div id="question-stem" data-ko="'+esc(item.contextKo || '')+'">'+koBigHTML(item.contextKo || '')+'</div>'
+    + '<p id="reading-prompt">'+koTextHTML(item.promptKo || '')+'</p>'
     + '<div class="choices" id="choice-options">'
     + options.map(function (opt) {
         const on = readingRound.picked === opt.id;
@@ -7247,7 +7754,7 @@ function renderReading() {
     const result = document.getElementById('choice-result');
     const note = item.explanationKo || item.explanationEn || '';
     result.innerHTML = '<p class="'+(readingRound.ok ? 'result-ok' : 'result-bad')+'">'+esc(readingRound.ok ? t('correct') : t('incorrect'))+'</p>'
-      + (note ? '<p class="muted">'+esc(note)+'</p>' : '');
+      + (note ? '<p class="muted">'+koTextHTML(note)+'</p>' : '');
   }
 }
 function renderGradedTile() {
@@ -7263,10 +7770,12 @@ function renderGradedTile() {
     + '<p>'+esc(item.promptZh || '')+'</p>'
     + '<p><strong>'+esc(item.meaningHintZh || '')+'</strong></p>'
     + '<div class="tile-answer">'+gradedTileRound.picked.map(function (id) {
-        return '<button type="button" class="btn tile" data-picked="'+esc(id)+'">'+esc(tileById[id] || '')+'</button>';
+        const tok = tileById[id] || '';
+        return '<span class="ko-speak-row"><button type="button" class="btn tile" data-picked="'+esc(id)+'">'+esc(tok)+'</button>'+glossSpeakBtnHTML(tok)+'</span>';
       }).join('')+'</div>'
     + '<div class="tile-bank">'+gradedTileRound.bank.filter(function (id) { return gradedTileRound.picked.indexOf(id) < 0; }).map(function (id) {
-        return '<button type="button" class="btn secondary tile" data-tile="'+esc(id)+'">'+esc(tileById[id] || '')+'</button>';
+        const tok = tileById[id] || '';
+        return '<span class="ko-speak-row"><button type="button" class="btn secondary tile" data-tile="'+esc(id)+'">'+esc(tok)+'</button>'+glossSpeakBtnHTML(tok)+'</span>';
       }).join('')+'</div>'
     + '<div class="row" style="margin-top:10px">'
     + '<button type="button" class="btn" id="tile-check"'+(gradedTileRound.picked.length && !gradedTileRound.checked ? '' : ' disabled')+'>'+esc(t('check'))+'</button>'
@@ -7354,7 +7863,9 @@ function renderGradedMatch() {
     return ids.map(function (id) {
       const on = linked(id);
       const sel = (side === 'l' ? gradedMatchRound.selL : gradedMatchRound.selR) === id;
-      return '<button type="button" class="btn secondary match-item'+(on ? ' linked' : '')+(sel ? ' selected' : '')+(gradedMatchRound.timedOut && !on ? ' match-timeout' : '')+'" data-side="'+side+'" data-id="'+esc(id)+'"'+(gradedMatchRound.checked ? ' disabled' : '')+'>'+esc(labels[id] || '')+'</button>';
+      const label = labels[id] || '';
+      const speak = side === 'l' && label ? glossSpeakBtnHTML(label) : '';
+      return '<span class="ko-speak-row match-row"><button type="button" class="btn secondary match-item'+(on ? ' linked' : '')+(sel ? ' selected' : '')+(gradedMatchRound.timedOut && !on ? ' match-timeout' : '')+'" data-side="'+side+'" data-id="'+esc(id)+'"'+(gradedMatchRound.checked ? ' disabled' : '')+'>'+esc(label)+'</button>'+speak+'</span>';
     }).join('');
   }
   const ready = gradedMatchRound.links.length === item.left.length && !gradedMatchRound.checked;
@@ -7485,7 +7996,7 @@ function renderPicWord() {
   body.innerHTML = '<div class="card practice-question" id="pic-word-card" data-pic-word-id="'+esc(item.id)+'">'
     + '<h3>'+esc(t('pmPicWord'))+'</h3>'
     + '<p class="muted">'+esc(t('picHint'))+'</p>'
-    + '<p class="ko-big" id="question-stem">'+esc(item.headwordKo)+'</p>'
+    + '<div id="question-stem" data-ko="'+esc(item.headwordKo)+'">'+koBigHTML(item.headwordKo)+'</div>'
     + '<div class="row"><button type="button" class="btn accent" id="pic-play">🔊 '+esc(t('play'))+'</button></div>'
     + '<div class="pic-grid" id="pic-options">'
     + options.map(function (opt) {
@@ -7519,8 +8030,8 @@ function renderPicWord() {
   if (next) next.onclick = sessionNext;
   if (picRound.checked) {
     document.getElementById('pic-result').innerHTML = '<p class="'+(picRound.ok ? 'result-ok' : 'result-bad')+'">'+esc(picRound.ok ? t('correct') : t('incorrect'))+'</p>'
-      + '<p><strong>'+esc(t('correctAnswer'))+':</strong> '+esc(item.headwordKo)+' · '+esc(item.glossZh)+'</p>'
-      + (item.exampleKo ? '<p class="muted">'+esc(item.exampleKo)+'</p>' : '');
+      + '<p><strong>'+esc(t('correctAnswer'))+':</strong> '+koTextHTML(item.headwordKo)+' · '+esc(item.glossZh)+'</p>'
+      + (item.exampleKo ? '<p class="muted">'+koTextHTML(item.exampleKo)+'</p>' : '');
   }
 }
 function renderPicWordReverse() {
@@ -7538,7 +8049,7 @@ function renderPicWordReverse() {
     + '<div class="choices" id="word-options" style="margin-top:8px">'
     + options.map(function (opt) {
         const on = picReverseRound.picked === opt.id;
-        return '<button type="button" class="btn '+(on ? '' : 'secondary')+' word-opt" data-word-id="'+esc(opt.id)+'"'+(picReverseRound.checked ? ' disabled' : '')+'>'+esc(opt.headwordKo)+'</button>';
+        return '<span class="ko-speak-row"><button type="button" class="btn '+(on ? '' : 'secondary')+' word-opt" data-word-id="'+esc(opt.id)+'"'+(picReverseRound.checked ? ' disabled' : '')+'>'+esc(opt.headwordKo)+'</button>'+glossSpeakBtnHTML(opt.headwordKo)+'</span>';
       }).join('')
     + '</div>'
     + '<div class="row" style="margin-top:10px">'
@@ -7564,8 +8075,8 @@ function renderPicWordReverse() {
   if (next) next.onclick = sessionNext;
   if (picReverseRound.checked) {
     document.getElementById('picrev-result').innerHTML = '<p class="'+(picReverseRound.ok ? 'result-ok' : 'result-bad')+'">'+esc(picReverseRound.ok ? t('correct') : t('incorrect'))+'</p>'
-      + '<p><strong>'+esc(t('correctAnswer'))+':</strong> '+esc(item.headwordKo)+' · '+esc(item.glossZh)+'</p>'
-      + (item.exampleKo ? '<p class="muted">'+esc(item.exampleKo)+'</p>' : '');
+      + '<p><strong>'+esc(t('correctAnswer'))+':</strong> '+koTextHTML(item.headwordKo)+' · '+esc(item.glossZh)+'</p>'
+      + (item.exampleKo ? '<p class="muted">'+koTextHTML(item.exampleKo)+'</p>' : '');
   }
 }
 function renderListenMeaning() {
@@ -7610,8 +8121,8 @@ function renderListenMeaning() {
   if (next) next.onclick = sessionNext;
   if (listenRound.checked) {
     document.getElementById('listen-result').innerHTML = '<p class="'+(listenRound.ok ? 'result-ok' : 'result-bad')+'">'+esc(listenRound.ok ? t('correct') : t('incorrect'))+'</p>'
-      + '<p><strong>'+esc(item.headwordKo)+'</strong> · '+esc(item.glossZh)+'</p>'
-      + (item.exampleKo ? '<p class="muted">'+esc(item.exampleKo)+'</p>' : '');
+      + '<p>'+koTextHTML(item.headwordKo)+' · '+esc(item.glossZh)+'</p>'
+      + (item.exampleKo ? '<p class="muted">'+koTextHTML(item.exampleKo)+'</p>' : '');
   }
 }
 function renderSpelling() {
@@ -7648,12 +8159,13 @@ function renderSpelling() {
       + '<input id="spell-input" class="dict-input" autocomplete="off" value="'+esc(spellDraft)+'" placeholder="'+esc(t('spellTypeSyllable'))+'"></div>';
   } else if (spellRound.variant === 'assemble') {
     prompt = '<div class="spell-answer" id="spell-answer">'+spellRound.picked.map(function (index) {
-      return '<button type="button" class="btn tile" data-spell-picked="'+index+'">'+esc(spellRound.chars[index])+'</button>';
+      const ch = spellRound.chars[index];
+      return '<span class="ko-speak-row"><button type="button" class="btn tile" data-spell-picked="'+index+'">'+esc(ch)+'</button>'+glossSpeakBtnHTML(ch)+'</span>';
     }).join('')+'</div>'
       + '<div class="tile-bank" id="spell-bank">'+spellRound.bank.filter(function (tile) {
         return spellRound.picked.indexOf(tile.index) < 0;
       }).map(function (tile) {
-        return '<button type="button" class="btn secondary tile" data-spell-tile="'+tile.index+'">'+esc(tile.text)+'</button>';
+        return '<span class="ko-speak-row"><button type="button" class="btn secondary tile" data-spell-tile="'+tile.index+'">'+esc(tile.text)+'</button>'+glossSpeakBtnHTML(tile.text)+'</span>';
       }).join('')+'</div>';
   } else {
     prompt = '<div class="field"><label>'+esc(t('spellTypeWord'))+'</label>'
@@ -7726,8 +8238,8 @@ function renderSpelling() {
   if (next) next.onclick = sessionNext;
   if (spellRound.checked) {
     document.getElementById('spell-result').innerHTML = '<p class="'+(spellRound.ok ? 'result-ok' : 'result-bad')+'">'+esc(spellRound.ok ? t('correct') : t('incorrect'))+'</p>'
-      + '<p><strong>'+esc(t('correctAnswer'))+':</strong> '+esc(item.headwordKo)+'</p>'
-      + (item.exampleKo ? '<p class="muted">'+esc(item.exampleKo)+'</p>' : '');
+      + '<p><strong>'+esc(t('correctAnswer'))+':</strong> '+koTextHTML(item.headwordKo)+'</p>'
+      + (item.exampleKo ? '<p class="muted">'+koTextHTML(item.exampleKo)+'</p>' : '');
   }
 }
 function requeueFlashcard(id) {
@@ -7793,33 +8305,65 @@ function renderFlashcard() {
   if (next) next.onclick = sessionNext;
   if (flashRound.checked) {
     document.getElementById('flash-result').innerHTML = '<p class="'+(flashRound.ok ? 'result-ok' : 'result-bad')+'">'+esc(flashRound.ok ? t('correct') : t('incorrect'))+'</p>'
-      + '<p><strong>'+esc(t('correctAnswer'))+':</strong> '+esc(item.headwordKo)+'</p>'
+      + '<p><strong>'+esc(t('correctAnswer'))+':</strong> '+koTextHTML(item.headwordKo)+'</p>'
       + (!flashRound.ok ? '<p class="muted">'+esc(t('flashRequeued'))+'</p>' : '');
   }
 }
 let videoStudy = { cues: null, meta: null, show: { ko: true, zh: true, en: true }, failed: false };
+let videoStudyLoadPromise = null;
+function ensureVideoCaptionDefaults() {
+  if (!videoStudy.show || typeof videoStudy.show !== 'object') videoStudy.show = { ko: true, zh: true, en: true };
+  if (videoStudy.show.ko === undefined || videoStudy.show.ko === null) videoStudy.show.ko = true;
+  if (videoStudy.show.zh === undefined || videoStudy.show.zh === null) videoStudy.show.zh = true;
+  if (videoStudy.show.en === undefined || videoStudy.show.en === null) videoStudy.show.en = true;
+}
+function ensureVideoStudyMeta() {
+  if (videoStudy.meta) return Promise.resolve(videoStudy.meta);
+  if (videoStudyLoadPromise) return videoStudyLoadPromise;
+  videoStudyLoadPromise = fetchJsonOk(siteAsset('data/videos/nmk-18863/nmk-18863-verified-cues.json')).then(function (data) {
+    if (!data || !Array.isArray(data.cues) || !data.cues.length) return null;
+    videoStudy.meta = data;
+    videoStudy.cues = data.cues;
+    return data;
+  }).finally(function () {
+    if (!videoStudy.meta) videoStudyLoadPromise = null;
+  });
+  return videoStudyLoadPromise;
+}
+function videoDataLoadFailedHTML() {
+  return '<div class="card"><p class="result-bad">'+esc(t('videoDataLoadFailed'))+'</p>'
+    + '<p class="dict-credit">'+esc(t('dictCreditBefore'))
+    + ' <a href="https://krdict.korean.go.kr/" target="_blank" rel="noopener noreferrer">국립국어원 《한국어기초사전》</a>'
+    + esc(t('dictCreditAfter'))+'</p></div>';
+}
 function renderVideo() {
   const el = document.getElementById('panel-video');
   if (!el) return;
-  if (!videoStudy.meta) {
-    el.innerHTML = '<div class="card"><p class="muted">…</p></div>';
-    fetch(siteAsset('data/videos/nmk-18863/nmk-18863-verified-cues.json')).then(function (res) { return res.json(); }).then(function (data) {
-      videoStudy.meta = data;
-      videoStudy.cues = data.cues || [];
-      paintVideo(el);
-    }).catch(function () {
-      el.innerHTML = '<div class="card"><p>'+esc(t('videoFallback'))+'</p></div>';
-    });
+  ensureVideoCaptionDefaults();
+  if (videoStudy.meta) {
+    paintVideo(el);
     return;
   }
-  paintVideo(el);
+  el.innerHTML = '<div class="card"><p class="muted">…</p></div>';
+  ensureVideoStudyMeta().then(function (data) {
+    if (currentPanel !== 'video') return;
+    if (!data) {
+      el.innerHTML = videoDataLoadFailedHTML();
+      return;
+    }
+    if (!videoStudy.meta) {
+      videoStudy.meta = data;
+      videoStudy.cues = data.cues || [];
+    }
+    paintVideo(el);
+  });
 }
 function paintVideo(el) {
   const meta = videoStudy.meta;
   const cues = videoStudy.cues || [];
   const base = 'data/videos/nmk-18863/';
   el.innerHTML = '<div class="card"><h2>'+esc(meta.titleZh || meta.titleKo || '')+'</h2>'
-    + '<p>'+esc(meta.titleKo || '')+'</p>'
+    + '<p>'+koTextHTML(meta.titleKo || '')+'</p>'
     + '<p class="muted">'+esc(meta.titleEn || '')+'</p>'
     + '<p>3:22 · '+esc(meta.levelLabel || '')+'</p>'
     + '<video id="study-video" class="study-video" controls playsinline preload="metadata" src="'+esc(meta.officialMediaUrl || '')+'">'
@@ -7884,6 +8428,9 @@ function currentCue(seconds) {
 }
 function cueLine(text, lang) {
   const on = videoStudy.show[lang] !== false;
+  if (lang === 'ko' && text) {
+    return '<div class="'+(on ? '' : 'lang-off')+' ko-speak-row" data-lang="'+lang+'">'+esc(text)+glossSpeakBtnHTML(text)+'</div>';
+  }
   return '<div class="'+(on ? '' : 'lang-off')+'" data-lang="'+lang+'">'+esc(text || '')+'</div>';
 }
 function paintCueList() {
@@ -7981,6 +8528,7 @@ function matchTaskCount() {
   return Math.floor(matchPoolIdList().length / 4);
 }
 function taskCountFor(mode) {
+  if (isHanjaMode(mode)) return hanjaSessionTokens(mode).length;
   if (mode === 'grammar') return GRAMMAR.length;
   if (mode === 'reading' || draftLevel === 'reading') return readingStatus === 'ready' ? readingItems().length : 0;
   if (isNewMode(mode)) return isDictGrade(draftLevel) ? newModeCount(mode, draftLevel) : 0;
@@ -7989,6 +8537,7 @@ function taskCountFor(mode) {
   return 0;
 }
 function buildSessionOrder(mode) {
+  if (isHanjaMode(mode)) return shuffleCopy(hanjaSessionTokens(mode));
   if (mode === 'grammar') return GRAMMAR.map(function (item) { return item.id; });
   if (isNewMode(mode)) return isDictGrade(draftLevel) ? newModeTokens(mode, draftLevel) : [];
   if (mode === 'reading' || draftLevel === 'reading') {
@@ -8032,6 +8581,7 @@ function resetPracticeRounds() {
   spellDraft = '';
   flashRound = null;
   flashDraft = '';
+  hanjaRound = null;
   stopMatchTimer();
 }
 function stopMatchTimer() {
@@ -8053,7 +8603,7 @@ function startPracticeSession(mode, level) {
   session = {
     mode: practiceMode,
     level: practiceMode === 'grammar' ? 'ungraded' : draftLevel,
-    graded: practiceMode === 'reading' || (isDictGrade(draftLevel) && practiceMode !== 'grammar'),
+    graded: practiceMode === 'reading' || (isDictGrade(draftLevel) && practiceMode !== 'grammar' && !isHanjaMode(practiceMode)),
     order: order,
     total: order.length,
     index: 0,
@@ -8125,6 +8675,10 @@ function progressHTML() {
     + '<strong>'+done+' / '+total+'</strong></div>';
 }
 function countLineHTML(mode) {
+  if (isHanjaMode(mode)) {
+    const n = hanjaSessionTokens(mode).length;
+    return n ? '<p>'+esc(t('modeTaskCount'))+': '+n+'</p>' : '<p class="muted">'+esc(t('hanjaPackError'))+'</p>';
+  }
   if (mode === 'reading' || draftLevel === 'reading') {
     if (readingStatus !== 'ready') return '';
     return '<p>'+esc(t('modeTaskCount'))+': '+readingItems().length+'</p>';
@@ -8164,7 +8718,9 @@ function modeButtonsHTML(mode) {
     ['match', 'sub_match'],
     ['dictation', 'nav_dictation'],
     ['grammar', 'nav_grammar'],
-    ['reading', 'readingGrade']
+    ['reading', 'readingGrade'],
+    ['hanja-pick-word', 'pmHanjaPickWord'],
+    ['hanja-pick-root', 'pmHanjaPickRoot']
   ];
   return '<div class="practice-scroll" role="tablist">'+modes.map(function (pair) {
     const on = mode === pair[0];
@@ -8222,11 +8778,20 @@ function onPickMode(mode) {
   if (!mode) return;
   if (mode !== 'reading') lastDrillMode = mode;
   practiceMode = mode;
-  if (mode === 'reading') draftLevel = 'reading';
-  else if (draftLevel === 'reading') draftLevel = dictGrade || 'beginner';
+  if (isHanjaMode(mode)) draftLevel = 'hanja';
+  else if (mode === 'reading') draftLevel = 'reading';
+  else if (draftLevel === 'reading' || draftLevel === 'hanja') draftLevel = dictGrade || 'beginner';
   quiz = null;
   setupPane = null;
   practiceHold = null;
+  if (isHanjaMode(mode)) {
+    ensureHanjaPractice().then(function (ok) {
+      if (!ok) { toast(t('hanjaPackError')); renderPractice(); return; }
+      startPracticeSession(practiceMode, draftLevel);
+      renderPractice();
+    });
+    return;
+  }
   startPracticeSession(practiceMode, draftLevel);
   renderPractice();
 }
@@ -8317,6 +8882,7 @@ function renderSessionQuestion() {
     else if (session.mode === 'spelling') renderSpelling();
     else if (session.mode === 'flashcard') renderFlashcard();
   }
+  else if (isHanjaMode(session.mode)) renderHanjaExercise();
   else if (session.graded && session.mode === 'choice') renderGradedChoice();
   else if (session.graded && session.mode === 'tiles') renderGradedTile();
   else if (session.graded && session.mode === 'match') renderGradedMatch();
@@ -8332,7 +8898,6 @@ function renderSessionQuestion() {
   } else if (session.mode === 'match') renderMatchMode();
   else if (session.mode === 'grammar') renderGrammarExercise();
   else renderTileMode();
-  bindGlossSpeak(document.getElementById('panel-practice'));
 }
 function renderPractice() {
   const el = document.getElementById('panel-practice');
@@ -8375,6 +8940,23 @@ function renderPractice() {
       + '<button type="button" class="btn" id="pack-retry">'+esc(t('packRetry'))+'</button></div>';
     document.getElementById('pack-retry').onclick = retryPack;
     return;
+  }
+  if (isHanjaMode(mode)) {
+    if (hanjaPracticeStatus === 'idle' || hanjaPracticeStatus === 'loading') {
+      body.innerHTML = '<div class="card"><p>'+esc(t('hanjaPackLoading'))+'</p></div>';
+      ensureHanjaPractice().then(function () { if (currentPanel === 'practice') renderPractice(); });
+      return;
+    }
+    if (hanjaPracticeStatus !== 'ready') {
+      body.innerHTML = '<div class="card" role="alert"><p>'+esc(t('hanjaPackError'))+'</p>'
+        + '<button type="button" class="btn" id="hanja-pack-retry">'+esc(t('packRetry'))+'</button></div>';
+      document.getElementById('hanja-pack-retry').onclick = function () {
+        hanjaPracticeStatus = 'idle';
+        hanjaPracticePromise = null;
+        ensureHanjaPractice().then(function () { renderPractice(); });
+      };
+      return;
+    }
   }
   if ((quiz && quiz.fromDue) || setupPane === 'quiz' || practiceMode === 'quiz') {
     body.innerHTML = '<div id="practice-quiz-mount"></div>';
@@ -8431,11 +9013,12 @@ function renderTileMode() {
   let tiles = '';
   tileRound.bank.forEach(function (tok, i) {
     if (tileRound.picked.indexOf(i) !== -1) return;
-    tiles += '<button type="button" class="btn secondary tile" data-tile="'+i+'">'+esc(tok)+'</button>';
+    tiles += '<span class="ko-speak-row"><button type="button" class="btn secondary tile" data-tile="'+i+'">'+esc(tok)+'</button>'+glossSpeakBtnHTML(tok)+'</span>';
   });
   let picked = '';
   tileRound.picked.forEach(function (i) {
-    picked += '<button type="button" class="btn tile" data-picked="'+i+'">'+esc(tileRound.bank[i])+'</button>';
+    const tok = tileRound.bank[i];
+    picked += '<span class="ko-speak-row"><button type="button" class="btn tile" data-picked="'+i+'">'+esc(tok)+'</button>'+glossSpeakBtnHTML(tok)+'</span>';
   });
   body.innerHTML = '<div class="card"><h3>'+esc(t('sub_tiles'))+'</h3>'
     + '<p class="muted">'+esc(t('tileHint'))+'</p>'
@@ -8615,7 +9198,8 @@ function renderMatchMode() {
       const on = linked(id);
       const sel = (side === 'l' ? matchRound.selL : matchRound.selR) === id;
       const label = side === 'l' ? matchMeaning(it) : it.ko;
-      return '<button type="button" class="btn secondary match-item'+(on ? ' linked' : '')+(sel ? ' selected' : '')+'" data-side="'+side+'" data-id="'+esc(id)+'"'+(matchRound.checked ? ' disabled' : '')+'>'+esc(label || '')+'</button>';
+      const speak = side === 'r' ? glossSpeakBtnHTML(it.ko) : '';
+      return '<span class="ko-speak-row match-row"><button type="button" class="btn secondary match-item'+(on ? ' linked' : '')+(sel ? ' selected' : '')+'" data-side="'+side+'" data-id="'+esc(id)+'"'+(matchRound.checked ? ' disabled' : '')+'>'+esc(label || '')+'</button>'+speak+'</span>';
     }).join('');
   }
   body.innerHTML = '<div class="card"><h3>'+esc(t('sub_match'))+'</h3>'
@@ -8747,7 +9331,8 @@ function renderGrammarExercise() {
     + choices.map(function (id) {
         const item = GRAMMAR.find(function (x) { return x.id === id; });
         const on = (gex.pending === id || gex.choice === id);
-        return '<button type="button" class="choice'+(on ? ' selected' : '')+'" data-gid="'+esc(id)+'">'+esc(item ? item.pattern : id)+'</button>';
+        const pat = item ? item.pattern : id;
+        return '<span class="ko-speak-row"><button type="button" class="choice'+(on ? ' selected' : '')+'" data-gid="'+esc(id)+'">'+esc(pat)+'</button>'+glossSpeakBtnHTML(pat)+'</span>';
       }).join('')
     + '</div>'
     + '<div class="row" style="margin-top:8px">'
@@ -8790,7 +9375,7 @@ function renderGrammarExercise() {
         + '<button type="button" class="btn secondary" data-grammar-jump="'+esc(g.id)+'">'+esc(g.pattern)+'</button>'
         + (g.zh ? '<div>'+esc(g.zh)+'</div>' : '')
         + (g.en ? '<div class="en">'+esc(g.en)+'</div>' : '')
-        + (g.example && g.example.ko ? '<p>'+esc(g.example.ko)+'</p>' : fieldOrMissing(t('example'), '', ''))
+        + (g.example && g.example.ko ? '<p>'+koTextHTML(g.example.ko)+'</p>' : fieldOrMissing(t('example'), '', ''))
         + '</div>';
       html += explainListHTML(hits, leadId, null, null);
       return html;
@@ -8861,6 +9446,7 @@ window.__draft = {
   get listen() { return listenRound; },
   get spell() { return spellRound; },
   get flash() { return flashRound; },
+  get hanjaRound() { return hanjaRound; },
   get matchTimed() { return matchTimed; },
   get matchClock() {
     return {
@@ -8879,40 +9465,30 @@ window.__koreanSite = {
   romanizeHangul, translate, renderTranslate, addUtterance,
   AI_ENDPOINT, TRANSLATE_ENDPOINT, apiEndpointForHost, EXAMPLE_AI_MODELS, callAI, renderAI, filteredAiModels, getSelectedAiModel,
   aiConversationPlainText, saveAiConversation, readTutorSession, aiErrorText, startAiMic, stopAiMic, speakTutorText, aiSttLang, TUTOR_AUTH_STORAGE_KEY, renderAbout, renderFeatures, renderLoginHelp, renderAiHelp, renderSiteStatus, renderDaily, renderFavorites, renderMaterials,
-  glossKo, meaningLabel, meaningHTML, buildMeaningChoices, startItemQuiz,
+  glossKo, meaningLabel, meaningHTML, buildMeaningChoices, startItemQuiz, ensureHanjaPractice, ensureHanjaBrowseIndex,
+  get hanjaPracticePack() { return hanjaPracticePack; }, get hanjaPracticeStatus() { return hanjaPracticeStatus; },
+  get hanjaBrowseStatus() { return hanjaBrowseStatus; },
   STORAGE_KEY, ACCOUNTS_KEY, SITE_AUTH_STORAGE_KEY, DOMAIN_PLACEHOLDER, isAuthed, loginWithDemoCode, syncAuthGate, setSiteAuthSession, readSiteAuthSessionNow,
   openAuthPanel, closeAuthPanel, currentAccount, activeStorageKey, getAccounts: () => accounts,
-  speakKo, speakKoFallback, speakKoWithEngineOrDevice, siteAsset, sanitizeKoVoiceChoice, applyKoVoiceEngine,
-  getKoVoiceChoice, setKoVoiceChoice, KO_VOICE_ENGINE, KO_VOICE_ENGINES, KO_VOICE_ASSET_BASE, KO_VOICE_WORKER_REL, KO_TTS_RATE, KO_AUDIO_MANIFEST
+  speakKo, speakKoFallback, speakKoWithEngineOrDevice, speakText, siteAsset, sanitizeKoVoiceChoice, applyKoVoiceEngine,
+  getKoVoiceChoice, setKoVoiceChoice, KO_VOICE_ENGINE, KO_VOICE_ENGINES, KO_VOICE_ASSET_BASE, KO_VOICE_WORKER_REL, KO_TTS_RATE, KO_AUDIO_MANIFEST,
+  glossSpeakBtnHTML, koBigHTML, koTextHTML, hasHangul, handleKoSpeakActivation, installKoSpeakDelegation,
+  videoStudy, ensureVideoStudyMeta, renderVideo
 };
 </script>
 <script type="module">
   import { createHangulBasicsPanel } from "./hangul-basics-core.mjs";
   window.__hangulBasicsInit = function () {
     const ks = window.__koreanSite;
-  const deps = {
-    esc: (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"),
-    t: (k) => ks.t(k),
-    tf: (k, o) => ks.tf(k, o),
-    speakKo: (x) => ks.speakKo(x),
-    glossSpeakBtnHTML: (ko) => {
-      if (!ko) return "";
-      return ' <button type="button" class="chip gloss-speak" data-ko="' + deps.esc(ko) + '" aria-label="' + deps.esc(ks.t("trSpeak")) + '">🔊 ' + deps.esc(ks.t("trSpeak")) + "</button>";
-    },
-    bindGlossSpeak: (root) => {
-      (root || document).querySelectorAll(".gloss-speak").forEach((btn) => {
-        if (btn.dataset.glossBound === "1") return;
-        btn.dataset.glossBound = "1";
-        btn.addEventListener("click", (ev) => {
-          ev.preventDefault();
-          ev.stopPropagation();
-          ks.speakKo(btn.getAttribute("data-ko") || "");
-        });
-      });
-    },
-    romanizeHangul: (x) => ks.romanizeHangul(x),
-    uiLang: () => ks.getState().uiLang,
-  };
+    const deps = {
+      esc: (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"),
+      t: (k) => ks.t(k),
+      tf: (k, o) => ks.tf(k, o),
+      speakKo: (x) => ks.speakKo(x),
+      glossSpeakBtnHTML: (ko) => ks.glossSpeakBtnHTML(ko),
+      romanizeHangul: (x) => ks.romanizeHangul(x),
+      uiLang: () => ks.getState().uiLang,
+    };
     return Promise.resolve(createHangulBasicsPanel(deps));
   };
 </script>

@@ -137,6 +137,19 @@ function pickRandom(arr, n) {
   return out;
 }
 
+/** Syllable or word for listen drills — avoids TTS reading jamo names (e.g. ㄱ→기역). */
+export function listenAudioForItem(it) {
+  if (it.listenKo) return it.listenKo;
+  const ex = it.example?.ko;
+  if (ex) {
+    const first = Array.from(String(ex))[0];
+    if (first && first >= "\uac00" && first <= "\ud7a3") return first;
+  }
+  if (JUNG_JAMO.includes(it.char)) return jamoToSyllable("ㅇ", it.char);
+  if (CHO_JAMO.includes(it.char)) return jamoToSyllable(it.char, "ㅏ");
+  return it.char;
+}
+
 export function makeListenQuestion(flatItems) {
   const pool = flatItems.filter((it) => it.char && it.char.length === 1);
   if (pool.length < 4) return null;
@@ -148,7 +161,7 @@ export function makeListenQuestion(flatItems) {
   const options = pickRandom([correct, ...distractors], 4);
   return {
     kind: "listen",
-    promptSpeak: correct.char,
+    promptSpeak: listenAudioForItem(correct),
     correctChar: correct.char,
     options: options.map((o) => o.char),
   };
@@ -186,8 +199,50 @@ export function itemHint(it, uiLang) {
   return it.zh;
 }
 
+export function buildLetterCardHTML(deps, it) {
+  const hint = itemHint(it, deps.uiLang());
+  const roma = it.roma || "";
+  const ex = it.example;
+  const exRoma = ex?.ko && deps.romanizeHangul ? deps.romanizeHangul(ex.ko) : "";
+  return (
+    '<div class="hangul-letter-card" role="button" tabindex="0" data-speak-jamo="' +
+    deps.esc(it.char) +
+    '">' +
+    '<div class="hangul-letter-big">' +
+    deps.esc(it.char) +
+    deps.glossSpeakBtnHTML(it.char) +
+    "</div>" +
+    (roma ? '<div class="hangul-roma hangul-roma-line">' + deps.esc(roma) + "</div>" : "") +
+    '<p class="muted hangul-hint">' +
+    deps.esc(hint) +
+    "</p>" +
+    (ex
+      ? '<div class="hangul-example">' +
+        "<strong>" +
+        deps.esc(ex.ko) +
+        "</strong>" +
+        deps.glossSpeakBtnHTML(ex.ko) +
+        (exRoma ? '<span class="hangul-roma gloss-roma"> ' + deps.esc(exRoma) + "</span>" : "") +
+        '<div class="zh muted">' +
+        deps.esc(deps.uiLang() === "en" ? ex.en || ex.zh : ex.zh) +
+        "</div></div>"
+      : "") +
+    "</div>"
+  );
+}
+
+/** True when any <button> appears inside another <button> in the snippet. */
+export function htmlHasNestedButtons(html) {
+  const re = /<button\b[^>]*>([\s\S]*?)<\/button>/gi;
+  let m;
+  while ((m = re.exec(html)) !== null) {
+    if (/<button\b/i.test(m[1])) return true;
+  }
+  return false;
+}
+
 /**
- * @param {object} deps — esc, t, tf, speakKo, glossSpeakBtnHTML, bindGlossSpeak, romanizeHangul, uiLang
+ * @param {object} deps — esc, t, tf, speakKo, glossSpeakBtnHTML, romanizeHangul, uiLang
  */
 export function createHangulBasicsPanel(deps) {
   let data = null;
@@ -217,35 +272,7 @@ export function createHangulBasicsPanel(deps) {
   }
 
   function letterCardHTML(it) {
-    const hint = itemHint(it, deps.uiLang());
-    const roma = it.roma || "";
-    const ex = it.example;
-    const exRoma = ex?.ko && deps.romanizeHangul ? deps.romanizeHangul(ex.ko) : "";
-    return (
-      '<button type="button" class="hangul-letter-card" data-speak-jamo="' +
-      deps.esc(it.char) +
-      '">' +
-      '<div class="hangul-letter-big">' +
-      deps.esc(it.char) +
-      deps.glossSpeakBtnHTML(it.char) +
-      "</div>" +
-      (roma ? '<div class="hangul-roma hangul-roma-line">' + deps.esc(roma) + "</div>" : "") +
-      '<p class="muted hangul-hint">' +
-      deps.esc(hint) +
-      "</p>" +
-      (ex
-        ? '<div class="hangul-example">' +
-          "<strong>" +
-          deps.esc(ex.ko) +
-          "</strong>" +
-          deps.glossSpeakBtnHTML(ex.ko) +
-          (exRoma ? '<span class="hangul-roma gloss-roma"> ' + deps.esc(exRoma) + "</span>" : "") +
-          '<div class="zh muted">' +
-          deps.esc(deps.uiLang() === "en" ? ex.en || ex.zh : ex.zh) +
-          "</div></div>"
-        : "") +
-      "</button>"
-    );
+    return buildLetterCardHTML(deps, it);
   }
 
   function syllableTableHTML() {
@@ -317,6 +344,8 @@ export function createHangulBasicsPanel(deps) {
       h +=
         '<p class="muted">' +
         deps.esc(deps.t("hangulExListenHint")) +
+        '</p><p class="muted">' +
+        deps.esc(deps.t("hangulExListenNote")) +
         '</p><button type="button" class="btn" id="hangul-ex-play">' +
         deps.esc(deps.t("hangulExPlay")) +
         '</button><div class="choices hangul-ex-choices" style="margin-top:12px">' +
@@ -411,17 +440,23 @@ export function createHangulBasicsPanel(deps) {
         render(root);
       };
     });
-    root.querySelectorAll("[data-speak-jamo]").forEach((btn) => {
-      btn.onclick = (ev) => {
+    root.querySelectorAll(".hangul-letter-card[role='button']").forEach((card) => {
+      const speakJamo = () => deps.speakKo(card.getAttribute("data-speak-jamo") || "");
+      card.onclick = (ev) => {
         if (ev.target.closest(".gloss-speak")) return;
-        deps.speakKo(btn.getAttribute("data-speak-jamo") || "");
+        speakJamo();
+      };
+      card.onkeydown = (ev) => {
+        if (ev.key !== "Enter" && ev.key !== " ") return;
+        if (ev.target.closest(".gloss-speak")) return;
+        ev.preventDefault();
+        speakJamo();
       };
     });
     root.querySelectorAll(".hangul-syl-cell").forEach((btn) => {
       btn.onclick = () => deps.speakKo(btn.getAttribute("data-speak-syl") || "");
     });
     if (tab === "practice") bindExercise(root);
-    deps.bindGlossSpeak(root);
   }
 
   function render(el) {

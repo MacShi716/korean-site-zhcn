@@ -10,7 +10,9 @@ import { spawn } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, extname } from "node:path";
 import test from "node:test";
+import { questionStemKoExpression } from "./question-stem.mjs";
 
+const STEM_KO = questionStemKoExpression();
 const ROOT = new URL("..", import.meta.url);
 const MANIFEST = JSON.parse(readFileSync(new URL("../data/practice-modes-20261128/image-manifest.json", import.meta.url), "utf8"));
 const PACK = JSON.parse(readFileSync(new URL("../data/krdict-graded-300/graded-exercises-pack.json", import.meta.url), "utf8"));
@@ -281,7 +283,7 @@ test("six new practice modes work with real clicks", async (t) => {
     await openFresh(page, site.origin);
     const view = await page.evaluate(`(() => ({
       mode: window.__draft.mode,
-      stem: document.querySelector("#question-stem").textContent.trim(),
+      stem: ${STEM_KO},
       optionCount: document.querySelectorAll(".choice-opt").length,
       tabs: [...document.querySelectorAll("[data-pmode]")].map((button) => button.getAttribute("data-pmode")),
       check: !!document.getElementById("choice-check"),
@@ -419,7 +421,7 @@ test("six new practice modes work with real clicks", async (t) => {
       const started = Date.now();
       const tick = () => {
         const card = document.getElementById("pic-word-card");
-        if (card) resolve({ id: card.getAttribute("data-pic-word-id"), stem: document.getElementById("question-stem").textContent.trim() });
+        if (card) resolve({ id: card.getAttribute("data-pic-word-id"), stem: ${STEM_KO} });
         else if (Date.now() - started > 8000) resolve(null);
         else setTimeout(tick, 40);
       };

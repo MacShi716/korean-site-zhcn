@@ -1,0 +1,2290 @@
+# Snapshot subset of Unicode Unihan kTraditionalVariant / kSimplifiedVariant
+U+3CFD	kSimplifiedVariant	U+3CFD
+U+3CFD	kTraditionalVariant	U+3CFD U+7030
+U+4337	kTraditionalVariant	U+7D2C
+U+4E07	kSimplifiedVariant	U+4E07
+U+4E07	kTraditionalVariant	U+4E07 U+842C
+U+4E0E	kTraditionalVariant	U+8207
+U+4E11	kSimplifiedVariant	U+4E11
+U+4E11	kTraditionalVariant	U+4E11 U+919C
+U+4E13	kTraditionalVariant	U+5C08
+U+4E1A	kTraditionalVariant	U+696D
+U+4E1B	kTraditionalVariant	U+53E2
+U+4E1C	kTraditionalVariant	U+6771
+U+4E1D	kTraditionalVariant	U+7D72
+U+4E24	kSimplifiedVariant	U+4E24
+U+4E24	kTraditionalVariant	U+4E24 U+5169
+U+4E25	kTraditionalVariant	U+56B4
+U+4E27	kTraditionalVariant	U+55AA
+U+4E2A	kSimplifiedVariant	U+4E2A
+U+4E2A	kTraditionalVariant	U+4E2A U+500B
+U+4E30	kSimplifiedVariant	U+4E30
+U+4E30	kTraditionalVariant	U+4E30 U+8C50
+U+4E34	kTraditionalVariant	U+81E8
+U+4E3A	kTraditionalVariant	U+70BA U+7232
+U+4E3D	kTraditionalVariant	U+9E97
+U+4E49	kSimplifiedVariant	U+4E49
+U+4E49	kTraditionalVariant	U+4E49 U+7FA9
+U+4E4C	kTraditionalVariant	U+70CF
+U+4E50	kSimplifiedVariant	U+4E50
+U+4E50	kTraditionalVariant	U+4E50 U+6A02
+U+4E60	kTraditionalVariant	U+7FD2
+U+4E66	kTraditionalVariant	U+66F8
+U+4E70	kTraditionalVariant	U+8CB7
+U+4E71	kSimplifiedVariant	U+4E71
+U+4E71	kTraditionalVariant	U+4E71 U+4E82
+U+4E7E	kSimplifiedVariant	U+4E7E U+5E72
+U+4E7E	kTraditionalVariant	U+4E7E
+U+4E82	kSimplifiedVariant	U+4E71
+U+4E86	kSimplifiedVariant	U+4E86
+U+4E86	kTraditionalVariant	U+4E86 U+77AD
+U+4E89	kSimplifiedVariant	U+4E89
+U+4E89	kTraditionalVariant	U+4E89 U+722D
+U+4E8E	kSimplifiedVariant	U+4E8E
+U+4E8E	kTraditionalVariant	U+4E8E U+65BC
+U+4E91	kSimplifiedVariant	U+4E91
+U+4E91	kTraditionalVariant	U+4E91 U+96F2
+U+4E9A	kTraditionalVariant	U+4E9E
+U+4E9E	kSimplifiedVariant	U+4E9A
+U+4EA7	kTraditionalVariant	U+7522 U+7523
+U+4EB2	kTraditionalVariant	U+89AA
+U+4EB5	kTraditionalVariant	U+893B
+U+4EBF	kTraditionalVariant	U+5104
+U+4EC5	kSimplifiedVariant	U+4EC5
+U+4EC5	kTraditionalVariant	U+4EC5 U+50C5
+U+4ECE	kSimplifiedVariant	U+4ECE
+U+4ECE	kTraditionalVariant	U+4ECE U+5F9E
+U+4ED3	kTraditionalVariant	U+5009
+U+4EEA	kSimplifiedVariant	U+4EEA
+U+4EEA	kTraditionalVariant	U+4EEA U+5100
+U+4EF7	kSimplifiedVariant	U+4EF7
+U+4EF7	kTraditionalVariant	U+4EF7 U+50F9
+U+4F17	kSimplifiedVariant	U+4F17
+U+4F17	kTraditionalVariant	U+4F17 U+773E U+8846
+U+4F18	kSimplifiedVariant	U+4F18
+U+4F18	kTraditionalVariant	U+4F18 U+512A
+U+4F1A	kSimplifiedVariant	U+4F1A
+U+4F1A	kTraditionalVariant	U+4F1A U+6703
+U+4F1E	kTraditionalVariant	U+5098
+U+4F1F	kTraditionalVariant	U+5049
+U+4F20	kTraditionalVariant	U+50B3
+U+4F24	kSimplifiedVariant	U+4F24
+U+4F24	kTraditionalVariant	U+4F24 U+50B7
+U+4F26	kTraditionalVariant	U+502B
+U+4F2A	kTraditionalVariant	U+507D U+50DE
+U+4F53	kSimplifiedVariant	U+4F53
+U+4F53	kTraditionalVariant	U+4F53 U+9AD4
+U+4F59	kSimplifiedVariant	U+4F59
+U+4F59	kTraditionalVariant	U+4F59 U+9918
+U+4F63	kSimplifiedVariant	U+4F63
+U+4F63	kTraditionalVariant	U+4F63 U+50AD
+U+4F86	kSimplifiedVariant	U+6765
+U+4FA0	kSimplifiedVariant	U+4FA0
+U+4FA0	kTraditionalVariant	U+4FA0 U+4FE0
+U+4FA3	kTraditionalVariant	U+4FB6
+U+4FA5	kTraditionalVariant	U+50E5
+U+4FA6	kTraditionalVariant	U+5075
+U+4FA7	kTraditionalVariant	U+5074
+U+4FA8	kTraditionalVariant	U+50D1
+U+4FB6	kSimplifiedVariant	U+4FA3
+U+4FC2	kSimplifiedVariant	U+7CFB
+U+4FE0	kSimplifiedVariant	U+4FA0
+U+4FE8	kTraditionalVariant	U+513C
+U+4FED	kTraditionalVariant	U+5109
+U+5009	kSimplifiedVariant	U+4ED3
+U+500B	kSimplifiedVariant	U+4E2A
+U+501F	kSimplifiedVariant	U+501F
+U+501F	kTraditionalVariant	U+501F U+85C9
+U+502B	kSimplifiedVariant	U+4F26
+U+503A	kTraditionalVariant	U+50B5
+U+503E	kTraditionalVariant	U+50BE
+U+5049	kSimplifiedVariant	U+4F1F
+U+5074	kSimplifiedVariant	U+4FA7
+U+5075	kSimplifiedVariant	U+4FA6
+U+507D	kSimplifiedVariant	U+4F2A
+U+507F	kTraditionalVariant	U+511F
+U+5091	kSimplifiedVariant	U+6770
+U+5098	kSimplifiedVariant	U+4F1E
+U+5099	kSimplifiedVariant	U+5907
+U+50A2	kSimplifiedVariant	U+5BB6
+U+50AD	kSimplifiedVariant	U+4F63
+U+50B3	kSimplifiedVariant	U+4F20
+U+50B5	kSimplifiedVariant	U+503A
+U+50B7	kSimplifiedVariant	U+4F24
+U+50BE	kSimplifiedVariant	U+503E
+U+50C5	kSimplifiedVariant	U+4EC5
+U+50D1	kSimplifiedVariant	U+4FA8
+U+50DE	kSimplifiedVariant	U+4F2A
+U+50E5	kSimplifiedVariant	U+4FA5
+U+50F9	kSimplifiedVariant	U+4EF7
+U+5100	kSimplifiedVariant	U+4EEA
+U+5104	kSimplifiedVariant	U+4EBF
+U+5109	kSimplifiedVariant	U+4FED
+U+5118	kSimplifiedVariant	U+5C3D
+U+511F	kSimplifiedVariant	U+507F
+U+512A	kSimplifiedVariant	U+4F18
+U+513C	kSimplifiedVariant	U+4FE8
+U+513F	kSimplifiedVariant	U+513F
+U+513F	kTraditionalVariant	U+513F U+5152
+U+514B	kSimplifiedVariant	U+514B
+U+514B	kTraditionalVariant	U+514B U+524B
+U+5152	kSimplifiedVariant	U+513F
+U+515A	kSimplifiedVariant	U+515A
+U+515A	kTraditionalVariant	U+515A U+9EE8
+U+5167	kSimplifiedVariant	U+5185
+U+5169	kSimplifiedVariant	U+4E24
+U+5170	kTraditionalVariant	U+862D
+U+5173	kTraditionalVariant	U+95DC
+U+5174	kTraditionalVariant	U+8208
+U+517B	kTraditionalVariant	U+990A
+U+517D	kTraditionalVariant	U+7378
+U+5185	kSimplifiedVariant	U+5185
+U+5185	kTraditionalVariant	U+5167 U+5185
+U+518A	kSimplifiedVariant	U+518C
+U+518C	kSimplifiedVariant	U+518C
+U+518C	kTraditionalVariant	U+518A U+518C
+U+5199	kTraditionalVariant	U+5BEB
+U+519B	kTraditionalVariant	U+8ECD
+U+519C	kTraditionalVariant	U+8FB2
+U+51AC	kSimplifiedVariant	U+51AC
+U+51AC	kTraditionalVariant	U+51AC U+9F15
+U+51B2	kSimplifiedVariant	U+51B2
+U+51B2	kTraditionalVariant	U+51B2 U+6C96 U+885D
+U+51B3	kTraditionalVariant	U+6C7A
+U+51B5	kSimplifiedVariant	U+51B5
+U+51B5	kTraditionalVariant	U+51B5 U+6CC1
+U+51BB	kTraditionalVariant	U+51CD
+U+51C6	kSimplifiedVariant	U+51C6
+U+51C6	kTraditionalVariant	U+51C6 U+6E96
+U+51C9	kSimplifiedVariant	U+51C9
+U+51C9	kTraditionalVariant	U+51C9 U+6DBC
+U+51CD	kSimplifiedVariant	U+51BB
+U+51CF	kSimplifiedVariant	U+51CF
+U+51CF	kTraditionalVariant	U+51CF U+6E1B
+U+51E0	kSimplifiedVariant	U+51E0
+U+51E0	kTraditionalVariant	U+51E0 U+5E7E
+U+51E4	kSimplifiedVariant	U+51E4
+U+51E4	kTraditionalVariant	U+51E4 U+9CF3
+U+51ED	kSimplifiedVariant	U+51ED
+U+51ED	kTraditionalVariant	U+51ED U+6191
+U+51EF	kTraditionalVariant	U+51F1
+U+51F1	kSimplifiedVariant	U+51EF
+U+51FA	kSimplifiedVariant	U+51FA
+U+51FA	kTraditionalVariant	U+51FA U+9F63
+U+51FB	kTraditionalVariant	U+64CA
+U+51FF	kTraditionalVariant	U+947F
+U+520D	kTraditionalVariant	U+82BB
+U+5212	kSimplifiedVariant	U+5212
+U+5212	kTraditionalVariant	U+5212 U+5283
+U+5219	kTraditionalVariant	U+5247
+U+521A	kTraditionalVariant	U+525B
+U+521B	kTraditionalVariant	U+5275
+U+5225	kSimplifiedVariant	U+522B
+U+522B	kSimplifiedVariant	U+522B
+U+522B	kTraditionalVariant	U+5225 U+522B U+5F46
+U+522E	kSimplifiedVariant	U+522E
+U+522E	kTraditionalVariant	U+522E U+98B3
+U+5236	kSimplifiedVariant	U+5236
+U+5236	kTraditionalVariant	U+5236 U+88FD
+U+5239	kSimplifiedVariant	U+5239
+U+5239	kTraditionalVariant	U+5239 U+524E
+U+5242	kTraditionalVariant	U+5291
+U+5247	kSimplifiedVariant	U+5219
+U+524B	kSimplifiedVariant	U+514B
+U+524E	kSimplifiedVariant	U+5239
+U+5251	kTraditionalVariant	U+528D
+U+525B	kSimplifiedVariant	U+521A
+U+525D	kSimplifiedVariant	U+5265
+U+5265	kTraditionalVariant	U+525D
+U+5267	kSimplifiedVariant	U+5267
+U+5267	kTraditionalVariant	U+5267 U+5287
+U+5275	kSimplifiedVariant	U+521B
+U+5283	kSimplifiedVariant	U+5212
+U+5287	kSimplifiedVariant	U+5267
+U+528D	kSimplifiedVariant	U+5251
+U+5291	kSimplifiedVariant	U+5242
+U+529D	kSimplifiedVariant	U+529D
+U+529D	kTraditionalVariant	U+529D U+52F8
+U+52A1	kTraditionalVariant	U+52D9
+U+52A8	kSimplifiedVariant	U+52A8
+U+52A8	kTraditionalVariant	U+52A8 U+52D5
+U+52B1	kSimplifiedVariant	U+52B1
+U+52B1	kTraditionalVariant	U+52B1 U+52F5
+U+52B3	kSimplifiedVariant	U+52B3
+U+52B3	kTraditionalVariant	U+52B3 U+52DE
+U+52BF	kSimplifiedVariant	U+52BF
+U+52BF	kTraditionalVariant	U+52BF U+52E2
+U+52D5	kSimplifiedVariant	U+52A8
+U+52D9	kSimplifiedVariant	U+52A1
+U+52DD	kSimplifiedVariant	U+80DC
+U+52DE	kSimplifiedVariant	U+52B3
+U+52E2	kSimplifiedVariant	U+52BF
+U+52F5	kSimplifiedVariant	U+52B1
+U+52F8	kSimplifiedVariant	U+529D
+U+532F	kSimplifiedVariant	U+6C47
+U+533A	kSimplifiedVariant	U+533A
+U+533A	kTraditionalVariant	U+533A U+5340
+U+533B	kSimplifiedVariant	U+533B
+U+533B	kTraditionalVariant	U+533B U+91AB
+U+5340	kSimplifiedVariant	U+533A
+U+5343	kSimplifiedVariant	U+5343
+U+5343	kTraditionalVariant	U+5343 U+97C6
+U+534E	kTraditionalVariant	U+83EF
+U+534F	kTraditionalVariant	U+5354
+U+5354	kSimplifiedVariant	U+534F
+U+5355	kSimplifiedVariant	U+5355
+U+5355	kTraditionalVariant	U+5355 U+55AE
+U+5356	kTraditionalVariant	U+8CE3
+U+536B	kTraditionalVariant	U+885B
+U+5374	kSimplifiedVariant	U+5374
+U+5374	kTraditionalVariant	U+5374 U+537B
+U+5377	kSimplifiedVariant	U+5377
+U+5377	kTraditionalVariant	U+5377 U+6372
+U+537B	kSimplifiedVariant	U+5374
+U+5385	kTraditionalVariant	U+5EF3
+U+5386	kSimplifiedVariant	U+5386
+U+5386	kTraditionalVariant	U+5386 U+66C6 U+6B77
+U+538B	kSimplifiedVariant	U+538B
+U+538B	kTraditionalVariant	U+538B U+58D3
+U+538C	kTraditionalVariant	U+53AD
+U+53A8	kSimplifiedVariant	U+53A8
+U+53A8	kTraditionalVariant	U+53A8 U+5EDA
+U+53AD	kSimplifiedVariant	U+538C
+U+53C2	kSimplifiedVariant	U+53C2
+U+53C2	kTraditionalVariant	U+53C2 U+53C3
+U+53C3	kSimplifiedVariant	U+53C2
+U+53CC	kSimplifiedVariant	U+53CC
+U+53CC	kTraditionalVariant	U+53CC U+96D9
+U+53D1	kTraditionalVariant	U+767C U+9AEE
+U+53D8	kTraditionalVariant	U+8B8A
+U+53E0	kSimplifiedVariant	U+53E0
+U+53E0	kTraditionalVariant	U+53E0 U+758A
+U+53E2	kSimplifiedVariant	U+4E1B
+U+53EA	kSimplifiedVariant	U+53EA
+U+53EA	kTraditionalVariant	U+53EA U+6220 U+8879 U+96BB
+U+53F0	kSimplifiedVariant	U+53F0
+U+53F0	kTraditionalVariant	U+53F0 U+6AAF U+81FA U+98B1
+U+53F6	kSimplifiedVariant	U+53F6
+U+53F6	kTraditionalVariant	U+53F6 U+8449
+U+53F7	kSimplifiedVariant	U+53F7
+U+53F7	kTraditionalVariant	U+53F7 U+865F
+U+53F9	kTraditionalVariant	U+5606
+U+5408	kSimplifiedVariant	U+5408
+U+5408	kTraditionalVariant	U+5408 U+95A4
+U+540C	kSimplifiedVariant	U+540C
+U+540C	kTraditionalVariant	U+540C U+8855
+U+540E	kSimplifiedVariant	U+540E
+U+540E	kTraditionalVariant	U+540E U+5F8C
+U+5411	kSimplifiedVariant	U+5411
+U+5411	kTraditionalVariant	U+5411 U+56AE U+66CF
+U+5412	kSimplifiedVariant	U+54A4
+U+542C	kSimplifiedVariant	U+542C
+U+542C	kTraditionalVariant	U+542C U+807D
+U+542F	kTraditionalVariant	U+5553 U+555F
+U+5455	kTraditionalVariant	U+5614
+U+5458	kTraditionalVariant	U+54E1
+U+545C	kTraditionalVariant	U+55DA
+U+54A4	kSimplifiedVariant	U+54A4
+U+54A4	kTraditionalVariant	U+5412 U+54A4
+U+54B8	kSimplifiedVariant	U+54B8
+U+54B8	kTraditionalVariant	U+54B8 U+9E79
+U+54CD	kSimplifiedVariant	U+54CD
+U+54CD	kTraditionalVariant	U+54CD U+97FF
+U+54D1	kTraditionalVariant	U+555E
+U+54E1	kSimplifiedVariant	U+5458
+U+5524	kTraditionalVariant	U+559A
+U+554F	kSimplifiedVariant	U+95EE
+U+5553	kSimplifiedVariant	U+542F
+U+555E	kSimplifiedVariant	U+54D1
+U+555F	kSimplifiedVariant	U+542F
+U+556C	kTraditionalVariant	U+55C7
+U+559A	kSimplifiedVariant	U+5524
+U+55AA	kSimplifiedVariant	U+4E27
+U+55AE	kSimplifiedVariant	U+5355
+U+55B7	kTraditionalVariant	U+5674
+U+55C7	kSimplifiedVariant	U+556C
+U+55DA	kSimplifiedVariant	U+545C
+U+5606	kSimplifiedVariant	U+53F9
+U+5614	kSimplifiedVariant	U+5455
+U+5631	kSimplifiedVariant	U+5631
+U+5631	kTraditionalVariant	U+5631 U+56D1
+U+5641	kSimplifiedVariant	U+6076 U+2BAC7
+U+5674	kSimplifiedVariant	U+55B7
+U+5679	kSimplifiedVariant	U+5F53 U+2A83D
+U+56AE	kSimplifiedVariant	U+5411
+U+56B4	kSimplifiedVariant	U+4E25
+U+56CC	kSimplifiedVariant	U+82CF
+U+56D1	kSimplifiedVariant	U+5631
+U+56DE	kSimplifiedVariant	U+56DE
+U+56DE	kTraditionalVariant	U+56DE U+8FF4
+U+56E2	kTraditionalVariant	U+5718 U+7CF0
+U+56ED	kSimplifiedVariant	U+56ED
+U+56ED	kTraditionalVariant	U+56ED U+5712
+U+56F0	kSimplifiedVariant	U+56F0
+U+56F0	kTraditionalVariant	U+56F0 U+774F
+U+56F4	kTraditionalVariant	U+570D
+U+56FD	kTraditionalVariant	U+570B
+U+56FE	kSimplifiedVariant	U+56FE
+U+56FE	kTraditionalVariant	U+56FE U+5716
+U+5706	kTraditionalVariant	U+5713
+U+570B	kSimplifiedVariant	U+56FD
+U+570D	kSimplifiedVariant	U+56F4
+U+5712	kSimplifiedVariant	U+56ED
+U+5713	kSimplifiedVariant	U+5706
+U+5716	kSimplifiedVariant	U+56FE
+U+5718	kSimplifiedVariant	U+56E2
+U+5723	kTraditionalVariant	U+8056
+U+573A	kTraditionalVariant	U+5834
+U+574F	kSimplifiedVariant	U+574F
+U+574F	kTraditionalVariant	U+574F U+58DE
+U+575A	kTraditionalVariant	U+5805
+U+575B	kSimplifiedVariant	U+575B
+U+575B	kTraditionalVariant	U+575B U+58C7 U+7F48 U+7F4E
+U+575F	kTraditionalVariant	U+58B3
+U+5760	kTraditionalVariant	U+589C
+U+5792	kTraditionalVariant	U+58D8
+U+57A6	kTraditionalVariant	U+58BE
+U+57F0	kSimplifiedVariant	U+91C7
+U+57F7	kSimplifiedVariant	U+6267
+U+5805	kSimplifiedVariant	U+575A
+U+5815	kSimplifiedVariant	U+5815
+U+5815	kTraditionalVariant	U+5815 U+58AE
+U+5831	kSimplifiedVariant	U+62A5
+U+5834	kSimplifiedVariant	U+573A
+U+5857	kSimplifiedVariant	U+6D82
+U+5875	kSimplifiedVariant	U+5C18
+U+589C	kSimplifiedVariant	U+5760
+U+58AE	kSimplifiedVariant	U+5815
+U+58B3	kSimplifiedVariant	U+575F
+U+58BE	kSimplifiedVariant	U+57A6
+U+58C7	kSimplifiedVariant	U+575B
+U+58D3	kSimplifiedVariant	U+538B
+U+58D8	kSimplifiedVariant	U+5792
+U+58DE	kSimplifiedVariant	U+574F
+U+58EE	kSimplifiedVariant	U+58EE
+U+58EE	kTraditionalVariant	U+58EE U+58EF
+U+58EF	kSimplifiedVariant	U+58EE
+U+58F0	kSimplifiedVariant	U+58F0
+U+58F0	kTraditionalVariant	U+58F0 U+8072
+U+58F3	kSimplifiedVariant	U+58F3
+U+58F3	kTraditionalVariant	U+58F3 U+6BBB U+6BBC
+U+58FD	kSimplifiedVariant	U+5BFF
+U+5904	kTraditionalVariant	U+8655
+U+5907	kTraditionalVariant	U+5099
+U+590D	kSimplifiedVariant	U+590D
+U+590D	kTraditionalVariant	U+590D U+5FA9 U+8907 U+8986
+U+5922	kSimplifiedVariant	U+68A6
+U+5934	kSimplifiedVariant	U+5934
+U+5934	kTraditionalVariant	U+5934 U+982D
+U+5938	kSimplifiedVariant	U+5938
+U+5938	kTraditionalVariant	U+5938 U+8A87
+U+593A	kTraditionalVariant	U+596A
+U+594B	kTraditionalVariant	U+596E
+U+5956	kTraditionalVariant	U+596C U+734E
+U+5965	kTraditionalVariant	U+5967
+U+5967	kSimplifiedVariant	U+5965
+U+5968	kTraditionalVariant	U+596C
+U+596A	kSimplifiedVariant	U+593A
+U+596C	kSimplifiedVariant	U+5956 U+5968
+U+596E	kSimplifiedVariant	U+594B
+U+5978	kSimplifiedVariant	U+5978
+U+5978	kTraditionalVariant	U+5978 U+59E6
+U+5987	kTraditionalVariant	U+5A66
+U+5988	kTraditionalVariant	U+5ABD
+U+59DC	kSimplifiedVariant	U+59DC
+U+59DC	kTraditionalVariant	U+59DC U+8591
+U+59E6	kSimplifiedVariant	U+5978
+U+5A07	kSimplifiedVariant	U+5A07
+U+5A07	kTraditionalVariant	U+5A07 U+5B0C
+U+5A1B	kSimplifiedVariant	U+5A31
+U+5A31	kSimplifiedVariant	U+5A31
+U+5A31	kTraditionalVariant	U+5A1B U+5A31
+U+5A66	kSimplifiedVariant	U+5987
+U+5A74	kTraditionalVariant	U+5B30
+U+5ABD	kSimplifiedVariant	U+5988
+U+5AD4	kTraditionalVariant	U+5B2A
+U+5B0C	kSimplifiedVariant	U+5A07
+U+5B2A	kSimplifiedVariant	U+5AD4
+U+5B30	kSimplifiedVariant	U+5A74
+U+5B59	kSimplifiedVariant	U+5B59
+U+5B59	kTraditionalVariant	U+5B59 U+5B6B
+U+5B66	kTraditionalVariant	U+5B78
+U+5B6B	kSimplifiedVariant	U+5B59
+U+5B78	kSimplifiedVariant	U+5B66
+U+5B81	kSimplifiedVariant	U+5B81
+U+5B81	kTraditionalVariant	U+5B81 U+5BE7
+U+5B9D	kSimplifiedVariant	U+5B9D
+U+5B9D	kTraditionalVariant	U+5B9D U+5BF6
+U+5B9E	kSimplifiedVariant	U+5B9E
+U+5B9E	kTraditionalVariant	U+5B9E U+5BE6
+U+5BA0	kTraditionalVariant	U+5BF5
+U+5BA1	kTraditionalVariant	U+5BE9
+U+5BAA	kTraditionalVariant	U+61B2
+U+5BAB	kTraditionalVariant	U+5BAE
+U+5BAE	kSimplifiedVariant	U+5BAB
+U+5BB6	kSimplifiedVariant	U+5BB6
+U+5BB6	kTraditionalVariant	U+50A2 U+5BB6
+U+5BBD	kTraditionalVariant	U+5BEC
+U+5BBE	kSimplifiedVariant	U+5BBE
+U+5BBE	kTraditionalVariant	U+5BBE U+8CD3
+U+5BDD	kTraditionalVariant	U+5BE2
+U+5BE2	kSimplifiedVariant	U+5BDD
+U+5BE6	kSimplifiedVariant	U+5B9E
+U+5BE7	kSimplifiedVariant	U+5B81
+U+5BE9	kSimplifiedVariant	U+5BA1
+U+5BEB	kSimplifiedVariant	U+5199
+U+5BEC	kSimplifiedVariant	U+5BBD
+U+5BF5	kSimplifiedVariant	U+5BA0
+U+5BF6	kSimplifiedVariant	U+5B9D
+U+5BF9	kSimplifiedVariant	U+5BF9
+U+5BF9	kTraditionalVariant	U+5BF9 U+5C0D
+U+5BFC	kTraditionalVariant	U+5C0E
+U+5BFF	kSimplifiedVariant	U+5BFF
+U+5BFF	kTraditionalVariant	U+58FD U+5BFF
+U+5C06	kTraditionalVariant	U+5C07
+U+5C07	kSimplifiedVariant	U+5C06
+U+5C08	kSimplifiedVariant	U+4E13
+U+5C0D	kSimplifiedVariant	U+5BF9
+U+5C0E	kSimplifiedVariant	U+5BFC
+U+5C18	kTraditionalVariant	U+5875
+U+5C38	kSimplifiedVariant	U+5C38
+U+5C38	kTraditionalVariant	U+5C38 U+5C4D
+U+5C3D	kSimplifiedVariant	U+5C3D
+U+5C3D	kTraditionalVariant	U+5118 U+5C3D U+76E1
+U+5C42	kTraditionalVariant	U+5C64
+U+5C46	kSimplifiedVariant	U+5C4A
+U+5C4A	kSimplifiedVariant	U+5C4A
+U+5C4A	kTraditionalVariant	U+5C46 U+5C4A
+U+5C4D	kSimplifiedVariant	U+5C38
+U+5C5E	kSimplifiedVariant	U+5C5E
+U+5C5E	kTraditionalVariant	U+5C5E U+5C6C
+U+5C61	kSimplifiedVariant	U+5C61
+U+5C61	kTraditionalVariant	U+5C61 U+5C62
+U+5C62	kSimplifiedVariant	U+5C61
+U+5C64	kSimplifiedVariant	U+5C42
+U+5C6C	kSimplifiedVariant	U+5C5E
+U+5C7F	kTraditionalVariant	U+5DBC
+U+5C81	kSimplifiedVariant	U+5C81
+U+5C81	kTraditionalVariant	U+5C81 U+6B72
+U+5C9B	kTraditionalVariant	U+5CF6
+U+5CAD	kTraditionalVariant	U+5DBA
+U+5CE1	kTraditionalVariant	U+5CFD
+U+5CF6	kSimplifiedVariant	U+5C9B
+U+5CFD	kSimplifiedVariant	U+5CE1
+U+5DBA	kSimplifiedVariant	U+5CAD
+U+5DBC	kSimplifiedVariant	U+5C7F
+U+5DBD	kSimplifiedVariant	U+303AB
+U+5DD6	kSimplifiedVariant	U+303A0
+U+5DE9	kTraditionalVariant	U+978F
+U+5E01	kTraditionalVariant	U+5E63
+U+5E05	kTraditionalVariant	U+5E25
+U+5E08	kSimplifiedVariant	U+5E08
+U+5E08	kTraditionalVariant	U+5E08 U+5E2B
+U+5E10	kTraditionalVariant	U+5E33
+U+5E25	kSimplifiedVariant	U+5E05
+U+5E26	kTraditionalVariant	U+5E36
+U+5E27	kTraditionalVariant	U+5E40
+U+5E2B	kSimplifiedVariant	U+5E08
+U+5E2E	kSimplifiedVariant	U+5E2E
+U+5E2E	kTraditionalVariant	U+5E2E U+5E6B
+U+5E33	kSimplifiedVariant	U+5E10
+U+5E36	kSimplifiedVariant	U+5E26
+U+5E40	kSimplifiedVariant	U+5E27
+U+5E63	kSimplifiedVariant	U+5E01
+U+5E6B	kSimplifiedVariant	U+5E2E
+U+5E72	kSimplifiedVariant	U+5E72
+U+5E72	kTraditionalVariant	U+4E7E U+5E72 U+5E79
+U+5E79	kSimplifiedVariant	U+5E72
+U+5E7E	kSimplifiedVariant	U+51E0
+U+5E7F	kSimplifiedVariant	U+5E7F
+U+5E7F	kTraditionalVariant	U+5E7F U+5EE3
+U+5E84	kSimplifiedVariant	U+5E84
+U+5E84	kTraditionalVariant	U+5E84 U+838A
+U+5E86	kTraditionalVariant	U+6176
+U+5E93	kTraditionalVariant	U+5EAB
+U+5E94	kSimplifiedVariant	U+5E94
+U+5E94	kTraditionalVariant	U+5E94 U+61C9
+U+5E99	kSimplifiedVariant	U+5E99
+U+5E99	kTraditionalVariant	U+5E99 U+5EDF
+U+5E9F	kTraditionalVariant	U+5EE2
+U+5EAB	kSimplifiedVariant	U+5E93
+U+5EDA	kSimplifiedVariant	U+53A8
+U+5EDF	kSimplifiedVariant	U+5E99
+U+5EE2	kSimplifiedVariant	U+5E9F
+U+5EE3	kSimplifiedVariant	U+5E7F
+U+5EF3	kSimplifiedVariant	U+5385
+U+5F00	kSimplifiedVariant	U+5F00
+U+5F00	kTraditionalVariant	U+5F00 U+958B
+U+5F02	kTraditionalVariant	U+7570
+U+5F03	kSimplifiedVariant	U+5F03
+U+5F03	kTraditionalVariant	U+5F03 U+68C4
+U+5F11	kTraditionalVariant	U+5F12
+U+5F12	kSimplifiedVariant	U+5F11
+U+5F20	kTraditionalVariant	U+5F35
+U+5F25	kTraditionalVariant	U+5F4C U+7030
+U+5F35	kSimplifiedVariant	U+5F20
+U+5F37	kSimplifiedVariant	U+5F3A
+U+5F39	kSimplifiedVariant	U+5F39
+U+5F39	kTraditionalVariant	U+5F39 U+5F48
+U+5F3A	kSimplifiedVariant	U+5F3A
+U+5F3A	kTraditionalVariant	U+5F37 U+5F3A
+U+5F46	kSimplifiedVariant	U+522B
+U+5F48	kSimplifiedVariant	U+5F39
+U+5F4C	kSimplifiedVariant	U+5F25
+U+5F52	kSimplifiedVariant	U+5F52
+U+5F52	kTraditionalVariant	U+5F52 U+6B78
+U+5F53	kSimplifiedVariant	U+5F53
+U+5F53	kTraditionalVariant	U+5679 U+5F53 U+7576
+U+5F59	kSimplifiedVariant	U+6C47
+U+5F7B	kTraditionalVariant	U+5FB9
+U+5F81	kSimplifiedVariant	U+5F81
+U+5F81	kTraditionalVariant	U+5F81 U+5FB5
+U+5F84	kTraditionalVariant	U+5F91
+U+5F8C	kSimplifiedVariant	U+540E
+U+5F91	kSimplifiedVariant	U+5F84
+U+5F9E	kSimplifiedVariant	U+4ECE
+U+5FA1	kSimplifiedVariant	U+5FA1
+U+5FA1	kTraditionalVariant	U+5FA1 U+79A6
+U+5FA9	kSimplifiedVariant	U+590D U+5FA9
+U+5FA9	kTraditionalVariant	U+5FA9
+U+5FB5	kSimplifiedVariant	U+5F81 U+5FB5
+U+5FB5	kTraditionalVariant	U+5FB5
+U+5FB9	kSimplifiedVariant	U+5F7B
+U+5FC6	kTraditionalVariant	U+61B6
+U+5FCF	kTraditionalVariant	U+61FA
+U+5FD7	kSimplifiedVariant	U+5FD7
+U+5FD7	kTraditionalVariant	U+5FD7 U+8A8C
+U+5FE7	kTraditionalVariant	U+6182
+U+5FFE	kTraditionalVariant	U+613E
+U+6000	kSimplifiedVariant	U+6000
+U+6000	kTraditionalVariant	U+6000 U+61F7
+U+6001	kTraditionalVariant	U+614B
+U+6002	kTraditionalVariant	U+616B
+U+601C	kSimplifiedVariant	U+601C
+U+601C	kTraditionalVariant	U+601C U+6190
+U+603B	kTraditionalVariant	U+7E3D
+U+6046	kSimplifiedVariant	U+6052
+U+604B	kSimplifiedVariant	U+604B
+U+604B	kTraditionalVariant	U+604B U+6200
+U+6052	kSimplifiedVariant	U+6052
+U+6052	kTraditionalVariant	U+6046 U+6052
+U+6065	kSimplifiedVariant	U+803B
+U+6073	kTraditionalVariant	U+61C7
+U+6076	kTraditionalVariant	U+5641 U+60E1
+U+6078	kTraditionalVariant	U+615F
+U+607B	kTraditionalVariant	U+60FB
+U+607C	kSimplifiedVariant	U+607C
+U+607C	kTraditionalVariant	U+607C U+60F1
+U+60AC	kTraditionalVariant	U+61F8
+U+60AF	kTraditionalVariant	U+61AB
+U+60B6	kSimplifiedVariant	U+95F7
+U+60CA	kTraditionalVariant	U+9A5A
+U+60E1	kSimplifiedVariant	U+6076
+U+60E7	kSimplifiedVariant	U+60E7
+U+60E7	kTraditionalVariant	U+60E7 U+61FC
+U+60E8	kTraditionalVariant	U+6158
+U+60E9	kSimplifiedVariant	U+60E9
+U+60E9	kTraditionalVariant	U+60E9 U+61F2
+U+60EE	kTraditionalVariant	U+619A
+U+60EF	kTraditionalVariant	U+6163
+U+60F1	kSimplifiedVariant	U+607C
+U+60FB	kSimplifiedVariant	U+607B
+U+611B	kSimplifiedVariant	U+7231
+U+6124	kTraditionalVariant	U+61A4
+U+613E	kSimplifiedVariant	U+5FFE
+U+613F	kSimplifiedVariant	U+613F
+U+613F	kTraditionalVariant	U+613F U+9858
+U+6144	kSimplifiedVariant	U+6817
+U+614B	kSimplifiedVariant	U+6001
+U+6158	kSimplifiedVariant	U+60E8
+U+615F	kSimplifiedVariant	U+6078
+U+6163	kSimplifiedVariant	U+60EF
+U+616B	kSimplifiedVariant	U+6002
+U+616E	kSimplifiedVariant	U+8651
+U+6176	kSimplifiedVariant	U+5E86
+U+6182	kSimplifiedVariant	U+5FE7
+U+6190	kSimplifiedVariant	U+601C
+U+6191	kSimplifiedVariant	U+51ED
+U+619A	kSimplifiedVariant	U+60EE
+U+61A4	kSimplifiedVariant	U+6124
+U+61AB	kSimplifiedVariant	U+60AF
+U+61B2	kSimplifiedVariant	U+5BAA
+U+61B6	kSimplifiedVariant	U+5FC6
+U+61C7	kSimplifiedVariant	U+6073
+U+61C9	kSimplifiedVariant	U+5E94
+U+61D2	kTraditionalVariant	U+61F6
+U+61DE	kSimplifiedVariant	U+8499
+U+61F2	kSimplifiedVariant	U+60E9
+U+61F6	kSimplifiedVariant	U+61D2
+U+61F7	kSimplifiedVariant	U+6000
+U+61F8	kSimplifiedVariant	U+60AC
+U+61FA	kSimplifiedVariant	U+5FCF
+U+61FC	kSimplifiedVariant	U+60E7
+U+6200	kSimplifiedVariant	U+604B
+U+620F	kSimplifiedVariant	U+620F
+U+620F	kTraditionalVariant	U+620F U+6232
+U+6218	kSimplifiedVariant	U+6218
+U+6218	kTraditionalVariant	U+6218 U+6230
+U+6220	kSimplifiedVariant	U+53EA U+6220
+U+6220	kTraditionalVariant	U+6220
+U+622F	kTraditionalVariant	U+6231
+U+6230	kSimplifiedVariant	U+6218 U+229D0
+U+6231	kSimplifiedVariant	U+622F
+U+6232	kSimplifiedVariant	U+620F
+U+6236	kSimplifiedVariant	U+6237
+U+6237	kSimplifiedVariant	U+6237
+U+6237	kTraditionalVariant	U+6236 U+6237
+U+624D	kSimplifiedVariant	U+624D
+U+624D	kTraditionalVariant	U+624D U+7E94
+U+6251	kSimplifiedVariant	U+6251
+U+6251	kTraditionalVariant	U+6251 U+64B2
+U+6267	kSimplifiedVariant	U+6267
+U+6267	kTraditionalVariant	U+57F7 U+6267
+U+6269	kTraditionalVariant	U+64F4
+U+626B	kTraditionalVariant	U+6383
+U+626C	kTraditionalVariant	U+63DA
+U+6270	kTraditionalVariant	U+64FE
+U+6298	kSimplifiedVariant	U+6298
+U+6298	kTraditionalVariant	U+6298 U+647A
+U+629A	kTraditionalVariant	U+64AB
+U+629B	kSimplifiedVariant	U+629B
+U+629B	kTraditionalVariant	U+629B U+62CB
+U+62A4	kTraditionalVariant	U+8B77
+U+62A5	kSimplifiedVariant	U+62A5
+U+62A5	kTraditionalVariant	U+5831 U+62A5
+U+62C5	kSimplifiedVariant	U+62C5
+U+62C5	kTraditionalVariant	U+62C5 U+64D4
+U+62CB	kSimplifiedVariant	U+629B
+U+62DF	kTraditionalVariant	U+64EC
+U+62E3	kTraditionalVariant	U+63C0
+U+62E5	kTraditionalVariant	U+64C1
+U+62E8	kTraditionalVariant	U+64A5
+U+62E9	kTraditionalVariant	U+64C7
+U+6302	kSimplifiedVariant	U+6302
+U+6302	kTraditionalVariant	U+6302 U+639B
+U+631B	kSimplifiedVariant	U+631B
+U+631B	kTraditionalVariant	U+631B U+6523
+U+631F	kSimplifiedVariant	U+631F
+U+631F	kTraditionalVariant	U+631F U+633E
+U+6320	kTraditionalVariant	U+6493
+U+6325	kTraditionalVariant	U+63EE
+U+633D	kSimplifiedVariant	U+633D
+U+633D	kTraditionalVariant	U+633D U+8F13
+U+633E	kSimplifiedVariant	U+631F
+U+635F	kTraditionalVariant	U+640D
+U+6362	kTraditionalVariant	U+63DB
+U+6368	kSimplifiedVariant	U+820D
+U+636E	kSimplifiedVariant	U+636E
+U+636E	kTraditionalVariant	U+636E U+64DA
+U+6372	kSimplifiedVariant	U+5377
+U+6383	kSimplifiedVariant	U+626B
+U+639B	kSimplifiedVariant	U+6302
+U+63A1	kSimplifiedVariant	U+91C7
+U+63B3	kTraditionalVariant	U+64C4
+U+63B7	kSimplifiedVariant	U+63B7
+U+63B7	kTraditionalVariant	U+63B7 U+64F2
+U+63C0	kSimplifiedVariant	U+62E3
+U+63DA	kSimplifiedVariant	U+626C
+U+63DB	kSimplifiedVariant	U+6362
+U+63EE	kSimplifiedVariant	U+6325
+U+6405	kTraditionalVariant	U+652A
+U+640D	kSimplifiedVariant	U+635F
+U+6416	kSimplifiedVariant	U+6447
+U+643A	kSimplifiedVariant	U+643A
+U+643A	kTraditionalVariant	U+643A U+651C
+U+6444	kTraditionalVariant	U+651D
+U+6445	kTraditionalVariant	U+6504
+U+6447	kTraditionalVariant	U+6416
+U+644B	kSimplifiedVariant	U+22AEC
+U+647A	kSimplifiedVariant	U+6298 U+647A
+U+647A	kTraditionalVariant	U+647A
+U+6490	kSimplifiedVariant	U+6491
+U+6491	kSimplifiedVariant	U+6491
+U+6491	kTraditionalVariant	U+6490 U+6491
+U+6493	kSimplifiedVariant	U+6320
+U+64A5	kSimplifiedVariant	U+62E8
+U+64AB	kSimplifiedVariant	U+629A
+U+64B2	kSimplifiedVariant	U+6251
+U+64C1	kSimplifiedVariant	U+62E5
+U+64C4	kSimplifiedVariant	U+63B3
+U+64C7	kSimplifiedVariant	U+62E9
+U+64CA	kSimplifiedVariant	U+51FB
+U+64D4	kSimplifiedVariant	U+62C5
+U+64DA	kSimplifiedVariant	U+636E
+U+64E7	kSimplifiedVariant	U+22A93
+U+64EC	kSimplifiedVariant	U+62DF
+U+64F2	kSimplifiedVariant	U+63B7
+U+64F4	kSimplifiedVariant	U+6269
+U+64FE	kSimplifiedVariant	U+6270
+U+6504	kSimplifiedVariant	U+6445
+U+651C	kSimplifiedVariant	U+643A
+U+651D	kSimplifiedVariant	U+6444
+U+6523	kSimplifiedVariant	U+631B
+U+652A	kSimplifiedVariant	U+6405
+U+654C	kTraditionalVariant	U+6575
+U+6557	kSimplifiedVariant	U+8D25
+U+655B	kTraditionalVariant	U+6582
+U+6570	kSimplifiedVariant	U+6570
+U+6570	kTraditionalVariant	U+6570 U+6578
+U+6575	kSimplifiedVariant	U+654C
+U+6578	kSimplifiedVariant	U+6570
+U+6582	kSimplifiedVariant	U+655B
+U+658B	kSimplifiedVariant	U+658B
+U+658B	kTraditionalVariant	U+658B U+9F4B
+U+6597	kSimplifiedVariant	U+6597
+U+6597	kTraditionalVariant	U+6597 U+9B25
+U+65A9	kTraditionalVariant	U+65AC
+U+65AC	kSimplifiedVariant	U+65A9
+U+65AD	kSimplifiedVariant	U+65AD
+U+65AD	kTraditionalVariant	U+65AD U+65B7
+U+65B7	kSimplifiedVariant	U+65AD
+U+65BC	kSimplifiedVariant	U+4E8E
+U+65CB	kSimplifiedVariant	U+65CB
+U+65CB	kTraditionalVariant	U+65CB U+93C7
+U+65E0	kSimplifiedVariant	U+65E0
+U+65E0	kTraditionalVariant	U+65E0 U+7121
+U+65E7	kTraditionalVariant	U+820A
+U+65F6	kSimplifiedVariant	U+65F6
+U+65F6	kTraditionalVariant	U+65F6 U+6642
+U+663C	kSimplifiedVariant	U+663C
+U+663C	kTraditionalVariant	U+663C U+665D
+U+663E	kTraditionalVariant	U+986F
+U+6642	kSimplifiedVariant	U+65F6
+U+665D	kSimplifiedVariant	U+663C
+U+6682	kTraditionalVariant	U+66AB
+U+66A2	kSimplifiedVariant	U+7545
+U+66A7	kTraditionalVariant	U+66D6
+U+66AB	kSimplifiedVariant	U+6682
+U+66C6	kSimplifiedVariant	U+5386
+U+66CF	kSimplifiedVariant	U+5411
+U+66D6	kSimplifiedVariant	U+66A7
+U+66F2	kSimplifiedVariant	U+66F2
+U+66F2	kTraditionalVariant	U+66F2 U+9EAF
+U+66F8	kSimplifiedVariant	U+4E66
+U+6703	kSimplifiedVariant	U+4F1A
+U+6727	kSimplifiedVariant	U+80E7
+U+672F	kSimplifiedVariant	U+672F
+U+672F	kTraditionalVariant	U+672F U+8853
+U+6731	kSimplifiedVariant	U+6731
+U+6731	kTraditionalVariant	U+6731 U+7843
+U+6734	kSimplifiedVariant	U+6734
+U+6734	kTraditionalVariant	U+6734 U+6A38
+U+673A	kSimplifiedVariant	U+673A
+U+673A	kTraditionalVariant	U+673A U+6A5F
+U+6740	kTraditionalVariant	U+6BBA
+U+6742	kTraditionalVariant	U+96DC
+U+6743	kSimplifiedVariant	U+6743
+U+6743	kTraditionalVariant	U+6743 U+6B0A
+U+6761	kTraditionalVariant	U+689D
+U+6765	kTraditionalVariant	U+4F86
+U+6768	kTraditionalVariant	U+694A
+U+6770	kSimplifiedVariant	U+6770
+U+6770	kTraditionalVariant	U+5091 U+6770
+U+6771	kSimplifiedVariant	U+4E1C
+U+677E	kSimplifiedVariant	U+677E
+U+677E	kTraditionalVariant	U+677E U+9B06
+U+677F	kSimplifiedVariant	U+677F
+U+677F	kTraditionalVariant	U+677F U+95C6
+U+6781	kSimplifiedVariant	U+6781
+U+6781	kTraditionalVariant	U+6781 U+6975
+U+6784	kSimplifiedVariant	U+6784
+U+6784	kTraditionalVariant	U+6784 U+69CB
+U+67A2	kTraditionalVariant	U+6A1E
+U+67AA	kTraditionalVariant	U+69CD
+U+67AB	kTraditionalVariant	U+6953
+U+67DC	kSimplifiedVariant	U+67DC
+U+67DC	kTraditionalVariant	U+67DC U+6AC3
+U+6807	kSimplifiedVariant	U+6807
+U+6807	kTraditionalVariant	U+6807 U+6A19
+U+680B	kTraditionalVariant	U+68DF
+U+680F	kTraditionalVariant	U+6B04
+U+6811	kTraditionalVariant	U+6A39
+U+6816	kSimplifiedVariant	U+6816
+U+6816	kTraditionalVariant	U+6816 U+68F2
+U+6817	kSimplifiedVariant	U+6817
+U+6817	kTraditionalVariant	U+6144 U+6817
+U+6837	kTraditionalVariant	U+6A23
+U+683E	kSimplifiedVariant	U+683E
+U+683E	kTraditionalVariant	U+683E U+6B12
+U+6865	kTraditionalVariant	U+6A4B
+U+689D	kSimplifiedVariant	U+6761
+U+68A6	kSimplifiedVariant	U+68A6
+U+68A6	kTraditionalVariant	U+5922 U+68A6
+U+68C0	kTraditionalVariant	U+6AA2
+U+68C4	kSimplifiedVariant	U+5F03
+U+68DF	kSimplifiedVariant	U+680B
+U+68F2	kSimplifiedVariant	U+6816
+U+694A	kSimplifiedVariant	U+6768
+U+6953	kSimplifiedVariant	U+67AB
+U+696D	kSimplifiedVariant	U+4E1A
+U+6975	kSimplifiedVariant	U+6781
+U+697C	kSimplifiedVariant	U+697C
+U+697C	kTraditionalVariant	U+697C U+6A13
+U+69AE	kSimplifiedVariant	U+8363
+U+69CB	kSimplifiedVariant	U+6784
+U+69CD	kSimplifiedVariant	U+67AA
+U+69DB	kTraditionalVariant	U+6ABB
+U+6A02	kSimplifiedVariant	U+4E50
+U+6A13	kSimplifiedVariant	U+697C
+U+6A19	kSimplifiedVariant	U+6807
+U+6A1E	kSimplifiedVariant	U+67A2
+U+6A23	kSimplifiedVariant	U+6837
+U+6A2A	kTraditionalVariant	U+6A6B
+U+6A38	kSimplifiedVariant	U+6734
+U+6A39	kSimplifiedVariant	U+6811
+U+6A4B	kSimplifiedVariant	U+6865
+U+6A5F	kSimplifiedVariant	U+673A
+U+6A6B	kSimplifiedVariant	U+6A2A
+U+6AA2	kSimplifiedVariant	U+68C0
+U+6AAF	kSimplifiedVariant	U+53F0
+U+6ABB	kSimplifiedVariant	U+69DB
+U+6AC3	kSimplifiedVariant	U+67DC
+U+6B04	kSimplifiedVariant	U+680F
+U+6B0A	kSimplifiedVariant	U+6743
+U+6B12	kSimplifiedVariant	U+683E
+U+6B22	kSimplifiedVariant	U+6B22
+U+6B22	kTraditionalVariant	U+6B61 U+6B22
+U+6B27	kTraditionalVariant	U+6B50
+U+6B3D	kSimplifiedVariant	U+94A6
+U+6B50	kSimplifiedVariant	U+6B27
+U+6B61	kSimplifiedVariant	U+6B22
+U+6B72	kSimplifiedVariant	U+5C81
+U+6B77	kSimplifiedVariant	U+5386
+U+6B78	kSimplifiedVariant	U+5F52
+U+6B7C	kTraditionalVariant	U+6BB2
+U+6B8B	kTraditionalVariant	U+6B98
+U+6B92	kTraditionalVariant	U+6B9E
+U+6B93	kTraditionalVariant	U+6BAE
+U+6B98	kSimplifiedVariant	U+6B8B
+U+6B9E	kSimplifiedVariant	U+6B92
+U+6BAE	kSimplifiedVariant	U+6B93
+U+6BB2	kSimplifiedVariant	U+6B7C
+U+6BB4	kTraditionalVariant	U+6BC6
+U+6BBA	kSimplifiedVariant	U+6740
+U+6BBB	kSimplifiedVariant	U+58F3
+U+6BBC	kSimplifiedVariant	U+58F3
+U+6BC0	kSimplifiedVariant	U+6BC1
+U+6BC1	kTraditionalVariant	U+6BC0
+U+6BC6	kSimplifiedVariant	U+6BB4
+U+6BD5	kTraditionalVariant	U+7562
+U+6C14	kSimplifiedVariant	U+6C14
+U+6C14	kTraditionalVariant	U+6C14 U+6C23
+U+6C23	kSimplifiedVariant	U+6C14
+U+6C47	kTraditionalVariant	U+532F U+5F59
+U+6C49	kTraditionalVariant	U+6F22
+U+6C64	kTraditionalVariant	U+6E6F
+U+6C79	kSimplifiedVariant	U+6C79
+U+6C79	kTraditionalVariant	U+6C79 U+6D36
+U+6C7A	kSimplifiedVariant	U+51B3
+U+6C88	kSimplifiedVariant	U+6C88
+U+6C88	kTraditionalVariant	U+6C88 U+700B
+U+6C92	kSimplifiedVariant	U+6CA1
+U+6C96	kSimplifiedVariant	U+51B2
+U+6CA1	kSimplifiedVariant	U+6CA1
+U+6CA1	kTraditionalVariant	U+6C92 U+6CA1
+U+6CA5	kTraditionalVariant	U+701D
+U+6CC1	kSimplifiedVariant	U+51B5
+U+6CE8	kSimplifiedVariant	U+6CE8
+U+6CE8	kTraditionalVariant	U+6CE8 U+8A3B
+U+6CFB	kTraditionalVariant	U+7009
+U+6CFC	kTraditionalVariant	U+6F51
+U+6CFD	kTraditionalVariant	U+6FA4
+U+6D01	kTraditionalVariant	U+6F54
+U+6D36	kSimplifiedVariant	U+6C79
+U+6D45	kSimplifiedVariant	U+6D45
+U+6D45	kTraditionalVariant	U+6D45 U+6DFA
+U+6D4A	kTraditionalVariant	U+6FC1
+U+6D4B	kTraditionalVariant	U+6E2C
+U+6D4E	kTraditionalVariant	U+6FDF
+U+6D51	kTraditionalVariant	U+6E3E
+U+6D53	kTraditionalVariant	U+6FC3
+U+6D82	kSimplifiedVariant	U+6D82
+U+6D82	kTraditionalVariant	U+5857 U+6D82
+U+6D9B	kSimplifiedVariant	U+6D9B
+U+6D9B	kTraditionalVariant	U+6D9B U+6FE4
+U+6DA4	kTraditionalVariant	U+6ECC
+U+6DA6	kTraditionalVariant	U+6F64
+U+6DBC	kSimplifiedVariant	U+51C9
+U+6DC0	kSimplifiedVariant	U+6DC0
+U+6DC0	kTraditionalVariant	U+6DC0 U+6FB1
+U+6DF5	kSimplifiedVariant	U+6E0A
+U+6DFA	kSimplifiedVariant	U+6D45
+U+6E0A	kSimplifiedVariant	U+6E0A
+U+6E0A	kTraditionalVariant	U+6DF5 U+6E0A
+U+6E0E	kTraditionalVariant	U+7006
+U+6E10	kTraditionalVariant	U+6F38
+U+6E14	kTraditionalVariant	U+6F01
+U+6E16	kTraditionalVariant	U+700B
+U+6E1B	kSimplifiedVariant	U+51CF
+U+6E29	kSimplifiedVariant	U+6E29
+U+6E29	kTraditionalVariant	U+6E29 U+6EAB
+U+6E2C	kSimplifiedVariant	U+6D4B
+U+6E3E	kSimplifiedVariant	U+6D51
+U+6E6F	kSimplifiedVariant	U+6C64
+U+6E7E	kSimplifiedVariant	U+6E7E
+U+6E7E	kTraditionalVariant	U+6E7E U+7063
+U+6E7F	kTraditionalVariant	U+6FD5
+U+6E83	kTraditionalVariant	U+6F70
+U+6E96	kSimplifiedVariant	U+51C6
+U+6EAB	kSimplifiedVariant	U+6E29
+U+6EC5	kSimplifiedVariant	U+706D
+U+6ECC	kSimplifiedVariant	U+6DA4
+U+6EDE	kTraditionalVariant	U+6EEF
+U+6EE1	kTraditionalVariant	U+6EFF
+U+6EE4	kTraditionalVariant	U+6FFE
+U+6EE5	kTraditionalVariant	U+6FEB
+U+6EEF	kSimplifiedVariant	U+6EDE
+U+6EFF	kSimplifiedVariant	U+6EE1
+U+6F01	kSimplifiedVariant	U+6E14
+U+6F22	kSimplifiedVariant	U+6C49
+U+6F38	kSimplifiedVariant	U+6E10
+U+6F51	kSimplifiedVariant	U+6CFC
+U+6F54	kSimplifiedVariant	U+6D01
+U+6F5B	kSimplifiedVariant	U+6F5C
+U+6F5C	kTraditionalVariant	U+6F5B
+U+6F64	kSimplifiedVariant	U+6DA6
+U+6F70	kSimplifiedVariant	U+6E83
+U+6F9C	kTraditionalVariant	U+703E
+U+6FA4	kSimplifiedVariant	U+6CFD
+U+6FB1	kSimplifiedVariant	U+6DC0
+U+6FC1	kSimplifiedVariant	U+6D4A
+U+6FC3	kSimplifiedVariant	U+6D53
+U+6FD5	kSimplifiedVariant	U+6E7F
+U+6FDB	kSimplifiedVariant	U+8499
+U+6FDF	kSimplifiedVariant	U+6D4E
+U+6FE4	kSimplifiedVariant	U+6D9B
+U+6FEB	kSimplifiedVariant	U+6EE5
+U+6FFE	kSimplifiedVariant	U+6EE4
+U+7006	kSimplifiedVariant	U+6E0E
+U+7009	kSimplifiedVariant	U+6CFB
+U+700B	kSimplifiedVariant	U+6C88 U+6E16
+U+701D	kSimplifiedVariant	U+6CA5
+U+7030	kSimplifiedVariant	U+3CFD U+5F25
+U+703E	kSimplifiedVariant	U+6F9C
+U+7063	kSimplifiedVariant	U+6E7E
+U+706D	kTraditionalVariant	U+6EC5
+U+706F	kSimplifiedVariant	U+706F
+U+706F	kTraditionalVariant	U+706F U+71C8
+U+7075	kTraditionalVariant	U+9748
+U+707D	kSimplifiedVariant	U+707E
+U+707E	kSimplifiedVariant	U+707E
+U+707E	kTraditionalVariant	U+707D U+707E
+U+707F	kTraditionalVariant	U+71E6
+U+7089	kSimplifiedVariant	U+7089
+U+7089	kTraditionalVariant	U+7089 U+7210
+U+70B9	kSimplifiedVariant	U+70B9
+U+70B9	kTraditionalVariant	U+70B9 U+9EDE
+U+70BA	kSimplifiedVariant	U+4E3A
+U+70BC	kTraditionalVariant	U+7149
+U+70C2	kTraditionalVariant	U+721B
+U+70CF	kSimplifiedVariant	U+4E4C
+U+70DB	kSimplifiedVariant	U+70DB
+U+70DB	kTraditionalVariant	U+70DB U+71ED
+U+70DF	kSimplifiedVariant	U+70DF
+U+70DF	kTraditionalVariant	U+70DF U+7159
+U+70E6	kTraditionalVariant	U+7169
+U+70E7	kTraditionalVariant	U+71D2
+U+70ED	kSimplifiedVariant	U+70ED
+U+70ED	kTraditionalVariant	U+70ED U+71B1
+U+7121	kSimplifiedVariant	U+65E0
+U+7149	kSimplifiedVariant	U+70BC
+U+7159	kSimplifiedVariant	U+70DF
+U+7169	kSimplifiedVariant	U+70E6
+U+71B1	kSimplifiedVariant	U+70ED
+U+71C8	kSimplifiedVariant	U+706F
+U+71D2	kSimplifiedVariant	U+70E7
+U+71DF	kSimplifiedVariant	U+8425
+U+71E6	kSimplifiedVariant	U+707F
+U+71ED	kSimplifiedVariant	U+70DB
+U+7210	kSimplifiedVariant	U+7089
+U+721B	kSimplifiedVariant	U+70C2
+U+722D	kSimplifiedVariant	U+4E89
+U+7231	kTraditionalVariant	U+611B
+U+7232	kSimplifiedVariant	U+4E3A
+U+7275	kTraditionalVariant	U+727D
+U+727A	kTraditionalVariant	U+72A7
+U+727D	kSimplifiedVariant	U+7275
+U+72A7	kSimplifiedVariant	U+727A
+U+72B6	kTraditionalVariant	U+72C0
+U+72B9	kSimplifiedVariant	U+72B9
+U+72B9	kTraditionalVariant	U+72B9 U+7336
+U+72C0	kSimplifiedVariant	U+72B6
+U+72C8	kTraditionalVariant	U+72FD
+U+72EC	kSimplifiedVariant	U+72EC
+U+72EC	kTraditionalVariant	U+72EC U+7368
+U+72ED	kTraditionalVariant	U+72F9
+U+72EE	kTraditionalVariant	U+7345
+U+72F1	kTraditionalVariant	U+7344
+U+72F9	kSimplifiedVariant	U+72ED
+U+72FD	kSimplifiedVariant	U+72C8
+U+730E	kTraditionalVariant	U+7375
+U+732A	kSimplifiedVariant	U+732A
+U+732A	kTraditionalVariant	U+732A U+8C6C
+U+732E	kSimplifiedVariant	U+732E
+U+732E	kTraditionalVariant	U+732E U+737B
+U+7336	kSimplifiedVariant	U+72B9
+U+7344	kSimplifiedVariant	U+72F1
+U+7345	kSimplifiedVariant	U+72EE
+U+734E	kSimplifiedVariant	U+5956
+U+7368	kSimplifiedVariant	U+72EC
+U+736D	kTraditionalVariant	U+737A
+U+7372	kSimplifiedVariant	U+83B7
+U+7375	kSimplifiedVariant	U+730E
+U+7378	kSimplifiedVariant	U+517D
+U+737A	kSimplifiedVariant	U+736D
+U+737B	kSimplifiedVariant	U+732E
+U+73AF	kSimplifiedVariant	U+73AF
+U+73AF	kTraditionalVariant	U+73AF U+74B0
+U+73B0	kTraditionalVariant	U+73FE
+U+73BA	kTraditionalVariant	U+74BD
+U+73FE	kSimplifiedVariant	U+73B0
+U+743C	kSimplifiedVariant	U+743C
+U+743C	kTraditionalVariant	U+743C U+74CA
+U+7464	kSimplifiedVariant	U+7476
+U+7476	kTraditionalVariant	U+7464
+U+74B0	kSimplifiedVariant	U+73AF
+U+74BD	kSimplifiedVariant	U+73BA
+U+74CA	kSimplifiedVariant	U+743C
+U+7522	kSimplifiedVariant	U+4EA7
+U+7523	kSimplifiedVariant	U+4EA7
+U+7535	kSimplifiedVariant	U+7535
+U+7535	kTraditionalVariant	U+7535 U+96FB
+U+753B	kSimplifiedVariant	U+753B
+U+753B	kTraditionalVariant	U+753B U+756B
+U+7545	kTraditionalVariant	U+66A2
+U+7562	kSimplifiedVariant	U+6BD5
+U+756B	kSimplifiedVariant	U+753B
+U+7570	kSimplifiedVariant	U+5F02
+U+7576	kSimplifiedVariant	U+5F53
+U+758A	kSimplifiedVariant	U+53E0
+U+7597	kTraditionalVariant	U+7642
+U+75A1	kTraditionalVariant	U+760D
+U+75AE	kTraditionalVariant	U+7621
+U+75C7	kSimplifiedVariant	U+75C7
+U+75C7	kTraditionalVariant	U+75C7 U+7665
+U+75C9	kTraditionalVariant	U+75D9
+U+75D9	kSimplifiedVariant	U+75C9
+U+760D	kSimplifiedVariant	U+75A1
+U+7621	kSimplifiedVariant	U+75AE
+U+7642	kSimplifiedVariant	U+7597
+U+764E	kSimplifiedVariant	U+308EF
+U+765E	kTraditionalVariant	U+7669
+U+7665	kSimplifiedVariant	U+75C7
+U+7669	kSimplifiedVariant	U+765E
+U+767C	kSimplifiedVariant	U+53D1
+U+76CF	kTraditionalVariant	U+76DE
+U+76D0	kTraditionalVariant	U+9E7D
+U+76D1	kTraditionalVariant	U+76E3
+U+76D6	kSimplifiedVariant	U+76D6
+U+76D6	kTraditionalVariant	U+76D6 U+84CB
+U+76D7	kTraditionalVariant	U+76DC
+U+76D8	kTraditionalVariant	U+76E4
+U+76DC	kSimplifiedVariant	U+76D7
+U+76DE	kSimplifiedVariant	U+76CF
+U+76E1	kSimplifiedVariant	U+5C3D
+U+76E3	kSimplifiedVariant	U+76D1
+U+76E4	kSimplifiedVariant	U+76D8
+U+76EA	kSimplifiedVariant	U+8361
+U+773E	kSimplifiedVariant	U+4F17
+U+7740	kSimplifiedVariant	U+7740
+U+7740	kTraditionalVariant	U+7740 U+8457
+U+774F	kSimplifiedVariant	U+56F0
+U+7792	kTraditionalVariant	U+779E
+U+779E	kSimplifiedVariant	U+7792
+U+77AD	kSimplifiedVariant	U+4E86 U+77AD
+U+77AD	kTraditionalVariant	U+77AD
+U+77C7	kSimplifiedVariant	U+8499
+U+77EB	kSimplifiedVariant	U+77EB
+U+77EB	kTraditionalVariant	U+77EB U+77EF
+U+77EF	kSimplifiedVariant	U+77EB
+U+7840	kTraditionalVariant	U+790E
+U+7843	kSimplifiedVariant	U+6731
+U+7855	kTraditionalVariant	U+78A9
+U+786E	kSimplifiedVariant	U+786E
+U+786E	kTraditionalVariant	U+786E U+78BA
+U+788D	kSimplifiedVariant	U+788D
+U+788D	kTraditionalVariant	U+788D U+7919
+U+78A9	kSimplifiedVariant	U+7855
+U+78BA	kSimplifiedVariant	U+786E
+U+790E	kSimplifiedVariant	U+7840
+U+7919	kSimplifiedVariant	U+788D
+U+793C	kSimplifiedVariant	U+793C
+U+793C	kTraditionalVariant	U+793C U+79AE
+U+7977	kSimplifiedVariant	U+7977
+U+7977	kTraditionalVariant	U+7977 U+79B1
+U+7978	kTraditionalVariant	U+798D
+U+797F	kSimplifiedVariant	U+7984
+U+7980	kSimplifiedVariant	U+7980
+U+7980	kTraditionalVariant	U+7980 U+7A1F
+U+7984	kTraditionalVariant	U+797F
+U+7985	kTraditionalVariant	U+79AA
+U+798D	kSimplifiedVariant	U+7978
+U+79A6	kSimplifiedVariant	U+5FA1
+U+79AA	kSimplifiedVariant	U+7985
+U+79AE	kSimplifiedVariant	U+793C
+U+79B1	kSimplifiedVariant	U+7977
+U+79BB	kTraditionalVariant	U+96E2
+U+79CB	kSimplifiedVariant	U+79CB
+U+79CB	kTraditionalVariant	U+79CB U+97A6
+U+79CD	kSimplifiedVariant	U+79CD
+U+79CD	kTraditionalVariant	U+79CD U+7A2E
+U+79EF	kTraditionalVariant	U+7A4D
+U+79F0	kSimplifiedVariant	U+79F0
+U+79F0	kTraditionalVariant	U+79F0 U+7A31
+U+7A05	kSimplifiedVariant	U+7A0E
+U+7A0E	kTraditionalVariant	U+7A05
+U+7A1F	kSimplifiedVariant	U+7980
+U+7A2E	kSimplifiedVariant	U+79CD
+U+7A31	kSimplifiedVariant	U+79F0
+U+7A33	kSimplifiedVariant	U+7A33
+U+7A33	kTraditionalVariant	U+7A33 U+7A69
+U+7A40	kSimplifiedVariant	U+8C37
+U+7A4D	kSimplifiedVariant	U+79EF
+U+7A69	kSimplifiedVariant	U+7A33
+U+7A6B	kSimplifiedVariant	U+83B7
+U+7A77	kSimplifiedVariant	U+7A77
+U+7A77	kTraditionalVariant	U+7A77 U+7AAE
+U+7A83	kSimplifiedVariant	U+7A83
+U+7A83	kTraditionalVariant	U+7A83 U+7ACA
+U+7AAE	kSimplifiedVariant	U+7A77
+U+7ACA	kSimplifiedVariant	U+7A83
+U+7AD6	kTraditionalVariant	U+7AEA U+8C4E
+U+7ADE	kTraditionalVariant	U+7AF6
+U+7AEA	kSimplifiedVariant	U+7AD6
+U+7AF6	kSimplifiedVariant	U+7ADE
+U+7B03	kTraditionalVariant	U+7BE4
+U+7B0B	kSimplifiedVariant	U+7B0B
+U+7B0B	kTraditionalVariant	U+7B0B U+7B4D
+U+7B14	kSimplifiedVariant	U+7B14
+U+7B14	kTraditionalVariant	U+7B14 U+7B46
+U+7B3C	kTraditionalVariant	U+7C60
+U+7B46	kSimplifiedVariant	U+7B14
+U+7B4D	kSimplifiedVariant	U+7B0B
+U+7B51	kSimplifiedVariant	U+7B51
+U+7B51	kTraditionalVariant	U+7B51 U+7BC9
+U+7B79	kTraditionalVariant	U+7C4C
+U+7B7E	kTraditionalVariant	U+7C3D U+7C64
+U+7B80	kTraditionalVariant	U+7C21
+U+7BAB	kTraditionalVariant	U+7C2B
+U+7BC0	kSimplifiedVariant	U+8282
+U+7BC4	kSimplifiedVariant	U+8303
+U+7BC9	kSimplifiedVariant	U+7B51
+U+7BE4	kSimplifiedVariant	U+7B03
+U+7BEE	kTraditionalVariant	U+7C43
+U+7BF1	kSimplifiedVariant	U+7BF1
+U+7BF1	kTraditionalVariant	U+7BF1 U+7C6C
+U+7C21	kSimplifiedVariant	U+7B80
+U+7C2B	kSimplifiedVariant	U+7BAB
+U+7C3D	kSimplifiedVariant	U+7B7E
+U+7C43	kSimplifiedVariant	U+7BEE
+U+7C4C	kSimplifiedVariant	U+7B79
+U+7C60	kSimplifiedVariant	U+7B3C
+U+7C64	kSimplifiedVariant	U+7B7E
+U+7C6C	kSimplifiedVariant	U+7BF1
+U+7C7B	kTraditionalVariant	U+985E
+U+7CAA	kTraditionalVariant	U+7CDE
+U+7CAE	kSimplifiedVariant	U+7CAE
+U+7CAE	kTraditionalVariant	U+7CAE U+7CE7
+U+7CDE	kSimplifiedVariant	U+7CAA
+U+7CE7	kSimplifiedVariant	U+7CAE
+U+7CF0	kSimplifiedVariant	U+56E2 U+30AB6
+U+7CFB	kSimplifiedVariant	U+7CFB
+U+7CFB	kTraditionalVariant	U+4FC2 U+7CFB U+7E6B
+U+7CFE	kSimplifiedVariant	U+7EA0
+U+7D00	kSimplifiedVariant	U+7EAA
+U+7D04	kSimplifiedVariant	U+7EA6
+U+7D05	kSimplifiedVariant	U+7EA2
+U+7D0B	kSimplifiedVariant	U+7EB9
+U+7D0D	kSimplifiedVariant	U+7EB3
+U+7D10	kSimplifiedVariant	U+7EBD
+U+7D14	kSimplifiedVariant	U+7EAF
+U+7D17	kSimplifiedVariant	U+7EB1
+U+7D19	kSimplifiedVariant	U+7EB8
+U+7D1A	kSimplifiedVariant	U+7EA7
+U+7D1B	kSimplifiedVariant	U+7EB7
+U+7D21	kSimplifiedVariant	U+7EBA
+U+7D27	kTraditionalVariant	U+7DCA
+U+7D2C	kSimplifiedVariant	U+4337
+U+7D2F	kSimplifiedVariant	U+7D2F
+U+7D2F	kTraditionalVariant	U+7D2F U+7E8D
+U+7D30	kSimplifiedVariant	U+7EC6
+U+7D33	kSimplifiedVariant	U+7EC5
+U+7D39	kSimplifiedVariant	U+7ECD
+U+7D3A	kSimplifiedVariant	U+7EC0
+U+7D42	kSimplifiedVariant	U+7EC8
+U+7D43	kSimplifiedVariant	U+30B08
+U+7D44	kSimplifiedVariant	U+7EC4
+U+7D50	kSimplifiedVariant	U+7ED3
+U+7D55	kSimplifiedVariant	U+7EDD
+U+7D5E	kSimplifiedVariant	U+7EDE
+U+7D61	kSimplifiedVariant	U+7EDC
+U+7D62	kSimplifiedVariant	U+7EDA
+U+7D66	kSimplifiedVariant	U+7ED9
+U+7D71	kSimplifiedVariant	U+7EDF
+U+7D72	kSimplifiedVariant	U+4E1D
+U+7D76	kSimplifiedVariant	U+7EDD
+U+7D79	kSimplifiedVariant	U+7EE2
+U+7D89	kSimplifiedVariant	U+7EE3
+U+7D93	kSimplifiedVariant	U+7ECF
+U+7D9C	kSimplifiedVariant	U+7EFC
+U+7DA0	kSimplifiedVariant	U+7EFF
+U+7DAD	kSimplifiedVariant	U+7EF4
+U+7DB1	kSimplifiedVariant	U+7EB2
+U+7DB2	kSimplifiedVariant	U+7F51
+U+7DB3	kSimplifiedVariant	U+7EF7
+U+7DB4	kSimplifiedVariant	U+7F00
+U+7DB8	kSimplifiedVariant	U+7EB6
+U+7DBB	kSimplifiedVariant	U+7EFD
+U+7DBF	kSimplifiedVariant	U+7EF5
+U+7DCA	kSimplifiedVariant	U+7D27
+U+7DD1	kSimplifiedVariant	U+7EFF
+U+7DD8	kSimplifiedVariant	U+7F04
+U+7DDA	kSimplifiedVariant	U+7F10
+U+7DDE	kSimplifiedVariant	U+7F0E
+U+7DE0	kSimplifiedVariant	U+7F14
+U+7DE3	kSimplifiedVariant	U+7F18
+U+7DE8	kSimplifiedVariant	U+7F16
+U+7DE9	kSimplifiedVariant	U+7F13
+U+7DEF	kSimplifiedVariant	U+7EAC
+U+7DF4	kSimplifiedVariant	U+7EC3
+U+7DFB	kSimplifiedVariant	U+81F4 U+30B2B
+U+7E1B	kSimplifiedVariant	U+7F1A
+U+7E2B	kSimplifiedVariant	U+7F1D
+U+7E2E	kSimplifiedVariant	U+7F29
+U+7E31	kSimplifiedVariant	U+7EB5
+U+7E34	kSimplifiedVariant	U+7EA4 U+30B2E
+U+7E3D	kSimplifiedVariant	U+603B
+U+7E3E	kSimplifiedVariant	U+7EE9
+U+7E43	kSimplifiedVariant	U+7EF7
+U+7E54	kSimplifiedVariant	U+7EC7
+U+7E55	kSimplifiedVariant	U+7F2E
+U+7E61	kSimplifiedVariant	U+7EE3 U+30B29
+U+7E69	kSimplifiedVariant	U+7EF3
+U+7E6B	kSimplifiedVariant	U+7CFB
+U+7E79	kSimplifiedVariant	U+7ECE
+U+7E7C	kSimplifiedVariant	U+7EE7
+U+7E8C	kSimplifiedVariant	U+7EED
+U+7E8D	kSimplifiedVariant	U+7D2F
+U+7E94	kSimplifiedVariant	U+624D
+U+7E96	kSimplifiedVariant	U+7EA4
+U+7EA0	kTraditionalVariant	U+7CFE
+U+7EA2	kTraditionalVariant	U+7D05
+U+7EA4	kTraditionalVariant	U+7E34 U+7E96
+U+7EA6	kTraditionalVariant	U+7D04
+U+7EA7	kTraditionalVariant	U+7D1A
+U+7EAA	kTraditionalVariant	U+7D00
+U+7EAC	kTraditionalVariant	U+7DEF
+U+7EAF	kTraditionalVariant	U+7D14
+U+7EB1	kTraditionalVariant	U+7D17
+U+7EB2	kTraditionalVariant	U+7DB1
+U+7EB3	kTraditionalVariant	U+7D0D
+U+7EB5	kTraditionalVariant	U+7E31
+U+7EB6	kTraditionalVariant	U+7DB8
+U+7EB7	kTraditionalVariant	U+7D1B
+U+7EB8	kTraditionalVariant	U+7D19
+U+7EB9	kTraditionalVariant	U+7D0B
+U+7EBA	kTraditionalVariant	U+7D21
+U+7EBD	kTraditionalVariant	U+7D10
+U+7EC0	kTraditionalVariant	U+7D3A
+U+7EC3	kTraditionalVariant	U+7DF4
+U+7EC4	kTraditionalVariant	U+7D44
+U+7EC5	kTraditionalVariant	U+7D33
+U+7EC6	kTraditionalVariant	U+7D30
+U+7EC7	kTraditionalVariant	U+7E54
+U+7EC8	kTraditionalVariant	U+7D42
+U+7ECD	kTraditionalVariant	U+7D39
+U+7ECE	kTraditionalVariant	U+7E79
+U+7ECF	kTraditionalVariant	U+7D93
+U+7ED3	kTraditionalVariant	U+7D50
+U+7ED9	kTraditionalVariant	U+7D66
+U+7EDA	kTraditionalVariant	U+7D62
+U+7EDC	kTraditionalVariant	U+7D61
+U+7EDD	kTraditionalVariant	U+7D55 U+7D76
+U+7EDE	kTraditionalVariant	U+7D5E
+U+7EDF	kTraditionalVariant	U+7D71
+U+7EE2	kTraditionalVariant	U+7D79
+U+7EE3	kTraditionalVariant	U+7D89 U+7E61
+U+7EE7	kTraditionalVariant	U+7E7C
+U+7EE9	kTraditionalVariant	U+7E3E
+U+7EED	kTraditionalVariant	U+7E8C
+U+7EF3	kTraditionalVariant	U+7E69
+U+7EF4	kTraditionalVariant	U+7DAD
+U+7EF5	kTraditionalVariant	U+7DBF
+U+7EF7	kTraditionalVariant	U+7DB3 U+7E43
+U+7EFC	kTraditionalVariant	U+7D9C
+U+7EFD	kTraditionalVariant	U+7DBB
+U+7EFF	kTraditionalVariant	U+7DA0 U+7DD1
+U+7F00	kTraditionalVariant	U+7DB4
+U+7F04	kTraditionalVariant	U+7DD8
+U+7F0E	kTraditionalVariant	U+7DDE
+U+7F10	kTraditionalVariant	U+7DDA
+U+7F13	kTraditionalVariant	U+7DE9
+U+7F14	kTraditionalVariant	U+7DE0
+U+7F16	kTraditionalVariant	U+7DE8
+U+7F18	kTraditionalVariant	U+7DE3
+U+7F1A	kTraditionalVariant	U+7E1B
+U+7F1D	kTraditionalVariant	U+7E2B
+U+7F29	kTraditionalVariant	U+7E2E
+U+7F2E	kTraditionalVariant	U+7E55
+U+7F3D	kSimplifiedVariant	U+94B5
+U+7F48	kSimplifiedVariant	U+575B
+U+7F4E	kSimplifiedVariant	U+575B
+U+7F51	kSimplifiedVariant	U+7F51
+U+7F51	kTraditionalVariant	U+7DB2 U+7F51
+U+7F57	kSimplifiedVariant	U+7F57
+U+7F57	kTraditionalVariant	U+7F57 U+7F85
+U+7F5A	kTraditionalVariant	U+7F70
+U+7F62	kSimplifiedVariant	U+7F62
+U+7F62	kTraditionalVariant	U+7F62 U+7F77
+U+7F70	kSimplifiedVariant	U+7F5A
+U+7F75	kSimplifiedVariant	U+9A82
+U+7F77	kSimplifiedVariant	U+7F62
+U+7F85	kSimplifiedVariant	U+7F57
+U+7FA9	kSimplifiedVariant	U+4E49
+U+7FD2	kSimplifiedVariant	U+4E60
+U+803B	kSimplifiedVariant	U+803B
+U+803B	kTraditionalVariant	U+6065 U+803B
+U+804C	kSimplifiedVariant	U+804C
+U+804C	kTraditionalVariant	U+804C U+8077
+U+8054	kSimplifiedVariant	U+8054
+U+8054	kTraditionalVariant	U+8054 U+806F
+U+8056	kSimplifiedVariant	U+5723
+U+805E	kSimplifiedVariant	U+95FB
+U+806A	kTraditionalVariant	U+8070
+U+806F	kSimplifiedVariant	U+8054
+U+8070	kSimplifiedVariant	U+806A
+U+8072	kSimplifiedVariant	U+58F0
+U+8077	kSimplifiedVariant	U+804C
+U+807D	kSimplifiedVariant	U+542C
+U+8083	kTraditionalVariant	U+8085
+U+8085	kSimplifiedVariant	U+8083
+U+80A0	kTraditionalVariant	U+8178
+U+80A4	kTraditionalVariant	U+819A
+U+80BE	kTraditionalVariant	U+814E
+U+80BF	kTraditionalVariant	U+816B
+U+80C0	kTraditionalVariant	U+8139
+U+80C1	kTraditionalVariant	U+8105
+U+80C6	kSimplifiedVariant	U+80C6
+U+80C6	kTraditionalVariant	U+80C6 U+81BD
+U+80DC	kSimplifiedVariant	U+80DC
+U+80DC	kTraditionalVariant	U+52DD U+80DC
+U+80E1	kSimplifiedVariant	U+80E1
+U+80E1	kTraditionalVariant	U+80E1 U+885A U+9B0D
+U+80E7	kTraditionalVariant	U+6727
+U+80F6	kTraditionalVariant	U+81A0
+U+8105	kSimplifiedVariant	U+80C1
+U+8108	kSimplifiedVariant	U+8109
+U+8109	kSimplifiedVariant	U+8109
+U+8109	kTraditionalVariant	U+8108 U+8109
+U+810D	kSimplifiedVariant	U+810D
+U+810D	kTraditionalVariant	U+810D U+81BE
+U+810F	kTraditionalVariant	U+81DF U+9AD2
+U+8111	kTraditionalVariant	U+8166
+U+8113	kTraditionalVariant	U+81BF
+U+811A	kSimplifiedVariant	U+811A
+U+811A	kTraditionalVariant	U+811A U+8173
+U+812B	kSimplifiedVariant	U+8131
+U+8131	kTraditionalVariant	U+812B
+U+8139	kSimplifiedVariant	U+80C0
+U+814E	kSimplifiedVariant	U+80BE
+U+8166	kSimplifiedVariant	U+8111
+U+816B	kSimplifiedVariant	U+80BF
+U+8173	kSimplifiedVariant	U+811A
+U+8178	kSimplifiedVariant	U+80A0
+U+817E	kTraditionalVariant	U+9A30
+U+819A	kSimplifiedVariant	U+80A4
+U+81A0	kSimplifiedVariant	U+80F6
+U+81BD	kSimplifiedVariant	U+80C6
+U+81BE	kSimplifiedVariant	U+810D
+U+81BF	kSimplifiedVariant	U+8113
+U+81DF	kSimplifiedVariant	U+810F
+U+81E8	kSimplifiedVariant	U+4E34
+U+81F4	kSimplifiedVariant	U+81F4
+U+81F4	kTraditionalVariant	U+7DFB U+81F4
+U+81FA	kSimplifiedVariant	U+53F0
+U+8206	kTraditionalVariant	U+8F3F
+U+8207	kSimplifiedVariant	U+4E0E
+U+8208	kSimplifiedVariant	U+5174
+U+820A	kSimplifiedVariant	U+65E7
+U+820D	kSimplifiedVariant	U+820D
+U+820D	kTraditionalVariant	U+6368 U+820D
+U+8230	kTraditionalVariant	U+8266
+U+8266	kSimplifiedVariant	U+8230
+U+827A	kTraditionalVariant	U+85DD
+U+8282	kTraditionalVariant	U+7BC0
+U+82BB	kSimplifiedVariant	U+520D
+U+82CD	kTraditionalVariant	U+84BC
+U+82CF	kSimplifiedVariant	U+82CF
+U+82CF	kTraditionalVariant	U+56CC U+82CF U+8607
+U+8303	kSimplifiedVariant	U+8303
+U+8303	kTraditionalVariant	U+7BC4 U+8303
+U+830E	kTraditionalVariant	U+8396
+U+8350	kSimplifiedVariant	U+8350
+U+8350	kTraditionalVariant	U+8350 U+85A6
+U+8361	kTraditionalVariant	U+76EA U+8569
+U+8363	kSimplifiedVariant	U+8363
+U+8363	kTraditionalVariant	U+69AE U+8363
+U+836F	kTraditionalVariant	U+846F U+85E5
+U+838A	kSimplifiedVariant	U+5E84
+U+8396	kSimplifiedVariant	U+830E
+U+83B2	kTraditionalVariant	U+84EE
+U+83B7	kTraditionalVariant	U+7372 U+7A6B
+U+83EF	kSimplifiedVariant	U+534E
+U+8424	kTraditionalVariant	U+87A2
+U+8425	kTraditionalVariant	U+71DF
+U+8427	kTraditionalVariant	U+856D
+U+8428	kTraditionalVariant	U+85A9
+U+842C	kSimplifiedVariant	U+4E07
+U+8449	kSimplifiedVariant	U+53F6
+U+8457	kSimplifiedVariant	U+7740 U+8457
+U+8457	kTraditionalVariant	U+8457
+U+846F	kSimplifiedVariant	U+836F
+U+8499	kSimplifiedVariant	U+8499 U+30C21
+U+8499	kTraditionalVariant	U+61DE U+6FDB U+77C7 U+8499
+U+84BC	kSimplifiedVariant	U+82CD
+U+84CB	kSimplifiedVariant	U+76D6
+U+84DD	kTraditionalVariant	U+85CD
+U+84EE	kSimplifiedVariant	U+83B2
+U+8511	kSimplifiedVariant	U+8511
+U+8511	kTraditionalVariant	U+8511 U+884A
+U+8537	kTraditionalVariant	U+8594
+U+8569	kSimplifiedVariant	U+8361
+U+856D	kSimplifiedVariant	U+8427
+U+8591	kSimplifiedVariant	U+59DC
+U+8594	kSimplifiedVariant	U+8537
+U+85A6	kSimplifiedVariant	U+8350
+U+85A9	kSimplifiedVariant	U+8428
+U+85C9	kSimplifiedVariant	U+501F U+85C9
+U+85C9	kTraditionalVariant	U+85C9
+U+85CD	kSimplifiedVariant	U+84DD
+U+85DD	kSimplifiedVariant	U+827A
+U+85E5	kSimplifiedVariant	U+836F
+U+8607	kSimplifiedVariant	U+82CF
+U+862D	kSimplifiedVariant	U+5170 U+2C795
+U+864F	kTraditionalVariant	U+865C
+U+8651	kTraditionalVariant	U+616E
+U+8655	kSimplifiedVariant	U+5904
+U+865A	kTraditionalVariant	U+865B
+U+865B	kSimplifiedVariant	U+865A
+U+865C	kSimplifiedVariant	U+864F
+U+865F	kSimplifiedVariant	U+53F7
+U+866B	kSimplifiedVariant	U+866B
+U+866B	kTraditionalVariant	U+866B U+87F2
+U+8680	kTraditionalVariant	U+8755
+U+8695	kSimplifiedVariant	U+8695
+U+8695	kTraditionalVariant	U+8695 U+8836
+U+86CA	kTraditionalVariant	U+8831
+U+86EE	kSimplifiedVariant	U+86EE
+U+86EE	kTraditionalVariant	U+86EE U+883B
+U+86F0	kSimplifiedVariant	U+86F0
+U+86F0	kTraditionalVariant	U+86F0 U+87C4
+U+8755	kSimplifiedVariant	U+8680
+U+87A2	kSimplifiedVariant	U+8424
+U+87C4	kSimplifiedVariant	U+86F0
+U+87F2	kSimplifiedVariant	U+866B
+U+8831	kSimplifiedVariant	U+86CA
+U+8836	kSimplifiedVariant	U+8695
+U+883B	kSimplifiedVariant	U+86EE
+U+8846	kSimplifiedVariant	U+4F17
+U+884A	kSimplifiedVariant	U+8511
+U+8853	kSimplifiedVariant	U+672F
+U+8854	kTraditionalVariant	U+929C
+U+8855	kSimplifiedVariant	U+540C
+U+885A	kSimplifiedVariant	U+80E1
+U+885B	kSimplifiedVariant	U+536B
+U+885D	kSimplifiedVariant	U+51B2
+U+8865	kSimplifiedVariant	U+8865
+U+8865	kTraditionalVariant	U+8865 U+88DC
+U+8868	kSimplifiedVariant	U+8868
+U+8868	kTraditionalVariant	U+8868 U+9336
+U+8879	kSimplifiedVariant	U+53EA
+U+88AD	kTraditionalVariant	U+8972
+U+88C5	kTraditionalVariant	U+88DD
+U+88CF	kSimplifiedVariant	U+91CC
+U+88DC	kSimplifiedVariant	U+8865
+U+88DD	kSimplifiedVariant	U+88C5
+U+88E1	kSimplifiedVariant	U+88E1 U+91CC
+U+88E1	kTraditionalVariant	U+88E1
+U+88FD	kSimplifiedVariant	U+5236
+U+8907	kSimplifiedVariant	U+590D
+U+891B	kTraditionalVariant	U+8938
+U+8934	kTraditionalVariant	U+8964
+U+8938	kSimplifiedVariant	U+891B
+U+893B	kSimplifiedVariant	U+4EB5
+U+8964	kSimplifiedVariant	U+8934
+U+8972	kSimplifiedVariant	U+88AD
+U+8986	kSimplifiedVariant	U+590D U+8986
+U+8986	kTraditionalVariant	U+8986
+U+898B	kSimplifiedVariant	U+89C1
+U+898F	kSimplifiedVariant	U+89C4
+U+8996	kSimplifiedVariant	U+89C6
+U+89AA	kSimplifiedVariant	U+4EB2
+U+89BA	kSimplifiedVariant	U+89C9
+U+89BD	kSimplifiedVariant	U+89C8
+U+89C0	kSimplifiedVariant	U+89C2
+U+89C1	kTraditionalVariant	U+898B
+U+89C2	kTraditionalVariant	U+89C0
+U+89C4	kTraditionalVariant	U+898F
+U+89C6	kTraditionalVariant	U+8996
+U+89C8	kTraditionalVariant	U+89BD
+U+89C9	kTraditionalVariant	U+89BA
+U+89E6	kTraditionalVariant	U+89F8
+U+89F8	kSimplifiedVariant	U+89E6
+U+8A02	kSimplifiedVariant	U+8BA2
+U+8A03	kSimplifiedVariant	U+8BA3
+U+8A08	kSimplifiedVariant	U+8BA1
+U+8A0A	kSimplifiedVariant	U+8BAF
+U+8A0E	kSimplifiedVariant	U+8BA8
+U+8A13	kSimplifiedVariant	U+8BAD
+U+8A17	kSimplifiedVariant	U+8BAC
+U+8A18	kSimplifiedVariant	U+8BB0
+U+8A1B	kSimplifiedVariant	U+8BB9
+U+8A1D	kSimplifiedVariant	U+8BB6
+U+8A1F	kSimplifiedVariant	U+8BBC
+U+8A23	kSimplifiedVariant	U+8BC0
+U+8A25	kSimplifiedVariant	U+8BB7
+U+8A2A	kSimplifiedVariant	U+8BBF
+U+8A2D	kSimplifiedVariant	U+8BBE
+U+8A31	kSimplifiedVariant	U+8BB8
+U+8A34	kSimplifiedVariant	U+8BC9
+U+8A3A	kSimplifiedVariant	U+8BCA
+U+8A3B	kSimplifiedVariant	U+6CE8 U+2C8E3
+U+8A50	kSimplifiedVariant	U+8BC8
+U+8A55	kSimplifiedVariant	U+8BC4
+U+8A5B	kSimplifiedVariant	U+8BC5
+U+8A5E	kSimplifiedVariant	U+8BCD
+U+8A66	kSimplifiedVariant	U+8BD5
+U+8A69	kSimplifiedVariant	U+8BD7
+U+8A70	kSimplifiedVariant	U+8BD8
+U+8A71	kSimplifiedVariant	U+8BDD
+U+8A72	kSimplifiedVariant	U+8BE5
+U+8A73	kSimplifiedVariant	U+8BE6
+U+8A87	kSimplifiedVariant	U+5938
+U+8A89	kSimplifiedVariant	U+8A89
+U+8A89	kTraditionalVariant	U+8A89 U+8B7D
+U+8A8A	kTraditionalVariant	U+8B04
+U+8A8C	kSimplifiedVariant	U+5FD7 U+30D67
+U+8A8D	kSimplifiedVariant	U+8BA4
+U+8A95	kSimplifiedVariant	U+8BDE
+U+8A98	kSimplifiedVariant	U+8BF1
+U+8A9E	kSimplifiedVariant	U+8BED
+U+8AA0	kSimplifiedVariant	U+8BDA
+U+8AA3	kSimplifiedVariant	U+8BEC
+U+8AA4	kSimplifiedVariant	U+8BEF
+U+8AA6	kSimplifiedVariant	U+8BF5
+U+8AAA	kSimplifiedVariant	U+8BF4
+U+8AAC	kSimplifiedVariant	U+8BF4
+U+8AB2	kSimplifiedVariant	U+8BFE
+U+8AB9	kSimplifiedVariant	U+8BFD
+U+8ABC	kSimplifiedVariant	U+8C0A
+U+8ABF	kSimplifiedVariant	U+8C03
+U+8AC2	kSimplifiedVariant	U+8C04
+U+8AC4	kSimplifiedVariant	U+8C06
+U+8AC7	kSimplifiedVariant	U+8C08
+U+8ACB	kSimplifiedVariant	U+8BF7
+U+8AD2	kSimplifiedVariant	U+8C05
+U+8AD6	kSimplifiedVariant	U+8BBA
+U+8ADC	kSimplifiedVariant	U+8C0D
+U+8AE6	kSimplifiedVariant	U+8C1B
+U+8AE7	kSimplifiedVariant	U+8C10
+U+8AEB	kSimplifiedVariant	U+8C0F
+U+8AEE	kSimplifiedVariant	U+8C18
+U+8AF7	kSimplifiedVariant	U+8BBD
+U+8AF8	kSimplifiedVariant	U+8BF8
+U+8AFE	kSimplifiedVariant	U+8BFA
+U+8B00	kSimplifiedVariant	U+8C0B
+U+8B01	kSimplifiedVariant	U+8C12
+U+8B02	kSimplifiedVariant	U+8C13
+U+8B04	kSimplifiedVariant	U+8A8A
+U+8B14	kSimplifiedVariant	U+8C11
+U+8B17	kSimplifiedVariant	U+8C24
+U+8B19	kSimplifiedVariant	U+8C26
+U+8B1B	kSimplifiedVariant	U+8BB2
+U+8B1D	kSimplifiedVariant	U+8C22
+U+8B20	kSimplifiedVariant	U+8C23
+U+8B21	kSimplifiedVariant	U+8C23
+U+8B2C	kSimplifiedVariant	U+8C2C
+U+8B33	kSimplifiedVariant	U+8BB4
+U+8B39	kSimplifiedVariant	U+8C28
+U+8B49	kSimplifiedVariant	U+8BC1
+U+8B58	kSimplifiedVariant	U+8BC6
+U+8B5A	kSimplifiedVariant	U+8C2D
+U+8B5C	kSimplifiedVariant	U+8C31
+U+8B6F	kSimplifiedVariant	U+8BD1
+U+8B70	kSimplifiedVariant	U+8BAE
+U+8B74	kSimplifiedVariant	U+8C34
+U+8B77	kSimplifiedVariant	U+62A4
+U+8B7D	kSimplifiedVariant	U+8A89
+U+8B80	kSimplifiedVariant	U+8BFB
+U+8B8A	kSimplifiedVariant	U+53D8
+U+8B93	kSimplifiedVariant	U+8BA9
+U+8B9A	kSimplifiedVariant	U+2C92E
+U+8BA1	kTraditionalVariant	U+8A08
+U+8BA2	kTraditionalVariant	U+8A02
+U+8BA3	kTraditionalVariant	U+8A03
+U+8BA4	kTraditionalVariant	U+8A8D
+U+8BA8	kTraditionalVariant	U+8A0E
+U+8BA9	kTraditionalVariant	U+8B93
+U+8BAC	kTraditionalVariant	U+8A17
+U+8BAD	kTraditionalVariant	U+8A13
+U+8BAE	kTraditionalVariant	U+8B70
+U+8BAF	kTraditionalVariant	U+8A0A
+U+8BB0	kTraditionalVariant	U+8A18
+U+8BB2	kTraditionalVariant	U+8B1B
+U+8BB4	kTraditionalVariant	U+8B33
+U+8BB6	kTraditionalVariant	U+8A1D
+U+8BB7	kTraditionalVariant	U+8A25
+U+8BB8	kTraditionalVariant	U+8A31
+U+8BB9	kTraditionalVariant	U+8A1B
+U+8BBA	kTraditionalVariant	U+8AD6
+U+8BBC	kTraditionalVariant	U+8A1F
+U+8BBD	kTraditionalVariant	U+8AF7
+U+8BBE	kTraditionalVariant	U+8A2D
+U+8BBF	kTraditionalVariant	U+8A2A
+U+8BC0	kTraditionalVariant	U+8A23
+U+8BC1	kTraditionalVariant	U+8B49
+U+8BC4	kTraditionalVariant	U+8A55
+U+8BC5	kTraditionalVariant	U+8A5B
+U+8BC6	kTraditionalVariant	U+8B58
+U+8BC8	kTraditionalVariant	U+8A50
+U+8BC9	kTraditionalVariant	U+8A34
+U+8BCA	kTraditionalVariant	U+8A3A
+U+8BCD	kTraditionalVariant	U+8A5E
+U+8BD1	kTraditionalVariant	U+8B6F
+U+8BD5	kTraditionalVariant	U+8A66
+U+8BD7	kTraditionalVariant	U+8A69
+U+8BD8	kTraditionalVariant	U+8A70
+U+8BDA	kTraditionalVariant	U+8AA0
+U+8BDD	kTraditionalVariant	U+8A71
+U+8BDE	kTraditionalVariant	U+8A95
+U+8BE5	kTraditionalVariant	U+8A72
+U+8BE6	kTraditionalVariant	U+8A73
+U+8BEC	kTraditionalVariant	U+8AA3
+U+8BED	kTraditionalVariant	U+8A9E
+U+8BEF	kTraditionalVariant	U+8AA4
+U+8BF1	kTraditionalVariant	U+8A98
+U+8BF4	kTraditionalVariant	U+8AAA U+8AAC
+U+8BF5	kTraditionalVariant	U+8AA6
+U+8BF7	kTraditionalVariant	U+8ACB
+U+8BF8	kTraditionalVariant	U+8AF8
+U+8BFA	kTraditionalVariant	U+8AFE
+U+8BFB	kTraditionalVariant	U+8B80
+U+8BFD	kTraditionalVariant	U+8AB9
+U+8BFE	kTraditionalVariant	U+8AB2
+U+8C03	kTraditionalVariant	U+8ABF
+U+8C04	kTraditionalVariant	U+8AC2
+U+8C05	kTraditionalVariant	U+8AD2
+U+8C06	kTraditionalVariant	U+8AC4
+U+8C08	kTraditionalVariant	U+8AC7
+U+8C0A	kTraditionalVariant	U+8ABC
+U+8C0B	kTraditionalVariant	U+8B00
+U+8C0D	kTraditionalVariant	U+8ADC
+U+8C0F	kTraditionalVariant	U+8AEB
+U+8C10	kTraditionalVariant	U+8AE7
+U+8C11	kTraditionalVariant	U+8B14
+U+8C12	kTraditionalVariant	U+8B01
+U+8C13	kTraditionalVariant	U+8B02
+U+8C18	kTraditionalVariant	U+8AEE
+U+8C1B	kTraditionalVariant	U+8AE6
+U+8C22	kTraditionalVariant	U+8B1D
+U+8C23	kTraditionalVariant	U+8B20 U+8B21
+U+8C24	kTraditionalVariant	U+8B17
+U+8C26	kTraditionalVariant	U+8B19
+U+8C28	kTraditionalVariant	U+8B39
+U+8C2C	kTraditionalVariant	U+8B2C
+U+8C2D	kTraditionalVariant	U+8B5A
+U+8C31	kTraditionalVariant	U+8B5C
+U+8C34	kTraditionalVariant	U+8B74
+U+8C37	kSimplifiedVariant	U+8C37
+U+8C37	kTraditionalVariant	U+7A40 U+8C37
+U+8C4E	kSimplifiedVariant	U+7AD6
+U+8C50	kSimplifiedVariant	U+4E30
+U+8C6C	kSimplifiedVariant	U+732A
+U+8C9E	kSimplifiedVariant	U+8D1E
+U+8CA0	kSimplifiedVariant	U+8D1F
+U+8CA1	kSimplifiedVariant	U+8D22
+U+8CA2	kSimplifiedVariant	U+8D21
+U+8CA7	kSimplifiedVariant	U+8D2B
+U+8CA8	kSimplifiedVariant	U+8D27
+U+8CA9	kSimplifiedVariant	U+8D29
+U+8CAA	kSimplifiedVariant	U+8D2A
+U+8CAB	kSimplifiedVariant	U+8D2F
+U+8CAC	kSimplifiedVariant	U+8D23
+U+8CAF	kSimplifiedVariant	U+8D2E
+U+8CB0	kSimplifiedVariant	U+8D33
+U+8CB3	kSimplifiedVariant	U+8D30
+U+8CB4	kSimplifiedVariant	U+8D35
+U+8CB6	kSimplifiedVariant	U+8D2C
+U+8CB7	kSimplifiedVariant	U+4E70 U+27E52
+U+8CB8	kSimplifiedVariant	U+8D37
+U+8CBB	kSimplifiedVariant	U+8D39
+U+8CBF	kSimplifiedVariant	U+8D38
+U+8CC0	kSimplifiedVariant	U+8D3A
+U+8CC2	kSimplifiedVariant	U+8D42
+U+8CC3	kSimplifiedVariant	U+8D41
+U+8CC7	kSimplifiedVariant	U+8D44
+U+8CCA	kSimplifiedVariant	U+8D3C
+U+8CD3	kSimplifiedVariant	U+5BBE
+U+8CDC	kSimplifiedVariant	U+8D50
+U+8CDE	kSimplifiedVariant	U+8D4F
+U+8CE0	kSimplifiedVariant	U+8D54
+U+8CE2	kSimplifiedVariant	U+8D24
+U+8CE3	kSimplifiedVariant	U+5356
+U+8CE4	kSimplifiedVariant	U+8D31
+U+8CE6	kSimplifiedVariant	U+8D4B
+U+8CEA	kSimplifiedVariant	U+8D28
+U+8CED	kSimplifiedVariant	U+8D4C
+U+8CF4	kSimplifiedVariant	U+8D56
+U+8CFB	kSimplifiedVariant	U+8D59
+U+8CFC	kSimplifiedVariant	U+8D2D
+U+8D08	kSimplifiedVariant	U+8D60
+U+8D0A	kSimplifiedVariant	U+8D5E
+U+8D13	kSimplifiedVariant	U+8D43 U+30DED
+U+8D16	kSimplifiedVariant	U+8D4E
+U+8D1C	kSimplifiedVariant	U+8D43 U+30DED
+U+8D1E	kTraditionalVariant	U+8C9E
+U+8D1F	kTraditionalVariant	U+8CA0
+U+8D21	kTraditionalVariant	U+8CA2
+U+8D22	kTraditionalVariant	U+8CA1
+U+8D23	kTraditionalVariant	U+8CAC
+U+8D24	kTraditionalVariant	U+8CE2
+U+8D25	kTraditionalVariant	U+6557
+U+8D27	kTraditionalVariant	U+8CA8
+U+8D28	kTraditionalVariant	U+8CEA
+U+8D29	kTraditionalVariant	U+8CA9
+U+8D2A	kTraditionalVariant	U+8CAA
+U+8D2B	kTraditionalVariant	U+8CA7
+U+8D2C	kTraditionalVariant	U+8CB6
+U+8D2D	kTraditionalVariant	U+8CFC
+U+8D2E	kTraditionalVariant	U+8CAF
+U+8D2F	kTraditionalVariant	U+8CAB
+U+8D30	kTraditionalVariant	U+8CB3
+U+8D31	kTraditionalVariant	U+8CE4
+U+8D33	kTraditionalVariant	U+8CB0
+U+8D35	kTraditionalVariant	U+8CB4
+U+8D37	kTraditionalVariant	U+8CB8
+U+8D38	kTraditionalVariant	U+8CBF
+U+8D39	kTraditionalVariant	U+8CBB
+U+8D3A	kTraditionalVariant	U+8CC0
+U+8D3C	kTraditionalVariant	U+8CCA
+U+8D41	kTraditionalVariant	U+8CC3
+U+8D42	kTraditionalVariant	U+8CC2
+U+8D43	kTraditionalVariant	U+8D13 U+8D1C
+U+8D44	kTraditionalVariant	U+8CC7
+U+8D4B	kTraditionalVariant	U+8CE6
+U+8D4C	kTraditionalVariant	U+8CED
+U+8D4E	kTraditionalVariant	U+8D16
+U+8D4F	kTraditionalVariant	U+8CDE
+U+8D50	kTraditionalVariant	U+8CDC
+U+8D54	kTraditionalVariant	U+8CE0
+U+8D56	kTraditionalVariant	U+8CF4
+U+8D59	kTraditionalVariant	U+8CFB
+U+8D5E	kTraditionalVariant	U+8D0A
+U+8D60	kTraditionalVariant	U+8D08
+U+8D8B	kSimplifiedVariant	U+8D8B
+U+8D8B	kTraditionalVariant	U+8D8B U+8DA8
+U+8DA8	kSimplifiedVariant	U+8D8B
+U+8DC3	kTraditionalVariant	U+8E8D
+U+8DE1	kSimplifiedVariant	U+8FF9
+U+8DF5	kTraditionalVariant	U+8E10
+U+8E0A	kSimplifiedVariant	U+8E0A
+U+8E0A	kTraditionalVariant	U+8E0A U+8E34
+U+8E0C	kTraditionalVariant	U+8E8A
+U+8E10	kSimplifiedVariant	U+8DF5
+U+8E2A	kSimplifiedVariant	U+8E2A
+U+8E2A	kTraditionalVariant	U+8E2A U+8E64
+U+8E34	kSimplifiedVariant	U+8E0A
+U+8E5F	kSimplifiedVariant	U+320EB
+U+8E64	kSimplifiedVariant	U+8E2A U+27FDB
+U+8E8A	kSimplifiedVariant	U+8E0C
+U+8E8D	kSimplifiedVariant	U+8DC3
+U+8E8F	kTraditionalVariant	U+8EAA
+U+8EAA	kSimplifiedVariant	U+8E8F
+U+8EAF	kSimplifiedVariant	U+8EAF
+U+8EAF	kTraditionalVariant	U+8EAF U+8EC0
+U+8EC0	kSimplifiedVariant	U+8EAF
+U+8ECA	kSimplifiedVariant	U+8F66
+U+8ECC	kSimplifiedVariant	U+8F68
+U+8ECD	kSimplifiedVariant	U+519B
+U+8EDF	kSimplifiedVariant	U+8F6F
+U+8EF8	kSimplifiedVariant	U+8F74
+U+8F03	kSimplifiedVariant	U+8F83
+U+8F09	kSimplifiedVariant	U+8F7D
+U+8F13	kSimplifiedVariant	U+633D U+2CA08
+U+8F14	kSimplifiedVariant	U+8F85
+U+8F15	kSimplifiedVariant	U+8F7B
+U+8F1B	kSimplifiedVariant	U+8F86
+U+8F1D	kSimplifiedVariant	U+8F89
+U+8F29	kSimplifiedVariant	U+8F88
+U+8F2A	kSimplifiedVariant	U+8F6E
+U+8F2F	kSimplifiedVariant	U+8F91
+U+8F38	kSimplifiedVariant	U+8F93
+U+8F3F	kSimplifiedVariant	U+8206
+U+8F44	kSimplifiedVariant	U+8F96
+U+8F49	kSimplifiedVariant	U+8F6C
+U+8F66	kTraditionalVariant	U+8ECA
+U+8F68	kTraditionalVariant	U+8ECC
+U+8F6C	kTraditionalVariant	U+8F49
+U+8F6E	kTraditionalVariant	U+8F2A
+U+8F6F	kTraditionalVariant	U+8EDF
+U+8F74	kTraditionalVariant	U+8EF8
+U+8F7B	kTraditionalVariant	U+8F15
+U+8F7D	kTraditionalVariant	U+8F09
+U+8F83	kTraditionalVariant	U+8F03
+U+8F85	kTraditionalVariant	U+8F14
+U+8F86	kTraditionalVariant	U+8F1B
+U+8F88	kTraditionalVariant	U+8F29
+U+8F89	kTraditionalVariant	U+8F1D
+U+8F91	kTraditionalVariant	U+8F2F
+U+8F93	kTraditionalVariant	U+8F38
+U+8F96	kTraditionalVariant	U+8F44
+U+8F9E	kSimplifiedVariant	U+8F9E
+U+8F9E	kTraditionalVariant	U+8F9E U+8FAD
+U+8F9F	kSimplifiedVariant	U+8F9F
+U+8F9F	kTraditionalVariant	U+8F9F U+95E2
+U+8FA9	kTraditionalVariant	U+8FAF
+U+8FAD	kSimplifiedVariant	U+8F9E
+U+8FAF	kSimplifiedVariant	U+8FA9
+U+8FB2	kSimplifiedVariant	U+519C
+U+8FB9	kSimplifiedVariant	U+8FB9
+U+8FB9	kTraditionalVariant	U+8FB9 U+908A
+U+8FBE	kTraditionalVariant	U+9054
+U+8FC1	kSimplifiedVariant	U+8FC1
+U+8FC1	kTraditionalVariant	U+8FC1 U+9077
+U+8FC7	kSimplifiedVariant	U+8FC7
+U+8FC7	kTraditionalVariant	U+8FC7 U+904E
+U+8FC8	kTraditionalVariant	U+9081
+U+8FD0	kTraditionalVariant	U+904B
+U+8FD8	kSimplifiedVariant	U+8FD8
+U+8FD8	kTraditionalVariant	U+8FD8 U+9084
+U+8FDB	kTraditionalVariant	U+9032
+U+8FDC	kSimplifiedVariant	U+8FDC
+U+8FDC	kTraditionalVariant	U+8FDC U+9060
+U+8FDD	kTraditionalVariant	U+9055
+U+8FDE	kTraditionalVariant	U+9023
+U+8FDF	kTraditionalVariant	U+9072
+U+8FF4	kSimplifiedVariant	U+56DE
+U+8FF9	kSimplifiedVariant	U+8FF9
+U+8FF9	kTraditionalVariant	U+8DE1 U+8FF9
+U+9002	kSimplifiedVariant	U+9002
+U+9002	kTraditionalVariant	U+9002 U+9069
+U+9009	kSimplifiedVariant	U+9009
+U+9009	kTraditionalVariant	U+9009 U+9078
+U+900A	kSimplifiedVariant	U+900A
+U+900A	kTraditionalVariant	U+900A U+905C
+U+9012	kSimplifiedVariant	U+9012
+U+9012	kTraditionalVariant	U+9012 U+905E
+U+9023	kSimplifiedVariant	U+8FDE
+U+9032	kSimplifiedVariant	U+8FDB
+U+904B	kSimplifiedVariant	U+8FD0
+U+904E	kSimplifiedVariant	U+8FC7
+U+9054	kSimplifiedVariant	U+8FBE
+U+9055	kSimplifiedVariant	U+8FDD
+U+9057	kTraditionalVariant	U+907A
+U+905C	kSimplifiedVariant	U+900A
+U+905E	kSimplifiedVariant	U+9012
+U+9060	kSimplifiedVariant	U+8FDC
+U+9069	kSimplifiedVariant	U+9002
+U+9072	kSimplifiedVariant	U+8FDF
+U+9077	kSimplifiedVariant	U+8FC1
+U+9078	kSimplifiedVariant	U+9009
+U+907A	kSimplifiedVariant	U+9057
+U+9081	kSimplifiedVariant	U+8FC8
+U+9084	kSimplifiedVariant	U+8FD8
+U+908A	kSimplifiedVariant	U+8FB9
+U+90AE	kTraditionalVariant	U+90F5
+U+90BB	kTraditionalVariant	U+9130
+U+90C1	kSimplifiedVariant	U+90C1
+U+90C1	kTraditionalVariant	U+90C1 U+9B31
+U+90D1	kSimplifiedVariant	U+90D1
+U+90D1	kTraditionalVariant	U+90D1 U+912D
+U+90F5	kSimplifiedVariant	U+90AE
+U+912D	kSimplifiedVariant	U+90D1
+U+9130	kSimplifiedVariant	U+90BB
+U+9166	kTraditionalVariant	U+91B1
+U+9171	kTraditionalVariant	U+91AC
+U+919C	kSimplifiedVariant	U+4E11
+U+91AB	kSimplifiedVariant	U+533B
+U+91AC	kSimplifiedVariant	U+9171
+U+91B1	kSimplifiedVariant	U+9166
+U+91C7	kSimplifiedVariant	U+91C7
+U+91C7	kTraditionalVariant	U+57F0 U+63A1 U+91C7
+U+91CA	kTraditionalVariant	U+91CB
+U+91CB	kSimplifiedVariant	U+91CA
+U+91CC	kSimplifiedVariant	U+91CC
+U+91CC	kTraditionalVariant	U+88CF U+88E1 U+91CC
+U+91DD	kSimplifiedVariant	U+9488
+U+920D	kSimplifiedVariant	U+949D
+U+925B	kSimplifiedVariant	U+94C5
+U+9262	kSimplifiedVariant	U+94B5
+U+9280	kSimplifiedVariant	U+94F6
+U+9283	kSimplifiedVariant	U+94F3
+U+9285	kSimplifiedVariant	U+94DC
+U+9298	kSimplifiedVariant	U+94ED
+U+929C	kSimplifiedVariant	U+8854
+U+92B3	kSimplifiedVariant	U+9510
+U+92B7	kSimplifiedVariant	U+9500
+U+92D2	kSimplifiedVariant	U+950B
+U+92EA	kSimplifiedVariant	U+94FA
+U+92ED	kSimplifiedVariant	U+9510
+U+92FC	kSimplifiedVariant	U+94A2
+U+9318	kSimplifiedVariant	U+9524
+U+931A	kSimplifiedVariant	U+94EE
+U+9320	kSimplifiedVariant	U+952D
+U+9322	kSimplifiedVariant	U+94B1
+U+9326	kSimplifiedVariant	U+9526
+U+932F	kSimplifiedVariant	U+9519
+U+9336	kSimplifiedVariant	U+8868 U+30F8D
+U+934A	kSimplifiedVariant	U+2B500
+U+934D	kSimplifiedVariant	U+9540
+U+935B	kSimplifiedVariant	U+953B
+U+9375	kSimplifiedVariant	U+952E
+U+937C	kSimplifiedVariant	U+30F97
+U+937E	kSimplifiedVariant	U+949F U+953A
+U+9394	kSimplifiedVariant	U+9555
+U+9396	kSimplifiedVariant	U+9501
+U+93C3	kSimplifiedVariant	U+955E
+U+93C7	kSimplifiedVariant	U+65CB U+955F
+U+93E1	kSimplifiedVariant	U+955C
+U+9418	kSimplifiedVariant	U+949F
+U+9435	kSimplifiedVariant	U+94C1
+U+9444	kSimplifiedVariant	U+94F8
+U+9451	kSimplifiedVariant	U+30FAB
+U+945B	kSimplifiedVariant	U+30F5A
+U+947F	kSimplifiedVariant	U+51FF
+U+9488	kTraditionalVariant	U+91DD
+U+949D	kTraditionalVariant	U+920D
+U+949F	kTraditionalVariant	U+937E U+9418
+U+94A2	kTraditionalVariant	U+92FC
+U+94A6	kTraditionalVariant	U+6B3D
+U+94B1	kTraditionalVariant	U+9322
+U+94B5	kTraditionalVariant	U+7F3D U+9262
+U+94C1	kTraditionalVariant	U+9435
+U+94C5	kTraditionalVariant	U+925B
+U+94DC	kTraditionalVariant	U+9285
+U+94ED	kTraditionalVariant	U+9298
+U+94EE	kTraditionalVariant	U+931A
+U+94F3	kTraditionalVariant	U+9283
+U+94F6	kTraditionalVariant	U+9280
+U+94F8	kTraditionalVariant	U+9444
+U+94FA	kTraditionalVariant	U+92EA
+U+9500	kTraditionalVariant	U+92B7
+U+9501	kTraditionalVariant	U+9396
+U+950B	kTraditionalVariant	U+92D2
+U+9510	kTraditionalVariant	U+92B3 U+92ED
+U+9519	kTraditionalVariant	U+932F
+U+9524	kTraditionalVariant	U+9318
+U+9526	kTraditionalVariant	U+9326
+U+952D	kTraditionalVariant	U+9320
+U+952E	kTraditionalVariant	U+9375
+U+953A	kTraditionalVariant	U+937E
+U+953B	kTraditionalVariant	U+935B
+U+9540	kTraditionalVariant	U+934D
+U+9555	kTraditionalVariant	U+9394
+U+955C	kTraditionalVariant	U+93E1
+U+955E	kTraditionalVariant	U+93C3
+U+955F	kTraditionalVariant	U+93C7
+U+9577	kSimplifiedVariant	U+957F
+U+957F	kTraditionalVariant	U+9577
+U+9580	kSimplifiedVariant	U+95E8
+U+9589	kSimplifiedVariant	U+95ED
+U+958B	kSimplifiedVariant	U+5F00 U+2B52D
+U+958F	kSimplifiedVariant	U+95F0
+U+9591	kSimplifiedVariant	U+95F2
+U+9593	kSimplifiedVariant	U+95F4
+U+95A3	kSimplifiedVariant	U+9601
+U+95A4	kSimplifiedVariant	U+5408 U+2CBA4
+U+95A5	kSimplifiedVariant	U+9600
+U+95AD	kSimplifiedVariant	U+95FE
+U+95B1	kSimplifiedVariant	U+9605
+U+95B2	kSimplifiedVariant	U+9605
+U+95BB	kSimplifiedVariant	U+960E
+U+95C6	kSimplifiedVariant	U+677F U+2CBB3
+U+95CA	kSimplifiedVariant	U+9614
+U+95D5	kSimplifiedVariant	U+9619
+U+95DC	kSimplifiedVariant	U+5173
+U+95E1	kSimplifiedVariant	U+9610
+U+95E2	kSimplifiedVariant	U+8F9F U+30FFE
+U+95E8	kTraditionalVariant	U+9580
+U+95ED	kTraditionalVariant	U+9589
+U+95EE	kTraditionalVariant	U+554F
+U+95F0	kTraditionalVariant	U+958F
+U+95F2	kTraditionalVariant	U+9591
+U+95F4	kTraditionalVariant	U+9593
+U+95F7	kTraditionalVariant	U+60B6
+U+95FB	kTraditionalVariant	U+805E
+U+95FE	kTraditionalVariant	U+95AD
+U+9600	kTraditionalVariant	U+95A5
+U+9601	kTraditionalVariant	U+95A3
+U+9605	kTraditionalVariant	U+95B1 U+95B2
+U+960E	kTraditionalVariant	U+95BB
+U+9610	kTraditionalVariant	U+95E1
+U+9614	kTraditionalVariant	U+95CA
+U+9619	kTraditionalVariant	U+95D5
+U+961F	kTraditionalVariant	U+968A
+U+9633	kTraditionalVariant	U+967D
+U+9634	kTraditionalVariant	U+9670
+U+9635	kTraditionalVariant	U+9663
+U+9636	kTraditionalVariant	U+968E
+U+9645	kSimplifiedVariant	U+9645
+U+9645	kTraditionalVariant	U+9645 U+969B
+U+9646	kTraditionalVariant	U+9678
+U+9648	kTraditionalVariant	U+9673
+U+9663	kSimplifiedVariant	U+9635
+U+9669	kTraditionalVariant	U+96AA
+U+9670	kSimplifiedVariant	U+9634
+U+9673	kSimplifiedVariant	U+9648
+U+9678	kSimplifiedVariant	U+9646
+U+967D	kSimplifiedVariant	U+9633
+U+968A	kSimplifiedVariant	U+961F
+U+968E	kSimplifiedVariant	U+9636
+U+968F	kSimplifiedVariant	U+968F
+U+968F	kTraditionalVariant	U+968F U+96A8
+U+9690	kSimplifiedVariant	U+9690
+U+9690	kTraditionalVariant	U+9690 U+96B1
+U+969B	kSimplifiedVariant	U+9645
+U+96A8	kSimplifiedVariant	U+968F
+U+96AA	kSimplifiedVariant	U+9669
+U+96B1	kSimplifiedVariant	U+9690
+U+96BB	kSimplifiedVariant	U+53EA
+U+96BE	kSimplifiedVariant	U+96BE
+U+96BE	kTraditionalVariant	U+96BE U+96E3
+U+96D9	kSimplifiedVariant	U+53CC
+U+96DC	kSimplifiedVariant	U+6742
+U+96DE	kSimplifiedVariant	U+9E21
+U+96E2	kSimplifiedVariant	U+79BB
+U+96E3	kSimplifiedVariant	U+96BE
+U+96F2	kSimplifiedVariant	U+4E91
+U+96FB	kSimplifiedVariant	U+7535
+U+96FE	kTraditionalVariant	U+9727
+U+9727	kSimplifiedVariant	U+96FE
+U+9748	kSimplifiedVariant	U+7075
+U+9759	kSimplifiedVariant	U+9759
+U+9759	kTraditionalVariant	U+9759 U+975C
+U+975C	kSimplifiedVariant	U+9759
+U+9762	kSimplifiedVariant	U+9762
+U+9762	kTraditionalVariant	U+9762 U+9EB5
+U+978F	kSimplifiedVariant	U+5DE9
+U+97A6	kSimplifiedVariant	U+79CB
+U+97C6	kSimplifiedVariant	U+5343 U+31076
+U+97D3	kSimplifiedVariant	U+97E9
+U+97E9	kTraditionalVariant	U+97D3
+U+97F5	kSimplifiedVariant	U+97F5
+U+97F5	kTraditionalVariant	U+97F5 U+97FB
+U+97FB	kSimplifiedVariant	U+97F5 U+31090
+U+97FF	kSimplifiedVariant	U+54CD
+U+9802	kSimplifiedVariant	U+9876
+U+9803	kSimplifiedVariant	U+9877
+U+9805	kSimplifiedVariant	U+9879
+U+9806	kSimplifiedVariant	U+987A
+U+9808	kSimplifiedVariant	U+987B
+U+980C	kSimplifiedVariant	U+9882
+U+9810	kSimplifiedVariant	U+9884
+U+9811	kSimplifiedVariant	U+987D
+U+9812	kSimplifiedVariant	U+9881
+U+9813	kSimplifiedVariant	U+987F
+U+9817	kSimplifiedVariant	U+9887
+U+9818	kSimplifiedVariant	U+9886
+U+982D	kSimplifiedVariant	U+5934
+U+9839	kSimplifiedVariant	U+9893
+U+983B	kSimplifiedVariant	U+9891
+U+983D	kSimplifiedVariant	U+9893
+U+9846	kSimplifiedVariant	U+9897
+U+984C	kSimplifiedVariant	U+9898
+U+984D	kSimplifiedVariant	U+989D
+U+984F	kSimplifiedVariant	U+989C
+U+9853	kSimplifiedVariant	U+989B
+U+9854	kSimplifiedVariant	U+989C
+U+9858	kSimplifiedVariant	U+613F U+2B5B8
+U+985E	kSimplifiedVariant	U+7C7B
+U+9867	kSimplifiedVariant	U+987E
+U+986F	kSimplifiedVariant	U+663E
+U+9876	kTraditionalVariant	U+9802
+U+9877	kTraditionalVariant	U+9803
+U+9879	kTraditionalVariant	U+9805
+U+987A	kTraditionalVariant	U+9806
+U+987B	kTraditionalVariant	U+9808 U+9B1A
+U+987D	kTraditionalVariant	U+9811
+U+987E	kTraditionalVariant	U+9867
+U+987F	kTraditionalVariant	U+9813
+U+9881	kTraditionalVariant	U+9812
+U+9882	kTraditionalVariant	U+980C
+U+9884	kTraditionalVariant	U+9810
+U+9886	kTraditionalVariant	U+9818
+U+9887	kTraditionalVariant	U+9817
+U+9891	kTraditionalVariant	U+983B
+U+9893	kTraditionalVariant	U+9839 U+983D
+U+9897	kTraditionalVariant	U+9846
+U+9898	kTraditionalVariant	U+984C
+U+989B	kTraditionalVariant	U+9853
+U+989C	kTraditionalVariant	U+984F U+9854
+U+989D	kTraditionalVariant	U+984D
+U+98A8	kSimplifiedVariant	U+98CE
+U+98B1	kSimplifiedVariant	U+53F0 U+310D7
+U+98B3	kSimplifiedVariant	U+522E
+U+98CE	kSimplifiedVariant	U+98CE
+U+98CE	kTraditionalVariant	U+98A8 U+98CE
+U+98DB	kSimplifiedVariant	U+98DE
+U+98DE	kTraditionalVariant	U+98DB
+U+98E2	kSimplifiedVariant	U+9965
+U+98E8	kTraditionalVariant	U+9957
+U+98EF	kSimplifiedVariant	U+996D
+U+98FC	kSimplifiedVariant	U+9972
+U+98FD	kSimplifiedVariant	U+9971
+U+98FE	kSimplifiedVariant	U+9970
+U+990A	kSimplifiedVariant	U+517B
+U+9913	kSimplifiedVariant	U+997F
+U+9918	kSimplifiedVariant	U+4F59 U+9980
+U+991E	kSimplifiedVariant	U+996F
+U+9928	kSimplifiedVariant	U+9986
+U+9945	kSimplifiedVariant	U+9992
+U+9949	kSimplifiedVariant	U+9991
+U+994C	kSimplifiedVariant	U+9994
+U+9951	kSimplifiedVariant	U+9965
+U+9952	kSimplifiedVariant	U+9976
+U+9957	kSimplifiedVariant	U+98E8
+U+9965	kTraditionalVariant	U+98E2 U+9951
+U+996D	kTraditionalVariant	U+98EF
+U+996F	kTraditionalVariant	U+991E
+U+9970	kTraditionalVariant	U+98FE
+U+9971	kTraditionalVariant	U+98FD
+U+9972	kTraditionalVariant	U+98FC
+U+9976	kTraditionalVariant	U+9952
+U+997F	kTraditionalVariant	U+9913
+U+9980	kTraditionalVariant	U+9918
+U+9986	kTraditionalVariant	U+9928
+U+9991	kTraditionalVariant	U+9949
+U+9992	kTraditionalVariant	U+9945
+U+9994	kTraditionalVariant	U+994C
+U+99AC	kSimplifiedVariant	U+9A6C
+U+99AD	kSimplifiedVariant	U+9A6D
+U+99B3	kSimplifiedVariant	U+9A70
+U+99C1	kSimplifiedVariant	U+9A73
+U+99D0	kSimplifiedVariant	U+9A7B
+U+99DD	kSimplifiedVariant	U+9A7C
+U+99E1	kSimplifiedVariant	U+9A82
+U+99ED	kSimplifiedVariant	U+9A87
+U+9A0E	kSimplifiedVariant	U+9A91
+U+9A30	kSimplifiedVariant	U+817E
+U+9A37	kSimplifiedVariant	U+9A9A
+U+9A45	kSimplifiedVariant	U+9A71
+U+9A55	kSimplifiedVariant	U+9A84
+U+9A57	kSimplifiedVariant	U+9A8C
+U+9A5A	kSimplifiedVariant	U+60CA
+U+9A5B	kSimplifiedVariant	U+9A7F
+U+9A6C	kTraditionalVariant	U+99AC
+U+9A6D	kTraditionalVariant	U+99AD
+U+9A70	kTraditionalVariant	U+99B3
+U+9A71	kTraditionalVariant	U+9A45
+U+9A73	kTraditionalVariant	U+99C1
+U+9A7B	kTraditionalVariant	U+99D0
+U+9A7C	kTraditionalVariant	U+99DD
+U+9A7F	kTraditionalVariant	U+9A5B
+U+9A82	kTraditionalVariant	U+7F75 U+99E1
+U+9A84	kTraditionalVariant	U+9A55
+U+9A87	kTraditionalVariant	U+99ED
+U+9A8C	kTraditionalVariant	U+9A57
+U+9A91	kTraditionalVariant	U+9A0E
+U+9A9A	kTraditionalVariant	U+9A37
+U+9AD2	kSimplifiedVariant	U+810F
+U+9AD4	kSimplifiedVariant	U+4F53
+U+9AEE	kSimplifiedVariant	U+53D1
+U+9B06	kSimplifiedVariant	U+677E
+U+9B0D	kSimplifiedVariant	U+80E1
+U+9B1A	kSimplifiedVariant	U+987B
+U+9B25	kSimplifiedVariant	U+6597
+U+9B31	kSimplifiedVariant	U+90C1
+U+9B5A	kSimplifiedVariant	U+9C7C
+U+9B91	kSimplifiedVariant	U+9C8D
+U+9BAE	kSimplifiedVariant	U+9C9C
+U+9C7C	kTraditionalVariant	U+9B5A
+U+9C8D	kTraditionalVariant	U+9B91
+U+9C9C	kTraditionalVariant	U+9BAE
+U+9CE5	kSimplifiedVariant	U+9E1F
+U+9CF3	kSimplifiedVariant	U+51E4
+U+9CF4	kSimplifiedVariant	U+9E23
+U+9CF6	kSimplifiedVariant	U+9E22
+U+9D1B	kSimplifiedVariant	U+9E33
+U+9D26	kSimplifiedVariant	U+9E2F
+U+9D60	kSimplifiedVariant	U+9E44
+U+9DB4	kSimplifiedVariant	U+9E64
+U+9DC4	kSimplifiedVariant	U+9E21
+U+9E1A	kSimplifiedVariant	U+9E66
+U+9E1F	kTraditionalVariant	U+9CE5
+U+9E21	kTraditionalVariant	U+96DE U+9DC4
+U+9E22	kTraditionalVariant	U+9CF6
+U+9E23	kTraditionalVariant	U+9CF4
+U+9E2F	kTraditionalVariant	U+9D26
+U+9E33	kTraditionalVariant	U+9D1B
+U+9E44	kTraditionalVariant	U+9D60
+U+9E64	kTraditionalVariant	U+9DB4
+U+9E66	kTraditionalVariant	U+9E1A
+U+9E79	kSimplifiedVariant	U+54B8
+U+9E7D	kSimplifiedVariant	U+76D0
+U+9E97	kSimplifiedVariant	U+4E3D
+U+9EA5	kSimplifiedVariant	U+9EA6
+U+9EA6	kSimplifiedVariant	U+9EA6
+U+9EA6	kTraditionalVariant	U+9EA5 U+9EA6
+U+9EAF	kSimplifiedVariant	U+66F2 U+312D0
+U+9EB5	kSimplifiedVariant	U+9762
+U+9EC3	kSimplifiedVariant	U+9EC4
+U+9EC4	kSimplifiedVariant	U+9EC4
+U+9EC4	kTraditionalVariant	U+9EC3 U+9EC4
+U+9EDE	kSimplifiedVariant	U+70B9
+U+9EE8	kSimplifiedVariant	U+515A
+U+9F15	kSimplifiedVariant	U+51AC
+U+9F4A	kSimplifiedVariant	U+9F50
+U+9F4B	kSimplifiedVariant	U+658B
+U+9F50	kTraditionalVariant	U+9F4A
+U+9F52	kSimplifiedVariant	U+9F7F
+U+9F61	kSimplifiedVariant	U+9F84
+U+9F63	kSimplifiedVariant	U+51FA U+3132E
+U+9F6A	kSimplifiedVariant	U+9F8A
+U+9F77	kSimplifiedVariant	U+9F8C
+U+9F7F	kTraditionalVariant	U+9F52
+U+9F84	kTraditionalVariant	U+9F61
+U+9F8A	kTraditionalVariant	U+9F6A
+U+9F8C	kTraditionalVariant	U+9F77
+U+9F8D	kSimplifiedVariant	U+9F99
+U+9F99	kTraditionalVariant	U+9F8D
+U+9F9C	kSimplifiedVariant	U+9F9F
+U+9F9F	kSimplifiedVariant	U+9F9F
+U+9F9F	kTraditionalVariant	U+9F9C U+9F9F
+U+229D0	kTraditionalVariant	U+6230
+U+22A93	kTraditionalVariant	U+64E7
+U+22AEC	kTraditionalVariant	U+644B
+U+27E52	kTraditionalVariant	U+8CB7
+U+27FDB	kTraditionalVariant	U+8E64
+U+2A83D	kTraditionalVariant	U+5679
+U+2B500	kTraditionalVariant	U+934A
+U+2B52D	kTraditionalVariant	U+958B
+U+2B5B8	kTraditionalVariant	U+9858
+U+2BAC7	kTraditionalVariant	U+5641
+U+2C795	kTraditionalVariant	U+862D
+U+2C8E3	kTraditionalVariant	U+8A3B
+U+2C92E	kTraditionalVariant	U+8B9A
+U+2CA08	kTraditionalVariant	U+8F13
+U+2CBA4	kTraditionalVariant	U+95A4
+U+2CBB3	kTraditionalVariant	U+95C6
+U+303A0	kTraditionalVariant	U+5DD6
+U+303AB	kTraditionalVariant	U+5DBD
+U+308EF	kTraditionalVariant	U+764E
+U+30AB6	kTraditionalVariant	U+7CF0
+U+30B08	kTraditionalVariant	U+7D43
+U+30B29	kTraditionalVariant	U+7E61
+U+30B2B	kTraditionalVariant	U+7DFB
+U+30B2E	kTraditionalVariant	U+7E34
+U+30C21	kTraditionalVariant	U+8499
+U+30D67	kTraditionalVariant	U+8A8C
+U+30DED	kTraditionalVariant	U+8D13 U+8D1C
+U+30F5A	kTraditionalVariant	U+945B
+U+30F8D	kTraditionalVariant	U+9336
+U+30F97	kTraditionalVariant	U+937C
+U+30FAB	kTraditionalVariant	U+9451
+U+30FFE	kTraditionalVariant	U+95E2
+U+31076	kTraditionalVariant	U+97C6
+U+31090	kTraditionalVariant	U+97FB
+U+310D7	kTraditionalVariant	U+98B1
+U+312D0	kTraditionalVariant	U+9EAF
+U+3132E	kTraditionalVariant	U+9F63
+U+320EB	kTraditionalVariant	U+8E5F
