@@ -10,7 +10,9 @@ import { spawn } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, extname } from "node:path";
 import test from "node:test";
+import { questionStemKoExpression } from "./question-stem.mjs";
 
+const STEM_KO = questionStemKoExpression();
 const ROOT = new URL("..", import.meta.url);
 const THEME_KEY = "koreanSite_theme_v1";
 const LEARNING_KEY = "koreanSite_zhcn_draft_v01";
@@ -643,7 +645,7 @@ test("day/night switch: one control, drag/click/keyboard, persistence, sync, and
         const marked = await page.evaluate(`document.getElementById("choice-result").textContent`);
         assert.match(marked, /正确！|不对/, `${viewport.name} ${theme} submit`);
         await page.evaluate(`document.getElementById("choice-next").click()`);
-        const advanced = await page.evaluate(`document.getElementById("question-stem").textContent.trim()`);
+        const advanced = await page.evaluate(STEM_KO);
         assert.notEqual(advanced, "", `${viewport.name} ${theme} next`);
       }
     }
