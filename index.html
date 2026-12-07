@@ -516,6 +516,7 @@ body.draft-return-open { padding-bottom: 72px; }
 </style>
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="golden-ratio.css?v=20261207a">
+<link rel="stylesheet" href="grammar-panel.css">
 <script src="theme.js?v=20261207a" defer></script>
 </head>
 <body>
@@ -582,6 +583,7 @@ body.draft-return-open { padding-bottom: 72px; }
 
 <script type="module" src="hanja-roots-browse-search-loader.mjs"></script>
 <script defer src="hanja-roots-client.js"></script>
+<script defer src="grammar-client.js"></script>
 <script>
 
 /********************
@@ -803,6 +805,26 @@ const I18N = {
     hideHint: "Hide hint",
     grammarTitle: "Grammar patterns",
     grammarHint: "Core patterns with meaning & examples. Write your own sentences (saved locally).",
+    grammarShortTitle: "Grammar mini lessons",
+    grammarShortHint: "TOPIK I–II core patterns: short Chinese notes, conjugation tips, examples with TTS, and quick drills (saved on this device).",
+    grammarSearchPlaceholder: "Search Chinese or Korean…",
+    grammarTopikI: "TOPIK I",
+    grammarTopikII: "TOPIK II",
+    grammarExplain: "Explanation",
+    grammarConjugation: "Conjugation",
+    grammarDistinction: "Tell apart",
+    grammarExamples: "Examples",
+    grammarPractice: "Quick drill",
+    grammarExCheck: "Check",
+    grammarExCorrect: "Correct",
+    grammarExWrong: "Not quite — try again",
+    grammarFillPlaceholder: "Your answer",
+    grammarPointCount: "{n} grammar points",
+    grammarNoResults: "No grammar points match your search.",
+    grammarLoading: "Loading grammar lessons…",
+    grammarLoadError: "Could not load grammar lessons. Please refresh.",
+    grammarKrdictNote: "Some examples are adapted from the National Institute of Korean Language Basic Korean Dictionary (CC BY-SA 2.0 KR).",
+    grammarKrdictEx: "krdict-adapted",
     yourExamples: "Your example sentences",
     saveExample: "Save example",
     composeTitle: "Make a sentence",
@@ -1317,6 +1339,26 @@ const I18N = {
     hideHint: "힌트 숨기기",
     grammarTitle: "문법 패턴",
     grammarHint: "의미·예문. 직접 쓴 예문은 기기에 저장됩니다.",
+    grammarShortTitle: "문법 짧은 설명",
+    grammarShortHint: "TOPIK I~II 핵심 문법: 중국어 짧은 설명, 활용, 예문(읽기), 소시 문제(기기 저장).",
+    grammarSearchPlaceholder: "중국어·한국어 검색…",
+    grammarTopikI: "TOPIK I",
+    grammarTopikII: "TOPIK II",
+    grammarExplain: "설명",
+    grammarConjugation: "활용",
+    grammarDistinction: "구별",
+    grammarExamples: "예문",
+    grammarPractice: "연습",
+    grammarExCheck: "확인",
+    grammarExCorrect: "맞아요",
+    grammarExWrong: "다시 해 보세요",
+    grammarFillPlaceholder: "답 입력",
+    grammarPointCount: "문법 {n}개",
+    grammarNoResults: "검색 결과가 없습니다.",
+    grammarLoading: "문법 자료 불러오는 중…",
+    grammarLoadError: "문법 자료를 불러오지 못했습니다. 새로고침 해 주세요.",
+    grammarKrdictNote: "일부 예문은 국립국어원 한국어기초사전(CC BY-SA 2.0 KR)을 참고하여 각색했습니다.",
+    grammarKrdictEx: "krdict 참고",
     yourExamples: "내 예문",
     saveExample: "예문 저장",
     composeTitle: "단어로 문장 만들기",
@@ -1831,6 +1873,26 @@ const I18N = {
     hideHint: "隐藏提示",
     grammarTitle: "语法句型",
     grammarHint: "核心句型释义与例句。可写自己的例句（本地保存）。",
+    grammarShortTitle: "语法短讲解",
+    grammarShortHint: "TOPIK I～II 常用语法：中文简要说明、接法、易混辨析、可朗读例句与小练习（进度存本机）。",
+    grammarSearchPlaceholder: "搜索中文或韩文…",
+    grammarTopikI: "TOPIK I",
+    grammarTopikII: "TOPIK II",
+    grammarExplain: "说明",
+    grammarConjugation: "接法",
+    grammarDistinction: "易混辨析",
+    grammarExamples: "例句",
+    grammarPractice: "小练习",
+    grammarExCheck: "检查",
+    grammarExCorrect: "对了",
+    grammarExWrong: "还不太对，再试一次",
+    grammarFillPlaceholder: "填写答案",
+    grammarPointCount: "共 {n} 个语法点",
+    grammarNoResults: "没有匹配的语法点。",
+    grammarLoading: "正在加载语法讲解…",
+    grammarLoadError: "语法资料加载失败，请刷新页面。",
+    grammarKrdictNote: "部分例句参考国立国语院《韩国语基础词典》（CC BY-SA 2.0 KR）义项改写，非商业教材原文。",
+    grammarKrdictEx: "参考 krdict",
     yourExamples: "我的例句",
     saveExample: "保存例句",
     composeTitle: "选词造句",
@@ -4116,7 +4178,6 @@ function paintHanjaRootList() {
     }
     const html = renderHanjaRootCardsHtml(slice, shardsById);
     listEl.innerHTML = html || '<div class="card empty">'+esc(t('none'))+'</div>';
-    bindGlossSpeak(listEl);
   }
   if (plan.allCached) {
     const shardsById = {};
@@ -4665,53 +4726,20 @@ function renderDictation() {
  ********************/
 function renderGrammar() {
   const el = document.getElementById('panel-grammar');
-  el.innerHTML =
-    '<div class="card"><h2>'+esc(t('grammarTitle'))+'</h2>'
-    +'<p class="muted">'+esc(t('grammarRefNote'))+'</p>'
-    +'<p class="muted">'+esc(t('grammarHint'))+'</p>'
-    +'<div class="row"><button type="button" class="btn" id="goto-grammar-ex">'+esc(t('nav_practice'))+' · '+esc(t('nav_grammar'))+'</button>'
-    +'<button type="button" class="btn secondary" data-jump="materials">'+esc(t('nav_materials'))+'</button></div></div>'
-    + GRAMMAR.map(g => {
-      const mine = state.grammarExamples[g.id] || [];
-      return '<div class="card" data-gid="'+esc(g.id)+'">'
-        +'<h3>'+esc(g.pattern)+glossSpeakBtnHTML(g.pattern)+' <span class="badge diff">'+esc(topikLabel(g.difficulty, g))+'</span>'
-        +(g.estimated?' <span class="badge">'+esc(t('estimated'))+'</span>':'')+'</h3>'
-        + meaningHTML({en:g.en, zh:g.zh})
-        + exampleHTML(g.example)
-        +'<div style="margin-top:12px"><strong>'+esc(t('yourExamples'))+'</strong></div>'
-        +'<div class="field" style="margin-top:6px"><textarea id="ge-'+esc(g.id)+'" placeholder="예: …"></textarea></div>'
-        +'<button type="button" class="btn secondary ge-save" data-gid="'+esc(g.id)+'">'+esc(t('saveExample'))+'</button>'
-        +'<div class="ge-list" style="margin-top:8px">'
-        + mine.map((m,i) =>
-            '<div class="row space" style="padding:6px 0;border-bottom:1px solid var(--border)">'
-            +'<div>'+esc(m.text)+glossSpeakBtnHTML(m.text)+'<div class="muted">'+(m.at||'')+'</div></div>'
-            +'<button type="button" class="btn ghost ge-del" data-gid="'+esc(g.id)+'" data-i="'+i+'">'+esc(t('delete'))+'</button></div>'
-          ).join('')
-        +'</div></div>';
-    }).join('');
-
-  const gexBtn = document.getElementById('goto-grammar-ex');
-  if (gexBtn) gexBtn.onclick = () => { quiz = null; practiceMode = 'grammar'; showPanel('practice'); };
-  bindPanelJumps(el);
-  el.querySelectorAll('.ge-save').forEach(btn => {
-    btn.onclick = () => {
-      const gid = btn.dataset.gid;
-      const ta = document.getElementById('ge-'+gid);
-      const text = (ta.value||'').trim();
-      if (!text) return;
-      if (!state.grammarExamples[gid]) state.grammarExamples[gid] = [];
-      state.grammarExamples[gid].push({ text, at: new Date().toISOString() });
-      saveState(); toast(t('saved')); renderGrammar();
-    };
-  });
-  el.querySelectorAll('.ge-del').forEach(btn => {
-    btn.onclick = () => {
-      const gid = btn.dataset.gid;
-      const i = parseInt(btn.dataset.i,10);
-      (state.grammarExamples[gid]||[]).splice(i,1);
-      saveState(); renderGrammar();
-    };
-  });
+  if (window.__grammarPanelClient && typeof window.__grammarPanelClient.renderPanel === 'function') {
+    return window.__grammarPanelClient.renderPanel(el, {
+      esc: esc,
+      t: t,
+      tf: tf,
+      lang: function () { return state.uiLang || 'zh'; },
+      siteAsset: siteAsset,
+      glossSpeakBtnHTML: glossSpeakBtnHTML,
+      toast: toast,
+      showPanel: showPanel,
+      onOpenPractice: function () { quiz = null; practiceMode = 'grammar'; showPanel('practice'); },
+    });
+  }
+  el.innerHTML = '<div class="card"><p class="muted">'+esc(t('grammarLoadError'))+'</p></div>';
 }
 
 
