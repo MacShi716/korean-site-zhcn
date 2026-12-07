@@ -1095,6 +1095,9 @@ html[data-theme="dark"] .tr-roma { color: var(--muted); }
   text-decoration: none;
   font-size: 1.02rem;
 }
+.auth-page .auth-brand[aria-hidden="true"] {
+  pointer-events: none;
+}
 .auth-page .auth-brand small {
   font-size: var(--gr-fs-sm);
   font-weight: 500;
