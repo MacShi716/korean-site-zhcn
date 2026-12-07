@@ -8,6 +8,37 @@ import {
   uiLangOf,
 } from "./nebula/assemble.js";
 
+const HANGUL_RE = /[\uAC00-\uD7A3]/;
+
+function escHtml(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function glossSpeakBtnHTML(ko) {
+  const text = String(ko ?? "").trim();
+  if (!text) return "";
+  return ` <button type="button" class="chip gloss-speak" data-ko="${escHtml(text)}" aria-label="朗读">🔊 朗读</button>`;
+}
+
+function installKoSpeakDelegation() {
+  if (installKoSpeakDelegation._on) return;
+  installKoSpeakDelegation._on = true;
+  document.addEventListener("click", (ev) => {
+    const btn = ev.target?.closest?.(".gloss-speak");
+    if (!btn) return;
+    ev.preventDefault();
+    const say = btn.getAttribute("data-ko") || "";
+    if (!say || typeof speechSynthesis === "undefined") return;
+    const utterance = new SpeechSynthesisUtterance(say);
+    utterance.lang = "ko-KR";
+    speechSynthesis.speak(utterance);
+  });
+}
+
 const NAV = [
   { id: "translate", href: "translate.html", icon: "💬", key: "nav_translate" },
   { id: "practice", href: "index.html", icon: "✏️", key: "nav_practice" },
@@ -258,12 +289,19 @@ function renderModel(model, lang, onPick) {
     const list = document.createElement("ul");
     for (const item of group.items) {
       const row = document.createElement("li");
+      if (HANGUL_RE.test(item.label)) row.className = "ko-speak-row";
       const button = document.createElement("button");
       button.type = "button";
       button.dataset.star = item.id;
       button.textContent = item.label;
       button.addEventListener("click", () => onPick(item.id));
       row.append(button);
+      if (HANGUL_RE.test(item.label)) {
+        const wrap = document.createElement("span");
+        wrap.innerHTML = glossSpeakBtnHTML(item.label).trim();
+        const speakBtn = wrap.firstElementChild;
+        if (speakBtn) row.append(speakBtn);
+      }
       list.append(row);
     }
     section.append(heading, list);
@@ -280,6 +318,21 @@ function describe(model, id, lang) {
   }
   return "";
 }
+
+function describeDetailHTML(model, id, lang) {
+  for (const group of model.groups) {
+    const item = group.items.find((row) => row.id === id);
+    if (!item) continue;
+    const sources = item.sources.map((source) => text(lang, "source_" + source)).join(", ");
+    const labelHtml = HANGUL_RE.test(item.label)
+      ? escHtml(item.label) + glossSpeakBtnHTML(item.label)
+      : escHtml(item.label);
+    return escHtml(group.label[lang] || group.label.zh) + " · " + labelHtml + " · "
+      + escHtml(text(lang, "sources") + ": " + sources);
+  }
+  return "";
+}
+
 
 function mountScene(layout, model, lang) {
   const canvas = document.getElementById("nebula-canvas");
@@ -351,7 +404,7 @@ function mountScene(layout, model, lang) {
   }
   function select(id) {
     const detail = document.getElementById("nebula-detail");
-    if (detail) detail.textContent = describe(model, id, lang);
+    if (detail) detail.innerHTML = describeDetailHTML(model, id, lang);
     document.querySelectorAll("[data-star]").forEach((node) => {
       node.classList.toggle("active", node.dataset.star === id);
     });
@@ -440,6 +493,7 @@ function showFallback(lang) {
 }
 
 async function boot() {
+  installKoSpeakDelegation();
   const loaded = readLearningRecord(storageGet);
   const lang = uiLangOf(loaded.record);
   renderChrome(lang);
@@ -450,7 +504,7 @@ async function boot() {
   const layout = layoutNebula(model);
   let selectStar = (id) => {
     const detail = document.getElementById("nebula-detail");
-    if (detail) detail.textContent = describe(model, id, lang);
+    if (detail) detail.innerHTML = describeDetailHTML(model, id, lang);
     document.querySelectorAll("[data-star]").forEach((node) => {
       node.classList.toggle("active", node.dataset.star === id);
     });
