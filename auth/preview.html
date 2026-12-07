@@ -6,6 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#f4f4f5">
   <title>账号登录</title>
+  <link rel="icon" href="../favicon.ico" sizes="any">
   <script>
   /* Day/night theme: set before first paint so there is no light flash. */
   (function () {
@@ -21,6 +22,28 @@
     } catch (error) {
       document.documentElement.setAttribute("data-theme", "light");
     }
+  })();
+  </script>
+  <script>
+  (function () {
+    function homeHref() {
+      var path = location.pathname || "/";
+      var cut = path.search(/\/auth\/(?:preview|recovery)\.html$/);
+      var base = cut >= 0 ? path.slice(0, cut) : "";
+      if (!base && /\.github\.io$/i.test(location.hostname || "")) {
+        var seg = path.split("/").filter(Boolean)[0];
+        if (seg && seg !== "auth") base = "/" + seg;
+      }
+      return base + "/index.html";
+    }
+    function wire() {
+      var href = homeHref();
+      document.querySelectorAll("[data-site-home]").forEach(function (node) {
+        if (node && "href" in node) node.href = href;
+      });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire);
+    else wire();
   })();
   </script>
   <link rel="stylesheet" href="./preview.css">

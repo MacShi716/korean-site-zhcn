@@ -596,8 +596,8 @@ body.draft-return-open { padding-bottom: 72px; }
 <div class="toast" id="toast"></div>
 <div class="auth-gate" id="auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden></div>
 
-<script type="module" src="hanja-roots-browse-search-loader.mjs"></script>
-<script defer src="hanja-roots-client.js"></script>
+<script type="module" src="hanja-roots-browse-search-loader.mjs?v=20261207b"></script>
+<script defer src="hanja-roots-client.js?v=20261207c"></script>
 <script>
 
 /********************
@@ -3985,6 +3985,21 @@ function hanjaRootsHelper() {
   if (!browse) return base;
   return Object.assign({}, base, browse);
 }
+function ensureHanjaRootsRuntime() {
+  if (window.__hanjaRoots) return Promise.resolve(window.__hanjaRoots);
+  if (ensureHanjaRootsRuntime._promise) return ensureHanjaRootsRuntime._promise;
+  ensureHanjaRootsRuntime._promise = new Promise(function (resolve) {
+    function wait() {
+      if (window.__hanjaRoots) {
+        resolve(window.__hanjaRoots);
+        return;
+      }
+      requestAnimationFrame(wait);
+    }
+    wait();
+  });
+  return ensureHanjaRootsRuntime._promise;
+}
 function hanjaBrowseRowsFiltered() {
   if (!hanjaBrowseIndex || !Array.isArray(hanjaBrowseIndex.roots)) return [];
   const helper = hanjaRootsHelper();
@@ -4078,7 +4093,7 @@ function renderHanjaRootCardsHtml(slice, shardsById) {
       + (root.zh ? ' <span class="muted">'+esc(t('hanjaRootCharZh'))+'：'+esc(root.zh)+'</span>' : '')
       + (root.unihanGlossEn && state.showEN ? ' <span class="muted">('+esc(root.unihanGlossEn)+')</span>' : '');
     const list = words.map(function (w) {
-      return '<li><strong>'+esc(w.ko)+'</strong>'
+      return '<li><strong>'+esc(w.ko)+'</strong>'+glossSpeakBtnHTML(w.ko)
         +(w.hanja ? ' <span class="gloss-hanja">'+esc(w.hanja)+'</span>' : '')
         +' <span class="muted">'+esc(w.zh || '')+'</span></li>';
     }).join('');
@@ -4175,8 +4190,16 @@ function paintHanjaRootList() {
   const listEl = document.getElementById('hanja-roots-list');
   const countEl = document.getElementById('hanja-roots-count');
   const moreBtn = document.getElementById('hanja-load-more');
+  if (!listEl || hanjaBrowseStatus !== 'ready' || !hanjaBrowseIndex) return;
+  if (!window.__hanjaRoots) {
+    listEl.innerHTML = '<div class="card"><p class="muted">'+esc(t('hanjaPackLoading'))+'</p></div>';
+    ensureHanjaRootsRuntime().then(function () {
+      if (currentPanel === 'hanja-roots') paintHanjaRootList();
+    });
+    return;
+  }
   const helper = hanjaRootsHelper();
-  if (!listEl || hanjaBrowseStatus !== 'ready' || !hanjaBrowseIndex || !helper) return;
+  if (!helper) return;
   hanjaRootPaintSeq += 1;
   const paintId = hanjaRootPaintSeq;
   const filtered = hanjaBrowseRowsFiltered();
@@ -4238,7 +4261,10 @@ function renderHanjaRoots() {
     mountHanjaBrowseShell(el);
     hanjaSearchDebounced = hanjaSearch;
   }
-  paintHanjaRootList();
+  ensureHanjaRootsRuntime().then(function () {
+    if (currentPanel !== 'hanja-roots') return;
+    paintHanjaRootList();
+  });
 }
 function mistakesNeedHanjaPractice() {
   return Object.keys(state.mistakes || {}).some(function (id) {
@@ -6630,6 +6656,9 @@ document.addEventListener('DOMContentLoaded', () => {
 function startSite() {
   try {
     installKoSpeakDelegation();
+    window.addEventListener('hanja-roots-ready', function () {
+      if (currentPanel === 'hanja-roots' && hanjaBrowseStatus === 'ready') paintHanjaRootList();
+    });
     applyKoVoiceEngine();
     renderAll();
     initKrdict();
@@ -7325,7 +7354,7 @@ function startHanjaModeReview(mode, tokens, thenPlan) {
 function renderHanjaExercise() {
   const body = document.getElementById('practice-body');
   const helper = hanjaRootsHelper();
-  if (!body || !session || !helper || !hanjaPracticePack) return;
+  if (!body || !session || currentPanel !== 'practice' || !isHanjaMode(session.mode) || !helper || !hanjaPracticePack) return;
   const token = session.order[session.index];
   const q = session.mode === 'hanja-pick-root'
     ? helper.buildPickRootQuestion(hanjaPracticePack, token)
@@ -7335,7 +7364,7 @@ function renderHanjaExercise() {
   }
   let html = '<div class="card practice-question"><h3>'+esc(session.mode === 'hanja-pick-root' ? t('pmHanjaPickRoot') : t('pmHanjaPickWord'))+'</h3>';
   if (session.mode === 'hanja-pick-root') {
-    html += '<p class="ko-big">'+esc(q.word ? q.word.ko : '')+'</p>'
+    html += koBigHTML(q.word ? q.word.ko : '')
       + (q.word && q.word.hanja ? '<div class="badge hanja">'+esc(q.word.hanja)+'</div>' : '')
       + '<p class="muted">'+esc(q.word ? q.word.zh : '')+'</p>';
   } else {
@@ -7353,7 +7382,7 @@ function renderHanjaExercise() {
     html += (q.options || []).map(function (w) {
       if (!w) return '';
       const on = hanjaRound.picked === w.id;
-      return '<button type="button" class="btn '+(on ? '' : 'secondary')+' choice-opt" data-pick="'+esc(w.id)+'"'+(hanjaRound.checked ? ' disabled' : '')+'>'+esc(w.ko)+'</button>';
+      return '<span class="ko-speak-row"><button type="button" class="btn '+(on ? '' : 'secondary')+' choice-opt" data-pick="'+esc(w.id)+'"'+(hanjaRound.checked ? ' disabled' : '')+'>'+esc(w.ko)+'</button>'+glossSpeakBtnHTML(w.ko)+'</span>';
     }).join('');
   }
   html += '</div><div class="row" style="margin-top:10px">'
@@ -7377,15 +7406,25 @@ function renderHanjaExercise() {
     const first = sessionRecord();
     if (!hanjaRound.ok && first) recordMistake(q.mistakeId, 'recognition', null, hanjaRound.picked, session.mode === 'hanja-pick-root' ? q.answerChar : q.answerWordId);
     const fb = document.getElementById('hanja-result');
-    if (fb) fb.innerHTML = resultBarHTML(hanjaRound.ok);
+    if (fb) fb.innerHTML = hanjaExerciseFeedbackHTML(q, hanjaRound);
     renderPractice();
   };
   const next = document.getElementById('hanja-next');
   if (next) next.onclick = function () { sessionNext(); };
   if (hanjaRound.checked) {
     const fb = document.getElementById('hanja-result');
-    if (fb && !fb.innerHTML) fb.innerHTML = resultBarHTML(hanjaRound.ok);
+    if (fb && !fb.innerHTML) fb.innerHTML = hanjaExerciseFeedbackHTML(q, hanjaRound);
   }
+}
+function hanjaExerciseFeedbackHTML(q, round) {
+  let extra = '';
+  if (session && session.mode === 'hanja-pick-word' && q) {
+    const answer = (q.options || []).find(function (w) { return w && w.id === q.answerWordId; });
+    if (answer && answer.ko) extra = '<p>'+koTextHTML(answer.ko)+'</p>';
+  } else if (session && session.mode === 'hanja-pick-root' && q && q.word && q.word.ko) {
+    extra = '<p>'+koTextHTML(q.word.ko)+'</p>';
+  }
+  return resultBarHTML(round.ok) + extra;
 }
 function vocabForGrade(grade) {
   const items = gradedVocab && gradedVocab.items;
@@ -7712,8 +7751,9 @@ function renderGradedChoice() {
 }
 function renderReading() {
   const body = document.getElementById('practice-body');
+  if (!body || !session || currentPanel !== 'practice' || session.mode !== 'reading') return;
   const item = readingById(session.order[session.index]);
-  if (!body || !item) return;
+  if (!item) return;
   if (!readingRound || readingRound.id !== item.id) {
     readingRound = { id: item.id, picked: null, checked: false, ok: false, order: shuffleCopy(item.options.map(function (opt) { return opt.id; })) };
   }
@@ -7726,7 +7766,8 @@ function renderReading() {
     + '<div class="choices" id="choice-options">'
     + options.map(function (opt) {
         const on = readingRound.picked === opt.id;
-        return '<button type="button" class="btn '+(on ? '' : 'secondary')+' choice-opt" data-choice="'+esc(opt.id)+'"'+(readingRound.checked ? ' disabled' : '')+'>'+esc(opt.text || '')+'</button>';
+        const label = opt.text || '';
+        return '<span class="ko-speak-row"><button type="button" class="btn '+(on ? '' : 'secondary')+' choice-opt" data-choice="'+esc(opt.id)+'"'+(readingRound.checked ? ' disabled' : '')+'>'+esc(label)+'</button>'+glossSpeakBtnHTML(label)+'</span>';
       }).join('')
     + '</div><div class="row" style="margin-top:10px">'
     + '<button type="button" class="btn" id="choice-check"'+(readingRound.picked && !readingRound.checked ? '' : ' disabled')+'>'+esc(t('check'))+'</button>'
@@ -8874,6 +8915,7 @@ function bindPracticeChrome(el) {
   };
 }
 function renderSessionQuestion() {
+  if (!session || currentPanel !== 'practice') return;
   if (session.mode === 'reading') renderReading();
   else if (isNewMode(session.mode)) {
     if (session.mode === 'pic-word') renderPicWord();
@@ -8944,7 +8986,12 @@ function renderPractice() {
   if (isHanjaMode(mode)) {
     if (hanjaPracticeStatus === 'idle' || hanjaPracticeStatus === 'loading') {
       body.innerHTML = '<div class="card"><p>'+esc(t('hanjaPackLoading'))+'</p></div>';
-      ensureHanjaPractice().then(function () { if (currentPanel === 'practice') renderPractice(); });
+      ensureHanjaPractice().then(function () {
+        if (currentPanel !== 'practice') return;
+        if (session && !isHanjaMode(session.mode)) return;
+        if (!session && !isHanjaMode(practiceMode)) return;
+        renderPractice();
+      });
       return;
     }
     if (hanjaPracticeStatus !== 'ready') {
@@ -8953,7 +9000,12 @@ function renderPractice() {
       document.getElementById('hanja-pack-retry').onclick = function () {
         hanjaPracticeStatus = 'idle';
         hanjaPracticePromise = null;
-        ensureHanjaPractice().then(function () { renderPractice(); });
+        ensureHanjaPractice().then(function () {
+          if (currentPanel !== 'practice') return;
+          if (session && !isHanjaMode(session.mode)) return;
+          if (!session && !isHanjaMode(practiceMode)) return;
+          renderPractice();
+        });
       };
       return;
     }
