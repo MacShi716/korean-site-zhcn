@@ -4119,7 +4119,6 @@ function paintHanjaRootList() {
     }
     const html = renderHanjaRootCardsHtml(slice, shardsById);
     listEl.innerHTML = html || '<div class="card empty">'+esc(t('none'))+'</div>';
-    bindGlossSpeak(listEl);
   }
   if (plan.allCached) {
     const shardsById = {};
