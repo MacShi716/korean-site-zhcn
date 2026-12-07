@@ -297,6 +297,14 @@
         });
       }
       if (!Array.isArray(point.exercises) || point.exercises.length < 2) errors.push("exercises");
+      else {
+        point.exercises.forEach(function (ex, i) {
+          if (ex.type === "fill") {
+            const acc = ex.accept && ex.accept.length ? ex.accept : [ex.answer];
+            if (!acc.includes(ex.answer)) errors.push("fill.accept." + i);
+          }
+        });
+      }
     }
     return errors;
   }

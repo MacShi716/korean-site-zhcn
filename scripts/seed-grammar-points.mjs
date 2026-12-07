@@ -5,6 +5,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { patchGrammarPoints } from "./grammar-content-patches.mjs";
 
 const OUT_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "data", "grammar");
 
@@ -774,29 +775,57 @@ function ex(ko, zh, source = "site") {
   return { ko, zh, exampleSource: source };
 }
 
-function choice(promptZh, optionsOrAnswer, answerIndexOrDistractors, maybeIndex) {
-  if (Array.isArray(optionsOrAnswer) && typeof answerIndexOrDistractors === "number") {
-    return { type: "choice", promptZh, options: optionsOrAnswer, answerIndex: answerIndexOrDistractors };
+function choice(promptZh, correctOrOptions, distractorsOrIndex) {
+  if (Array.isArray(correctOrOptions)) {
+    const idx = typeof distractorsOrIndex === "number" ? distractorsOrIndex : 0;
+    const correct = correctOrOptions[idx];
+    const distractors = correctOrOptions.filter((_, i) => i !== idx);
+    return { type: "choice", promptZh, correct, distractors };
   }
-  if (typeof optionsOrAnswer === "string" && Array.isArray(answerIndexOrDistractors) && typeof maybeIndex === "number") {
-    return {
-      type: "choice",
-      promptZh,
-      options: [optionsOrAnswer, ...answerIndexOrDistractors],
-      answerIndex: maybeIndex,
-    };
-  }
-  throw new Error("bad choice(): " + promptZh);
+  const distractors = Array.isArray(distractorsOrIndex) ? distractorsOrIndex : [];
+  return { type: "choice", promptZh, correct: correctOrOptions, distractors };
 }
 
-function fill(promptZh, answer, accept) {
-  return {
-    id: "f" + Math.random().toString(36).slice(2, 8),
-    type: "fill",
-    promptZh,
-    answer,
-    accept: accept || [answer],
-  };
+function fill(promptZh, answer, extraVariants = []) {
+  const accept = [answer, ...extraVariants].filter((v, i, a) => v != null && a.indexOf(v) === i);
+  return { type: "fill", promptZh, answer, accept };
+}
+
+function seededShuffle(items, seed) {
+  const arr = items.slice();
+  let state = 2166136261;
+  for (let i = 0; i < seed.length; i += 1) state ^= seed.charCodeAt(i);
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    state = Math.imul(state ^ i, 16777619);
+    const j = (state >>> 0) % (i + 1);
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function finalizeExercises(pack) {
+  for (const p of pack.points) {
+    p.exercises = p.exercises.map((raw, i) => {
+      const id = `${p.id}-ex${i + 1}`;
+      if (raw.type === "choice") {
+        const correct = raw.correct;
+        const distractors = raw.distractors || [];
+        const unique = [correct, ...distractors.filter((d) => d !== correct)];
+        if (unique.length !== new Set(unique).size) {
+          throw new Error(`duplicate options in ${id}`);
+        }
+        const options = seededShuffle(unique, id);
+        const answerIndex = options.indexOf(correct);
+        if (answerIndex < 0) throw new Error(`missing correct in ${id}`);
+        return { type: "choice", id, promptZh: raw.promptZh, options, answerIndex };
+      }
+      if (raw.type === "fill") {
+        const accept = raw.accept && raw.accept.length ? raw.accept : [raw.answer];
+        return { type: "fill", id, promptZh: raw.promptZh, answer: raw.answer, accept };
+      }
+      throw new Error(`unknown exercise ${id}`);
+    });
+  }
 }
 
 function pt(id, pattern, category, topikBand, sort, title, explanationZh, conjugationZh, distinctionZh, examples, exercises) {
@@ -841,17 +870,15 @@ const pack = {
     { id: "ending", topikBand: "I", order: 2, label: { zh: "终结语尾", ko: "종결 어미", en: "Sentence endings" } },
     { id: "connective", topikBand: "I", order: 3, label: { zh: "连接语尾", ko: "연결 어미", en: "Connectives" } },
     { id: "tense", topikBand: "I", order: 4, label: { zh: "时态·貌", ko: "시제·상", en: "Tense & aspect" } },
-    { id: "honorific", topikBand: "I", order: 5, label: { zh: "尊敬语", ko: "존칭", en: "Honorifics" } },
-    { id: "modifier", topikBand: "I", order: 6, label: { zh: "修饰形", ko: "관형사형", en: "Modifiers" } },
-    { id: "expression", topikBand: "I", order: 7, label: { zh: "常用表达", ko: "표현", en: "Patterns" } },
+    { id: "negation", topikBand: "I", order: 5, label: { zh: "否定", ko: "부정", en: "Negation" } },
+    { id: "honorific", topikBand: "I", order: 6, label: { zh: "尊敬语", ko: "존칭", en: "Honorifics" } },
+    { id: "modifier", topikBand: "I", order: 7, label: { zh: "修饰形", ko: "관형사형", en: "Modifiers" } },
+    { id: "expression", topikBand: "I", order: 8, label: { zh: "常用表达", ko: "표현", en: "Patterns" } },
   ],
-  points: POINTS,
+  points: patchGrammarPoints(POINTS),
 };
 
-// Fix stable exercise ids
-for (const p of pack.points) {
-  p.exercises = p.exercises.map((e, i) => ({ ...e, id: `${p.id}-ex${i + 1}` }));
-}
+finalizeExercises(pack);
 
 mkdirSync(OUT_DIR, { recursive: true });
 writeFileSync(join(OUT_DIR, "manifest.json"), JSON.stringify({

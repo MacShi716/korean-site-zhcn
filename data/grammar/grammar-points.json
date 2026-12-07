@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "id": "grammar-short-topik-20261207",
-  "generatedAt": "2026-12-07T10:44:45.753Z",
+  "generatedAt": "2026-12-07T11:16:30.942Z",
   "attribution": {
     "krdict": {
       "name": "National Institute of Korean Language Basic Korean Dictionary (한국어기초사전)",
@@ -52,9 +52,19 @@
       }
     },
     {
-      "id": "honorific",
+      "id": "negation",
       "topikBand": "I",
       "order": 5,
+      "label": {
+        "zh": "否定",
+        "ko": "부정",
+        "en": "Negation"
+      }
+    },
+    {
+      "id": "honorific",
+      "topikBand": "I",
+      "order": 6,
       "label": {
         "zh": "尊敬语",
         "ko": "존칭",
@@ -64,7 +74,7 @@
     {
       "id": "modifier",
       "topikBand": "I",
-      "order": 6,
+      "order": 7,
       "label": {
         "zh": "修饰形",
         "ko": "관형사형",
@@ -74,7 +84,7 @@
     {
       "id": "expression",
       "topikBand": "I",
-      "order": 7,
+      "order": 8,
       "label": {
         "zh": "常用表达",
         "ko": "표현",
@@ -124,36 +134,35 @@
       "exercises": [
         {
           "type": "choice",
-          "promptZh": "下列空格里应选？",
+          "id": "gp01-ex1",
+          "promptZh": "「我是学生」主题助词选？",
           "options": [
-            "저___ 학생이에요.",
-            "저는",
             "저가",
-            "저을"
+            "저을",
+            "저는",
+            "저이"
           ],
-          "answerIndex": 0,
-          "id": "gp01-ex1"
+          "answerIndex": 2
         },
         {
           "type": "choice",
-          "promptZh": "有收音时搭配？",
+          "id": "gp01-ex2",
+          "promptZh": "「책」有收音，主题助词？",
           "options": [
-            "책___",
-            "은",
-            "는",
-            "이"
+            "책을",
+            "책는",
+            "책은",
+            "책이"
           ],
-          "answerIndex": 0,
-          "id": "gp01-ex2"
+          "answerIndex": 2
         },
         {
-          "id": "gp01-ex3",
           "type": "fill",
-          "promptZh": "비___ 와요。话题是「雨」——有收音用？",
-          "answer": "가",
+          "id": "gp01-ex3",
+          "promptZh": "비가 ___ 와요。（有收音主语）",
+          "answer": "이",
           "accept": [
-            "이",
-            "은"
+            "이"
           ]
         }
       ]
@@ -199,36 +208,35 @@
       "exercises": [
         {
           "type": "choice",
-          "promptZh": "「谁来了？」答句：친구___ 왔어요.",
+          "id": "gp02-ex1",
+          "promptZh": "「朋友来了」主语助词？",
           "options": [
-            "가",
-            "이",
-            "는",
-            "을"
+            "친구를",
+            "친구이",
+            "친구가",
+            "친구는"
           ],
-          "answerIndex": 0,
-          "id": "gp02-ex1"
+          "answerIndex": 2
         },
         {
           "type": "choice",
-          "promptZh": "无收音名词？",
+          "id": "gp02-ex2",
+          "promptZh": "「사과」无收音，主语助词？",
           "options": [
-            "사과___ 맛있어요.",
-            "가",
-            "이",
-            "는"
+            "사과이",
+            "사과는",
+            "사과가",
+            "사과를"
           ],
-          "answerIndex": 0,
-          "id": "gp02-ex2"
+          "answerIndex": 2
         },
         {
-          "id": "gp02-ex3",
           "type": "fill",
-          "promptZh": "물___ 맑아요。",
+          "id": "gp02-ex3",
+          "promptZh": "물이 ___ 맑아요。",
           "answer": "이",
           "accept": [
-            "가",
-            "은"
+            "이"
           ]
         }
       ]
@@ -273,34 +281,35 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp03-ex1",
           "promptZh": "책___ 읽어요.",
           "options": [
-            "을",
-            "를",
             "이",
-            "은"
+            "을",
+            "은",
+            "를"
           ],
-          "answerIndex": 0,
-          "id": "gp03-ex1"
+          "answerIndex": 1
         },
         {
           "type": "choice",
+          "id": "gp03-ex2",
           "promptZh": "커피___ 마셔요.",
           "options": [
-            "를",
+            "는",
             "을",
             "가",
-            "는"
+            "를"
           ],
-          "answerIndex": 0,
-          "id": "gp03-ex2"
+          "answerIndex": 3
         },
         {
-          "id": "gp03-ex3",
           "type": "fill",
+          "id": "gp03-ex3",
           "promptZh": "편지___ 써요。",
           "answer": "를",
           "accept": [
+            "를",
             "을"
           ]
         }
@@ -346,34 +355,35 @@
       "exercises": [
         {
           "type": "choice",
-          "promptZh": "图书馆在哪学习？도서관___ 공부해요.",
+          "id": "gp04-ex1",
+          "promptZh": "在图书馆学习：도서관___ 공부해요.",
           "options": [
-            "에서",
-            "에",
+            "와",
             "을",
-            "와"
+            "에",
+            "에서"
           ],
-          "answerIndex": 0,
-          "id": "gp04-ex1"
+          "answerIndex": 3
         },
         {
           "type": "choice",
+          "id": "gp04-ex2",
           "promptZh": "两点见面：두 시___ 만나요.",
           "options": [
-            "에",
-            "에서",
             "를",
-            "이"
+            "에",
+            "이",
+            "에서"
           ],
-          "answerIndex": 0,
-          "id": "gp04-ex2"
+          "answerIndex": 1
         },
         {
-          "id": "gp04-ex3",
           "type": "fill",
-          "promptZh": "서울___ 살아요。（住在）",
+          "id": "gp04-ex3",
+          "promptZh": "서울___ 살아요。（住）",
           "answer": "에",
           "accept": [
+            "에",
             "에서"
           ]
         }
@@ -419,36 +429,35 @@
       "exercises": [
         {
           "type": "choice",
-          "promptZh": "집___ 밥을 먹어요.",
+          "id": "gp05-ex1",
+          "promptZh": "在家吃饭（动作场所）：집___ 밥을 먹어요.",
           "options": [
-            "에서",
             "에",
+            "에서",
             "을",
             "로"
           ],
-          "answerIndex": 0,
-          "id": "gp05-ex1"
+          "answerIndex": 1
         },
         {
-          "id": "gp05-ex2",
           "type": "fill",
-          "promptZh": "버스 정류장___ 내렸어요。（从……下来）",
+          "id": "gp05-ex2",
+          "promptZh": "버스 정류장___ 내렸어요。（从…下来）",
           "answer": "에서",
           "accept": [
+            "에서",
             "에"
           ]
         },
         {
-          "type": "choice",
-          "promptZh": "人在家（状态）：집___ 있어요.",
-          "options": [
+          "type": "fill",
+          "id": "gp05-ex3",
+          "promptZh": "집___ 살아요 / 있어요。（居住/存在，에·에서 均可）",
+          "answer": "에",
+          "accept": [
             "에",
-            "에서",
-            "를",
-            "와"
-          ],
-          "answerIndex": 0,
-          "id": "gp05-ex3"
+            "에서"
+          ]
         }
       ]
     },
@@ -492,36 +501,36 @@
       "exercises": [
         {
           "type": "choice",
-          "promptZh": "서울___ 여행했어요.（以…为方式/路线）",
+          "id": "gp06-ex1",
+          "promptZh": "往左走（方向）：왼쪽___ 가세요.",
           "options": [
-            "로",
             "으로",
-            "에",
-            "를"
+            "로",
+            "를",
+            "에"
           ],
-          "answerIndex": 0,
-          "id": "gp06-ex1"
+          "answerIndex": 0
         },
         {
           "type": "choice",
-          "promptZh": "책___ 읽어요.（用…）",
+          "id": "gp06-ex2",
+          "promptZh": "用铅笔写（工具）：연필___ 썼어요.",
           "options": [
-            "으로",
             "로",
+            "으로",
             "에서",
             "가"
           ],
-          "answerIndex": 0,
-          "id": "gp06-ex2"
+          "answerIndex": 1
         },
         {
-          "id": "gp06-ex3",
           "type": "fill",
-          "promptZh": "한국어___ 말해요。",
+          "id": "gp06-ex3",
+          "promptZh": "한국어___ 말해요。（用…说）",
           "answer": "로",
           "accept": [
-            "으로",
-            "에"
+            "로",
+            "으로"
           ]
         }
       ]
@@ -566,36 +575,38 @@
       "exercises": [
         {
           "type": "choice",
-          "promptZh": "사과___ 바나나",
+          "id": "gp07-ex1",
+          "promptZh": "사과와 바나나：사과___ 바나나",
           "options": [
-            "와",
-            "과",
             "를",
-            "에"
+            "와",
+            "에",
+            "과"
           ],
-          "answerIndex": 0,
-          "id": "gp07-ex1"
+          "answerIndex": 1
         },
         {
           "type": "choice",
-          "promptZh": "학생___ 선생님",
+          "id": "gp07-ex2",
+          "promptZh": "학생과 선생님（有收音）：학생___ 선생님",
           "options": [
-            "과",
-            "와",
+            "를",
             "이",
-            "를"
+            "와",
+            "과"
           ],
-          "answerIndex": 0,
-          "id": "gp07-ex2"
+          "answerIndex": 3
         },
         {
-          "id": "gp07-ex3",
           "type": "fill",
-          "promptZh": "동생___ 놀아요。",
+          "id": "gp07-ex3",
+          "promptZh": "동생___ 놀아요。（和弟弟）",
           "answer": "이랑",
           "accept": [
+            "이랑",
             "랑",
-            "와"
+            "과",
+            "하고"
           ]
         }
       ]
@@ -640,36 +651,37 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp08-ex1",
           "promptZh": "他去了，我也去：그도 가요 / 저___ 가요.",
           "options": [
-            "도",
-            "만",
+            "은",
             "를",
-            "은"
+            "만",
+            "도"
           ],
-          "answerIndex": 0,
-          "id": "gp08-ex1"
+          "answerIndex": 3
         },
         {
-          "id": "gp08-ex2",
           "type": "fill",
+          "id": "gp08-ex2",
           "promptZh": "커피___ 마시고 싶어요。（也）",
           "answer": "도",
           "accept": [
+            "도",
             "만"
           ]
         },
         {
           "type": "choice",
+          "id": "gp08-ex3",
           "promptZh": "只有咖啡：커피___",
           "options": [
             "만",
+            "은",
             "도",
-            "를",
-            "은"
+            "를"
           ],
-          "answerIndex": 0,
-          "id": "gp08-ex3"
+          "answerIndex": 0
         }
       ]
     },
@@ -713,36 +725,37 @@
       "exercises": [
         {
           "type": "choice",
-          "promptZh": "三十分钟___ 있어요.",
+          "id": "gp09-ex1",
+          "promptZh": "「只等三十分钟」：삼십 분___ 기다려 주세요.",
           "options": [
+            "를",
             "만",
             "도",
-            "를",
             "에"
           ],
-          "answerIndex": 0,
-          "id": "gp09-ex1"
+          "answerIndex": 1
         },
         {
-          "id": "gp09-ex2",
           "type": "fill",
-          "promptZh": "오늘___ 쉬어요。（就今天休息/只今天）",
+          "id": "gp09-ex2",
+          "promptZh": "오늘___ 쉬어요。（仅今天休息）",
           "answer": "만",
           "accept": [
+            "만",
             "도"
           ]
         },
         {
           "type": "choice",
-          "promptZh": "我也去：저___ 가요.",
+          "id": "gp09-ex3",
+          "promptZh": "「我也去」：저___ 가요.",
           "options": [
-            "도",
-            "만",
+            "은",
             "를",
-            "은"
+            "도",
+            "만"
           ],
-          "answerIndex": 0,
-          "id": "gp09-ex3"
+          "answerIndex": 2
         }
       ]
     },
@@ -786,38 +799,39 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp10-ex1",
           "promptZh": "까지 表示？",
           "options": [
-            "终点",
             "起点",
             "主语",
+            "终点",
             "宾语"
           ],
-          "answerIndex": 0,
-          "id": "gp10-ex1"
+          "answerIndex": 2
         },
         {
           "type": "choice",
-          "promptZh": "一年从一月到十二月：1월___ 12월___",
+          "id": "gp10-ex2",
+          "promptZh": "1월부터 12월까지：起点助词？",
           "options": [
-            "부터",
+            "만",
             "까지",
+            "부터",
             "에서"
           ],
-          "answerIndex": 0,
-          "id": "gp10-ex2"
+          "answerIndex": 2
         },
         {
           "type": "choice",
-          "promptZh": "从家到学校：집___ 학교___",
+          "id": "gp10-ex3",
+          "promptZh": "终点助词？",
           "options": [
-            "부터",
-            "까지",
             "에서",
-            "만"
+            "까지",
+            "만",
+            "부터"
           ],
-          "answerIndex": 0,
-          "id": "gp10-ex3"
+          "answerIndex": 1
         }
       ]
     },
@@ -835,7 +849,7 @@
       "explanationZh": [
         "表示所属关系「……的」。",
         "口语中常省略，尤其是代词后：우리 집。",
-        "可连续修饰：한국의 역사의 책（书面）。"
+        "书面可连用：한국 역사 책 等。"
       ],
       "conjugation": {
         "zh": "体词 + 의 + 体词"
@@ -853,7 +867,7 @@
           "exampleSource": "site"
         },
         {
-          "ko": "선생님의 설명이 좋아요.",
+          "ko": "선생님 설명이 좋아요.",
           "zh": "老师的说明很好。",
           "exampleSource": "site"
         }
@@ -861,36 +875,37 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp11-ex1",
           "promptZh": "我的书：나___ 책",
           "options": [
-            "의",
+            "에",
             "이",
             "를",
-            "에"
+            "의"
           ],
-          "answerIndex": 0,
-          "id": "gp11-ex1"
+          "answerIndex": 3
         },
         {
-          "id": "gp11-ex2",
           "type": "fill",
+          "id": "gp11-ex2",
           "promptZh": "회사___ 일。（公司的工作）",
           "answer": "의",
           "accept": [
+            "의",
             "이"
           ]
         },
         {
           "type": "choice",
+          "id": "gp11-ex3",
           "promptZh": "口语常省略의：우리 ___ 가족",
           "options": [
-            "（可省略）",
+            "는",
             "의만",
-            "을",
-            "는"
+            "（可省略）",
+            "을"
           ],
-          "answerIndex": 0,
-          "id": "gp11-ex3"
+          "answerIndex": 2
         }
       ]
     },
@@ -906,7 +921,7 @@
         "en": "To (person) 에게/한테"
       },
       "explanationZh": [
-        "表示动作涉及的的对象（人/动物），类似「给……」。",
+        "表示动作涉及的对象（人），类似「对……」。",
         "한테 更口语；에게 稍正式。",
         "敬语对象可用 께。"
       ],
@@ -934,37 +949,38 @@
       "exercises": [
         {
           "type": "choice",
-          "promptZh": "给朋友：친구___ 편지",
+          "id": "gp12-ex1",
+          "promptZh": "给朋友写信：친구___ 편지를 썼어요.",
           "options": [
-            "에게",
-            "를",
             "에서",
-            "로"
+            "에게",
+            "로",
+            "를"
           ],
-          "answerIndex": 0,
-          "id": "gp12-ex1"
+          "answerIndex": 1
         },
         {
-          "id": "gp12-ex2",
           "type": "fill",
+          "id": "gp12-ex2",
           "promptZh": "엄마___ 말했어요。",
           "answer": "한테",
           "accept": [
+            "한테",
             "에게",
             "께"
           ]
         },
         {
           "type": "choice",
-          "promptZh": "宾语礼物：선물___ 줬어요.",
+          "id": "gp12-ex3",
+          "promptZh": "宾语助词：선물___ 줬어요.",
           "options": [
-            "을",
             "에게",
             "에",
+            "을",
             "는"
           ],
-          "answerIndex": 0,
-          "id": "gp12-ex3"
+          "answerIndex": 2
         }
       ]
     },
@@ -982,7 +998,7 @@
       "explanationZh": [
         "해요体陈述句最常用的礼貌终结形。",
         "词干末元音为 ㅏ/ㅗ 用 -아요，其余用 -어요；하다 → 해요。",
-        "可表达现在 habitual、礼貌陈述。"
+        "常表示现在或与语境相符的陈述，语气礼貌。"
       ],
       "conjugation": {
         "zh": "아/오干 → -아요；其余 → -어요；하다 → 해요"
@@ -1008,34 +1024,35 @@
       "exercises": [
         {
           "type": "choice",
-          "promptZh": "하다 活用？",
+          "id": "gp13-ex1",
+          "promptZh": "하다 的 해요体？",
           "options": [
-            "해요",
+            "합니다",
             "하여요",
-            "하아요",
-            "합니다"
+            "해요",
+            "하아요"
           ],
-          "answerIndex": 0,
-          "id": "gp13-ex1"
+          "answerIndex": 2
         },
         {
           "type": "choice",
-          "promptZh": "먹다 → ?",
+          "id": "gp13-ex2",
+          "promptZh": "먹다 的 해요体？",
           "options": [
-            "먹어요",
             "먹아요",
             "먹습니다",
+            "먹어요",
             "먹어"
           ],
-          "answerIndex": 0,
-          "id": "gp13-ex2"
+          "answerIndex": 2
         },
         {
-          "id": "gp13-ex3",
           "type": "fill",
-          "promptZh": "좋___。（好）",
+          "id": "gp13-ex3",
+          "promptZh": "좋아요。（形容词「好」接尾）",
           "answer": "아요",
           "accept": [
+            "아요",
             "어요"
           ]
         }
@@ -1053,7 +1070,7 @@
         "en": "Formal ending -습니다"
       },
       "explanationZh": [
-        "합쇼体，正式、公务、对长辈_customer 常用。",
+        "합쇼体，正式场合、公务、对长辈常用。",
         "有收音用 -습니다，无收音用 ㅂ니다（如 갑니다）。",
         "疑问：-습니까? / ㅂ니까?"
       ],
@@ -1081,34 +1098,35 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp14-ex1",
           "promptZh": "읽다 正式陈述？",
           "options": [
-            "읽습니다",
             "읽어요",
+            "읽습니다",
             "읽ㅂ니다",
             "읽어"
           ],
-          "answerIndex": 0,
-          "id": "gp14-ex1"
+          "answerIndex": 1
         },
         {
           "type": "choice",
+          "id": "gp14-ex2",
           "promptZh": "无收音 가다？",
           "options": [
             "갑니다",
             "가습니다",
-            "가요",
-            "가십니다"
+            "가십니다",
+            "가요"
           ],
-          "answerIndex": 0,
-          "id": "gp14-ex2"
+          "answerIndex": 0
         },
         {
-          "id": "gp14-ex3",
           "type": "fill",
+          "id": "gp14-ex3",
           "promptZh": "만나서 반갑___。",
           "answer": "습니다",
           "accept": [
+            "습니다",
             "ㅂ니다",
             "어요"
           ]
@@ -1129,7 +1147,7 @@
       "explanationZh": [
         "连接两个动作或状态，「……并且/……然后」。",
         "时态主要在句末体现，前面分句常用基本形。",
-        "可列举：사과고 바나나고 …"
+        "名词并列可用 하고 / 와/과，谓语之间用 -고。"
       ],
       "conjugation": {
         "zh": "词干 + 고"
@@ -1155,37 +1173,38 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp15-ex1",
           "promptZh": "连接两个动词？",
           "options": [
-            "-고",
-            "-서",
+            "-면",
             "-지만",
-            "-면"
+            "-서",
+            "-고"
           ],
-          "answerIndex": 0,
-          "id": "gp15-ex1"
+          "answerIndex": 3
         },
         {
-          "id": "gp15-ex2",
           "type": "fill",
+          "id": "gp15-ex2",
           "promptZh": "공부___ 자요。（学习然后睡）",
           "answer": "하고",
           "accept": [
+            "하고",
             "고",
             "어서"
           ]
         },
         {
           "type": "choice",
+          "id": "gp15-ex3",
           "promptZh": "因果「因为下雨」：비가 와___",
           "options": [
             "-서",
             "-고",
-            "-면",
-            "-지만"
+            "-지만",
+            "-면"
           ],
-          "answerIndex": 0,
-          "id": "gp15-ex3"
+          "answerIndex": 0
         }
       ]
     },
@@ -1229,37 +1248,38 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp16-ex1",
           "promptZh": "好贵___好吃：비싸___ 맛있어요.",
           "options": [
-            "지만",
-            "고",
             "서",
-            "면"
+            "지만",
+            "면",
+            "고"
           ],
-          "answerIndex": 0,
-          "id": "gp16-ex1"
+          "answerIndex": 1
         },
         {
-          "id": "gp16-ex2",
           "type": "fill",
+          "id": "gp16-ex2",
           "promptZh": "작___ 비싸요。（小但贵）",
           "answer": "지만",
           "accept": [
+            "지만",
             "고",
             "어서"
           ]
         },
         {
           "type": "choice",
+          "id": "gp16-ex3",
           "promptZh": "虽然忙___去：바쁘___ 갈 거예요.",
           "options": [
-            "지만",
             "고",
+            "지만",
             "니까",
             "면"
           ],
-          "answerIndex": 0,
-          "id": "gp16-ex3"
+          "answerIndex": 1
         }
       ]
     },
@@ -1303,35 +1323,34 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp17-ex1",
           "promptZh": "饿所以吃：배가 고파___",
           "options": [
             "서",
             "고",
-            "니까",
-            "면"
+            "면",
+            "니까"
           ],
-          "answerIndex": 0,
-          "id": "gp17-ex1"
+          "answerIndex": 0
         },
         {
-          "type": "choice",
-          "promptZh": "하다 → ?",
-          "options": [
-            "해서",
-            "하서",
-            "하고",
-            "하니까"
-          ],
-          "answerIndex": 0,
-          "id": "gp17-ex2"
-        },
-        {
-          "id": "gp17-ex3",
           "type": "fill",
+          "id": "gp17-ex2",
+          "promptZh": "배고파___ 밥 먹어요。（原因，니까/아서）",
+          "answer": "니까",
+          "accept": [
+            "니까",
+            "아서",
+            "서"
+          ]
+        },
+        {
+          "type": "fill",
+          "id": "gp17-ex3",
           "promptZh": "피곤해___ 집에 갔어요。",
           "answer": "서",
           "accept": [
-            "고",
+            "서",
             "니까"
           ]
         }
@@ -1364,47 +1383,48 @@
           "exampleSource": "site"
         },
         {
-          "ko": "춥니까 따뜻하게 입으세요.",
+          "ko": "추우니까 따뜻하게 입으세요.",
           "zh": "天冷，请穿暖和点。",
           "exampleSource": "site"
         },
         {
-          "ko": "제가 할게요. 제가 하니까 걱정 마세요.",
-          "zh": "我来做，因为我做所以你别担心。",
+          "ko": "제가 할 테니까 걱정하지 마세요.",
+          "zh": "我来做，您别担心。",
           "exampleSource": "site"
         }
       ],
       "exercises": [
         {
           "type": "choice",
+          "id": "gp18-ex1",
           "promptZh": "有收音：많___",
           "options": [
+            "아서",
             "으니까",
             "니까",
-            "아서",
             "고"
           ],
-          "answerIndex": 0,
-          "id": "gp18-ex1"
+          "answerIndex": 1
         },
         {
           "type": "choice",
+          "id": "gp18-ex2",
           "promptZh": "提议背景：배고프___ 밥 먹어요.",
           "options": [
             "니까",
+            "면",
             "아서",
-            "지만",
-            "면"
+            "지만"
           ],
-          "answerIndex": 0,
-          "id": "gp18-ex2"
+          "answerIndex": 0
         },
         {
-          "id": "gp18-ex3",
           "type": "fill",
-          "promptZh": "비가 오___ 우산 가져가세요。",
+          "id": "gp18-ex3",
+          "promptZh": "비가 오___ 우산을 가져가세요。",
           "answer": "니까",
           "accept": [
+            "니까",
             "아서",
             "고"
           ]
@@ -1451,37 +1471,38 @@
       "exercises": [
         {
           "type": "choice",
-          "promptZh": "茶___咖啡：차___ 커피",
+          "id": "gp19-ex1",
+          "promptZh": "名词「茶或咖啡」：차___ 커피",
           "options": [
-            "나",
-            "거나",
+            "를",
             "고",
-            "를"
+            "거나",
+            "나"
           ],
-          "answerIndex": 0,
-          "id": "gp19-ex1"
+          "answerIndex": 3
         },
         {
-          "id": "gp19-ex2",
           "type": "fill",
+          "id": "gp19-ex2",
           "promptZh": "전화___ 문자 보내 주세요。",
-          "answer": "거나",
+          "answer": "하거나",
           "accept": [
+            "하거나",
             "고",
             "서"
           ]
         },
         {
           "type": "choice",
-          "promptZh": "并列名词？」和」：사과___ 바나나",
+          "id": "gp19-ex3",
+          "promptZh": "谓语「看电影或休息」用？",
           "options": [
-            "와",
-            "거나",
-            "서",
-            "면"
+            "-거나",
+            "-면",
+            "-와",
+            "-고"
           ],
-          "answerIndex": 0,
-          "id": "gp19-ex3"
+          "answerIndex": 0
         }
       ]
     },
@@ -1525,44 +1546,45 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp20-ex1",
           "promptZh": "试试看：___ 보세요.",
           "options": [
-            "해",
+            "하고",
             "하",
-            "해서",
-            "하고"
+            "해",
+            "해서"
           ],
-          "answerIndex": 0,
-          "id": "gp20-ex1"
+          "answerIndex": 2
         },
         {
-          "id": "gp20-ex2",
           "type": "fill",
+          "id": "gp20-ex2",
           "promptZh": "한번 읽어 ___。（读读看）",
           "answer": "봐요",
           "accept": [
+            "봐요",
             "봐",
             "보다"
           ]
         },
         {
           "type": "choice",
+          "id": "gp20-ex3",
           "promptZh": "想吃（不是尝试）：먹___ 싶어요.",
           "options": [
-            "고",
+            "으면",
             "어 보",
             "아서",
-            "으면"
+            "고"
           ],
-          "answerIndex": 0,
-          "id": "gp20-ex3"
+          "answerIndex": 3
         }
       ]
     },
     {
       "id": "gp21",
       "pattern": "안 / 못",
-      "category": "tense",
+      "category": "negation",
       "topikBand": "I",
       "sort": 21,
       "title": {
@@ -1599,38 +1621,38 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp21-ex1",
           "promptZh": "不会游泳：수영을 ___ 해요.",
           "options": [
-            "못",
-            "안",
             "잘",
-            "도"
-          ],
-          "answerIndex": 0,
-          "id": "gp21-ex1"
-        },
-        {
-          "type": "choice",
-          "promptZh": "今天不去：오늘 ___ 가요.",
-          "options": [
-            "안",
             "못",
             "도",
-            "만"
+            "안"
           ],
-          "answerIndex": 0,
-          "id": "gp21-ex2"
+          "answerIndex": 1
         },
         {
           "type": "choice",
+          "id": "gp21-ex2",
+          "promptZh": "今天不去：오늘 ___ 가요.",
+          "options": [
+            "만",
+            "못",
+            "도",
+            "안"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "type": "choice",
+          "id": "gp21-ex3",
           "promptZh": "因客观条件「没能去」用？",
           "options": [
             "못 갔어요",
-            "안 갔어요",
-            "갔어요"
+            "갔어요",
+            "안 갔어요"
           ],
-          "answerIndex": 0,
-          "id": "gp21-ex3"
+          "answerIndex": 0
         }
       ]
     },
@@ -1673,38 +1695,36 @@
       ],
       "exercises": [
         {
-          "type": "choice",
-          "promptZh": "먹다 过去礼貌？",
-          "options": [
+          "type": "fill",
+          "id": "gp22-ex1",
+          "promptZh": "먹다 过去陈述（해요体或합쇼体）",
+          "answer": "먹었어요",
+          "accept": [
             "먹었어요",
-            "먹아요",
-            "먹습니다",
             "먹었습니다"
-          ],
-          "answerIndex": 0,
-          "id": "gp22-ex1"
+          ]
         },
         {
-          "id": "gp22-ex2",
           "type": "fill",
-          "promptZh": "어제 공부했___。（学习了）",
+          "id": "gp22-ex2",
+          "promptZh": "어제 공부했___。（해요体）",
           "answer": "어요",
           "accept": [
-            "어",
+            "어요",
             "습니다"
           ]
         },
         {
           "type": "choice",
+          "id": "gp22-ex3",
           "promptZh": "现在吃：먹___",
           "options": [
-            "어요",
+            "고",
             "었어요",
-            "을 거예요",
-            "고"
+            "어요",
+            "을 거예요"
           ],
-          "answerIndex": 0,
-          "id": "gp22-ex3"
+          "answerIndex": 2
         }
       ]
     },
@@ -1748,37 +1768,38 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp23-ex1",
           "promptZh": "有收音：먹___",
           "options": [
-            "을 거예요",
             "ㄹ 거예요",
             "었어요",
+            "을 거예요",
             "고 있어요"
           ],
-          "answerIndex": 0,
-          "id": "gp23-ex1"
+          "answerIndex": 2
         },
         {
-          "id": "gp23-ex2",
           "type": "fill",
+          "id": "gp23-ex2",
           "promptZh": "저는 한국에 ___。（会去）가 + ?",
           "answer": "갈 거예요",
           "accept": [
+            "갈 거예요",
             "갈",
             "간 거예요"
           ]
         },
         {
           "type": "choice",
+          "id": "gp23-ex3",
           "promptZh": "正在做：공부___",
           "options": [
-            "하고 있어요",
-            "할 거예요",
             "했어요",
-            "하면"
+            "하고 있어요",
+            "하면",
+            "할 거예요"
           ],
-          "answerIndex": 0,
-          "id": "gp23-ex3"
+          "answerIndex": 1
         }
       ]
     },
@@ -1796,7 +1817,7 @@
       "explanationZh": [
         "表示动作正在进行。",
         "前面动词用连接形 -고。",
-        "状态动词有的不用进行（如 알다 通常不说 알고 있다 表「处于知道」）。"
+        "与 -아/어요 相比，更强调「此刻正在」。"
       ],
       "conjugation": {
         "zh": "动词词干 + 고 있다 (+活用的어요/습니다)"
@@ -1822,37 +1843,38 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp24-ex1",
           "promptZh": "正在吃：밥을 먹___",
           "options": [
             "고 있어요",
             "어요",
-            "었어요",
-            "을 거예요"
+            "을 거예요",
+            "었어요"
           ],
-          "answerIndex": 0,
-          "id": "gp24-ex1"
+          "answerIndex": 0
         },
         {
-          "id": "gp24-ex2",
           "type": "fill",
+          "id": "gp24-ex2",
           "promptZh": "지금 전화___。（正在打电话）",
           "answer": "하고 있어요",
           "accept": [
+            "하고 있어요",
             "해요",
             "했어요"
           ]
         },
         {
           "type": "choice",
+          "id": "gp24-ex3",
           "promptZh": "过去进行：那时候在写：그때 편지를 쓰___",
           "options": [
-            "고 있었어요",
-            "었어요",
+            "면",
             "ㄹ 거예요",
-            "면"
+            "었어요",
+            "고 있었어요"
           ],
-          "answerIndex": 0,
-          "id": "gp24-ex3"
+          "answerIndex": 3
         }
       ]
     },
@@ -1879,7 +1901,7 @@
       "examples": [
         {
           "ko": "선생님이 오세요.",
-          "zh": "老师来了。",
+          "zh": "老师请您来。（敬语，非过去）",
           "exampleSource": "site"
         },
         {
@@ -1895,35 +1917,34 @@
       ],
       "exercises": [
         {
-          "type": "choice",
-          "promptZh": "老师来：선생님___ 오세요.",
-          "options": [
-            "이",
-            "께서",
-            "를",
-            "도"
-          ],
-          "answerIndex": 0,
-          "id": "gp25-ex1"
+          "type": "fill",
+          "id": "gp25-ex1",
+          "promptZh": "老师来了（主语助词，口语/正式均可）",
+          "answer": "선생님이",
+          "accept": [
+            "선생님이",
+            "선생님께서"
+          ]
         },
         {
           "type": "choice",
+          "id": "gp25-ex2",
           "promptZh": "가 + 敬语？",
           "options": [
-            "가세요",
-            "가요",
+            "가십시오",
             "갑니다",
-            "가십시오"
+            "가요",
+            "가세요"
           ],
-          "answerIndex": 0,
-          "id": "gp25-ex2"
+          "answerIndex": 3
         },
         {
-          "id": "gp25-ex3",
           "type": "fill",
+          "id": "gp25-ex3",
           "promptZh": "할머니___ 건강하세요。（奶奶）",
           "answer": "께서",
           "accept": [
+            "께서",
             "이",
             "를"
           ]
@@ -1970,37 +1991,38 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp26-ex1",
           "promptZh": "正式主语敬语？",
           "options": [
-            "께서",
-            "에게",
+            "로",
             "에서",
-            "로"
+            "에게",
+            "께서"
           ],
-          "answerIndex": 0,
-          "id": "gp26-ex1"
+          "answerIndex": 3
         },
         {
-          "id": "gp26-ex2",
           "type": "fill",
+          "id": "gp26-ex2",
           "promptZh": "교수님___ 강의하십니다。",
           "answer": "께서",
           "accept": [
+            "께서",
             "이",
             "를"
           ]
         },
         {
           "type": "choice",
+          "id": "gp26-ex3",
           "promptZh": "给老师讲：선생님___ 말씀드렸어요.",
           "options": [
             "께",
             "께서",
-            "를",
-            "에서"
+            "에서",
+            "를"
           ],
-          "answerIndex": 0,
-          "id": "gp26-ex3"
+          "answerIndex": 0
         }
       ]
     },
@@ -2044,37 +2066,37 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp27-ex1",
           "promptZh": "请读：읽___",
           "options": [
-            "으세요",
             "세요",
+            "으세요",
             "어요",
             "습니다"
           ],
-          "answerIndex": 0,
-          "id": "gp27-ex1"
+          "answerIndex": 1
         },
         {
-          "id": "gp27-ex2",
           "type": "fill",
-          "promptZh": "물 좀 주___。（请给）",
-          "answer": "세요",
+          "id": "gp27-ex2",
+          "promptZh": "물 좀 ___ 주세요。（请给）",
+          "answer": "주세요",
           "accept": [
-            "어요",
-            "십시오"
+            "주세요",
+            "주십시오"
           ]
         },
         {
           "type": "choice",
+          "id": "gp27-ex3",
           "promptZh": "别做：하지 ___",
           "options": [
-            "마세요",
-            "세요",
             "니까",
-            "고"
+            "마세요",
+            "고",
+            "세요"
           ],
-          "answerIndex": 0,
-          "id": "gp27-ex3"
+          "answerIndex": 1
         }
       ]
     },
@@ -2092,7 +2114,8 @@
       "explanationZh": [
         "动词现在修饰形，用在名词前「正在……的」。",
         "现在、习惯性动作：읽는 책。",
-        "形容词不用 -는，用 은/ㄴ。"
+        "形容词不用 -는，用 은/ㄴ。",
+        "形容词「있다/없다」作定语时常用 있는/없는（如 맛있는）。"
       ],
       "conjugation": {
         "zh": "动词词干 + 는 + 名词"
@@ -2118,38 +2141,39 @@
       "exercises": [
         {
           "type": "choice",
-          "promptZh": "好吃的东西：맛있___ 음식",
+          "id": "gp28-ex1",
+          "promptZh": "맛있는 음식 的定语来自？",
           "options": [
+            "있는",
+            "고",
             "는",
-            "은",
-            "을",
-            "고"
+            "은"
           ],
-          "answerIndex": 0,
-          "id": "gp28-ex1"
+          "answerIndex": 0
         },
         {
           "type": "choice",
-          "promptZh": "形谓词修饰：예쁜 꽃（漂亮的花）用？",
+          "id": "gp28-ex2",
+          "promptZh": "动词定语「在读的人」？",
           "options": [
-            "-(으)ㄴ",
-            "-는",
-            "-고",
-            "-서"
+            "읽을 사람",
+            "읽는 사람",
+            "읽은 사람",
+            "읽고 사람"
           ],
-          "answerIndex": 0,
-          "id": "gp28-ex2"
+          "answerIndex": 1
         },
         {
           "type": "choice",
-          "promptZh": "「要见的人」怎么说？",
+          "id": "gp28-ex3",
+          "promptZh": "「要见的人」？",
           "options": [
-            "만날 사람",
+            "만나 사람",
+            "만난 사람",
             "만나는 사람",
-            "만난 사람"
+            "만날 사람"
           ],
-          "answerIndex": 0,
-          "id": "gp28-ex3"
+          "answerIndex": 3
         }
       ]
     },
@@ -2167,7 +2191,7 @@
       "explanationZh": [
         "形容词修饰形，或动词过去修饰。",
         "有收音用 -은，无收音用 -ㄴ。",
-        "맛있는、작은、갔던（过去多用 던 口语）。"
+        "맛있는、작은、본（보다 的过去形）等。"
       ],
       "conjugation": {
         "zh": "有收音 + 은；无收音 + ㄴ；动词过去也可用 은/ㄴ"
@@ -2193,38 +2217,39 @@
       "exercises": [
         {
           "type": "choice",
-          "promptZh": "大的：크___ 집",
+          "id": "gp29-ex1",
+          "promptZh": "크다 → 大的房子",
           "options": [
-            "ㄴ",
-            "은",
-            "는",
-            "을"
+            "크을 집",
+            "클 집",
+            "큰 집",
+            "크는 집"
           ],
-          "answerIndex": 0,
-          "id": "gp29-ex1"
+          "answerIndex": 2
         },
         {
           "type": "choice",
-          "promptZh": "有收音 작다？",
+          "id": "gp29-ex2",
+          "promptZh": "작다 有收音？",
           "options": [
-            "작은",
-            "작ㄴ",
+            "작을",
             "작는",
-            "작을"
+            "작ㄴ",
+            "작은"
           ],
-          "answerIndex": 0,
-          "id": "gp29-ex2"
+          "answerIndex": 3
         },
         {
           "type": "choice",
-          "promptZh": "맛있___ 음식（好吃的）",
+          "id": "gp29-ex3",
+          "promptZh": "맛있다 → 好吃的",
           "options": [
+            "맛있을",
             "맛있는",
             "맛있은",
-            "맛있을"
+            "맛있는데"
           ],
-          "answerIndex": 0,
-          "id": "gp29-ex3"
+          "answerIndex": 1
         }
       ]
     },
@@ -2268,37 +2293,37 @@
       "exercises": [
         {
           "type": "choice",
-          "promptZh": "要去的地方：갈 ___",
+          "id": "gp30-ex1",
+          "promptZh": "没有要去的地方：갈 ___ 없어요.",
           "options": [
+            "게",
             "곳",
-            "곳",
-            "거",
-            "게"
+            "때",
+            "거"
           ],
-          "answerIndex": 0,
-          "id": "gp30-ex1"
+          "answerIndex": 1
         },
         {
-          "id": "gp30-ex2",
           "type": "fill",
-          "promptZh": "먹을 ___（吃的东西）",
+          "id": "gp30-ex2",
+          "promptZh": "먹을 ___（要吃的东西）",
           "answer": "것",
           "accept": [
-            "거",
-            "는"
+            "것",
+            "거"
           ]
         },
         {
           "type": "choice",
-          "promptZh": "现在正在读：읽___ 책",
+          "id": "gp30-ex3",
+          "promptZh": "正在读的书：___ 책",
           "options": [
-            "는",
-            "을",
-            "은",
-            "ㄹ"
+            "읽을",
+            "읽은",
+            "읽는",
+            "읽고"
           ],
-          "answerIndex": 0,
-          "id": "gp30-ex3"
+          "answerIndex": 2
         }
       ]
     },
@@ -2319,7 +2344,7 @@
         "第三人称欲望有时用 -고 싶어 하다。"
       ],
       "conjugation": {
-        "zh": "动词 + 고 싶다 (+活용)"
+        "zh": "动词 + 고 싶다（+ 해요/합니다 等活用）"
       },
       "distinctionZh": "与 -(으)려고 打算、-아/어야 必须 不同。",
       "examples": [
@@ -2342,37 +2367,38 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp31-ex1",
           "promptZh": "想吃：먹___ 싶어요.",
           "options": [
-            "고",
+            "면",
             "어",
-            "을",
-            "면"
+            "고",
+            "을"
           ],
-          "answerIndex": 0,
-          "id": "gp31-ex1"
+          "answerIndex": 2
         },
         {
-          "id": "gp31-ex2",
           "type": "fill",
+          "id": "gp31-ex2",
           "promptZh": "영화를 보___ 싶어요。",
           "answer": "고",
           "accept": [
+            "고",
             "어서",
             "면"
           ]
         },
         {
           "type": "choice",
+          "id": "gp31-ex3",
           "promptZh": "必须去：가___ 해요.",
           "options": [
-            "야",
+            "서",
             "고",
             "면",
-            "서"
+            "야"
           ],
-          "answerIndex": 0,
-          "id": "gp31-ex3"
+          "answerIndex": 3
         }
       ]
     },
@@ -2416,37 +2442,38 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp32-ex1",
           "promptZh": "能看：볼 ___ 있어요.",
           "options": [
-            "수",
             "것",
             "게",
+            "수",
             "때"
           ],
-          "answerIndex": 0,
-          "id": "gp32-ex1"
+          "answerIndex": 2
         },
         {
-          "id": "gp32-ex2",
           "type": "fill",
+          "id": "gp32-ex2",
           "promptZh": "운전할 ___ 없어요。（不会开车）",
           "answer": "수",
           "accept": [
+            "수",
             "수도",
             "게"
           ]
         },
         {
           "type": "choice",
+          "id": "gp32-ex3",
           "promptZh": "试着做：해 ___",
           "options": [
-            "보세요",
-            "수 있어요",
             "야 해요",
-            "고 싶어요"
+            "보세요",
+            "고 싶어요",
+            "수 있어요"
           ],
-          "answerIndex": 0,
-          "id": "gp32-ex3"
+          "answerIndex": 1
         }
       ]
     },
@@ -2490,37 +2517,38 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp33-ex1",
           "promptZh": "必须做：___ 해요.",
           "options": [
-            "해야",
+            "해서",
             "하고",
             "하면",
-            "해서"
+            "해야"
           ],
-          "answerIndex": 0,
-          "id": "gp33-ex1"
+          "answerIndex": 3
         },
         {
-          "id": "gp33-ex2",
           "type": "fill",
+          "id": "gp33-ex2",
           "promptZh": "지금 출발___ 해요。",
           "answer": "해야",
           "accept": [
+            "해야",
             "하면",
             "고"
           ]
         },
         {
           "type": "choice",
+          "id": "gp33-ex3",
           "promptZh": "不许做：여기서 담배를 피우___ 안 돼요.",
           "options": [
-            "면",
+            "니까",
             "아서",
-            "고",
-            "니까"
+            "면",
+            "고"
           ],
-          "answerIndex": 0,
-          "id": "gp33-ex3"
+          "answerIndex": 2
         }
       ]
     },
@@ -2528,7 +2556,7 @@
       "id": "gp34",
       "pattern": "-(으)면",
       "category": "connective",
-      "topikBand": "II",
+      "topikBand": "I",
       "sort": 34,
       "title": {
         "zh": "条件 -(으)면",
@@ -2543,7 +2571,7 @@
       "conjugation": {
         "zh": "有收音 + 으면；无收音 + 면"
       },
-      "distinctionZh": "-거든 偏说明理由；-면 偏条件。",
+      "distinctionZh": "-거든 接在谓语后表条件，后句多为建议/命令；理由说明常用句末 -거든요。-(으)면 表一般条件。",
       "examples": [
         {
           "ko": "시간이 있으면 같이 가요.",
@@ -2564,37 +2592,38 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp34-ex1",
           "promptZh": "如果忙：바쁘___",
           "options": [
-            "면",
-            "니까",
             "서",
-            "고"
+            "면",
+            "고",
+            "니까"
           ],
-          "answerIndex": 0,
-          "id": "gp34-ex1"
+          "answerIndex": 1
         },
         {
-          "id": "gp34-ex2",
           "type": "fill",
+          "id": "gp34-ex2",
           "promptZh": "돈이 있___ 여행 갈 거예요。",
           "answer": "으면",
           "accept": [
+            "으면",
             "면",
             "니까"
           ]
         },
         {
           "type": "choice",
+          "id": "gp34-ex3",
           "promptZh": "因为忙（陈述）更常：바쁘___ 못 갔어요.",
           "options": [
-            "아서",
             "면",
+            "아서",
             "고",
             "는데"
           ],
-          "answerIndex": 0,
-          "id": "gp34-ex3"
+          "answerIndex": 1
         }
       ]
     },
@@ -2620,8 +2649,8 @@
       "distinctionZh": "-지만 转折更硬；-는데 柔和铺垫。",
       "examples": [
         {
-          "ko": "지금 가는데 비가 와요.",
-          "zh": "我正要去呢，下雨。",
+          "ko": "지금 가려는데 비가 와요.",
+          "zh": "我正要去，偏偏下雨了。",
           "exampleSource": "site"
         },
         {
@@ -2638,37 +2667,39 @@
       "exercises": [
         {
           "type": "choice",
-          "promptZh": "柔和转折：좋___ 그런데 비싸요 → 常用：좋은데",
+          "id": "gp35-ex1",
+          "promptZh": "-는데 的作用更接近？",
           "options": [
-            "은데",
-            "는데",
-            "고",
-            "면"
+            "提供背景后再说",
+            "只表过去",
+            "只表尊敬",
+            "只表命令"
           ],
-          "answerIndex": 0,
-          "id": "gp35-ex1"
-        },
-        {
-          "id": "gp35-ex2",
-          "type": "fill",
-          "promptZh": "지금 바쁜데 나중에 ___。（再说）",
-          "answer": "할게요",
-          "accept": [
-            "해요",
-            "했어요"
-          ]
+          "answerIndex": 0
         },
         {
           "type": "choice",
-          "promptZh": "明确但是：비싸___ 맛있어요.",
+          "id": "gp35-ex2",
+          "promptZh": "맛있는데 좀 비싸요 的语气？",
           "options": [
-            "지만",
-            "는데",
-            "서",
-            "면"
+            "强硬命令",
+            "委婉转折",
+            "纯叙述过去",
+            "无任何转折"
           ],
-          "answerIndex": 0,
-          "id": "gp35-ex3"
+          "answerIndex": 1
+        },
+        {
+          "type": "choice",
+          "id": "gp35-ex3",
+          "promptZh": "明确「但是」：비싸___ 맛있어요.",
+          "options": [
+            "면",
+            "서",
+            "는데",
+            "지만"
+          ],
+          "answerIndex": 3
         }
       ]
     },
@@ -2712,37 +2743,38 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp36-ex1",
           "promptZh": "出发前：출발___",
           "options": [
-            "하기 전에",
             "한 후에",
+            "하기 전에",
             "하면",
             "고"
           ],
-          "answerIndex": 0,
-          "id": "gp36-ex1"
+          "answerIndex": 1
         },
         {
-          "id": "gp36-ex2",
           "type": "fill",
-          "promptZh": "시험___ 열심히 공부했어요。",
+          "id": "gp36-ex2",
+          "promptZh": "시험 ___ 열심히 공부했어요。",
           "answer": "보기 전에",
           "accept": [
+            "보기 전에",
             "전에",
-            "후에"
+            "하기 전에"
           ]
         },
         {
           "type": "choice",
+          "id": "gp36-ex3",
           "promptZh": "之后：만난 ___",
           "options": [
-            "후에",
-            "전에",
             "면",
-            "서"
+            "후에",
+            "서",
+            "전에"
           ],
-          "answerIndex": 0,
-          "id": "gp36-ex3"
+          "answerIndex": 1
         }
       ]
     },
@@ -2758,9 +2790,8 @@
         "en": "After -(으)ㄴ 후에"
       },
       "explanationZh": [
-        "动词过去修饰 + 후에。",
+        "动词过去修饰形 + 후에。",
         "表示前一动作结束之后。",
-        "形容词后多用 -은 후에，动词用 -은/ㄴ 후에。",
         "书面、口语都常见，比 -고 나서 略偏重「阶段之后」。"
       ],
       "conjugation": {
@@ -2787,37 +2818,38 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp37-ex1",
           "promptZh": "下班后：퇴근___",
           "options": [
-            "한 후에",
-            "하기 전에",
+            "고",
             "하면",
-            "고"
+            "하기 전에",
+            "한 후에"
           ],
-          "answerIndex": 0,
-          "id": "gp37-ex1"
+          "answerIndex": 3
         },
         {
-          "id": "gp37-ex2",
           "type": "fill",
+          "id": "gp37-ex2",
           "promptZh": "영화를 본 ___ 카페에 갔어요。",
           "answer": "후에",
           "accept": [
+            "후에",
             "전에",
             "면"
           ]
         },
         {
           "type": "choice",
+          "id": "gp37-ex3",
           "promptZh": "之前：자___",
           "options": [
             "기 전에",
             "은 후에",
-            "면",
-            "서"
+            "서",
+            "면"
           ],
-          "answerIndex": 0,
-          "id": "gp37-ex3"
+          "answerIndex": 0
         }
       ]
     },
@@ -2843,8 +2875,8 @@
       "distinctionZh": "单纯 -세요 命令； -아/어 주세요 偏请求帮忙。",
       "examples": [
         {
-          "ko": "도와 줘서 고마워요.",
-          "zh": "谢谢帮我。",
+          "ko": "도와줘서 고마워요.",
+          "zh": "谢谢你帮我。",
           "exampleSource": "site"
         },
         {
@@ -2861,37 +2893,38 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp38-ex1",
           "promptZh": "请说明：설명해 ___",
           "options": [
-            "주세요",
-            "세요",
+            "주면",
             "드려요",
-            "주면"
+            "주세요",
+            "세요"
           ],
-          "answerIndex": 0,
-          "id": "gp38-ex1"
+          "answerIndex": 2
         },
         {
-          "id": "gp38-ex2",
           "type": "fill",
+          "id": "gp38-ex2",
           "promptZh": "문을 열어 ___。（请开）",
           "answer": "주세요",
           "accept": [
+            "주세요",
             "주다",
             "줘요"
           ]
         },
         {
           "type": "choice",
+          "id": "gp38-ex3",
           "promptZh": "我向老师给（谦让）：선생님께 책을 ___",
           "options": [
+            "줬어요",
             "드렸어요",
             "주었어요",
-            "줬어요",
             "주세요"
           ],
-          "answerIndex": 0,
-          "id": "gp38-ex3"
+          "answerIndex": 1
         }
       ]
     },
@@ -2909,10 +2942,10 @@
       "explanationZh": [
         "表情况变化，或无意间变成某种状态。",
         "알게 되다 知道了；하게 되다 得以做。",
-        "常跟动词基本形连接或 -아/어서。"
+        "直接接动词词干，不用 -아/어。"
       ],
       "conjugation": {
-        "zh": "动词 + 게 되다"
+        "zh": "动词词干 + 게 되다（+-었/았/어요 等）"
       },
       "distinctionZh": "与 -려고 하다「打算」不同：-게 되다 偏重结果出现。",
       "examples": [
@@ -2935,37 +2968,38 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp39-ex1",
           "promptZh": "打算学：공부___",
           "options": [
             "하려고 해요",
+            "해야 해요",
             "하게 됐어요",
-            "하고 싶어요",
-            "해야 해요"
+            "하고 싶어요"
           ],
-          "answerIndex": 0,
-          "id": "gp39-ex1"
+          "answerIndex": 0
         },
         {
-          "id": "gp39-ex2",
           "type": "fill",
+          "id": "gp39-ex2",
           "promptZh": "그 소식을 알___。（得知）",
           "answer": "게 됐어요",
           "accept": [
+            "게 됐어요",
             "게 해요",
             "았어요"
           ]
         },
         {
           "type": "choice",
+          "id": "gp39-ex3",
           "promptZh": "想认识：알___ 싶어요.",
           "options": [
-            "고",
-            "게 되",
+            "면",
             "아서",
-            "면"
+            "게 되",
+            "고"
           ],
-          "answerIndex": 0,
-          "id": "gp39-ex3"
+          "answerIndex": 3
         }
       ]
     },
@@ -3009,37 +3043,38 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp40-ex1",
           "promptZh": "别去：가___",
           "options": [
-            "지 마세요",
-            "야 해요",
+            "면",
             "고 싶어요",
-            "면"
+            "야 해요",
+            "지 마세요"
           ],
-          "answerIndex": 0,
-          "id": "gp40-ex1"
+          "answerIndex": 3
         },
         {
-          "id": "gp40-ex2",
           "type": "fill",
+          "id": "gp40-ex2",
           "promptZh": "시끄럽게 하지 ___。",
           "answer": "마세요",
           "accept": [
+            "마세요",
             "세요",
             "맙시다"
           ]
         },
         {
           "type": "choice",
+          "id": "gp40-ex3",
           "promptZh": "必须安静：조용히 ___",
           "options": [
             "해야 해요",
             "지 마세요",
-            "면 안 돼요",
-            "고"
+            "고",
+            "면 안 돼요"
           ],
-          "answerIndex": 0,
-          "id": "gp40-ex3"
+          "answerIndex": 0
         }
       ]
     },
@@ -3084,37 +3119,38 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp41-ex1",
           "promptZh": "即使忙：바빠___",
           "options": [
-            "도",
             "서",
+            "도",
             "면",
             "고"
           ],
-          "answerIndex": 0,
-          "id": "gp41-ex1"
+          "answerIndex": 1
         },
         {
-          "id": "gp41-ex2",
           "type": "fill",
+          "id": "gp41-ex2",
           "promptZh": "어려워___ 계속할 거예요。",
           "answer": "도",
           "accept": [
+            "도",
             "서",
             "면"
           ]
         },
         {
           "type": "choice",
+          "id": "gp41-ex3",
           "promptZh": "因为难（放弃理由）更常：어려워___",
           "options": [
-            "서",
-            "도",
             "면",
-            "지만"
+            "서",
+            "지만",
+            "도"
           ],
-          "answerIndex": 0,
-          "id": "gp41-ex3"
+          "answerIndex": 1
         }
       ]
     },
@@ -3158,37 +3194,38 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp42-ex1",
           "promptZh": "比我：저___",
           "options": [
             "보다",
             "에서",
-            "에게",
-            "와"
+            "와",
+            "에게"
           ],
-          "answerIndex": 0,
-          "id": "gp42-ex1"
+          "answerIndex": 0
         },
         {
-          "id": "gp42-ex2",
           "type": "fill",
+          "id": "gp42-ex2",
           "promptZh": "지난달___ 바빠요。（比上月）",
           "answer": "보다",
           "accept": [
+            "보다",
             "에서",
             "까지"
           ]
         },
         {
           "type": "choice",
+          "id": "gp42-ex3",
           "promptZh": "像朋友一样：친구___",
           "options": [
-            "처럼",
-            "보다",
+            "의",
             "만",
-            "의"
+            "보다",
+            "처럼"
           ],
-          "answerIndex": 0,
-          "id": "gp42-ex3"
+          "answerIndex": 3
         }
       ]
     },
@@ -3233,37 +3270,38 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp43-ex1",
           "promptZh": "一起去：같이 갈___?",
           "options": [
-            "까요",
-            "습니까",
             "어요",
-            "면"
+            "까요",
+            "면",
+            "습니까"
           ],
-          "answerIndex": 0,
-          "id": "gp43-ex1"
+          "answerIndex": 1
         },
         {
-          "id": "gp43-ex2",
           "type": "fill",
+          "id": "gp43-ex2",
           "promptZh": "뭐 먹___?（吃什么好呢）",
           "answer": "을까요",
           "accept": [
+            "을까요",
             "을까",
             "을게요"
           ]
         },
         {
           "type": "choice",
+          "id": "gp43-ex3",
           "promptZh": "正式问：가___?",
           "options": [
-            "십니까",
             "ㄹ까요",
+            "십니까",
             "어요",
             "세요"
           ],
-          "answerIndex": 0,
-          "id": "gp43-ex3"
+          "answerIndex": 1
         }
       ]
     },
@@ -3306,38 +3344,36 @@
       ],
       "exercises": [
         {
-          "type": "choice",
-          "promptZh": "口语：正在学习：공부___",
-          "options": [
-            "하고 있어요",
-            "하는 중이에요",
-            "할 거예요",
-            "했어요"
-          ],
-          "answerIndex": 0,
-          "id": "gp44-ex1"
+          "type": "fill",
+          "id": "gp44-ex1",
+          "promptZh": "正在学习（-고 있다 / -는 중）",
+          "answer": "공부하고 있어요",
+          "accept": [
+            "공부하고 있어요",
+            "공부하는 중이에요"
+          ]
         },
         {
-          "id": "gp44-ex2",
           "type": "fill",
+          "id": "gp44-ex2",
           "promptZh": "점검 ___。（检修中）",
           "answer": "중입니다",
           "accept": [
-            "하고 있습니다",
-            "할게요"
+            "중입니다",
+            "하고 있습니다"
           ]
         },
         {
           "type": "choice",
-          "promptZh": "公告：준비___",
+          "id": "gp44-ex3",
+          "promptZh": "公告体常见词：준비___",
           "options": [
-            "중",
+            "서",
             "하고",
-            "면",
-            "서"
+            "중",
+            "면"
           ],
-          "answerIndex": 0,
-          "id": "gp44-ex3"
+          "answerIndex": 2
         }
       ]
     },
@@ -3354,9 +3390,9 @@
       },
       "explanationZh": [
         "表示时间「当……的时候」。",
-        "过去：-(으)ㄹ 때、았/었을 때。",
-        " habitual 现在：한국어를 배울 때 等。",
-        "可修饰句首状语从句，也可的名词化 때。"
+        "过去常用 -았/었을 때。",
+        "一般现在/习惯：한국어를 배울 때 等。",
+        "作状语从句放在句首或句中均可。"
       ],
       "conjugation": {
         "zh": "动词 + (으)ㄹ 때"
@@ -3382,37 +3418,37 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp45-ex1",
           "promptZh": "小时候：어렸___",
           "options": [
-            "을 때",
             "기 전에",
             "면",
+            "을 때",
             "고"
           ],
-          "answerIndex": 0,
-          "id": "gp45-ex1"
+          "answerIndex": 2
         },
         {
-          "id": "gp45-ex2",
           "type": "fill",
-          "promptZh": "기분이 좋___ 노래를 불러요。",
+          "id": "gp45-ex2",
+          "promptZh": "기분이 좋___ 노래를 불러요。（当心情好时）",
           "answer": "을 때",
           "accept": [
-            "을 때에",
-            "면"
+            "을 때",
+            "으면"
           ]
         },
         {
           "type": "choice",
-          "promptZh": "之前：자___",
+          "id": "gp45-ex3",
+          "promptZh": "之前睡觉：자___",
           "options": [
-            "기 전에",
-            "을 때",
             "면",
-            "서"
+            "기 전에",
+            "서",
+            "을 때"
           ],
-          "answerIndex": 0,
-          "id": "gp45-ex3"
+          "answerIndex": 1
         }
       ]
     },
@@ -3444,7 +3480,7 @@
         },
         {
           "ko": "점심을 먹으려고 식당에 갔어요.",
-          "zh": "要去吃饭所以去了餐厅。",
+          "zh": "为了吃午饭去了餐厅。",
           "exampleSource": "site"
         },
         {
@@ -3456,37 +3492,38 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp46-ex1",
           "promptZh": "打算买：사___",
           "options": [
-            "려고 해요",
+            "아서",
             "고 싶어요",
-            "게 됐어요",
-            "아서"
+            "려고 해요",
+            "게 됐어요"
           ],
-          "answerIndex": 0,
-          "id": "gp46-ex1"
+          "answerIndex": 2
         },
         {
-          "id": "gp46-ex2",
           "type": "fill",
+          "id": "gp46-ex2",
           "promptZh": "친구를 만나___ 나갔어요。",
           "answer": "려고",
           "accept": [
+            "려고",
             "면",
             "서"
           ]
         },
         {
           "type": "choice",
+          "id": "gp46-ex3",
           "promptZh": "想吃：먹___ 싶어요.",
           "options": [
-            "고",
+            "면",
             "으려고",
             "어서",
-            "면"
+            "고"
           ],
-          "answerIndex": 0,
-          "id": "gp46-ex3"
+          "answerIndex": 3
         }
       ]
     },
@@ -3530,38 +3567,37 @@
       ],
       "exercises": [
         {
-          "type": "choice",
-          "promptZh": "请勿吸烟：담배를 피우___",
-          "options": [
-            "면 안 돼요",
-            "지 마세요",
-            "려고 해요",
-            "면"
-          ],
-          "answerIndex": 0,
-          "id": "gp47-ex1"
+          "type": "fill",
+          "id": "gp47-ex1",
+          "promptZh": "这里禁止吸烟（规则/劝阻均可）",
+          "answer": "피우면 안 돼요",
+          "accept": [
+            "피우면 안 돼요",
+            "피우지 마세요"
+          ]
         },
         {
-          "id": "gp47-ex2",
           "type": "fill",
+          "id": "gp47-ex2",
           "promptZh": "사진을 찍___。（不可拍照）",
           "answer": "으면 안 돼요",
           "accept": [
+            "으면 안 돼요",
             "어도",
             "어서"
           ]
         },
         {
           "type": "choice",
+          "id": "gp47-ex3",
           "promptZh": "请不要担心：걱정하지 ___",
           "options": [
-            "마세요",
             "면 안 돼요",
             "면",
+            "마세요",
             "고"
           ],
-          "answerIndex": 0,
-          "id": "gp47-ex3"
+          "answerIndex": 2
         }
       ]
     },
@@ -3580,7 +3616,7 @@
         "것：把事情名词化「……的事/东西」。",
         "수：与 -(으)ㄹ 连用表可能。",
         "때：……的时候（见 -(으)ㄹ 때）。",
-        "前面多用连接形或修饰形。"
+        "前面多用修饰形（관형사형）。"
       ],
       "conjugation": {
         "zh": "修饰/连接形 + 것/수/때"
@@ -3606,36 +3642,37 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp48-ex1",
           "promptZh": "喜欢读：읽는 ___ 좋아해요.",
           "options": [
-            "것을",
-            "수를",
             "때를",
-            "고"
+            "수를",
+            "고",
+            "것을"
           ],
-          "answerIndex": 0,
-          "id": "gp48-ex1"
+          "answerIndex": 3
         },
         {
           "type": "choice",
+          "id": "gp48-ex2",
           "promptZh": "能来：올 ___ 있어요.",
           "options": [
-            "수",
-            "것",
+            "게",
             "때",
-            "게"
+            "수",
+            "것"
           ],
-          "answerIndex": 0,
-          "id": "gp48-ex2"
+          "answerIndex": 2
         },
         {
-          "id": "gp48-ex3",
           "type": "fill",
-          "promptZh": "배운 ___ 많아요。（学到的东西多）",
+          "id": "gp48-ex3",
+          "promptZh": "배운 ___ 많아요。",
           "answer": "것이",
           "accept": [
-            "수가",
-            "때가"
+            "것이",
+            "게",
+            "수가"
           ]
         }
       ]
@@ -3654,10 +3691,10 @@
       "explanationZh": [
         "熟人之间非正式疑问。",
         "-니? 较常用；-냐? 更随意。",
-        "正式场合换 -아요? / -습니까?"
+        "对长辈或正式场合用 -세요? / -습니까? 等。"
       ],
       "conjugation": {
-        "zh": "词干 + 니/냐 (+요 可省略)"
+        "zh": "词干 + 니 / 냐"
       },
       "distinctionZh": "-세요? 礼貌；-니? 随意。",
       "examples": [
@@ -3680,50 +3717,51 @@
       "exercises": [
         {
           "type": "choice",
+          "id": "gp49-ex1",
           "promptZh": "礼貌：어디 가___?",
           "options": [
+            "냐",
             "세요",
             "니",
-            "냐",
             "니까"
           ],
-          "answerIndex": 0,
-          "id": "gp49-ex1"
+          "answerIndex": 1
         },
         {
-          "id": "gp49-ex2",
           "type": "fill",
+          "id": "gp49-ex2",
           "promptZh": "잘 지내___?（过得好吗）",
           "answer": "니",
           "accept": [
+            "니",
             "냐요",
             "습니까"
           ]
         },
         {
           "type": "choice",
+          "id": "gp49-ex3",
           "promptZh": "正式：이름이 무엇___?",
           "options": [
-            "입니까",
-            "니",
+            "야",
             "냐",
-            "야"
+            "입니까",
+            "니"
           ],
-          "answerIndex": 0,
-          "id": "gp49-ex3"
+          "answerIndex": 2
         }
       ]
     },
     {
       "id": "gp50",
-      "pattern": "ㅂ/습 irregular · ㄷ irregular",
+      "pattern": "ㅂ 불규칙 · ㄷ 불규칙",
       "category": "expression",
       "topikBand": "II",
       "sort": 50,
       "title": {
-        "zh": "不规则活用：ㅂ·ㄷ",
-        "ko": "불규칙 활용 ㅂ·ㄷ",
-        "en": "Irregular ㅂ/ㄷ"
+        "zh": "ㅂ不规则·ㄷ不规则",
+        "ko": "ㅂ·ㄷ 불규칙 활용",
+        "en": "ㅂ/ㄷ irregular conjugation"
       },
       "explanationZh": [
         "ㅂ不规则：돕다→도와요、춥다→추워요（ㅂ变元音接尾）。",
@@ -3754,36 +3792,35 @@
       "exercises": [
         {
           "type": "choice",
-          "promptZh": "듣다 해요体？",
+          "id": "gp50-ex1",
+          "promptZh": "듣다 的 해요体？",
           "options": [
-            "들어요",
             "듣어요",
+            "들어요",
             "듭니다",
-            "들어"
+            "듣습니다"
           ],
-          "answerIndex": 0,
-          "id": "gp50-ex1"
+          "answerIndex": 1
         },
         {
           "type": "choice",
-          "promptZh": "춥다？",
+          "id": "gp50-ex2",
+          "promptZh": "춥다 的 해요体？",
           "options": [
             "추워요",
             "춥어요",
-            "추아요",
-            "춥어"
+            "춥어",
+            "추아요"
           ],
-          "answerIndex": 0,
-          "id": "gp50-ex2"
+          "answerIndex": 0
         },
         {
-          "id": "gp50-ex3",
           "type": "fill",
-          "promptZh": "걷다 → 걸___。",
+          "id": "gp50-ex3",
+          "promptZh": "걷다 → 걸___。（해요体）",
           "answer": "어요",
           "accept": [
-            "워요",
-            "드어요"
+            "어요"
           ]
         }
       ]
