@@ -148,7 +148,11 @@ export async function findOrCreateWechatUser(
     if (open) {
       const byOpen = await findMappedUserId(admin, "wechat", open);
       if (byOpen) {
-        await insertMapping(admin, "wechat", union, "unionid", byOpen);
+        try {
+          await insertMapping(admin, "wechat", union, "unionid", byOpen);
+        } catch {
+          /* concurrent unionid mapping */
+        }
         return {
           email: await userEmail(admin, byOpen, syntheticEmail("wechat", union)),
           userId: byOpen,

@@ -7,7 +7,7 @@ import {
 } from "./config.js";
 import { mapAuthError } from "./errors.js";
 import { userMessage, socialBlockedMessage } from "./messages.js";
-import { readLinkNonce, redirectWithLinkNonce } from "./link-nonce.js";
+import { clearLinkNonce, clearPendingOtp, readLinkNonce, redirectWithLinkNonce } from "./link-nonce.js";
 import { addressWithoutAuthParams, authPageUrl, readAuthParams } from "./paths.js";
 import { cloudSyncStatus } from "./privacy.js";
 import { isRejectedDemoCode, normalizePhone } from "./phone.js";
@@ -366,7 +366,10 @@ export function createAuthService({ config, client, location, loadAuthSettings }
       if (stopped) return stopped;
       const { data, error } = await client.auth.updateUser({ password });
       if (error) return mapAuthError(error);
-      await client.auth.signOut({ scope: "others" });
+      const { error: signOutError } = await client.auth.signOut({ scope: "others" });
+      if (signOutError) {
+        /* Password already changed; do not block the user if other sessions fail to revoke. */
+      }
       recoveryReady = false;
       return {
         ok: true,
@@ -391,6 +394,7 @@ export function createAuthService({ config, client, location, loadAuthSettings }
         return { ...blocked("implicit_token_rejected"), clearAddressBar, clearedPath };
       }
       if (params.error || params.errorCode) {
+        clearPendingOtp();
         const mapped = mapAuthError({ code: params.errorCode || params.error });
         return { ...mapped, clearAddressBar, clearedPath };
       }
@@ -401,15 +405,19 @@ export function createAuthService({ config, client, location, loadAuthSettings }
       if (stopped) return { ...stopped, clearAddressBar, clearedPath };
       if (params.tokenHash) {
         if (!EMAIL_OTP_TYPES.has(params.type)) {
+          clearPendingOtp();
           return { ...blocked("invalid_callback"), clearAddressBar, clearedPath };
         }
         const expectedNonce = readLinkNonce();
         if (!expectedNonce || expectedNonce !== params.authNonce) {
+          clearPendingOtp();
           return { ...blocked("link_nonce_mismatch"), clearAddressBar, clearedPath };
         }
         const { data, error } = await client.auth.verifyOtp({ token_hash: params.tokenHash, type: params.type });
+        clearPendingOtp();
         if (error) return { ...mapAuthError(error), clearAddressBar, clearedPath };
         if (!data?.session?.user) return { ...blocked("auth_request_failed"), clearAddressBar, clearedPath };
+        clearLinkNonce();
         recoveryReady = params.type === "recovery";
         const status = recoveryReady ? "recovery_ready" : "signed_in";
         return { ...viewFromSession(data.session, status), clearAddressBar, clearedPath };
@@ -418,10 +426,12 @@ export function createAuthService({ config, client, location, loadAuthSettings }
       const { data, error } = exchangeOptions
         ? await client.auth.exchangeCodeForSession(params.code, exchangeOptions)
         : await client.auth.exchangeCodeForSession(params.code);
+      clearPendingOtp();
       if (error) return { ...mapAuthError(error), clearAddressBar, clearedPath };
       recoveryReady = flow === "recovery" || params.type === "recovery";
       const session = data?.session || null;
       if (!session?.user) return { ...blocked("auth_request_failed"), clearAddressBar, clearedPath };
+      clearLinkNonce();
       const status = recoveryReady ? "recovery_ready" : "signed_in";
       return { ...viewFromSession(session, status), clearAddressBar, clearedPath };
     },

@@ -11,7 +11,7 @@ import { createMemoryAuthClient } from "../local-harness.js";
 import { wireSiteHomeLinks } from "../auth-chrome.js";
 import { authPageUrl, homePagePath, homePageUrl, localHarnessAllowed, readAuthParams } from "../paths.js";
 import { publicConfig } from "../public-config.js";
-import { createLinkNonce } from "../link-nonce.js";
+import { createLinkNonce, readPendingOtp, writePendingOtp } from "../link-nonce.js";
 import { createBrowserAuthClient, SUPABASE_JS_VERSION } from "../supabase-client.js";
 import { createIsolatedAuthStorage } from "../storage-guard.js";
 
@@ -585,7 +585,10 @@ test("PKCE code and token_hash are redeemed only by consumeEmailLink; raw access
   const session = { user: { id: "user-1", email: "learner@example.com" } };
   const mock = mockAuth({
     exchangeCodeForSession: async () => ({ data: { session }, error: null }),
-    verifyOtp: async () => ({ data: { session }, error: null }),
+    verifyOtp: async ({ token_hash }) => {
+      if (token_hash === "hash-2") return { data: { session: null }, error: { code: "otp_expired", message: "expired" } };
+      return { data: { session }, error: null };
+    },
   });
   const service = createAuthService({ config: readyConfig(), client: mock.client, location: vercel });
   const recovery = await service.consumeEmailLink({
@@ -604,6 +607,16 @@ test("PKCE code and token_hash are redeemed only by consumeEmailLink; raw access
   assert.equal(confirmed.signedIn, true);
   assert.equal(confirmed.recovery, false);
   assert.deepEqual(mock.calls[1][1], { token_hash: "hash-1", type: "email" });
+  assert.equal(readPendingOtp(), null);
+  const linkNonce2 = createLinkNonce();
+  writePendingOtp({ tokenHash: "hash-2", type: "email", authNonce: linkNonce2 });
+  assert.ok(readPendingOtp());
+  const failedRedeem = await service.consumeEmailLink({
+    href: `https://korean-site-zhcn.vercel.app/auth/preview.html?token_hash=hash-2&type=email&auth_nonce=${encodeURIComponent(linkNonce2)}`,
+    flow: "signup",
+  });
+  assert.equal(failedRedeem.signedIn, false);
+  assert.equal(readPendingOtp(), null);
   const stolenLink = await service.consumeEmailLink({
     href: "https://korean-site-zhcn.vercel.app/auth/preview.html?token_hash=hash-stolen&type=email&auth_nonce=attacker-nonce",
     flow: "signup",

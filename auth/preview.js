@@ -269,7 +269,7 @@ function showCallback() {
   const confirmLine = userMessage("link_confirm_required");
   callbackText.textContent = flow === "recovery"
     ? `${confirmLine} 这是密码重置页。点继续后才会兑换 PKCE code 或已暂存的 token_hash，然后请设置新密码。`
-    : `${confirmLine} 点继续后才会兑换邮件里的一次性 code 或已暂存的 token_hash。PKCE 需要在发起请求的同一浏览器里打开。`;
+    : `${confirmLine} 点继续后才会兑换邮件里的一次性 code 或已暂存的 token_hash。PKCE 需要在发起请求的同一标签页里打开。`;
 }
 
 const registerButton = h("button", { id: "auth-register", type: "button", text: "注册" });
@@ -414,8 +414,8 @@ callbackButton.addEventListener("click", () => run(callbackButton, async () => {
   if (result.clearAddressBar) {
     const next = result.clearedPath || window.location.pathname;
     window.history.replaceState({}, "", next);
-    showCallback();
   }
+  showCallback();
   return result;
 }));
 

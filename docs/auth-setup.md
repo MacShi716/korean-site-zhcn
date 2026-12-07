@@ -21,6 +21,8 @@
 
 **Site URL** 可先设主站之一（例如 Vercel 首页或 `.../auth/preview.html`），与上面 Redirect 保持一致即可。
 
+注册、重置、Kakao 与微信/QQ 回跳会在 URL 上附带 `?auth_nonce=…`（仅存于当前标签页的 `sessionStorage`）。若 Dashboard 对 Redirect URL 做**精确匹配**而不含查询串，请改用通配符（例如 `https://korean-site-zhcn.vercel.app/auth/preview.html*`）或按 Supabase 文档允许 query 的规则逐条核对。
+
 ## 2. 邮箱与找回密码（自定义 SMTP）
 
 ### 现状
@@ -64,9 +66,10 @@
    - **Twilio**：需购买可控号码；中国往往不是默认开通，韩国相对常见，以 Twilio 控制台国家能力为准。
    - **Vonage**：需申请中国/韩国 sender 与合规模板；韩国一般比中国容易落地。
    - 具体能否发到两国号码以你签约的套餐为准，部署前用真实号码各测一条。
-3. **在打开短信登录之前必须先开 CAPTCHA**（Supabase Dashboard → **Authentication** → **Bot and Abuse Protection** → **Enable CAPTCHA**）。推荐 **Cloudflare Turnstile** 或 **hCaptcha**，并在前端 `signInWithOtp` 调用里传入 `options.captchaToken`（与 Dashboard 所选提供商一致）。若只开短信、不接 CAPTCHA，攻击者可刷接口耗尽 **整项目默认约 30 条/小时** 的短信额度并产生费用。
-4. 同时配置 **Rate limits**，再考虑打开短信 Provider。
-5. `auth/public-config.js` → `smsProviderConfigured: true`。
+3. **在打开短信登录之前必须先开 CAPTCHA**（Supabase Dashboard → **Authentication** → **Bot and Abuse Protection** → **Enable CAPTCHA**）。推荐 **Cloudflare Turnstile** 或 **hCaptcha**。在 Dashboard 开启 CAPTCHA 后，**邮箱注册、邮箱登录与找回密码** 也会要求验证码，不只短信。
+4. **仓库尚未接入 CAPTCHA**：`auth/auth-service.js` 里的 `signInWithOtp`（短信）目前**没有**传 `captchaToken`。在 Dashboard 打开 CAPTCHA 并改 `smsProviderConfigured: true` 之前，必须先改前端并在真实页面上测通，否则短信与邮箱流程都会失败。
+5. 同时配置 **Rate limits**。若只开短信、不接 CAPTCHA，攻击者可刷接口耗尽 **整项目默认约 30 条/小时** 的短信额度并产生费用。
+6. 上述 CAPTCHA 与限流都就绪后，再把 `auth/public-config.js` → `smsProviderConfigured: true`。
 
 前端：`signInWithOtp` + `verifyOtp`（type `sms`）。登录页对「发送验证码」有 **60 秒** 重发倒计时；不接受 `000000` 演示码。
 
@@ -78,7 +81,7 @@
 | 最短密码 | **至少 8 位**（Authentication → Password） |
 | 泄露密码检测 | 需要 Supabase **Pro** 方案；免费档无法在 Dashboard 开启 HaveIBeenPwned 类检测 |
 
-邮件链接带有 `auth_nonce`：须在与注册/重置 **同一浏览器** 打开，且兑换前页面会提示确认账号，避免他人转发 `token_hash` 链接造成「登进别人的号」。
+邮件链接带有 `auth_nonce`：须在与注册/重置 **同一标签页** 打开（nonce 存在 `sessionStorage`），且兑换前页面会提示确认账号，避免他人转发 `token_hash` 链接造成「登进别人的号」。
 
 ## 5. 微信登录（Edge Function 中转）
 
@@ -132,7 +135,15 @@ supabase functions deploy oauth-qq --no-verify-jwt
 
 **默认均为 `false`**，合并后主站外观与现在一致。
 
-浏览器 端使用仓库自托管的 `@supabase/supabase-js` **2.119.2**（`auth/vendor/supabase-js.bundle.js`，esbuild 单文件打包，可配合 SRI）。Edge Functions 使用 `npm:@supabase/supabase-js@2.119.2`，与前端版本一致。
+浏览器端使用仓库自托管的 `@supabase/supabase-js` **2.119.2**（`auth/vendor/supabase-js.bundle.js`，esbuild 单文件打包；通过静态 `import` 加载，**不能**再套 SRI）。Edge Functions 使用 `npm:@supabase/supabase-js@2.119.2`，与前端版本一致。
+
+重建 bundle（esbuild **0.28.2**、`@supabase/supabase-js@2.119.2`，入口 `export * from "@supabase/supabase-js"`）：
+
+```bash
+./scripts/rebuild-supabase-bundle.sh
+```
+
+产物 sha256 应为 `9bef7111b43550b7248b408c0ab8f1253dc24abfb4d15f3438b8346c4e2eb6e9`（`auth/tests/supabase-vendor-bundle.test.js` 会校验）。
 
 ## 8. 学习记录与云同步
 
@@ -140,12 +151,14 @@ supabase functions deploy oauth-qq --no-verify-jwt
 
 ## 9. 部署 Edge Functions 前检查
 
-- [ ] Redirect URLs 已含两个站点的 preview / forgot / recovery
+- [ ] Redirect URLs 已含两个站点的 preview / forgot / recovery，且与 `?auth_nonce=` 回跳规则一致（必要时用 `*` 通配）
 - [ ] SMTP 测通后再改 `customSmtpConfigured` 并删 autoconfirm 触发器
 - [ ] Kakao / 短信 / 微信 / QQ 的凭据只在 Dashboard 或 Function Secrets
-- [ ] 已执行 `api/sql/oauth-provider-identity.sql`
+- [ ] 已执行 `api/sql/oauth-provider-identity.sql` 与 `api/sql/reject-oauth-synthetic-email.sql`
 - [ ] 已设置 `OAUTH_STATE_HMAC_KEY`
 - [ ] 微信/QQ 回调域与互联平台登记一致
+- [ ] 集成时核对微信/QQ token 交换：部分文档写成 GET，本仓库 Edge Function 对 token 端点使用 **POST form**；以 `supabase/functions/oauth-wechat` / `oauth-qq` 源码为准联调
+- [ ] 若 Dashboard 已开 CAPTCHA，前端已传 `captchaToken`（短信与邮箱）后再打开对应开关
 
 ## 已知限制
 

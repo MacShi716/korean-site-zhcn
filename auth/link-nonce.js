@@ -2,6 +2,8 @@ export const LINK_NONCE_SESSION_KEY = "korean-site-auth-link-nonce";
 export const PENDING_OTP_SESSION_KEY = "korean-site-auth-pending-otp";
 
 let memoryNonce = "";
+/** @type {{ tokenHash: string, type: string, authNonce?: string } | null} */
+let memoryPendingOtp = null;
 
 function storage() {
   try {
@@ -43,7 +45,7 @@ export function redirectWithLinkNonce(absoluteUrl) {
 
 export function readPendingOtp() {
   const store = storage();
-  if (!store) return null;
+  if (!store) return memoryPendingOtp;
   try {
     const raw = store.getItem(PENDING_OTP_SESSION_KEY);
     if (!raw) return null;
@@ -57,13 +59,17 @@ export function readPendingOtp() {
 
 export function writePendingOtp(payload) {
   const store = storage();
-  if (!store) return;
+  if (!store) {
+    memoryPendingOtp = payload;
+    return;
+  }
   store.setItem(PENDING_OTP_SESSION_KEY, JSON.stringify(payload));
 }
 
 export function clearPendingOtp() {
   const store = storage();
   if (store) store.removeItem(PENDING_OTP_SESSION_KEY);
+  memoryPendingOtp = null;
 }
 
 /** Move token_hash from the address bar into sessionStorage and strip it from the URL. */
