@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f4f4f5">
+  <title>找回密码</title>
+  <script>
+  (function () {
+    try {
+      var key = "koreanSite_theme_v1";
+      var saved = localStorage.getItem(key);
+      var mode = saved === "light" || saved === "dark"
+        ? saved
+        : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", mode);
+      document.documentElement.style.colorScheme = mode;
+      document.documentElement.style.setProperty("--pos", mode === "light" ? "1" : "0");
+    } catch (error) {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+  })();
+  </script>
+  <link rel="stylesheet" href="./preview.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../golden-ratio.css">
+  <script src="../theme.js" defer></script>
+</head>
+<body class="auth-page" data-auth-flow="forgot">
+  <header class="auth-topbar">
+    <a class="auth-brand" href="../index.html"><span>동행 · Together</span><small>找回密码</small></a>
+    <span class="theme-switch-slot" data-theme-switch></span>
+  </header>
+  <main id="auth-app"></main>
+  <script type="module" src="./preview.js?v=20261207a"></script>
+</body>
+</html>

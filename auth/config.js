@@ -93,6 +93,8 @@ export function assessPublicConfig(config) {
     }),
     smsReady: ok && config?.smsProviderConfigured === true,
     kakaoReady: ok && config?.social?.kakao?.configured === true,
+    wechatReady: ok && config?.social?.wechat?.configured === true,
+    qqReady: ok && config?.social?.qq?.configured === true,
     cloudSync: cloudSyncStatus(config),
   };
 }

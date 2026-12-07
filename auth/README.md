@@ -54,10 +54,12 @@
    - Site URL 设成 `https://korean-site-zhcn.vercel.app/auth/preview.html`，避免没带 `redirectTo` 时落到默认的 `localhost:3000`。
    - Redirect URLs 精确加入：
      - `https://korean-site-zhcn.vercel.app/auth/preview.html`
+     - `https://korean-site-zhcn.vercel.app/auth/forgot.html`
      - `https://korean-site-zhcn.vercel.app/auth/recovery.html`
      - `https://macshi716.github.io/korean-site-zhcn/auth/preview.html`
+     - `https://macshi716.github.io/korean-site-zhcn/auth/forgot.html`
      - `https://macshi716.github.io/korean-site-zhcn/auth/recovery.html`
-     - 本地预览再加 `http://127.0.0.1:8765/auth/preview.html` 和 `http://127.0.0.1:8765/auth/recovery.html`
+     - 本地预览再加 `http://127.0.0.1:8765/auth/preview.html`、`/auth/forgot.html`、`/auth/recovery.html`
    - 两个生产域名只有一个 Site URL。漏掉白名单时，Supabase 会静默回到 Site URL。
 2. 找回密码：自备发信域名和自定义 SMTP，再把 `customSmtpConfigured` 改成 `true`。在那之前不要期待任意邮箱能收到重置信。默认 SMTP 大约每小时 2 封，且只发给组织成员，错误码是 `email_address_not_authorized`。
 3. 配好自定义 SMTP 后：打开 Confirm email 的正式流程，删除 `autoconfirm_email_user` 触发器，再按真实邮件确认路径联调。

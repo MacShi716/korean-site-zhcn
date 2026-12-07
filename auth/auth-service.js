@@ -7,6 +7,19 @@ import { isRejectedDemoCode, normalizePhone } from "./phone.js";
 
 const EMAIL_OTP_TYPES = new Set(["signup", "invite", "magiclink", "recovery", "email_change", "email"]);
 const BUILTIN_SOCIAL = new Set(["kakao"]);
+const EDGE_SOCIAL = new Set(["wechat", "qq"]);
+
+function edgeOAuthStartUrl(config, provider, redirectTo) {
+  const base = String(config?.supabaseUrl || "").replace(/\/$/, "");
+  if (!base) return "";
+  try {
+    const url = new URL(`/functions/v1/oauth-${provider}/start`, base);
+    url.searchParams.set("redirect_to", redirectTo);
+    return url.toString();
+  } catch {
+    return "";
+  }
+}
 
 function publicUser(user) {
   if (!user || typeof user !== "object") return null;
@@ -184,8 +197,9 @@ export function createAuthService({ config, client, location, loadAuthSettings }
         emailPolicy: emailPolicy.mode,
         phoneSms: verdict.smsReady,
         kakao: verdict.kakaoReady,
-        wechat: false,
-        qq: false,
+        wechat: verdict.wechatReady,
+        qq: verdict.qqReady,
+        passwordReset: verdict.emailDeliveryReady,
         guest: true,
         cloudSync: verdict.cloudSync,
         blockers: verdict.blockers.map((item) => item.code),
@@ -433,32 +447,53 @@ export function createAuthService({ config, client, location, loadAuthSettings }
     },
 
     async signInWithSocial(provider) {
-      if (provider === "wechat" || provider === "qq" || !BUILTIN_SOCIAL.has(provider)) {
-        return blocked(provider === "kakao" ? "provider_disabled" : "oauth_provider_not_supported", {
-          message: socialBlockedMessage(provider),
-        });
+      if (!BUILTIN_SOCIAL.has(provider) && !EDGE_SOCIAL.has(provider)) {
+        return blocked("oauth_provider_not_supported", { message: socialBlockedMessage(provider) });
       }
       const stopped = requireClient();
       if (stopped) return { ...stopped, message: socialBlockedMessage(provider) };
       const verdict = assessPublicConfig(config);
-      if (!verdict.kakaoReady) {
-        return blocked("provider_disabled", { message: socialBlockedMessage("kakao") });
+      if (provider === "kakao") {
+        if (!verdict.kakaoReady) {
+          return blocked("provider_disabled", { message: socialBlockedMessage("kakao") });
+        }
+        const redirectTo = redirectFor("preview");
+        if (typeof redirectTo !== "string") return redirectTo;
+        const { data, error } = await client.auth.signInWithOAuth({
+          provider: "kakao",
+          options: { redirectTo, skipBrowserRedirect: false },
+        });
+        if (error) return mapAuthError(error);
+        return {
+          ok: true,
+          status: "oauth_redirect",
+          signedIn: false,
+          provider: "kakao",
+          url: data?.url || null,
+          message: "正在转到 Kakao。完成前还没有登录。",
+        };
       }
-      const redirectTo = redirectFor("preview");
-      if (typeof redirectTo !== "string") return redirectTo;
-      const { data, error } = await client.auth.signInWithOAuth({
-        provider: "kakao",
-        options: { redirectTo, skipBrowserRedirect: false },
-      });
-      if (error) return mapAuthError(error);
-      return {
-        ok: true,
-        status: "oauth_redirect",
-        signedIn: false,
-        provider: "kakao",
-        url: data?.url || null,
-        message: "正在转到 Kakao。完成前还没有登录。",
-      };
+      if (EDGE_SOCIAL.has(provider)) {
+        const ready = provider === "wechat" ? verdict.wechatReady : verdict.qqReady;
+        if (!ready) {
+          return blocked("provider_disabled", { message: socialBlockedMessage(provider) });
+        }
+        const redirectTo = redirectFor("preview");
+        if (typeof redirectTo !== "string") return redirectTo;
+        const url = edgeOAuthStartUrl(config, provider, redirectTo);
+        if (!url) return blocked("bad_url", { message: "无法计算 OAuth 起始地址。没有跳转。" });
+        return {
+          ok: true,
+          status: "oauth_redirect",
+          signedIn: false,
+          provider,
+          url,
+          message: provider === "wechat"
+            ? "正在转到微信开放平台。完成前还没有登录。"
+            : "正在转到 QQ 互联。完成前还没有登录。",
+        };
+      }
+      return blocked("oauth_provider_not_supported", { message: socialBlockedMessage(provider) });
     },
 
     markRecoveryForLocalHarness() {

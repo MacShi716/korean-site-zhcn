@@ -6,7 +6,7 @@
 
 export function detectSiteBase(pathname, hostname) {
   const path = pathname || "/";
-  const cut = path.search(/\/auth\/(?:preview|recovery)\.html$/);
+  const cut = path.search(/\/auth\/(?:preview|recovery|forgot)\.html$/);
   if (cut >= 0) return path.slice(0, cut);
   const host = String(hostname || "");
   if (host.endsWith(".github.io")) {
@@ -20,7 +20,12 @@ export function authPageUrl(locationLike, page) {
   const origin = locationLike?.origin;
   if (!origin) return "";
   const base = detectSiteBase(locationLike.pathname, locationLike.hostname);
-  const file = page === "recovery" ? "/auth/recovery.html" : "/auth/preview.html";
+  const files = {
+    recovery: "/auth/recovery.html",
+    forgot: "/auth/forgot.html",
+    preview: "/auth/preview.html",
+  };
+  const file = files[page] || files.preview;
   return `${origin}${base}${file}`;
 }
 

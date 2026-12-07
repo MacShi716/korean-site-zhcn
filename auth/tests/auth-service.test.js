@@ -106,6 +106,7 @@ test("secret and service_role keys are rejected; publishable and legacy anon are
 test("redirect URLs keep the Pages prefix and the Vercel root", () => {
   assert.equal(authPageUrl(vercel, "preview"), "https://korean-site-zhcn.vercel.app/auth/preview.html");
   assert.equal(authPageUrl(vercel, "recovery"), "https://korean-site-zhcn.vercel.app/auth/recovery.html");
+  assert.equal(authPageUrl(vercel, "forgot"), "https://korean-site-zhcn.vercel.app/auth/forgot.html");
   assert.equal(authPageUrl(pages, "preview"), "https://macshi716.github.io/korean-site-zhcn/auth/preview.html");
   assert.equal(
     authPageUrl({ ...pages, pathname: "/korean-site-zhcn/auth/recovery.html" }, "preview"),
@@ -445,7 +446,30 @@ test("000000 never signs in, and SMS is not requested without a provider", async
   assert.equal(mock.calls.some((call) => call[0] === "verifyOtp"), false);
 });
 
-test("WeChat, QQ, and unconfigured Kakao do not start OAuth", async () => {
+test("unconfigured Kakao and edge OAuth providers do not call signInWithOAuth", async () => {
+  const mock = mockAuth();
+  const service = createAuthService({
+    config: readyConfig({
+      social: {
+        wechat: { configured: false },
+        qq: { configured: false },
+        kakao: { configured: false },
+      },
+    }),
+    client: mock.client,
+    location: vercel,
+  });
+  const wechat = await service.signInWithSocial("wechat");
+  const qq = await service.signInWithSocial("qq");
+  const kakao = await service.signInWithSocial("kakao");
+  assert.equal(wechat.signedIn, false);
+  assert.match(wechat.message, /微信/);
+  assert.match(qq.message, /QQ/);
+  assert.match(kakao.message, /Kakao/);
+  assert.equal(mock.calls.some((call) => call[0] === "signInWithOAuth"), false);
+});
+
+test("configured WeChat and QQ redirect to edge OAuth start URLs", async () => {
   const mock = mockAuth();
   const service = createAuthService({
     config: readyConfig({
@@ -460,11 +484,11 @@ test("WeChat, QQ, and unconfigured Kakao do not start OAuth", async () => {
   });
   const wechat = await service.signInWithSocial("wechat");
   const qq = await service.signInWithSocial("qq");
-  const kakao = await service.signInWithSocial("kakao");
-  assert.equal(wechat.signedIn, false);
-  assert.match(wechat.message, /微信/);
-  assert.match(qq.message, /QQ/);
-  assert.match(kakao.message, /Kakao/);
+  assert.equal(wechat.status, "oauth_redirect");
+  assert.match(wechat.url, /functions\/v1\/oauth-wechat\/start/);
+  assert.match(wechat.url, /redirect_to=/);
+  assert.equal(qq.status, "oauth_redirect");
+  assert.match(qq.url, /functions\/v1\/oauth-qq\/start/);
   assert.equal(mock.calls.some((call) => call[0] === "signInWithOAuth"), false);
 });
 
@@ -637,25 +661,27 @@ test("source files ship no usable secret and keep the demo out of the home page"
     assert.equal(text.includes("service_role"), mayNameTheSecretRole.has(name), name);
   }
   const preview = readFileSync(join(authDir, "preview.js"), "utf8");
+  const uiAvailability = readFileSync(join(authDir, "ui-availability.js"), "utf8");
   const previewHtml = readFileSync(join(authDir, "preview.html"), "utf8");
+  const forgotHtml = readFileSync(join(authDir, "forgot.html"), "utf8");
   assert.equal(preview.includes("index.html"), true);
   assert.equal(preview.includes("000000"), false);
   assert.equal(preview.includes("未接入"), false);
   assert.equal(preview.includes("演示登录"), false);
   assert.equal(preview.includes("Vercel"), false);
   assert.equal(preview.includes("GitHub Pages"), false);
-  assert.match(preview, /邮箱和密码可以注册、登录/);
-  assert.match(preview, /不会读取或上传/);
-  assert.match(preview, /游客/);
-  assert.match(preview, /自定义 SMTP/);
-  assert.equal(preview.includes("auth-wechat"), false);
-  assert.equal(preview.includes("auth-qq"), false);
-  assert.equal(preview.includes("auth-kakao"), false);
-  assert.equal(preview.includes("auth-sms-request"), false);
-  assert.equal(preview.includes("auth-phone"), false);
+  assert.match(uiAvailability, /邮箱和密码可以注册、登录/);
+  assert.match(uiAvailability, /自定义 SMTP/);
+  assert.equal(preview.includes("auth-wechat"), true);
+  assert.equal(preview.includes("auth-qq"), true);
+  assert.equal(preview.includes("auth-kakao"), true);
+  assert.equal(preview.includes("auth-sms-request"), true);
+  assert.equal(preview.includes("auth-phone"), true);
   assert.equal(preview.includes("未接通"), false);
   assert.equal(previewHtml.includes("未接入"), false);
   assert.equal(previewHtml.includes("000000"), false);
+  assert.match(forgotHtml, /preview\.js\?v=20261207a/);
+  assert.match(previewHtml, /preview\.js\?v=20261207a/);
   const home = readFileSync(join(dirname(authDir), "index.html"), "utf8");
   assert.match(home, /function bootEntry\(\) \{\n  authOpen = false;/);
   assert.equal(home.includes("supabase.co"), false);
