@@ -1011,6 +1011,7 @@ const I18N = {
     topikOfficialZero: "Official TOPIK 1–6: 0 (waiting for an authorized word list)",
     dictGradeSource: "Source: National Institute of Korean Language Basic Korean Dictionary (국립국어원 한국어기초사전), CC BY-SA 2.0 KR. Not an official TOPIK grade.",
     videoFallback: "This museum video cannot be opened on the current network. The 25 trilingual lines and Korean read-aloud still work.",
+    videoDataLoadFailed: "Could not load the sentence list for this video. Check your connection and refresh.",
     videoReplay: "Replay this line",
     videoRead: "Read Korean",
     videoSpeed: "Speed",
@@ -1525,6 +1526,7 @@ const I18N = {
     topikOfficialZero: "TOPIK 1–6 공식 검정: 0 (공식 어휘 목록 대기)",
     dictGradeSource: "출처: 국립국어원 한국어기초사전, CC BY-SA 2.0 KR. TOPIK 공식 등급이 아닙니다.",
     videoFallback: "지금 네트워크에서는 박물관 영상을 열 수 없습니다. 25개 3개 언어 문장과 한국어 읽기는 계속할 수 있습니다.",
+    videoDataLoadFailed: "영상 문장 데이터를 불러오지 못했습니다. 네트워크를 확인한 뒤 새로고침해 주세요.",
     videoReplay: "이 문장 다시",
     videoRead: "한국어 읽기",
     videoSpeed: "속도",
@@ -2039,6 +2041,7 @@ const I18N = {
     topikOfficialZero: "TOPIK 1–6 官方核定：0（待官方授权词表）",
     dictGradeSource: "来源：国立国语院韩国语基础词典（국립국어원 한국어기초사전），CC BY-SA 2.0 KR。这不是 TOPIK 官方核定。",
     videoFallback: "这段韩国博物馆视频在当前网络打不开。下面的 25 句三语对照和韩语朗读仍可以学习。",
+    videoDataLoadFailed: "未能加载本视频的句子数据，请检查网络后刷新页面。",
     videoReplay: "重播这一句",
     videoRead: "韩语跟读",
     videoSpeed: "倍速",
@@ -8242,21 +8245,53 @@ function renderFlashcard() {
   }
 }
 let videoStudy = { cues: null, meta: null, show: { ko: true, zh: true, en: true }, failed: false };
+let videoStudyLoadPromise = null;
+function ensureVideoCaptionDefaults() {
+  if (!videoStudy.show || typeof videoStudy.show !== 'object') videoStudy.show = { ko: true, zh: true, en: true };
+  if (videoStudy.show.ko === undefined || videoStudy.show.ko === null) videoStudy.show.ko = true;
+  if (videoStudy.show.zh === undefined || videoStudy.show.zh === null) videoStudy.show.zh = true;
+  if (videoStudy.show.en === undefined || videoStudy.show.en === null) videoStudy.show.en = true;
+}
+function ensureVideoStudyMeta() {
+  if (videoStudy.meta) return Promise.resolve(videoStudy.meta);
+  if (videoStudyLoadPromise) return videoStudyLoadPromise;
+  videoStudyLoadPromise = fetchJsonOk(siteAsset('data/videos/nmk-18863/nmk-18863-verified-cues.json')).then(function (data) {
+    if (!data || !Array.isArray(data.cues) || !data.cues.length) return null;
+    videoStudy.meta = data;
+    videoStudy.cues = data.cues;
+    return data;
+  }).finally(function () {
+    if (!videoStudy.meta) videoStudyLoadPromise = null;
+  });
+  return videoStudyLoadPromise;
+}
+function videoDataLoadFailedHTML() {
+  return '<div class="card"><p class="result-bad">'+esc(t('videoDataLoadFailed'))+'</p>'
+    + '<p class="dict-credit">'+esc(t('dictCreditBefore'))
+    + ' <a href="https://krdict.korean.go.kr/" target="_blank" rel="noopener noreferrer">국립국어원 《한국어기초사전》</a>'
+    + esc(t('dictCreditAfter'))+'</p></div>';
+}
 function renderVideo() {
   const el = document.getElementById('panel-video');
   if (!el) return;
-  if (!videoStudy.meta) {
-    el.innerHTML = '<div class="card"><p class="muted">…</p></div>';
-    fetch(siteAsset('data/videos/nmk-18863/nmk-18863-verified-cues.json')).then(function (res) { return res.json(); }).then(function (data) {
-      videoStudy.meta = data;
-      videoStudy.cues = data.cues || [];
-      paintVideo(el);
-    }).catch(function () {
-      el.innerHTML = '<div class="card"><p>'+esc(t('videoFallback'))+'</p></div>';
-    });
+  ensureVideoCaptionDefaults();
+  if (videoStudy.meta) {
+    paintVideo(el);
     return;
   }
-  paintVideo(el);
+  el.innerHTML = '<div class="card"><p class="muted">…</p></div>';
+  ensureVideoStudyMeta().then(function (data) {
+    if (currentPanel !== 'video') return;
+    if (!data) {
+      el.innerHTML = videoDataLoadFailedHTML();
+      return;
+    }
+    if (!videoStudy.meta) {
+      videoStudy.meta = data;
+      videoStudy.cues = data.cues || [];
+    }
+    paintVideo(el);
+  });
 }
 function paintVideo(el) {
   const meta = videoStudy.meta;
@@ -9383,7 +9418,8 @@ window.__koreanSite = {
   openAuthPanel, closeAuthPanel, currentAccount, activeStorageKey, getAccounts: () => accounts,
   speakKo, speakKoFallback, speakKoWithEngineOrDevice, speakText, siteAsset, sanitizeKoVoiceChoice, applyKoVoiceEngine,
   getKoVoiceChoice, setKoVoiceChoice, KO_VOICE_ENGINE, KO_VOICE_ENGINES, KO_VOICE_ASSET_BASE, KO_VOICE_WORKER_REL, KO_TTS_RATE, KO_AUDIO_MANIFEST,
-  glossSpeakBtnHTML, koBigHTML, koTextHTML, hasHangul, handleKoSpeakActivation, installKoSpeakDelegation
+  glossSpeakBtnHTML, koBigHTML, koTextHTML, hasHangul, handleKoSpeakActivation, installKoSpeakDelegation,
+  videoStudy, ensureVideoStudyMeta, renderVideo
 };
 </script>
 <script type="module">
