@@ -1,0 +1,18 @@
+{
+  "krdict": {
+    "publisher": "국립국어원",
+    "title": "한국어기초사전",
+    "license": "CC BY-SA 2.0 KR",
+    "url": "https://creativecommons.org/licenses/by-sa/2.0/kr/"
+  },
+  "unihan": {
+    "source": "Unicode Character Database, Unihan kDefinition",
+    "url": "https://www.unicode.org/Public/UCD/latest/ucd/Unihan/",
+    "terms": "https://www.unicode.org/copyright.html"
+  },
+  "unihanVariants": {
+    "source": "Unicode Character Database, Unihan kTraditionalVariant and kSimplifiedVariant",
+    "url": "https://www.unicode.org/Public/UCD/latest/ucd/Unihan/",
+    "terms": "https://www.unicode.org/copyright.html"
+  }
+}
