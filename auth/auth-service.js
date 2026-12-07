@@ -1,11 +1,18 @@
-import { assessPublicConfig, describeEmailPolicy, normalizeEmail, passwordIssue } from "./config.js";
+import {
+  assessPublicConfig,
+  describeEmailPolicy,
+  isOAuthReservedEmailDomain,
+  normalizeEmail,
+  passwordIssue,
+} from "./config.js";
 import { mapAuthError } from "./errors.js";
 import { userMessage, socialBlockedMessage } from "./messages.js";
+import { readLinkNonce, redirectWithLinkNonce } from "./link-nonce.js";
 import { addressWithoutAuthParams, authPageUrl, readAuthParams } from "./paths.js";
 import { cloudSyncStatus } from "./privacy.js";
 import { isRejectedDemoCode, normalizePhone } from "./phone.js";
 
-const EMAIL_OTP_TYPES = new Set(["signup", "invite", "magiclink", "recovery", "email_change", "email"]);
+const EMAIL_OTP_TYPES = new Set(["signup", "magiclink", "recovery", "email"]);
 const BUILTIN_SOCIAL = new Set(["kakao"]);
 const EDGE_SOCIAL = new Set(["wechat", "qq"]);
 
@@ -79,9 +86,10 @@ export function createAuthService({ config, client, location, loadAuthSettings }
     return null;
   }
 
-  function redirectFor(page) {
+  function redirectFor(page, { bindLinkNonce = false } = {}) {
     const url = authPageUrl(location, page);
     if (!url) return blocked("bad_url", { message: "无法计算这个页面的回跳地址。没有提交。" });
+    if (bindLinkNonce) return redirectWithLinkNonce(url);
     return url;
   }
 
@@ -269,6 +277,8 @@ export function createAuthService({ config, client, location, loadAuthSettings }
     },
 
     async registerWithEmail({ email, password }) {
+      const raw = String(email || "").trim().toLowerCase();
+      if (isOAuthReservedEmailDomain(raw)) return blocked("oauth_reserved_email");
       const normalized = normalizeEmail(email);
       if (!normalized) return blocked("email_invalid");
       const passwordCode = passwordIssue(password);
@@ -276,7 +286,7 @@ export function createAuthService({ config, client, location, loadAuthSettings }
       const stopped = requireClient();
       if (stopped) return stopped;
       const policy = emailPolicyFrom(await currentSettings());
-      const redirectTo = redirectFor("preview");
+      const redirectTo = redirectFor("preview", { bindLinkNonce: true });
       if (typeof redirectTo !== "string") return redirectTo;
       const { data, error } = await client.auth.signUp({
         email: normalized,
@@ -332,7 +342,7 @@ export function createAuthService({ config, client, location, loadAuthSettings }
       const stopped = requireClient();
       if (stopped) return stopped;
       const policy = emailPolicyFrom(await currentSettings());
-      const redirectTo = redirectFor("recovery");
+      const redirectTo = redirectFor("recovery", { bindLinkNonce: true });
       if (typeof redirectTo !== "string") return redirectTo;
       const { error } = await client.auth.resetPasswordForEmail(normalized, { redirectTo });
       if (error) return mapAuthError(error);
@@ -356,6 +366,7 @@ export function createAuthService({ config, client, location, loadAuthSettings }
       if (stopped) return stopped;
       const { data, error } = await client.auth.updateUser({ password });
       if (error) return mapAuthError(error);
+      await client.auth.signOut({ scope: "others" });
       recoveryReady = false;
       return {
         ok: true,
@@ -391,6 +402,10 @@ export function createAuthService({ config, client, location, loadAuthSettings }
       if (params.tokenHash) {
         if (!EMAIL_OTP_TYPES.has(params.type)) {
           return { ...blocked("invalid_callback"), clearAddressBar, clearedPath };
+        }
+        const expectedNonce = readLinkNonce();
+        if (!expectedNonce || expectedNonce !== params.authNonce) {
+          return { ...blocked("link_nonce_mismatch"), clearAddressBar, clearedPath };
         }
         const { data, error } = await client.auth.verifyOtp({ token_hash: params.tokenHash, type: params.type });
         if (error) return { ...mapAuthError(error), clearAddressBar, clearedPath };
@@ -457,7 +472,7 @@ export function createAuthService({ config, client, location, loadAuthSettings }
         if (!verdict.kakaoReady) {
           return blocked("provider_disabled", { message: socialBlockedMessage("kakao") });
         }
-        const redirectTo = redirectFor("preview");
+        const redirectTo = redirectFor("preview", { bindLinkNonce: true });
         if (typeof redirectTo !== "string") return redirectTo;
         const { data, error } = await client.auth.signInWithOAuth({
           provider: "kakao",
@@ -478,7 +493,7 @@ export function createAuthService({ config, client, location, loadAuthSettings }
         if (!ready) {
           return blocked("provider_disabled", { message: socialBlockedMessage(provider) });
         }
-        const redirectTo = redirectFor("preview");
+        const redirectTo = redirectFor("preview", { bindLinkNonce: true });
         if (typeof redirectTo !== "string") return redirectTo;
         const url = edgeOAuthStartUrl(config, provider, redirectTo);
         if (!url) return blocked("bad_url", { message: "无法计算 OAuth 起始地址。没有跳转。" });

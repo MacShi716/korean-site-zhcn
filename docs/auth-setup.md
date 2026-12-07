@@ -64,15 +64,27 @@
    - **Twilio**：需购买可控号码；中国往往不是默认开通，韩国相对常见，以 Twilio 控制台国家能力为准。
    - **Vonage**：需申请中国/韩国 sender 与合规模板；韩国一般比中国容易落地。
    - 具体能否发到两国号码以你签约的套餐为准，部署前用真实号码各测一条。
-3. `auth/public-config.js` → `smsProviderConfigured: true`。
+3. **在打开短信登录之前必须先开 CAPTCHA**（Supabase Dashboard → **Authentication** → **Bot and Abuse Protection** → **Enable CAPTCHA**）。推荐 **Cloudflare Turnstile** 或 **hCaptcha**，并在前端 `signInWithOtp` 调用里传入 `options.captchaToken`（与 Dashboard 所选提供商一致）。若只开短信、不接 CAPTCHA，攻击者可刷接口耗尽 **整项目默认约 30 条/小时** 的短信额度并产生费用。
+4. 同时配置 **Rate limits**，再考虑打开短信 Provider。
+5. `auth/public-config.js` → `smsProviderConfigured: true`。
 
-前端：`signInWithOtp` + `verifyOtp`（type `sms`）。不接受 `000000` 演示码。
+前端：`signInWithOtp` + `verifyOtp`（type `sms`）。登录页对「发送验证码」有 **60 秒** 重发倒计时；不接受 `000000` 演示码。
+
+### 邮箱 OTP 与密码策略（Dashboard）
+
+| 项 | 建议 |
+|----|------|
+| Email OTP / Magic Link 有效期 | 约 **15 分钟**（Authentication → Email → OTP expiry，按界面字段调整） |
+| 最短密码 | **至少 8 位**（Authentication → Password） |
+| 泄露密码检测 | 需要 Supabase **Pro** 方案；免费档无法在 Dashboard 开启 HaveIBeenPwned 类检测 |
+
+邮件链接带有 `auth_nonce`：须在与注册/重置 **同一浏览器** 打开，且兑换前页面会提示确认账号，避免他人转发 `token_hash` 链接造成「登进别人的号」。
 
 ## 5. 微信登录（Edge Function 中转）
 
 微信 **不是** Supabase 内置 Provider。仓库提供 Edge Function `oauth-wechat`：
 
-1. 在 SQL Editor **先执行** `api/sql/oauth-provider-identity.sql`（OAuth 用户映射表，仅 service_role 可写）。
+1. 在 SQL Editor **先执行** `api/sql/oauth-provider-identity.sql`（OAuth 用户映射表，仅 service_role 可写），以及 `api/sql/reject-oauth-synthetic-email.sql`（禁止用 `users.oauth.korean-site.local` 域名做邮箱注册）。
 2. [微信开放平台](https://open.weixin.qq.com/) → **网站应用**，拿到 **AppID**、**AppSecret**。
 3. **授权回调域** 填：`fehowefhgzjmdlpaoqig.supabase.co`（OAuth 回调落在  
    `https://fehowefhgzjmdlpaoqig.supabase.co/functions/v1/oauth-wechat/callback`）。
@@ -84,7 +96,7 @@
    - （`SUPABASE_URL`、`SUPABASE_SERVICE_ROLE_KEY` 一般由平台注入）
 5. `auth/public-config.js` → `social.wechat.configured: true`。
 
-会话方式：回调里用 **service role** 调用 `admin.generateLink`（magiclink）生成一次性 `token_hash`，重定向回站点的 `auth/preview.html`，与邮件 PKCE 兑换路径一致。未使用自签 JWT，便于跟 Supabase Auth 轮换策略对齐。
+会话方式：回调里用 **service role** 调用 `admin.generateLink`（magiclink）生成一次性 `token_hash`，放在回跳 URL 的 **fragment**（`#token_hash=…&type=…`）里，由 `preview.html` 兑换后立刻 `replaceState` 清掉。微信 **unionid** 与 **openid** 在映射表里分 `subject_type` 存储；若先前只有 openid，之后拿到 unionid 会关联到同一 `user_id`，不会新建第二个账号。
 
 ## 6. QQ 登录（Edge Function 中转）
 
@@ -119,6 +131,8 @@ supabase functions deploy oauth-qq --no-verify-jwt
 | `social.qq.configured` | 显示 QQ |
 
 **默认均为 `false`**，合并后主站外观与现在一致。
+
+浏览器 端使用仓库自托管的 `@supabase/supabase-js` **2.119.2**（`auth/vendor/supabase-js.bundle.js`，esbuild 单文件打包，可配合 SRI）。Edge Functions 使用 `npm:@supabase/supabase-js@2.119.2`，与前端版本一致。
 
 ## 8. 学习记录与云同步
 

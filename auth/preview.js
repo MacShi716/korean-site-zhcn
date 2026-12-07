@@ -1,7 +1,9 @@
 import { createAuthService } from "./auth-service.js";
 import { createBrowserAuthClient } from "./supabase-client.js";
 import { createMemoryAuthClient } from "./local-harness.js";
-import { authPageUrl, localHarnessAllowed } from "./paths.js";
+import { hrefWithPendingOtp, readPendingOtp, stashOtpFromAddressBar } from "./link-nonce.js";
+import { addressWithoutAuthParams, authPageUrl, homePagePath, localHarnessAllowed } from "./paths.js";
+import { userMessage } from "./messages.js";
 import { fetchAuthSettings } from "./config.js";
 import { publicConfig } from "./public-config.js";
 import { loginPageView, pendingLoginEmailKey, readRegisteredFlag, registeredLoginPath } from "./login-view.js";
@@ -30,6 +32,32 @@ const harnessConfig = {
 const memory = harnessOn ? createMemoryAuthClient() : null;
 const activeConfig = harnessOn ? harnessConfig : publicConfig;
 let mailerAutoconfirm;
+let smsCooldownUntil = 0;
+let smsCooldownTimer = null;
+const SMS_RESEND_COOLDOWN_MS = 60_000;
+
+function paintSmsCooldown() {
+  const waitMs = smsCooldownUntil - Date.now();
+  if (waitMs <= 0) {
+    smsRequestButton.disabled = false;
+    smsRequestButton.textContent = "发送验证码";
+    if (smsCooldownTimer) {
+      clearInterval(smsCooldownTimer);
+      smsCooldownTimer = null;
+    }
+    return;
+  }
+  smsRequestButton.disabled = true;
+  smsRequestButton.textContent = `重新发送 (${Math.ceil(waitMs / 1000)}s)`;
+}
+
+function startSmsCooldown() {
+  smsCooldownUntil = Date.now() + SMS_RESEND_COOLDOWN_MS;
+  paintSmsCooldown();
+  if (!smsCooldownTimer) {
+    smsCooldownTimer = setInterval(paintSmsCooldown, 1000);
+  }
+}
 let service = createAuthService({
   config: activeConfig,
   client: memory ? memory.client : null,
@@ -210,6 +238,7 @@ async function run(button, task) {
 }
 
 function paramsNeedAttention() {
+  if (readPendingOtp()) return true;
   const url = new URL(window.location.href);
   const hash = new URLSearchParams(url.hash.replace(/^#/, ""));
   return url.searchParams.has("code")
@@ -217,7 +246,14 @@ function paramsNeedAttention() {
     || url.searchParams.has("error")
     || url.searchParams.has("error_code")
     || hash.has("access_token")
+    || hash.has("token_hash")
     || hash.has("error");
+}
+
+function scrubOtpFromAddressBar() {
+  if (!stashOtpFromAddressBar(window.location.href)) return;
+  const next = addressWithoutAuthParams(window.location.href);
+  window.history.replaceState({}, "", next);
 }
 
 function showCallback() {
@@ -230,9 +266,10 @@ function showCallback() {
     return;
   }
   callbackBox.hidden = false;
+  const confirmLine = userMessage("link_confirm_required");
   callbackText.textContent = flow === "recovery"
-    ? "这是密码重置页。点按钮后才会用 PKCE code 或 token_hash 向认证服务兑换。兑换成功后请设置新密码。地址栏里的 access_token 不会被保存。"
-    : "点按钮后才会兑换邮件里的一次性 code 或 token_hash。页面打开本身不会登录。PKCE 需要和发起请求相同的浏览器。";
+    ? `${confirmLine} 这是密码重置页。点继续后才会兑换 PKCE code 或已暂存的 token_hash，然后请设置新密码。`
+    : `${confirmLine} 点继续后才会兑换邮件里的一次性 code 或已暂存的 token_hash。PKCE 需要在发起请求的同一浏览器里打开。`;
 }
 
 const registerButton = h("button", { id: "auth-register", type: "button", text: "注册" });
@@ -346,10 +383,21 @@ resetButton.addEventListener("click", () => run(resetButton, () => service.reque
 setPasswordButton.addEventListener("click", () => run(setPasswordButton, () => service.completePasswordReset({
   password: newPassword.value,
 })));
-smsRequestButton.addEventListener("click", () => run(smsRequestButton, () => service.requestPhoneCode({
-  cc: phoneCc.value,
-  phone: phoneNumber.value,
-})));
+smsRequestButton.addEventListener("click", () => {
+  const waitMs = smsCooldownUntil - Date.now();
+  if (waitMs > 0) {
+    status.textContent = `请稍后再请求验证码。${Math.ceil(waitMs / 1000)} 秒内不能重复发送。`;
+    return;
+  }
+  run(smsRequestButton, async () => {
+    const result = await service.requestPhoneCode({
+      cc: phoneCc.value,
+      phone: phoneNumber.value,
+    });
+    if (result?.ok && result.status === "sms_requested") startSmsCooldown();
+    return result;
+  });
+});
 smsLoginButton.addEventListener("click", () => run(smsLoginButton, () => service.signInWithPhoneCode({
   cc: phoneCc.value,
   phone: phoneNumber.value,
@@ -362,7 +410,7 @@ guest.addEventListener("click", () => run(guest, () => Promise.resolve(service.c
 logout.addEventListener("click", () => run(logout, () => finishSignOut()));
 logoutThenLogin.addEventListener("click", () => run(logoutThenLogin, () => finishSignOut()));
 callbackButton.addEventListener("click", () => run(callbackButton, async () => {
-  const result = await service.consumeEmailLink({ href: window.location.href, flow });
+  const result = await service.consumeEmailLink({ href: hrefWithPendingOtp(window.location.href), flow });
   if (result.clearAddressBar) {
     const next = result.clearedPath || window.location.pathname;
     window.history.replaceState({}, "", next);
@@ -430,7 +478,7 @@ root.append(
   h("div", { className: "note" }, [
     h("p", { id: "auth-privacy", text: "学习记录只留在本机。这个登录页不会读取或上传，云同步暂未启用。" }),
     footerExtra,
-    h("p", {}, [h("a", { href: "../index.html", text: "返回学习首页（游客可继续练习）" })]),
+    h("p", {}, [h("a", { href: homePagePath(window.location), text: "返回学习首页（游客可继续练习）" })]),
   ]),
 );
 
@@ -453,6 +501,7 @@ function stripSecretsFromAddress() {
 async function boot() {
   const registered = readRegisteredFlag(window.location.href);
   stripSecretsFromAddress();
+  scrubOtpFromAddressBar();
   showCallback();
   showLoggedOutLogin(registered);
   if (harnessOn) {
@@ -482,8 +531,6 @@ async function boot() {
     },
   });
   await service.refreshEmailPolicy();
-  const settings = await fetchAuthSettings(activeConfig);
-  mailerAutoconfirm = settings.mailerAutoconfirm;
   paintAvailability();
   service.attachListener(async (event) => {
     if (event.event === "PASSWORD_RECOVERY") {

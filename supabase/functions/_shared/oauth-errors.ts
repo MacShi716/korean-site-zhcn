@@ -30,18 +30,15 @@ export function publicOAuthErrorCode(error: unknown): string {
 }
 
 export function logOAuthError(context: string, error: unknown) {
-  if (error instanceof Error) {
-    console.error(`[oauth] ${context}`, error.message, error.stack || "");
-    return;
-  }
-  console.error(`[oauth] ${context}`, error);
+  const code = publicOAuthErrorCode(error);
+  console.error(`[oauth] ${context} code=${code}`);
 }
 
-export function oauthErrorResponse(context: string, error: unknown, cors: Record<string, string>) {
+export function oauthErrorResponse(context: string, error: unknown) {
   logOAuthError(context, error);
   const code = publicOAuthErrorCode(error);
   const status = code === "oauth_bad_request" || code === "oauth_redirect_rejected" || code === "oauth_state_invalid" || code === "oauth_csrf_failed"
     ? 400
     : 502;
-  return new Response(code, { status, headers: cors });
+  return new Response(code, { status, headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

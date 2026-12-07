@@ -2,23 +2,35 @@ import {
   adminClient,
   beginOAuthStart,
   browserSessionRedirect,
-  findOrCreateOAuthUser,
+  findOrCreateWechatUser,
   finishOAuthCallback,
   oauthErrorResponse,
 } from "../_shared/oauth-session.ts";
-
-const cors = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
 
 function callbackUrl(req: Request) {
   const base = Deno.env.get("SUPABASE_URL")?.replace(/\/$/, "") ?? "";
   return `${base}/functions/v1/oauth-wechat/callback`;
 }
 
+async function wechatAccessToken(appId: string, secret: string, code: string) {
+  const body = new URLSearchParams({
+    appid: appId,
+    secret,
+    code,
+    grant_type: "authorization_code",
+  });
+  const res = await fetch("https://api.weixin.qq.com/sns/oauth2/access_token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body,
+  });
+  const tokenBody = await res.json();
+  if (tokenBody?.errcode) throw new Error("wechat_token_exchange_failed");
+  return tokenBody;
+}
+
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  if (req.method === "OPTIONS") return new Response(null, { status: 204 });
   const url = new URL(req.url);
   const segment = url.pathname.split("/").filter(Boolean).pop() || "start";
 
@@ -36,7 +48,6 @@ Deno.serve(async (req) => {
       return new Response(null, {
         status: 302,
         headers: {
-          ...cors,
           Location: `${authorize.toString()}#wechat_redirect`,
           "Set-Cookie": cookie,
         },
@@ -50,32 +61,27 @@ Deno.serve(async (req) => {
       const appId = Deno.env.get("WECHAT_APP_ID") ?? "";
       const secret = Deno.env.get("WECHAT_APP_SECRET") ?? "";
       if (!appId || !secret) throw new Error("wechat_not_configured");
-      const tokenUrl = new URL("https://api.weixin.qq.com/sns/oauth2/access_token");
-      tokenUrl.searchParams.set("appid", appId);
-      tokenUrl.searchParams.set("secret", secret);
-      tokenUrl.searchParams.set("code", code);
-      tokenUrl.searchParams.set("grant_type", "authorization_code");
-      const tokenRes = await fetch(tokenUrl);
-      const tokenBody = await tokenRes.json();
-      if (tokenBody?.errcode) throw new Error(`wechat_token_${tokenBody.errcode}`);
+      const tokenBody = await wechatAccessToken(appId, secret, code);
       const openid = String(tokenBody?.openid || "");
-      const unionid = String(tokenBody?.unionid || openid);
-      if (!unionid) throw new Error("missing_wechat_id");
+      const unionid = String(tokenBody?.unionid || "").trim() || null;
+      if (!openid && !unionid) throw new Error("missing_wechat_id");
       const admin = adminClient();
-      const { email } = await findOrCreateOAuthUser(admin, "wechat", unionid, { wechat_openid: openid, wechat_unionid: unionid });
+      const { email } = await findOrCreateWechatUser(admin, openid, unionid, {
+        wechat_openid: openid,
+        wechat_unionid: unionid,
+      });
       const next = await browserSessionRedirect(admin, email, redirectTo);
       return new Response(null, {
         status: 302,
         headers: {
-          ...cors,
           Location: next,
           "Set-Cookie": clearCookie,
         },
       });
     }
 
-    return new Response("oauth_failed", { status: 404, headers: cors });
+    return new Response("oauth_failed", { status: 404 });
   } catch (error) {
-    return oauthErrorResponse(`wechat:${segment}`, error, cors);
+    return oauthErrorResponse(`wechat:${segment}`, error);
   }
 });

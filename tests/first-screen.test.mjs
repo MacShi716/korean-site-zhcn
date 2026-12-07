@@ -49,6 +49,7 @@ function startSite() {
   const types = {
     ".html": "text/html; charset=utf-8",
     ".js": "text/javascript",
+    ".mjs": "text/javascript; charset=utf-8",
     ".json": "application/json",
     ".css": "text/css",
     ".vtt": "text/vtt",

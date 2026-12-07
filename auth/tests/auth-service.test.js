@@ -5,12 +5,14 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { createAuthService } from "../auth-service.js";
 import { loginPageView, registeredLoginPath } from "../login-view.js";
-import { assessPublicConfig, fetchAuthSettings } from "../config.js";
+import { assessPublicConfig, fetchAuthSettings, isOAuthReservedEmailDomain, normalizeEmail } from "../config.js";
 import { createLegacyAuthHooks } from "../future-adapter.js";
 import { createMemoryAuthClient } from "../local-harness.js";
-import { authPageUrl, localHarnessAllowed } from "../paths.js";
+import { wireSiteHomeLinks } from "../auth-chrome.js";
+import { authPageUrl, homePagePath, homePageUrl, localHarnessAllowed, readAuthParams } from "../paths.js";
 import { publicConfig } from "../public-config.js";
-import { createBrowserAuthClient } from "../supabase-client.js";
+import { createLinkNonce } from "../link-nonce.js";
+import { createBrowserAuthClient, SUPABASE_JS_VERSION } from "../supabase-client.js";
 import { createIsolatedAuthStorage } from "../storage-guard.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -112,6 +114,52 @@ test("redirect URLs keep the Pages prefix and the Vercel root", () => {
     authPageUrl({ ...pages, pathname: "/korean-site-zhcn/auth/recovery.html" }, "preview"),
     "https://macshi716.github.io/korean-site-zhcn/auth/preview.html",
   );
+});
+
+test("home links honor the Pages prefix and the Vercel root", () => {
+  assert.equal(homePagePath(vercel), "/index.html");
+  assert.equal(homePageUrl(vercel), "https://korean-site-zhcn.vercel.app/index.html");
+  assert.equal(
+    homePagePath({ ...vercel, pathname: "/auth/preview.html" }),
+    "/index.html",
+  );
+  assert.equal(homePagePath(pages), "/korean-site-zhcn/index.html");
+  assert.equal(homePageUrl(pages), "https://macshi716.github.io/korean-site-zhcn/index.html");
+  assert.equal(
+    homePagePath({ ...pages, pathname: "/korean-site-zhcn/auth/recovery.html" }),
+    "/korean-site-zhcn/index.html",
+  );
+});
+
+test("auth chrome wires every data-site-home anchor in the top bar", () => {
+  function anchor(href) {
+    let current = href;
+    return {
+      get href() { return current; },
+      set href(value) { current = value; },
+    };
+  }
+  const home = anchor("../index.html");
+  const brand = anchor("../index.html");
+  const root = {
+    querySelectorAll(selector) {
+      return selector === "[data-site-home]" ? [home, brand] : [];
+    },
+  };
+  wireSiteHomeLinks({
+    origin: "https://macshi716.github.io",
+    hostname: "macshi716.github.io",
+    pathname: "/korean-site-zhcn/auth/preview.html",
+  }, root);
+  assert.equal(home.href, "/korean-site-zhcn/index.html");
+  assert.equal(brand.href, "/korean-site-zhcn/index.html");
+  wireSiteHomeLinks({
+    origin: "https://korean-site-zhcn.vercel.app",
+    hostname: "korean-site-zhcn.vercel.app",
+    pathname: "/auth/preview.html",
+  }, root);
+  assert.equal(home.href, "/index.html");
+  assert.equal(brand.href, "/index.html");
 });
 
 test("local harness cannot be enabled on the public hosts", () => {
@@ -311,6 +359,24 @@ test("registering an existing account with the right password still signs in", a
   assert.equal(mock.calls.some((call) => call[0] === "signOut"), false);
 });
 
+test("OAuth synthetic email domain is rejected for email signup", async () => {
+  const mock = mockAuth();
+  const service = createAuthService({ config: readyConfig(), client: mock.client, location: vercel });
+  const reserved = "wechat+foo@users.oauth.korean-site.local";
+  assert.equal(isOAuthReservedEmailDomain(reserved), true);
+  assert.equal(normalizeEmail(reserved), "");
+  const register = await service.registerWithEmail({ email: reserved, password: "correct-horse" });
+  assert.equal(register.ok, false);
+  assert.equal(register.code, "oauth_reserved_email");
+  assert.equal(mock.calls.length, 0);
+});
+
+test("token_hash in URL fragment is readable for OAuth magiclink return", () => {
+  const params = readAuthParams("https://korean-site-zhcn.vercel.app/auth/preview.html#token_hash=abc&type=magiclink");
+  assert.equal(params.tokenHash, "abc");
+  assert.equal(params.type, "magiclink");
+});
+
 test("a short password never reaches signup", async () => {
   const mock = mockAuth();
   const service = createAuthService({ config: readyConfig(), client: mock.client, location: vercel });
@@ -374,10 +440,14 @@ test("signup and reset use the host-specific page and do not attach learning dat
   const signUpCall = mock.calls.find((call) => call[0] === "signUp")[1];
   assert.equal(signUpCall.email, "learner@example.com");
   assert.deepEqual(Object.keys(signUpCall.options), ["emailRedirectTo"]);
-  assert.equal(signUpCall.options.emailRedirectTo, "https://macshi716.github.io/korean-site-zhcn/auth/preview.html");
+  const signupRedirect = new URL(signUpCall.options.emailRedirectTo);
+  assert.equal(signupRedirect.origin + signupRedirect.pathname, "https://macshi716.github.io/korean-site-zhcn/auth/preview.html");
+  assert.ok(signupRedirect.searchParams.get("auth_nonce"));
   assert.equal(signUpCall.options.data, undefined);
   const resetCall = mock.calls.find((call) => call[0] === "resetPasswordForEmail");
-  assert.equal(resetCall[2].redirectTo, "https://macshi716.github.io/korean-site-zhcn/auth/recovery.html");
+  const resetRedirect = new URL(resetCall[2].redirectTo);
+  assert.equal(resetRedirect.origin + resetRedirect.pathname, "https://macshi716.github.io/korean-site-zhcn/auth/recovery.html");
+  assert.ok(resetRedirect.searchParams.get("auth_nonce"));
   assert.equal(JSON.stringify(mock.calls).includes("koreanSite_zhcn_draft_v01"), false);
   assert.equal(service.availability().cloudSync.enabled, false);
   assert.equal(service.availability().cloudSync.uploadsChat, false);
@@ -505,7 +575,10 @@ test("configured Kakao redirects and does not mark the browser signed in", async
   assert.equal(result.signedIn, false);
   assert.equal(result.status, "oauth_redirect");
   assert.equal(mock.calls[0][1].provider, "kakao");
-  assert.equal(mock.calls[0][1].options.redirectTo, "https://korean-site-zhcn.vercel.app/auth/preview.html");
+  const redirectTo = mock.calls[0][1].options.redirectTo;
+  const redirectUrl = new URL(redirectTo);
+  assert.equal(redirectUrl.origin + redirectUrl.pathname, "https://korean-site-zhcn.vercel.app/auth/preview.html");
+  assert.ok(redirectUrl.searchParams.get("auth_nonce"));
 });
 
 test("PKCE code and token_hash are redeemed only by consumeEmailLink; raw access tokens are not stored", async () => {
@@ -523,13 +596,19 @@ test("PKCE code and token_hash are redeemed only by consumeEmailLink; raw access
   assert.equal(recovery.clearAddressBar, true);
   assert.equal(recovery.clearedPath, "/auth/recovery.html");
   assert.deepEqual(mock.calls[0], ["exchangeCodeForSession", "one-time", { flowId: "flow-1" }]);
+  const linkNonce = createLinkNonce();
   const confirmed = await service.consumeEmailLink({
-    href: "https://korean-site-zhcn.vercel.app/auth/preview.html?token_hash=hash-1&type=email",
+    href: `https://korean-site-zhcn.vercel.app/auth/preview.html?token_hash=hash-1&type=email&auth_nonce=${encodeURIComponent(linkNonce)}`,
     flow: "signup",
   });
   assert.equal(confirmed.signedIn, true);
   assert.equal(confirmed.recovery, false);
   assert.deepEqual(mock.calls[1][1], { token_hash: "hash-1", type: "email" });
+  const stolenLink = await service.consumeEmailLink({
+    href: "https://korean-site-zhcn.vercel.app/auth/preview.html?token_hash=hash-stolen&type=email&auth_nonce=attacker-nonce",
+    flow: "signup",
+  });
+  assert.equal(stolenLink.code, "link_nonce_mismatch");
   const leaked = await service.consumeEmailLink({
     href: "https://korean-site-zhcn.vercel.app/auth/preview.html#access_token=eyJleak&refresh_token=refresh",
     flow: "signup",
@@ -559,6 +638,7 @@ test("password update requires a recovery session and rejects short passwords be
   const updated = await service.completePasswordReset({ password: "correct-horse" });
   assert.equal(updated.status, "password_updated");
   assert.equal(mock.calls.filter((call) => call[0] === "updateUser").length, 1);
+  assert.deepEqual(mock.calls.find((call) => call[0] === "signOut")[1], { scope: "others" });
 });
 
 test("memory harness never sends mail and 000000 still fails", async () => {
@@ -639,6 +719,7 @@ test("browser client factory uses PKCE and refuses a secret before loading the S
     }),
   });
   assert.equal(created.ok, true);
+  assert.equal(SUPABASE_JS_VERSION, "2.119.2");
   assert.equal(created.flowType, "pkce");
   assert.equal(seen.key, "sb_publishable_test_only");
   assert.equal(seen.options.auth.flowType, "pkce");
@@ -663,8 +744,18 @@ test("source files ship no usable secret and keep the demo out of the home page"
   const preview = readFileSync(join(authDir, "preview.js"), "utf8");
   const uiAvailability = readFileSync(join(authDir, "ui-availability.js"), "utf8");
   const previewHtml = readFileSync(join(authDir, "preview.html"), "utf8");
+  const recoveryHtml = readFileSync(join(authDir, "recovery.html"), "utf8");
   const forgotHtml = readFileSync(join(authDir, "forgot.html"), "utf8");
-  assert.equal(preview.includes("index.html"), true);
+  for (const html of [previewHtml, recoveryHtml, forgotHtml]) {
+    assert.match(html, /id="auth-home-link"/);
+    assert.match(html, /data-site-home/);
+    assert.match(html, /回主页/);
+    assert.match(html, /auth-chrome\.js\?v=20261208a/);
+    assert.match(html, /preview\.js\?v=20261208a/);
+    assert.match(html, /<meta name="referrer" content="no-referrer">/);
+    assert.match(html, /auth-topbar-leading/);
+  }
+  assert.match(preview, /homePagePath/);
   assert.equal(preview.includes("000000"), false);
   assert.equal(preview.includes("未接入"), false);
   assert.equal(preview.includes("演示登录"), false);
@@ -680,8 +771,6 @@ test("source files ship no usable secret and keep the demo out of the home page"
   assert.equal(preview.includes("未接通"), false);
   assert.equal(previewHtml.includes("未接入"), false);
   assert.equal(previewHtml.includes("000000"), false);
-  assert.match(forgotHtml, /preview\.js\?v=20261207a/);
-  assert.match(previewHtml, /preview\.js\?v=20261207a/);
   const home = readFileSync(join(dirname(authDir), "index.html"), "utf8");
   assert.match(home, /function bootEntry\(\) \{\n  authOpen = false;/);
   assert.equal(home.includes("supabase.co"), false);

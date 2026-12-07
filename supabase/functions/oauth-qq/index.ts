@@ -7,11 +7,6 @@ import {
   oauthErrorResponse,
 } from "../_shared/oauth-session.ts";
 
-const cors = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
-
 function callbackUrl(req: Request) {
   const base = Deno.env.get("SUPABASE_URL")?.replace(/\/$/, "") ?? "";
   return `${base}/functions/v1/oauth-qq/callback`;
@@ -21,12 +16,28 @@ async function parseQqToken(text: string) {
   const trimmed = text.trim();
   if (trimmed.startsWith("{")) return JSON.parse(trimmed);
   const match = trimmed.match(/access_token=([^&]+)/);
-  if (!match) throw new Error("qq_token_parse_failed");
+  if (!match) throw new Error("qq_token_exchange_failed");
   return { access_token: match[1] };
 }
 
+async function qqAccessToken(appId: string, secret: string, code: string, redirectUri: string) {
+  const body = new URLSearchParams({
+    grant_type: "authorization_code",
+    client_id: appId,
+    client_secret: secret,
+    code,
+    redirect_uri: redirectUri,
+  });
+  const res = await fetch("https://graph.qq.com/oauth2.0/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body,
+  });
+  return parseQqToken(await res.text());
+}
+
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  if (req.method === "OPTIONS") return new Response(null, { status: 204 });
   const url = new URL(req.url);
   const segment = url.pathname.split("/").filter(Boolean).pop() || "start";
 
@@ -44,7 +55,6 @@ Deno.serve(async (req) => {
       return new Response(null, {
         status: 302,
         headers: {
-          ...cors,
           Location: authorize.toString(),
           "Set-Cookie": cookie,
         },
@@ -54,20 +64,14 @@ Deno.serve(async (req) => {
     if (segment === "callback") {
       const code = url.searchParams.get("code");
       if (!code) throw new Error("missing_code");
+      const cb = callbackUrl(req);
       const { redirectTo, clearCookie } = await finishOAuthCallback(req, "qq", url.searchParams.get("state"));
       const appId = Deno.env.get("QQ_APP_ID") ?? "";
       const secret = Deno.env.get("QQ_APP_SECRET") ?? "";
       if (!appId || !secret) throw new Error("qq_not_configured");
-      const tokenUrl = new URL("https://graph.qq.com/oauth2.0/token");
-      tokenUrl.searchParams.set("grant_type", "authorization_code");
-      tokenUrl.searchParams.set("client_id", appId);
-      tokenUrl.searchParams.set("client_secret", secret);
-      tokenUrl.searchParams.set("code", code);
-      tokenUrl.searchParams.set("redirect_uri", callbackUrl(req));
-      const tokenRes = await fetch(tokenUrl);
-      const tokenBody = await parseQqToken(await tokenRes.text());
+      const tokenBody = await qqAccessToken(appId, secret, code, cb);
       const accessToken = String(tokenBody?.access_token || "");
-      if (!accessToken) throw new Error("qq_missing_access_token");
+      if (!accessToken) throw new Error("qq_token_exchange_failed");
       const openIdUrl = new URL("https://graph.qq.com/oauth2.0/me");
       openIdUrl.searchParams.set("access_token", accessToken);
       const openIdRes = await fetch(openIdUrl);
@@ -83,20 +87,22 @@ Deno.serve(async (req) => {
       if (!openid) throw new Error("qq_missing_openid");
       const providerId = `${appId}:${openid}`;
       const admin = adminClient();
-      const { email } = await findOrCreateOAuthUser(admin, "qq", providerId, { qq_openid: openid, qq_app_id: appId });
+      const { email } = await findOrCreateOAuthUser(admin, "qq", providerId, "qq_openid", {
+        qq_openid: openid,
+        qq_app_id: appId,
+      });
       const next = await browserSessionRedirect(admin, email, redirectTo);
       return new Response(null, {
         status: 302,
         headers: {
-          ...cors,
           Location: next,
           "Set-Cookie": clearCookie,
         },
       });
     }
 
-    return new Response("oauth_failed", { status: 404, headers: cors });
+    return new Response("oauth_failed", { status: 404 });
   } catch (error) {
-    return oauthErrorResponse(`qq:${segment}`, error, cors);
+    return oauthErrorResponse(`qq:${segment}`, error);
   }
 });
