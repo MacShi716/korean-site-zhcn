@@ -9,13 +9,16 @@ import {
   buildPracticePack,
   collectAllWords,
   dictZhForChar,
+  filterAndSortBrowseRows,
   practiceRoots,
+  sortWordsForBrowseSearch,
   wordsToMap,
 } from "../scripts/hanja-roots-lib.mjs";
 
 const MANIFEST = JSON.parse(readFileSync(new URL("../data/hanja-roots/manifest.json", import.meta.url), "utf8"));
 const PRACTICE = JSON.parse(readFileSync(new URL("../data/hanja-roots/hanja-roots-practice.json", import.meta.url), "utf8"));
 const BROWSE_INDEX = JSON.parse(readFileSync(new URL("../data/hanja-roots/hanja-roots-browse-index.json", import.meta.url), "utf8"));
+const VARIANTS = JSON.parse(readFileSync(new URL("../data/hanja-roots/hanja-roots-variants.json", import.meta.url), "utf8"));
 
 test("manifest and split packs keep expected counts", () => {
   assert.equal(PRACTICE.kind, "practice");
@@ -148,6 +151,26 @@ test("browse paint: cached shards skip fetch plan", async () => {
   const cold = shardFetchPlan(slice, { "000": { id: "000" } });
   assert.equal(cold.allCached, false);
   assert.deepEqual(cold.uncachedIds, ["001"]);
+});
+
+test("browse search: 学/學/학/학생 rank 學 first", () => {
+  assert.match(VARIANTS.attribution || "", /kTraditionalVariant|kSimplifiedVariant/i);
+  assert.ok((VARIANTS.simpToTrad["学"] || []).includes("學"));
+  for (const q of ["学", "學", "학", "학생"]) {
+    const rows = filterAndSortBrowseRows(BROWSE_INDEX.roots, q, VARIANTS);
+    assert.ok(rows.length > 0, q);
+    assert.equal(rows[0].char, "學", q);
+  }
+});
+
+test("browse search: matching words sort before others in a card", () => {
+  const words = [
+    { id: "a", ko: "학교", hanja: "學校", zh: "学校" },
+    { id: "b", ko: "학생", hanja: "學生", zh: "学生" },
+    { id: "c", ko: "학습", hanja: "學習", zh: "学习" },
+  ];
+  const sorted = sortWordsForBrowseSearch(words, "학생", VARIANTS);
+  assert.equal(sorted[0].ko, "학생");
 });
 
 test("browse paint: missing shard data is reported as failure", async () => {

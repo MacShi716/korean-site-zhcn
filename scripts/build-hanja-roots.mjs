@@ -12,6 +12,7 @@ import {
   buildHanjaManifest,
   buildHanjaRoots,
   buildPracticePack,
+  buildVariantPackForChars,
   collectAllWords,
   defaultPaths,
   parseUnihanDefinitions,
@@ -19,7 +20,7 @@ import {
   wordsToMap,
 } from "./hanja-roots-lib.mjs";
 
-function fetchUnihanForChars(chars) {
+function fetchUnihanZipMember(member) {
   const zipUrl = "https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip";
   return fetch(zipUrl)
     .then((response) => {
@@ -30,22 +31,76 @@ function fetchUnihanForChars(chars) {
       const dir = mkdtempSync(join(tmpdir(), "unihan-"));
       const zipPath = join(dir, "Unihan.zip");
       writeFileSync(zipPath, Buffer.from(buf));
-      const raw = execFileSync("unzip", ["-p", zipPath, "Unihan_Readings.txt"], {
+      const raw = execFileSync("unzip", ["-p", zipPath, member], {
         encoding: "utf8",
         maxBuffer: 64 * 1024 * 1024,
       });
       rmSync(dir, { recursive: true, force: true });
-      const need = new Set(chars);
-      const lines = ["# Snapshot subset of Unicode Unihan kDefinition"];
-      for (const line of raw.split(/\r?\n/)) {
-        if (!line || line.startsWith("#")) continue;
-        const [cp, field, value] = line.split("\t");
-        if (field !== "kDefinition") continue;
-        const ch = String.fromCodePoint(parseInt(cp.replace("U+", ""), 16));
-        if (need.has(ch)) lines.push(`${cp}\tkDefinition\t${value}`);
-      }
-      return lines.join("\n") + "\n";
+      return raw;
     });
+}
+
+function fetchUnihanReadingsText() {
+  return fetchUnihanZipMember("Unihan_Readings.txt");
+}
+
+function fetchUnihanVariantsText() {
+  return fetchUnihanZipMember("Unihan_Variants.txt");
+}
+
+function subsetUnihanDefinitions(raw, chars) {
+  const need = new Set(chars);
+  const lines = ["# Snapshot subset of Unicode Unihan kDefinition"];
+  for (const line of raw.split(/\r?\n/)) {
+    if (!line || line.startsWith("#")) continue;
+    const [cp, field, value] = line.split("\t");
+    if (field !== "kDefinition") continue;
+    const ch = String.fromCodePoint(parseInt(cp.replace("U+", ""), 16));
+    if (need.has(ch)) lines.push(`${cp}\tkDefinition\t${value}`);
+  }
+  return lines.join("\n") + "\n";
+}
+
+function subsetUnihanVariantLines(raw, rootChars) {
+  const keep = new Set(rootChars);
+  const variantLines = [];
+  for (const line of raw.split(/\r?\n/)) {
+    if (!line || line.startsWith("#")) continue;
+    const parts = line.split("\t");
+    if (parts.length < 3) continue;
+    const [cp, field] = parts;
+    if (field !== "kTraditionalVariant" && field !== "kSimplifiedVariant") continue;
+    variantLines.push(line);
+  }
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const line of variantLines) {
+      const parts = line.split("\t");
+      const left = String.fromCodePoint(parseInt(parts[0].replace("U+", ""), 16));
+      const right = parts[2].split(/\s+/).map((part) => String.fromCodePoint(parseInt(part.replace("U+", ""), 16)));
+      if (keep.has(left) || right.some((ch) => keep.has(ch))) {
+        if (!keep.has(left)) {
+          keep.add(left);
+          changed = true;
+        }
+        for (const ch of right) {
+          if (!keep.has(ch)) {
+            keep.add(ch);
+            changed = true;
+          }
+        }
+      }
+    }
+  }
+  const out = ["# Snapshot subset of Unicode Unihan kTraditionalVariant / kSimplifiedVariant"];
+  for (const line of variantLines) {
+    const parts = line.split("\t");
+    const left = String.fromCodePoint(parseInt(parts[0].replace("U+", ""), 16));
+    const right = parts[2].split(/\s+/).map((part) => String.fromCodePoint(parseInt(part.replace("U+", ""), 16)));
+    if (keep.has(left) || right.some((ch) => keep.has(ch))) out.push(line);
+  }
+  return out.join("\n") + "\n";
 }
 
 function byteLen(text) {
@@ -65,12 +120,26 @@ async function main() {
   const provisional = buildHanjaRoots(words, new Map());
   const chars = provisional.map((r) => r.char);
 
+  const variantsSnapPath = join(outDir, "unihan-kVariants.txt");
+  const variantsJsonPath = join(outDir, "hanja-roots-variants.json");
+  let variantLinesText = existsSync(variantsSnapPath) ? readFileSync(variantsSnapPath, "utf8") : "";
+
   if (!unihanText.trim()) {
     console.log("Downloading Unihan kDefinition subset…");
-    unihanText = await fetchUnihanForChars(chars);
+    const readingsRaw = await fetchUnihanReadingsText();
     mkdirSync(dirname(paths.unihan), { recursive: true });
+    unihanText = subsetUnihanDefinitions(readingsRaw, chars);
     writeFileSync(paths.unihan, unihanText, "utf8");
   }
+  if (!variantLinesText.trim()) {
+    console.log("Downloading Unihan variant subset…");
+    const variantsRaw = await fetchUnihanVariantsText();
+    variantLinesText = subsetUnihanVariantLines(variantsRaw, chars);
+    writeFileSync(variantsSnapPath, variantLinesText, "utf8");
+  }
+
+  const variantPack = buildVariantPackForChars(chars, variantLinesText);
+  writeFileSync(variantsJsonPath, JSON.stringify(variantPack, null, 2) + "\n", "utf8");
 
   const roots = buildHanjaRoots(words, parseUnihanDefinitions(unihanText));
   const meta = {
@@ -120,7 +189,9 @@ async function main() {
     files: {
       practice: "hanja-roots-practice.json",
       browseIndex: "hanja-roots-browse-index.json",
+      browseVariants: "hanja-roots-variants.json",
       browseShardsDir: "browse-shards/",
+      unihanVariants: byteLen(readFileSync(variantsJsonPath)),
       ...fileSizes,
     },
   });
@@ -135,6 +206,11 @@ async function main() {
     },
     unihan: {
       source: "Unicode Character Database, Unihan kDefinition",
+      url: "https://www.unicode.org/Public/UCD/latest/ucd/Unihan/",
+      terms: "https://www.unicode.org/copyright.html",
+    },
+    unihanVariants: {
+      source: "Unicode Character Database, Unihan kTraditionalVariant and kSimplifiedVariant",
       url: "https://www.unicode.org/Public/UCD/latest/ucd/Unihan/",
       terms: "https://www.unicode.org/copyright.html",
     },

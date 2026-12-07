@@ -151,6 +151,82 @@ export function parseUnihanDefinitions(text) {
   return map;
 }
 
+function codePointToChar(cp) {
+  const hex = String(cp || "").replace(/^U\+/i, "");
+  if (!hex) return "";
+  return String.fromCodePoint(parseInt(hex, 16));
+}
+
+function pushUnique(arr, ch) {
+  if (ch && arr.indexOf(ch) < 0) arr.push(ch);
+}
+
+/** Parse Unihan kTraditionalVariant / kSimplifiedVariant lines. */
+export function parseUnihanVariants(text) {
+  const simpToTrad = {};
+  const tradToSimp = {};
+  for (const line of text.split(/\r?\n/)) {
+    if (!line || line.startsWith("#")) continue;
+    const parts = line.split("\t");
+    if (parts.length < 3) continue;
+    const [, field, raw] = parts;
+    if (field !== "kTraditionalVariant" && field !== "kSimplifiedVariant") continue;
+    const left = codePointToChar(parts[0]);
+    if (!left) continue;
+    const targets = raw.split(/\s+/).map(codePointToChar).filter(Boolean);
+    for (const right of targets) {
+      if (field === "kTraditionalVariant") {
+        if (!simpToTrad[left]) simpToTrad[left] = [];
+        pushUnique(simpToTrad[left], right);
+        if (!tradToSimp[right]) tradToSimp[right] = [];
+        pushUnique(tradToSimp[right], left);
+      } else {
+        if (!tradToSimp[left]) tradToSimp[left] = [];
+        pushUnique(tradToSimp[left], right);
+        if (!simpToTrad[right]) simpToTrad[right] = [];
+        pushUnique(simpToTrad[right], left);
+      }
+    }
+  }
+  return { simpToTrad, tradToSimp };
+}
+
+export function buildVariantPackForChars(rootChars, variantLinesText) {
+  const parsed = parseUnihanVariants(variantLinesText);
+  const keep = new Set(rootChars);
+  for (const ch of rootChars) {
+    (parsed.simpToTrad[ch] || []).forEach((t) => keep.add(t));
+    (parsed.tradToSimp[ch] || []).forEach((s) => keep.add(s));
+  }
+  const simpToTrad = {};
+  const tradToSimp = {};
+  for (const ch of keep) {
+    const trad = (parsed.simpToTrad[ch] || []).filter((t) => keep.has(t));
+    const simp = (parsed.tradToSimp[ch] || []).filter((s) => keep.has(s));
+    if (trad.length) simpToTrad[ch] = trad;
+    if (simp.length) tradToSimp[ch] = simp;
+  }
+  return {
+    schemaVersion: "1.0",
+    attribution:
+      "Unicode Character Database, Unihan kTraditionalVariant and kSimplifiedVariant (https://www.unicode.org/Public/UCD/latest/ucd/Unihan/)",
+    simpToTrad,
+    tradToSimp,
+  };
+}
+
+export {
+  browseRowMatches,
+  browseRowSortKey,
+  charEquivSet,
+  charsEquivalent,
+  compareBrowseSortKeys,
+  filterAndSortBrowseRows,
+  sortWordsForBrowseSearch,
+  wordCharRankForRow,
+  wordMatchesQuery,
+} from "../hanja-roots-browse-search.mjs";
+
 export function pickUnihanZh(defs) {
   if (!defs || !defs.length) return { zh: "", glossEn: "" };
   return { zh: "", glossEn: defs[0] };

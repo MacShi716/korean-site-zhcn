@@ -9,5 +9,10 @@
     "source": "Unicode Character Database, Unihan kDefinition",
     "url": "https://www.unicode.org/Public/UCD/latest/ucd/Unihan/",
     "terms": "https://www.unicode.org/copyright.html"
+  },
+  "unihanVariants": {
+    "source": "Unicode Character Database, Unihan kTraditionalVariant and kSimplifiedVariant",
+    "url": "https://www.unicode.org/Public/UCD/latest/ucd/Unihan/",
+    "terms": "https://www.unicode.org/copyright.html"
   }
 }

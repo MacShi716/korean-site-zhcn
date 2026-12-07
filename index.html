@@ -577,7 +577,8 @@ body.draft-return-open { padding-bottom: 72px; }
 <div class="toast" id="toast"></div>
 <div class="auth-gate" id="auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden></div>
 
-<script src="hanja-roots-client.js"></script>
+<script type="module" src="hanja-roots-browse-search-loader.mjs"></script>
+<script defer src="hanja-roots-client.js"></script>
 <script>
 
 /********************
@@ -3860,14 +3861,23 @@ function renderBrowse() {
 }
 
 function hanjaRootsHelper() {
-  return window.__hanjaRoots || null;
+  const base = window.__hanjaRoots || null;
+  const browse = window.__hanjaRootsBrowseSearch || null;
+  if (!base) return null;
+  if (!browse) return base;
+  return Object.assign({}, base, browse);
 }
 function hanjaBrowseRowsFiltered() {
   if (!hanjaBrowseIndex || !Array.isArray(hanjaBrowseIndex.roots)) return [];
-  const q = (hanjaSearchDebounced || '').trim().toLowerCase();
+  const helper = hanjaRootsHelper();
+  const q = (hanjaSearchDebounced || '').trim();
   if (!q) return hanjaBrowseIndex.roots;
+  if (helper && helper.filterAndSortBrowseRows) {
+    return helper.filterAndSortBrowseRows(hanjaBrowseIndex.roots, q, hanjaVariantMap);
+  }
+  const qLower = q.toLowerCase();
   return hanjaBrowseIndex.roots.filter(function (row) {
-    return row.searchKey && row.searchKey.indexOf(q) >= 0;
+    return row.searchKey && row.searchKey.indexOf(qLower) >= 0;
   });
 }
 function ensureHanjaPractice() {
@@ -3897,13 +3907,21 @@ function ensureHanjaBrowseIndex() {
   if (hanjaBrowseStatus === 'error') return Promise.resolve(false);
   if (hanjaBrowsePromise) return hanjaBrowsePromise;
   hanjaBrowseStatus = 'loading';
-  hanjaBrowsePromise = fetchJsonOk(siteAsset('data/hanja-roots/hanja-roots-browse-index.json')).then(function (row) {
+  const indexUrl = siteAsset('data/hanja-roots/hanja-roots-browse-index.json');
+  const variantsUrl = siteAsset('data/hanja-roots/hanja-roots-variants.json');
+  hanjaBrowsePromise = Promise.all([
+    fetchJsonOk(indexUrl),
+    fetchJsonOk(variantsUrl).catch(function () { return null; }),
+  ]).then(function (pair) {
+    const row = pair[0];
+    const variantRow = pair[1];
     if (!row || row.kind !== 'browse-index' || !Array.isArray(row.roots)) {
       hanjaBrowseIndex = null;
       hanjaBrowseStatus = 'error';
       return false;
     }
     hanjaBrowseIndex = row;
+    hanjaVariantMap = variantRow && variantRow.simpToTrad ? variantRow : null;
     hanjaBrowseStatus = 'ready';
     return true;
   }).catch(function () {
@@ -3920,17 +3938,23 @@ function fetchHanjaBrowseShard(shardId) {
     return row;
   });
 }
-function hanjaRootDetailFromShards(indexRow, shardsById) {
+function hanjaRootDetailFromShards(indexRow, shardsById, searchQuery) {
   const helper = hanjaRootsHelper();
   if (helper && helper.rootDetailFromShards) return helper.rootDetailFromShards(indexRow, shardsById);
+  void searchQuery;
   return { root: indexRow, words: [], ok: false };
 }
 function renderHanjaRootCardsHtml(slice, shardsById) {
+  const helper = hanjaRootsHelper();
+  const searchQ = (hanjaSearchDebounced || '').trim();
   let html = '';
   slice.forEach(function (indexRow) {
-    const detail = hanjaRootDetailFromShards(indexRow, shardsById);
+    const detail = hanjaRootDetailFromShards(indexRow, shardsById, searchQ);
     const root = detail.root;
-    const words = detail.words;
+    let words = detail.words;
+    if (searchQ && helper && helper.sortWordsForBrowseSearch) {
+      words = helper.sortWordsForBrowseSearch(words, searchQ, hanjaVariantMap);
+    }
     const head = '<span class="badge hanja" style="font-size:1.1rem">'+esc(root.char)+'</span>'
       + (root.readingKo ? ' <strong>'+esc(root.readingKo)+'</strong>' : '')
       + (root.zh ? ' <span class="muted">'+esc(t('hanjaRootCharZh'))+'：'+esc(root.zh)+'</span>' : '')
@@ -6494,6 +6518,7 @@ let hanjaBrowseStatus = 'idle';
 let hanjaBrowsePromise = null;
 let hanjaShardCache = {};
 let hanjaRootPaintSeq = 0;
+let hanjaVariantMap = null;
 let hanjaBrowseShellReady = false;
 let hanjaBrowseVisible = 50;
 let hanjaRound = null;

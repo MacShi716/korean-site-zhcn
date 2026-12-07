@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "id": "hanja-roots-krdict-site-20261206",
-  "generatedAt": "2026-12-07T00:12:06.228Z",
+  "generatedAt": "2026-12-07T00:26:39.152Z",
   "licenseId": "CC-BY-SA-2.0-KR",
   "attributionFile": "ATTRIBUTION.json",
   "counts": {
@@ -14,7 +14,9 @@
   "files": {
     "practice": 2256749,
     "browseIndex": 3783818,
+    "browseVariants": "hanja-roots-variants.json",
     "browseShardsDir": "browse-shards/",
+    "unihanVariants": 75969,
     "shardsTotal": 19298817,
     "unihan": 130630
   }
