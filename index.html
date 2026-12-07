@@ -127,7 +127,10 @@ a { color: var(--primary); }
 .meaning .zh { color: var(--ink); }
 .gloss-hanja { font-family: "Noto Serif SC", "Songti SC", serif; color: #6a5430; }
 .gloss-roma { color: #5a5348; font-style: italic; letter-spacing: .02em; }
-.chip.gloss-speak { min-height: 28px; padding: 2px 8px; font-size: .8rem; vertical-align: middle; cursor: pointer; }
+.chip.gloss-speak { min-height: 36px; min-width: 36px; padding: 4px 10px; font-size: .8rem; vertical-align: middle; cursor: pointer; touch-action: manipulation; }
+.ko-speak-row { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; vertical-align: middle; }
+.ko-speak-row.match-row { display: flex; width: 100%; }
+.ko-speak-row.match-row > .match-item { flex: 1 1 auto; min-width: 0; }
 .example { margin-top: 10px; padding: 10px; background: var(--bg); border-radius: 10px; font-size: .92rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "Noto Sans SC", "Apple SD Gothic Neo", "Noto Sans KR", monospace; letter-spacing: -0.01em; }
 .example-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .compose-word-list { display: grid; gap: 8px; max-height: 50vh; overflow: auto; margin-top: 8px; }
@@ -512,8 +515,8 @@ body.draft-return-open { padding-bottom: 72px; }
 
 </style>
 <link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="golden-ratio.css">
-<script src="theme.js" defer></script>
+<link rel="stylesheet" href="golden-ratio.css?v=20261207a">
+<script src="theme.js?v=20261207a" defer></script>
 </head>
 <body>
 <div class="app-header">
@@ -2974,23 +2977,44 @@ function speakKo(text) {
   }
   return speakKoWithEngineOrDevice(text);
 }
-function bindGlossSpeak(root) {
-  (root || document).querySelectorAll('.gloss-speak').forEach(btn => {
-    if (btn.dataset.glossBound === '1') return;
-    btn.dataset.glossBound = '1';
-    btn.addEventListener('click', ev => {
-      ev.preventDefault();
-      ev.stopPropagation();
-      speakKo(btn.getAttribute('data-ko') || '');
-    });
+function hasHangul(text) {
+  return /[\uAC00-\uD7A3]/.test(String(text || ''));
+}
+function handleKoSpeakActivation(btn, ev) {
+  if (!btn || btn.disabled) return;
+  if (ev) {
+    ev.preventDefault();
+    ev.stopPropagation();
+  }
+  if (btn.classList.contains('gloss-speak')) {
+    const speak = (window.__koreanSite && typeof window.__koreanSite.speakKo === 'function')
+      ? window.__koreanSite.speakKo
+      : speakKo;
+    speak(btn.getAttribute('data-ko') || '');
+    return;
+  }
+  if (btn.classList.contains('tr-speak')) {
+    const say = (window.__koreanSite && typeof window.__koreanSite.speakText === 'function')
+      ? window.__koreanSite.speakText
+      : speakText;
+    say(btn.getAttribute('data-text') || '', btn.getAttribute('data-lang') || 'ko');
+  }
+}
+function installKoSpeakDelegation() {
+  if (installKoSpeakDelegation._on) return;
+  installKoSpeakDelegation._on = true;
+  document.addEventListener('click', function (ev) {
+    const btn = ev.target && ev.target.closest && ev.target.closest('.gloss-speak, .tr-speak');
+    if (!btn) return;
+    handleKoSpeakActivation(btn, ev);
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' && ev.key !== ' ') return;
+    const btn = ev.target && ev.target.closest && ev.target.closest('.gloss-speak, .tr-speak');
+    if (!btn) return;
+    handleKoSpeakActivation(btn, ev);
   });
 }
-document.addEventListener('click', ev => {
-  const btn = ev.target && ev.target.closest && ev.target.closest('.gloss-speak');
-  if (!btn || btn.dataset.glossBound === '1') return;
-  ev.preventDefault();
-  speakKo(btn.getAttribute('data-ko') || '');
-});
 
 
 /********************
@@ -3023,8 +3047,23 @@ function meaningLabel(item) {
   return parts.filter(Boolean).join(' / ') || item.en || '';
 }
 function glossSpeakBtnHTML(ko) {
-  if (!ko) return '';
-  return ' <button type="button" class="chip gloss-speak" data-ko="'+esc(ko)+'" aria-label="'+esc(t('trSpeak'))+'">🔊 '+esc(t('trSpeak'))+'</button>';
+  const text = String(ko == null ? '' : ko).trim();
+  if (!text) return '';
+  return ' <button type="button" class="chip gloss-speak" data-ko="'+esc(text)+'" aria-label="'+esc(t('trSpeak'))+'">🔊 '+esc(t('trSpeak'))+'</button>';
+}
+function koBigHTML(ko, style) {
+  const text = String(ko == null ? '' : ko).trim();
+  if (!text) return '';
+  const extra = style ? ' style="'+esc(style)+'"' : '';
+  return '<div class="ko-big"'+extra+'>'+esc(text)+glossSpeakBtnHTML(text)+'</div>';
+}
+function koTextHTML(ko, opts) {
+  opts = opts || {};
+  const text = String(ko == null ? '' : ko).trim();
+  if (!text) return '';
+  let h = opts.strong ? '<strong>'+esc(text)+'</strong>' : esc(text);
+  if (!opts.noSpeak) h += glossSpeakBtnHTML(text);
+  return h;
 }
 function zhGlossLineHTML(item) {
   const zh = item && item.zh;
@@ -3044,7 +3083,11 @@ function meaningHTML(item, opts) {
   const showZH = opts.forceZH != null ? opts.forceZH : state.showZH;
   const showKO = opts.forceKO != null ? opts.forceKO : state.showKO;
   let h = '<div class="meaning">';
-  if (showKO) h += '<div class="ko">'+esc(glossKo(item) || item.ko)+'</div>';
+  if (showKO) {
+    const koShown = glossKo(item) || item.ko;
+    const koSpeak = item && item.ko ? item.ko : koShown;
+    h += '<div class="ko">'+esc(koShown || '')+glossSpeakBtnHTML(koSpeak)+'</div>';
+  }
   if (showEN && item && item.en) h += '<div class="en">'+esc(item.en)+'</div>';
   if (showZH) h += '<div class="zh">'+(zhGlossLineHTML(item) || (item && item.zh ? esc(item.zh) : ''))+'</div>';
   if (!showKO && !showEN && !showZH) h += '<div class="muted">'+esc(t('none'))+'</div>';
@@ -3516,7 +3559,6 @@ function showPanel(id) {
     video: renderVideo,
   };
   (renderers[id]||function(){})();
-  bindGlossSpeak(document.getElementById('panel-'+id) || document);
 }
 
 
@@ -3747,7 +3789,6 @@ function fillDictBrowse() {
     const ready = slice.map(function (r) { return dictItemCache[r[0]] || normalizeDictItem(r); });
     cards.innerHTML = ready.map(function (it) { return cardHTML(it, true); }).join('');
     bindReveal(cards);
-    bindGlossSpeak(cards);
     if (typeof focusDraftEntry === 'function') focusDraftEntry();
   }).catch(fail);
 }
@@ -3801,14 +3842,13 @@ function renderBrowse() {
   document.getElementById('d-pos').onchange = function (e) { browseDict.pos = e.target.value; browseDict.page = 1; fillDictBrowse(); };
   document.getElementById('d-unit').onchange = function (e) { browseDict.unit = e.target.value; browseDict.page = 1; fillDictBrowse(); };
   bindReveal(el);
-  bindGlossSpeak(el);
   fillDictBrowse();
   if (typeof focusDraftEntry === 'function') focusDraftEntry();
 }
 
 function cardHTML(it, revealable) {
   const body =
-    (state.revealFields.ko !== false ? '<div class="ko-big">'+esc(it.ko)+'</div>' : '')
+    (state.revealFields.ko !== false ? koBigHTML(it.ko) : '')
     + meaningHTML(it)
     + '<div style="margin-top:8px">'+badgesHTML(it)+'</div>'
     + (state.revealFields.example !== false ? exampleHTML(it.example) : '');
@@ -3903,7 +3943,7 @@ function renderPracticeQuiz() {
       + due.map(q => {
           const it = getItem(q.id); if (!it) return '';
           return '<div class="row space" style="padding:8px 0;border-bottom:1px solid var(--border)">'
-            +'<div><strong>'+esc(it.ko)+'</strong> <span class="muted">'+esc(q.due)+'</span></div>'
+            +'<div class="ko-speak-row"><strong>'+esc(it.ko)+'</strong>'+glossSpeakBtnHTML(it.ko)+' <span class="muted">'+esc(q.due)+'</span></div>'
             +'<button type="button" class="btn ghost mark-due" data-id="'+esc(it.id)+'">'+esc(t('markKnown'))+'</button></div>';
         }).join('')
       : '<p class="muted">'+esc(blocked ? (noneTopics?t('noTopicsSelected'):t('noTypesSelected')) : t('queueEmpty'))+'</p>')
@@ -4031,7 +4071,7 @@ function renderQuizView(el) {
     +'<button type="button" class="btn ghost" id="q-exit">'+esc(t('back'))+'</button></div>';
 
   if (useUsage) {
-    body += '<div class="quiz-prompt"><div class="ko-big">'+esc(it.ko)+'</div>'
+    body += '<div class="quiz-prompt">'+koBigHTML(it.ko)
       + meaningHTML(it)
       +'<p class="muted">'+esc(t('typeQuestion'))+'</p></div>';
     const regs = REGISTERS.slice();
@@ -4045,7 +4085,7 @@ function renderQuizView(el) {
     quiz._choices = choices;
     quiz._usage = true;
   } else if (!useSpelling) {
-    body += '<div class="quiz-prompt"><div class="ko-big">'+esc(it.ko)+'</div>'
+    body += '<div class="quiz-prompt">'+koBigHTML(it.ko)
       +(it.hanja?'<div class="badge hanja">'+esc(it.hanja)+'</div>':'')
       +'<p class="muted">'+esc(t('chooseMeaning'))+'</p></div>';
     const choices = buildMeaningChoices(it);
@@ -4307,7 +4347,7 @@ function renderGrammar() {
     + GRAMMAR.map(g => {
       const mine = state.grammarExamples[g.id] || [];
       return '<div class="card" data-gid="'+esc(g.id)+'">'
-        +'<h3>'+esc(g.pattern)+' <span class="badge diff">'+esc(topikLabel(g.difficulty, g))+'</span>'
+        +'<h3>'+esc(g.pattern)+glossSpeakBtnHTML(g.pattern)+' <span class="badge diff">'+esc(topikLabel(g.difficulty, g))+'</span>'
         +(g.estimated?' <span class="badge">'+esc(t('estimated'))+'</span>':'')+'</h3>'
         + meaningHTML({en:g.en, zh:g.zh})
         + exampleHTML(g.example)
@@ -4378,7 +4418,7 @@ function composeItemLabelHTML(it) {
   let extra = '';
   if (state.uiLang === 'en' && it.en) extra = '<div class="en muted">'+esc(it.en)+'</div>';
   else if (state.uiLang === 'ko' && glossKo(it)) extra = '<div class="muted">'+esc(glossKo(it))+'</div>';
-  return '<span class="ko-form">'+esc(it.ko)+'</span>'
+  return '<span class="ko-speak-row"><span class="ko-form">'+esc(it.ko)+'</span>'+glossSpeakBtnHTML(it.ko)+'</span>'
     + (zh ? '<span class="zh">'+zh+'</span>' : '')
     + extra;
 }
@@ -4447,7 +4487,7 @@ function renderCompose() {
     +'<div class="card"><h3>'+esc(t('composePick'))+'</h3>'
     +'<div class="field"><label for="compose-search">'+esc(t('composeSearch'))+'</label>'
     +'<input id="compose-search" type="search" value="'+esc(composeQuery)+'" placeholder="'+esc(t('dictSearchPh'))+'" autocomplete="off"></div>'
-    + (selectedItems.length ? '<p class="muted">'+esc(t('composeWordsLabel'))+': '+esc(selectedItems.map(function(it){return it.ko;}).join(' · '))+'</p>' : '')
+    + (selectedItems.length ? '<p class="muted">'+esc(t('composeWordsLabel'))+': '+selectedItems.map(function(it){ return '<span class="ko-speak-row">'+esc(it.ko)+glossSpeakBtnHTML(it.ko)+'</span>'; }).join(' · ')+'</p>' : '')
     +'<div class="compose-word-list" id="compose-word-list"></div></div>'
     +'<div class="card"><h3>'+esc(t('composeWrite'))+'</h3>'
     +'<div class="field"><textarea id="compose-text" placeholder="'+esc(t('composePlaceholder'))+'">'+esc(composeDraft)+'</textarea></div>'
@@ -4505,8 +4545,6 @@ function renderCompose() {
       renderCompose();
     };
   });
-  bindGlossSpeak(el);
-
   const COMPOSE_DICT_LIMIT = 40;
   if (q) {
     if (!dictIndex) {
@@ -4579,7 +4617,7 @@ function renderMistakes() {
         const stageBits = STAGES.filter(s => e.stages && e.stages[s]).map(s => stageLabel(s)+'×'+e.stages[s]).join(', ');
         const partBits = PARTS.filter(p => e.parts && e.parts[p]).map(p => t('part_'+p)+'×'+e.parts[p]).join(', ');
         return '<div class="card mistake-item">'
-          +'<div class="row space"><div class="ko-big" style="font-size:1.3rem">'+esc(it.ko)+'</div>'
+          +'<div class="row space">'+koBigHTML(it.ko, 'font-size:1.3rem')
           +'<span class="badge">'+esc(t('count'))+': '+e.count+'</span></div>'
           + meaningHTML(it)
           +'<div style="margin-top:6px">'+badgesHTML(it)+'</div>'
@@ -5277,9 +5315,6 @@ function renderTranslateConversation(el) {
   el.querySelectorAll('.tr-hon').forEach(btn => {
     btn.onclick = () => toggleHonorific(btn.dataset.side, btn.dataset.uid);
   });
-  el.querySelectorAll('.tr-speak').forEach(btn => {
-    btn.onclick = () => speakText(btn.dataset.text, btn.dataset.lang || 'ko');
-  });
   el.querySelectorAll('.tr-copy').forEach(btn => {
     btn.onclick = () => copyText(btn.dataset.text);
   });
@@ -5656,6 +5691,7 @@ function renderAI() {
       } else if (role === 'user') {
         msgsHtml +=
           '<div class="ai-msg-actions">'
+          +(hasHangul(m.content) ? '<button type="button" class="chip gloss-speak" data-ko="'+esc(String(m.content || '').trim())+'">🔊 '+esc(t('trSpeak'))+'</button>' : '')
           +'<button type="button" class="chip" data-ai-copy-msg="'+esc(m.id)+'">'+esc(t('aiCopyMsg'))+'</button>'
           +'<button type="button" class="chip soft'+(isAiFav(m.id) ? ' active' : '')+'" data-ai-fav-msg="'+esc(m.id)+'">'+(isAiFav(m.id) ? '★ ' : '☆ ')+esc(isAiFav(m.id) ? t('trUnfav') : t('trFav'))+'</button>'
           +'</div>';
@@ -5927,7 +5963,7 @@ function renderDaily() {
           const m = state.mistakes[q.id]||{};
           const partBits = PARTS.filter(p => m.parts && m.parts[p]).map(p => t('part_'+p)+'×'+m.parts[p]).join(', ');
           return '<div class="card">'
-            +'<div class="row space"><div class="ko-big" style="font-size:1.25rem">'+esc(it.ko)+'</div>'
+            +'<div class="row space">'+koBigHTML(it.ko, 'font-size:1.25rem')
             +'<span class="badge">'+esc(q.due)+'</span></div>'
             + meaningHTML(it)
             +'<div style="margin-top:6px">'+badgesHTML(it)+'</div>'
@@ -6027,8 +6063,8 @@ function renderFavorites() {
       body += tr.map(f =>
         '<div class="card">'
         +'<div class="muted">'+esc(t('favSource'))+': Translate · '+(f.from||'')+' → '+(f.to||'')+'</div>'
-        +'<div class="ko-big" style="font-size:1.15rem;margin-top:4px">'+esc(f.original||'')+'</div>'
-        +(f.translation ? '<div class="muted" style="margin-top:4px">'+esc(f.translation)+'</div>' : '')
+        +koBigHTML(f.original || '', 'font-size:1.15rem;margin-top:4px')
+        +(f.translation ? '<div class="muted" style="margin-top:4px">'+esc(f.translation)+(hasHangul(f.translation) ? glossSpeakBtnHTML(f.translation) : '')+'</div>' : '')
         +(f.roma ? '<div class="tr-roma">'+esc(f.roma)+'</div>' : '')
         +'<div class="row" style="margin-top:8px">'
         +'<button type="button" class="btn secondary fav-copy" data-text="'+esc(f.original||'')+'">'+esc(t('trCopy'))+'</button>'
@@ -6041,7 +6077,7 @@ function renderFavorites() {
       body += ai.map(f =>
         '<div class="card">'
         +'<div class="muted">'+esc(t('favSource'))+': AI · '+esc(f.role||'')+(f.model?' · '+esc(f.model):'')+'</div>'
-        +'<div style="margin-top:6px;white-space:pre-wrap">'+esc(f.content||'')+'</div>'
+        +'<div style="margin-top:6px;white-space:pre-wrap">'+esc(f.content||'')+(hasHangul(f.content) ? glossSpeakBtnHTML(f.content) : '')+'</div>'
         +'<div class="row" style="margin-top:8px">'
         +'<button type="button" class="btn secondary fav-copy" data-text="'+esc(f.content||'')+'">'+esc(t('trCopy'))+'</button>'
         +'<button type="button" class="btn ghost fav-del-ai" data-fid="'+esc(f.id)+'">'+esc(t('delete'))+'</button>'
@@ -6151,6 +6187,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 function startSite() {
   try {
+    installKoSpeakDelegation();
     applyKoVoiceEngine();
     renderAll();
     initKrdict();
@@ -6501,7 +6538,7 @@ function fieldOrMissing(label, value, placeholder) {
   return '';
 }
 function entryBodyHTML(it) {
-  let h = '<div class="ko-big">'+esc(it.ko || '')+glossSpeakBtnHTML(it.ko || '')+'</div>';
+  let h = koBigHTML(it.ko || '');
   const roma = it.ko ? romanizeHangul(it.ko) : '';
   if (roma) h += '<div class="gloss-roma">'+esc(roma)+'</div>';
   else h += fieldOrMissing(t('trRoma'), '', '');
@@ -6573,7 +6610,7 @@ function explainListHTML(hits, leadId, leadToken, source) {
       + (source.en ? '<div class="en">'+esc(source.en)+'</div>' : '')
       + '<p class="muted">'+esc(t('tileCredit'))+'</p>'
       + '<p class="muted"><a href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(source.url)+'</a></p>'
-      + '<p class="muted">'+esc(source.ko)+'</p>'
+      + '<p class="muted">'+koTextHTML(source.ko)+'</p>'
       + '</div>';
   }
   if (missing.length) h += '<p class="muted">'+esc(t('explainMissing'))+' '+esc(missing.join(' · '))+'</p>';
@@ -6609,7 +6646,6 @@ function bindExplainRoot(root, fill) {
       }
     };
   });
-  bindGlossSpeak(root);
 }
 function bindExplainActions(root) {
   if (!root) return;
@@ -6631,7 +6667,6 @@ function bindExplainActions(root) {
       if (card) card.scrollIntoView({ block: 'center' });
     };
   });
-  bindGlossSpeak(root);
 }
 function rememberBrowse() {
   if (savedBrowse) return;
@@ -6711,7 +6746,6 @@ function focusDraftEntry() {
       + entryBodyHTML(it)
       + '</div>';
     panel.insertAdjacentHTML('afterbegin', card);
-    bindGlossSpeak(document.getElementById('entry-drill'));
   }
   panel.querySelectorAll('.card').forEach(function (card) {
     if (card.getAttribute('data-id') !== browseFocusId || card.id === 'entry-drill') return;
@@ -7071,8 +7105,8 @@ function renderGradedChoice() {
   }).filter(Boolean);
   body.innerHTML = '<div class="card practice-question"><h3>'+esc(t('sub_choice'))+'</h3>'
     + '<p>'+esc(item.promptZh || '')+'</p>'
-    + '<p class="ko-big" id="question-stem">'+esc(item.targetKo || '')+'</p>'
-    + (item.contextKo ? '<p class="muted">'+esc(item.contextKo)+'</p>' : '')
+    + '<div id="question-stem" data-ko="'+esc(item.targetKo || '')+'">'+koBigHTML(item.targetKo || '')+'</div>'
+    + (item.contextKo ? '<p class="muted">'+koTextHTML(item.contextKo)+'</p>' : '')
     + '<div class="row" id="choice-options">'
     + options.map(function (opt) {
         const on = choiceRound.picked === opt.id;
@@ -7105,7 +7139,7 @@ function renderGradedChoice() {
     const chosen = item.options.find(function (opt) { return opt.id === choiceRound.picked; });
     result.innerHTML = '<p class="'+(choiceRound.ok ? 'result-ok' : 'result-bad')+'">'+esc(choiceRound.ok ? t('correct') : t('incorrect'))+'</p>'
       + (chosen ? '<p>'+esc(chosen.textZh || '')+'</p>' : '')
-      + (item.explanationKo ? '<p class="muted">'+esc(item.explanationKo)+'</p>' : '');
+      + (item.explanationKo ? '<p class="muted">'+koTextHTML(item.explanationKo)+'</p>' : '');
   }
 }
 function renderReading() {
@@ -7119,8 +7153,8 @@ function renderReading() {
     return item.options.find(function (opt) { return opt.id === id; });
   }).filter(Boolean);
   body.innerHTML = '<div class="card practice-question" id="reading-card"><h3>'+esc(t('readingGrade'))+'</h3>'
-    + '<p class="ko-big" id="question-stem">'+esc(item.contextKo || '')+'</p>'
-    + '<p id="reading-prompt">'+esc(item.promptKo || '')+'</p>'
+    + '<div id="question-stem" data-ko="'+esc(item.contextKo || '')+'">'+koBigHTML(item.contextKo || '')+'</div>'
+    + '<p id="reading-prompt">'+koTextHTML(item.promptKo || '')+'</p>'
     + '<div class="choices" id="choice-options">'
     + options.map(function (opt) {
         const on = readingRound.picked === opt.id;
@@ -7152,7 +7186,7 @@ function renderReading() {
     const result = document.getElementById('choice-result');
     const note = item.explanationKo || item.explanationEn || '';
     result.innerHTML = '<p class="'+(readingRound.ok ? 'result-ok' : 'result-bad')+'">'+esc(readingRound.ok ? t('correct') : t('incorrect'))+'</p>'
-      + (note ? '<p class="muted">'+esc(note)+'</p>' : '');
+      + (note ? '<p class="muted">'+koTextHTML(note)+'</p>' : '');
   }
 }
 function renderGradedTile() {
@@ -7168,10 +7202,12 @@ function renderGradedTile() {
     + '<p>'+esc(item.promptZh || '')+'</p>'
     + '<p><strong>'+esc(item.meaningHintZh || '')+'</strong></p>'
     + '<div class="tile-answer">'+gradedTileRound.picked.map(function (id) {
-        return '<button type="button" class="btn tile" data-picked="'+esc(id)+'">'+esc(tileById[id] || '')+'</button>';
+        const tok = tileById[id] || '';
+        return '<span class="ko-speak-row"><button type="button" class="btn tile" data-picked="'+esc(id)+'">'+esc(tok)+'</button>'+glossSpeakBtnHTML(tok)+'</span>';
       }).join('')+'</div>'
     + '<div class="tile-bank">'+gradedTileRound.bank.filter(function (id) { return gradedTileRound.picked.indexOf(id) < 0; }).map(function (id) {
-        return '<button type="button" class="btn secondary tile" data-tile="'+esc(id)+'">'+esc(tileById[id] || '')+'</button>';
+        const tok = tileById[id] || '';
+        return '<span class="ko-speak-row"><button type="button" class="btn secondary tile" data-tile="'+esc(id)+'">'+esc(tok)+'</button>'+glossSpeakBtnHTML(tok)+'</span>';
       }).join('')+'</div>'
     + '<div class="row" style="margin-top:10px">'
     + '<button type="button" class="btn" id="tile-check"'+(gradedTileRound.picked.length && !gradedTileRound.checked ? '' : ' disabled')+'>'+esc(t('check'))+'</button>'
@@ -7259,7 +7295,9 @@ function renderGradedMatch() {
     return ids.map(function (id) {
       const on = linked(id);
       const sel = (side === 'l' ? gradedMatchRound.selL : gradedMatchRound.selR) === id;
-      return '<button type="button" class="btn secondary match-item'+(on ? ' linked' : '')+(sel ? ' selected' : '')+(gradedMatchRound.timedOut && !on ? ' match-timeout' : '')+'" data-side="'+side+'" data-id="'+esc(id)+'"'+(gradedMatchRound.checked ? ' disabled' : '')+'>'+esc(labels[id] || '')+'</button>';
+      const label = labels[id] || '';
+      const speak = side === 'l' && label ? glossSpeakBtnHTML(label) : '';
+      return '<span class="ko-speak-row match-row"><button type="button" class="btn secondary match-item'+(on ? ' linked' : '')+(sel ? ' selected' : '')+(gradedMatchRound.timedOut && !on ? ' match-timeout' : '')+'" data-side="'+side+'" data-id="'+esc(id)+'"'+(gradedMatchRound.checked ? ' disabled' : '')+'>'+esc(label)+'</button>'+speak+'</span>';
     }).join('');
   }
   const ready = gradedMatchRound.links.length === item.left.length && !gradedMatchRound.checked;
@@ -7390,7 +7428,7 @@ function renderPicWord() {
   body.innerHTML = '<div class="card practice-question" id="pic-word-card" data-pic-word-id="'+esc(item.id)+'">'
     + '<h3>'+esc(t('pmPicWord'))+'</h3>'
     + '<p class="muted">'+esc(t('picHint'))+'</p>'
-    + '<p class="ko-big" id="question-stem">'+esc(item.headwordKo)+'</p>'
+    + '<div id="question-stem" data-ko="'+esc(item.headwordKo)+'">'+koBigHTML(item.headwordKo)+'</div>'
     + '<div class="row"><button type="button" class="btn accent" id="pic-play">🔊 '+esc(t('play'))+'</button></div>'
     + '<div class="pic-grid" id="pic-options">'
     + options.map(function (opt) {
@@ -7424,8 +7462,8 @@ function renderPicWord() {
   if (next) next.onclick = sessionNext;
   if (picRound.checked) {
     document.getElementById('pic-result').innerHTML = '<p class="'+(picRound.ok ? 'result-ok' : 'result-bad')+'">'+esc(picRound.ok ? t('correct') : t('incorrect'))+'</p>'
-      + '<p><strong>'+esc(t('correctAnswer'))+':</strong> '+esc(item.headwordKo)+' · '+esc(item.glossZh)+'</p>'
-      + (item.exampleKo ? '<p class="muted">'+esc(item.exampleKo)+'</p>' : '');
+      + '<p><strong>'+esc(t('correctAnswer'))+':</strong> '+koTextHTML(item.headwordKo)+' · '+esc(item.glossZh)+'</p>'
+      + (item.exampleKo ? '<p class="muted">'+koTextHTML(item.exampleKo)+'</p>' : '');
   }
 }
 function renderPicWordReverse() {
@@ -7443,7 +7481,7 @@ function renderPicWordReverse() {
     + '<div class="choices" id="word-options" style="margin-top:8px">'
     + options.map(function (opt) {
         const on = picReverseRound.picked === opt.id;
-        return '<button type="button" class="btn '+(on ? '' : 'secondary')+' word-opt" data-word-id="'+esc(opt.id)+'"'+(picReverseRound.checked ? ' disabled' : '')+'>'+esc(opt.headwordKo)+'</button>';
+        return '<span class="ko-speak-row"><button type="button" class="btn '+(on ? '' : 'secondary')+' word-opt" data-word-id="'+esc(opt.id)+'"'+(picReverseRound.checked ? ' disabled' : '')+'>'+esc(opt.headwordKo)+'</button>'+glossSpeakBtnHTML(opt.headwordKo)+'</span>';
       }).join('')
     + '</div>'
     + '<div class="row" style="margin-top:10px">'
@@ -7469,8 +7507,8 @@ function renderPicWordReverse() {
   if (next) next.onclick = sessionNext;
   if (picReverseRound.checked) {
     document.getElementById('picrev-result').innerHTML = '<p class="'+(picReverseRound.ok ? 'result-ok' : 'result-bad')+'">'+esc(picReverseRound.ok ? t('correct') : t('incorrect'))+'</p>'
-      + '<p><strong>'+esc(t('correctAnswer'))+':</strong> '+esc(item.headwordKo)+' · '+esc(item.glossZh)+'</p>'
-      + (item.exampleKo ? '<p class="muted">'+esc(item.exampleKo)+'</p>' : '');
+      + '<p><strong>'+esc(t('correctAnswer'))+':</strong> '+koTextHTML(item.headwordKo)+' · '+esc(item.glossZh)+'</p>'
+      + (item.exampleKo ? '<p class="muted">'+koTextHTML(item.exampleKo)+'</p>' : '');
   }
 }
 function renderListenMeaning() {
@@ -7515,8 +7553,8 @@ function renderListenMeaning() {
   if (next) next.onclick = sessionNext;
   if (listenRound.checked) {
     document.getElementById('listen-result').innerHTML = '<p class="'+(listenRound.ok ? 'result-ok' : 'result-bad')+'">'+esc(listenRound.ok ? t('correct') : t('incorrect'))+'</p>'
-      + '<p><strong>'+esc(item.headwordKo)+'</strong> · '+esc(item.glossZh)+'</p>'
-      + (item.exampleKo ? '<p class="muted">'+esc(item.exampleKo)+'</p>' : '');
+      + '<p>'+koTextHTML(item.headwordKo)+' · '+esc(item.glossZh)+'</p>'
+      + (item.exampleKo ? '<p class="muted">'+koTextHTML(item.exampleKo)+'</p>' : '');
   }
 }
 function renderSpelling() {
@@ -7553,12 +7591,13 @@ function renderSpelling() {
       + '<input id="spell-input" class="dict-input" autocomplete="off" value="'+esc(spellDraft)+'" placeholder="'+esc(t('spellTypeSyllable'))+'"></div>';
   } else if (spellRound.variant === 'assemble') {
     prompt = '<div class="spell-answer" id="spell-answer">'+spellRound.picked.map(function (index) {
-      return '<button type="button" class="btn tile" data-spell-picked="'+index+'">'+esc(spellRound.chars[index])+'</button>';
+      const ch = spellRound.chars[index];
+      return '<span class="ko-speak-row"><button type="button" class="btn tile" data-spell-picked="'+index+'">'+esc(ch)+'</button>'+glossSpeakBtnHTML(ch)+'</span>';
     }).join('')+'</div>'
       + '<div class="tile-bank" id="spell-bank">'+spellRound.bank.filter(function (tile) {
         return spellRound.picked.indexOf(tile.index) < 0;
       }).map(function (tile) {
-        return '<button type="button" class="btn secondary tile" data-spell-tile="'+tile.index+'">'+esc(tile.text)+'</button>';
+        return '<span class="ko-speak-row"><button type="button" class="btn secondary tile" data-spell-tile="'+tile.index+'">'+esc(tile.text)+'</button>'+glossSpeakBtnHTML(tile.text)+'</span>';
       }).join('')+'</div>';
   } else {
     prompt = '<div class="field"><label>'+esc(t('spellTypeWord'))+'</label>'
@@ -7631,8 +7670,8 @@ function renderSpelling() {
   if (next) next.onclick = sessionNext;
   if (spellRound.checked) {
     document.getElementById('spell-result').innerHTML = '<p class="'+(spellRound.ok ? 'result-ok' : 'result-bad')+'">'+esc(spellRound.ok ? t('correct') : t('incorrect'))+'</p>'
-      + '<p><strong>'+esc(t('correctAnswer'))+':</strong> '+esc(item.headwordKo)+'</p>'
-      + (item.exampleKo ? '<p class="muted">'+esc(item.exampleKo)+'</p>' : '');
+      + '<p><strong>'+esc(t('correctAnswer'))+':</strong> '+koTextHTML(item.headwordKo)+'</p>'
+      + (item.exampleKo ? '<p class="muted">'+koTextHTML(item.exampleKo)+'</p>' : '');
   }
 }
 function requeueFlashcard(id) {
@@ -7698,7 +7737,7 @@ function renderFlashcard() {
   if (next) next.onclick = sessionNext;
   if (flashRound.checked) {
     document.getElementById('flash-result').innerHTML = '<p class="'+(flashRound.ok ? 'result-ok' : 'result-bad')+'">'+esc(flashRound.ok ? t('correct') : t('incorrect'))+'</p>'
-      + '<p><strong>'+esc(t('correctAnswer'))+':</strong> '+esc(item.headwordKo)+'</p>'
+      + '<p><strong>'+esc(t('correctAnswer'))+':</strong> '+koTextHTML(item.headwordKo)+'</p>'
       + (!flashRound.ok ? '<p class="muted">'+esc(t('flashRequeued'))+'</p>' : '');
   }
 }
@@ -7724,7 +7763,7 @@ function paintVideo(el) {
   const cues = videoStudy.cues || [];
   const base = 'data/videos/nmk-18863/';
   el.innerHTML = '<div class="card"><h2>'+esc(meta.titleZh || meta.titleKo || '')+'</h2>'
-    + '<p>'+esc(meta.titleKo || '')+'</p>'
+    + '<p>'+koTextHTML(meta.titleKo || '')+'</p>'
     + '<p class="muted">'+esc(meta.titleEn || '')+'</p>'
     + '<p>3:22 · '+esc(meta.levelLabel || '')+'</p>'
     + '<video id="study-video" class="study-video" controls playsinline preload="metadata" src="'+esc(meta.officialMediaUrl || '')+'">'
@@ -7789,6 +7828,9 @@ function currentCue(seconds) {
 }
 function cueLine(text, lang) {
   const on = videoStudy.show[lang] !== false;
+  if (lang === 'ko' && text) {
+    return '<div class="'+(on ? '' : 'lang-off')+' ko-speak-row" data-lang="'+lang+'">'+esc(text)+glossSpeakBtnHTML(text)+'</div>';
+  }
   return '<div class="'+(on ? '' : 'lang-off')+'" data-lang="'+lang+'">'+esc(text || '')+'</div>';
 }
 function paintCueList() {
@@ -8237,7 +8279,6 @@ function renderSessionQuestion() {
   } else if (session.mode === 'match') renderMatchMode();
   else if (session.mode === 'grammar') renderGrammarExercise();
   else renderTileMode();
-  bindGlossSpeak(document.getElementById('panel-practice'));
 }
 function renderPractice() {
   const el = document.getElementById('panel-practice');
@@ -8336,11 +8377,12 @@ function renderTileMode() {
   let tiles = '';
   tileRound.bank.forEach(function (tok, i) {
     if (tileRound.picked.indexOf(i) !== -1) return;
-    tiles += '<button type="button" class="btn secondary tile" data-tile="'+i+'">'+esc(tok)+'</button>';
+    tiles += '<span class="ko-speak-row"><button type="button" class="btn secondary tile" data-tile="'+i+'">'+esc(tok)+'</button>'+glossSpeakBtnHTML(tok)+'</span>';
   });
   let picked = '';
   tileRound.picked.forEach(function (i) {
-    picked += '<button type="button" class="btn tile" data-picked="'+i+'">'+esc(tileRound.bank[i])+'</button>';
+    const tok = tileRound.bank[i];
+    picked += '<span class="ko-speak-row"><button type="button" class="btn tile" data-picked="'+i+'">'+esc(tok)+'</button>'+glossSpeakBtnHTML(tok)+'</span>';
   });
   body.innerHTML = '<div class="card"><h3>'+esc(t('sub_tiles'))+'</h3>'
     + '<p class="muted">'+esc(t('tileHint'))+'</p>'
@@ -8520,7 +8562,8 @@ function renderMatchMode() {
       const on = linked(id);
       const sel = (side === 'l' ? matchRound.selL : matchRound.selR) === id;
       const label = side === 'l' ? matchMeaning(it) : it.ko;
-      return '<button type="button" class="btn secondary match-item'+(on ? ' linked' : '')+(sel ? ' selected' : '')+'" data-side="'+side+'" data-id="'+esc(id)+'"'+(matchRound.checked ? ' disabled' : '')+'>'+esc(label || '')+'</button>';
+      const speak = side === 'r' ? glossSpeakBtnHTML(it.ko) : '';
+      return '<span class="ko-speak-row match-row"><button type="button" class="btn secondary match-item'+(on ? ' linked' : '')+(sel ? ' selected' : '')+'" data-side="'+side+'" data-id="'+esc(id)+'"'+(matchRound.checked ? ' disabled' : '')+'>'+esc(label || '')+'</button>'+speak+'</span>';
     }).join('');
   }
   body.innerHTML = '<div class="card"><h3>'+esc(t('sub_match'))+'</h3>'
@@ -8652,7 +8695,8 @@ function renderGrammarExercise() {
     + choices.map(function (id) {
         const item = GRAMMAR.find(function (x) { return x.id === id; });
         const on = (gex.pending === id || gex.choice === id);
-        return '<button type="button" class="choice'+(on ? ' selected' : '')+'" data-gid="'+esc(id)+'">'+esc(item ? item.pattern : id)+'</button>';
+        const pat = item ? item.pattern : id;
+        return '<span class="ko-speak-row"><button type="button" class="choice'+(on ? ' selected' : '')+'" data-gid="'+esc(id)+'">'+esc(pat)+'</button>'+glossSpeakBtnHTML(pat)+'</span>';
       }).join('')
     + '</div>'
     + '<div class="row" style="margin-top:8px">'
@@ -8695,7 +8739,7 @@ function renderGrammarExercise() {
         + '<button type="button" class="btn secondary" data-grammar-jump="'+esc(g.id)+'">'+esc(g.pattern)+'</button>'
         + (g.zh ? '<div>'+esc(g.zh)+'</div>' : '')
         + (g.en ? '<div class="en">'+esc(g.en)+'</div>' : '')
-        + (g.example && g.example.ko ? '<p>'+esc(g.example.ko)+'</p>' : fieldOrMissing(t('example'), '', ''))
+        + (g.example && g.example.ko ? '<p>'+koTextHTML(g.example.ko)+'</p>' : fieldOrMissing(t('example'), '', ''))
         + '</div>';
       html += explainListHTML(hits, leadId, null, null);
       return html;
@@ -8787,8 +8831,9 @@ window.__koreanSite = {
   glossKo, meaningLabel, meaningHTML, buildMeaningChoices, startItemQuiz,
   STORAGE_KEY, ACCOUNTS_KEY, SITE_AUTH_STORAGE_KEY, DOMAIN_PLACEHOLDER, isAuthed, loginWithDemoCode, syncAuthGate, setSiteAuthSession, readSiteAuthSessionNow,
   openAuthPanel, closeAuthPanel, currentAccount, activeStorageKey, getAccounts: () => accounts,
-  speakKo, speakKoFallback, speakKoWithEngineOrDevice, siteAsset, sanitizeKoVoiceChoice, applyKoVoiceEngine,
-  getKoVoiceChoice, setKoVoiceChoice, KO_VOICE_ENGINE, KO_VOICE_ENGINES, KO_VOICE_ASSET_BASE, KO_VOICE_WORKER_REL, KO_TTS_RATE, KO_AUDIO_MANIFEST
+  speakKo, speakKoFallback, speakKoWithEngineOrDevice, speakText, siteAsset, sanitizeKoVoiceChoice, applyKoVoiceEngine,
+  getKoVoiceChoice, setKoVoiceChoice, KO_VOICE_ENGINE, KO_VOICE_ENGINES, KO_VOICE_ASSET_BASE, KO_VOICE_WORKER_REL, KO_TTS_RATE, KO_AUDIO_MANIFEST,
+  glossSpeakBtnHTML, koBigHTML, koTextHTML, hasHangul, handleKoSpeakActivation, installKoSpeakDelegation
 };
 </script>
 <script type="module">

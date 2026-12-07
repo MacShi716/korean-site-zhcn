@@ -12,7 +12,9 @@ import { tmpdir } from "node:os";
 import { join, extname } from "node:path";
 import test from "node:test";
 import { ensureArtifactDir } from "./test-artifacts.mjs";
+import { questionStemKoExpression } from "./question-stem.mjs";
 
+const STEM_KO = questionStemKoExpression();
 const ROOT = new URL("..", import.meta.url);
 const HANGIL = JSON.parse(readFileSync(new URL("../data/hangil-reading-55/hangil-text-mcq.json", import.meta.url), "utf8"));
 const SHOTS = ensureArtifactDir();
@@ -237,7 +239,7 @@ test("cold open shows a real question, reading works, video fits, and login copy
           const submit = document.getElementById("choice-check").getBoundingClientRect();
           const inside = (r) => r.width > 8 && r.height > 8 && r.top >= -1 && r.left >= -1 && r.bottom <= window.innerHeight + 1 && r.right <= window.innerWidth + 1;
           return {
-            stem: document.querySelector("#question-stem").textContent.trim(),
+            stem: ${STEM_KO},
             optionCount: options.length,
             stemIn: inside(stem),
             optionsIn: options.every(inside),
@@ -276,7 +278,7 @@ test("cold open shows a real question, reading works, video fits, and login copy
         assert.match(marked, /正确！|不对/);
         assert.equal(await page.evaluate("document.body.innerText.includes('answerOptionId')"), false);
         await clickButton(page, "下一题");
-        const nextStem = await page.evaluate("document.querySelector('#question-stem').textContent.trim()");
+        const nextStem = await page.evaluate(STEM_KO);
         assert.notEqual(nextStem, before);
         if (viewport.name === "390x844" && path === "/index.html") await page.shot("mobile-390-first-question");
       }
