@@ -3053,7 +3053,7 @@ function meaningHTML(item, opts) {
 }
 function exampleHTML(ex) {
   if (!ex || !ex.ko) return '';
-  let h = '<div class="example"><div class="example-head"><div><strong>'+esc(ex.ko)+'</strong></div>'
+  let h = '<div class="example"><div class="example-head"><div><strong class="ko-example-sentence">'+esc(ex.ko)+'</strong></div>'
     + glossSpeakBtnHTML(ex.ko) + '</div>';
   if (state.showKO && ex.ko) {/* 词条例文本身已是韩语，韩语界面不再重复一层释义 */}
   if (state.showEN && ex.en) h += '<div class="en muted">'+esc(ex.en)+'</div>';
@@ -7072,7 +7072,7 @@ function renderGradedChoice() {
   body.innerHTML = '<div class="card practice-question"><h3>'+esc(t('sub_choice'))+'</h3>'
     + '<p>'+esc(item.promptZh || '')+'</p>'
     + '<p class="ko-big" id="question-stem">'+esc(item.targetKo || '')+'</p>'
-    + (item.contextKo ? '<p class="muted">'+esc(item.contextKo)+'</p>' : '')
+    + (item.contextKo ? '<p class="ko-example-sentence">'+esc(item.contextKo)+'</p>' : '')
     + '<div class="row" id="choice-options">'
     + options.map(function (opt) {
         const on = choiceRound.picked === opt.id;
@@ -7425,7 +7425,7 @@ function renderPicWord() {
   if (picRound.checked) {
     document.getElementById('pic-result').innerHTML = '<p class="'+(picRound.ok ? 'result-ok' : 'result-bad')+'">'+esc(picRound.ok ? t('correct') : t('incorrect'))+'</p>'
       + '<p><strong>'+esc(t('correctAnswer'))+':</strong> '+esc(item.headwordKo)+' · '+esc(item.glossZh)+'</p>'
-      + (item.exampleKo ? '<p class="muted">'+esc(item.exampleKo)+'</p>' : '');
+      + (item.exampleKo ? '<p class="ko-example-sentence">'+esc(item.exampleKo)+'</p>' : '');
   }
 }
 function renderPicWordReverse() {
@@ -7470,7 +7470,7 @@ function renderPicWordReverse() {
   if (picReverseRound.checked) {
     document.getElementById('picrev-result').innerHTML = '<p class="'+(picReverseRound.ok ? 'result-ok' : 'result-bad')+'">'+esc(picReverseRound.ok ? t('correct') : t('incorrect'))+'</p>'
       + '<p><strong>'+esc(t('correctAnswer'))+':</strong> '+esc(item.headwordKo)+' · '+esc(item.glossZh)+'</p>'
-      + (item.exampleKo ? '<p class="muted">'+esc(item.exampleKo)+'</p>' : '');
+      + (item.exampleKo ? '<p class="ko-example-sentence">'+esc(item.exampleKo)+'</p>' : '');
   }
 }
 function renderListenMeaning() {
@@ -7516,7 +7516,7 @@ function renderListenMeaning() {
   if (listenRound.checked) {
     document.getElementById('listen-result').innerHTML = '<p class="'+(listenRound.ok ? 'result-ok' : 'result-bad')+'">'+esc(listenRound.ok ? t('correct') : t('incorrect'))+'</p>'
       + '<p><strong>'+esc(item.headwordKo)+'</strong> · '+esc(item.glossZh)+'</p>'
-      + (item.exampleKo ? '<p class="muted">'+esc(item.exampleKo)+'</p>' : '');
+      + (item.exampleKo ? '<p class="ko-example-sentence">'+esc(item.exampleKo)+'</p>' : '');
   }
 }
 function renderSpelling() {
@@ -7632,7 +7632,7 @@ function renderSpelling() {
   if (spellRound.checked) {
     document.getElementById('spell-result').innerHTML = '<p class="'+(spellRound.ok ? 'result-ok' : 'result-bad')+'">'+esc(spellRound.ok ? t('correct') : t('incorrect'))+'</p>'
       + '<p><strong>'+esc(t('correctAnswer'))+':</strong> '+esc(item.headwordKo)+'</p>'
-      + (item.exampleKo ? '<p class="muted">'+esc(item.exampleKo)+'</p>' : '');
+      + (item.exampleKo ? '<p class="ko-example-sentence">'+esc(item.exampleKo)+'</p>' : '');
   }
 }
 function requeueFlashcard(id) {
@@ -8695,7 +8695,7 @@ function renderGrammarExercise() {
         + '<button type="button" class="btn secondary" data-grammar-jump="'+esc(g.id)+'">'+esc(g.pattern)+'</button>'
         + (g.zh ? '<div>'+esc(g.zh)+'</div>' : '')
         + (g.en ? '<div class="en">'+esc(g.en)+'</div>' : '')
-        + (g.example && g.example.ko ? '<p>'+esc(g.example.ko)+'</p>' : fieldOrMissing(t('example'), '', ''))
+        + (g.example && g.example.ko ? '<p class="ko-example-sentence">'+esc(g.example.ko)+'</p>' : fieldOrMissing(t('example'), '', ''))
         + '</div>';
       html += explainListHTML(hits, leadId, null, null);
       return html;

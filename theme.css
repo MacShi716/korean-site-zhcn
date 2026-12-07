@@ -1358,6 +1358,9 @@ body.auth-page #auth-app :is(#auth-wechat, #auth-qq, #auth-kakao, #auth-sms-requ
 .brand small { font-size: var(--gr-fs-sm); }
 .card h2, .card > h2 { font-size: var(--gr-fs-md); line-height: var(--gr-lh-tight); }
 .practice-question .ko-big { font-size: var(--gr-fs-lg); line-height: var(--gr-lh-tight); }
+.practice-question .ko-example-sentence {
+  margin: var(--gr-space-xs) 0 var(--gr-space-sm);
+}
 .study-video,
 .study-video video,
 .study-video iframe,
@@ -1461,7 +1464,16 @@ h1, h2, .brand, .card h2, .card h3 {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "Noto Sans SC", "Apple SD Gothic Neo", "Noto Sans KR", monospace;
   letter-spacing: -0.01em;
 }
-.example { font-size: 0.92rem; }
+.example { font-size: var(--gr-fs-sm); }
+.example .ko-example-sentence {
+  display: block;
+  margin: 0;
+}
+.example .en.muted,
+.example .zh.muted {
+  font-size: var(--gr-fs-sm);
+  font-weight: 400;
+}
 .gloss-roma { font-style: normal; color: var(--muted); }
 .meaning .en,
 .meaning .zh,
