@@ -30,10 +30,14 @@
 </head>
 <body class="auth-page">
   <header class="auth-topbar">
-    <a class="auth-brand" href="../index.html"><span>동행 · Together</span><small>账号</small></a>
+    <div class="auth-topbar-leading">
+      <a class="site-home-link" id="auth-home-link" href="../index.html" data-site-home>回主页</a>
+      <a class="auth-brand" href="../index.html" data-site-home aria-hidden="true" tabindex="-1"><span>동행 · Together</span><small>账号</small></a>
+    </div>
     <span class="theme-switch-slot" data-theme-switch></span>
   </header>
   <main id="auth-app"></main>
-  <script type="module" src="./preview.js?v=20261201a"></script>
+  <script type="module" src="./auth-chrome.js?v=20261207a"></script>
+  <script type="module" src="./preview.js?v=20261207a"></script>
 </body>
 </html>

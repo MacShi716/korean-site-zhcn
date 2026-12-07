@@ -10,7 +10,9 @@ import { spawn } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, extname } from "node:path";
 import test from "node:test";
+import { questionStemKoExpression } from "./question-stem.mjs";
 
+const STEM_KO = questionStemKoExpression();
 const ROOT = new URL("..", import.meta.url);
 const MANIFEST = JSON.parse(readFileSync(new URL("../data/practice-modes-20261128/image-manifest.json", import.meta.url), "utf8"));
 const PACK = JSON.parse(readFileSync(new URL("../data/krdict-graded-300/graded-exercises-pack.json", import.meta.url), "utf8"));
@@ -281,7 +283,7 @@ test("six new practice modes work with real clicks", async (t) => {
     await openFresh(page, site.origin);
     const view = await page.evaluate(`(() => ({
       mode: window.__draft.mode,
-      stem: document.querySelector("#question-stem").textContent.trim(),
+      stem: ${STEM_KO},
       optionCount: document.querySelectorAll(".choice-opt").length,
       tabs: [...document.querySelectorAll("[data-pmode]")].map((button) => button.getAttribute("data-pmode")),
       check: !!document.getElementById("choice-check"),
@@ -419,7 +421,7 @@ test("six new practice modes work with real clicks", async (t) => {
       const started = Date.now();
       const tick = () => {
         const card = document.getElementById("pic-word-card");
-        if (card) resolve({ id: card.getAttribute("data-pic-word-id"), stem: document.getElementById("question-stem").textContent.trim() });
+        if (card) resolve({ id: card.getAttribute("data-pic-word-id"), stem: ${STEM_KO} });
         else if (Date.now() - started > 8000) resolve(null);
         else setTimeout(tick, 40);
       };
@@ -641,4 +643,48 @@ test("six new practice modes work with real clicks", async (t) => {
       assert.equal(scroll, true, mode);
     }
   });
+});
+
+test("ko-example-sentence marks context lines and keeps read-aloud buttons", async (t) => {
+  const site = await startSite();
+  const page = await launchChrome();
+  t.after(async () => {
+    await page.close();
+    await new Promise((resolve) => site.server.close(resolve));
+  });
+
+  await page.setSize(390, 844, true);
+  await openFresh(page, site.origin);
+
+  const choiceView = await page.evaluate(`(() => {
+    const ex = document.querySelector(".practice-question .ko-example-sentence");
+    const stemSpeak = document.querySelector("#question-stem .gloss-speak");
+    const exSpeak = ex ? ex.querySelector(".gloss-speak") : null;
+    const styles = ex ? getComputedStyle(ex) : null;
+    return {
+      hasExample: !!ex,
+      exampleLong: !!(ex && ex.textContent.replace(/\\s+/g, " ").trim().length > 8),
+      stemSpeak: !!stemSpeak,
+      exampleSpeak: !!exSpeak,
+      fontPx: styles ? parseFloat(styles.fontSize) : 0,
+      fontFamily: styles ? styles.fontFamily : "",
+    };
+  })()`);
+  assert.equal(choiceView.hasExample, true, "choice question should render .ko-example-sentence");
+  assert.equal(choiceView.exampleLong, true);
+  assert.equal(choiceView.stemSpeak, true, "target word keeps koBigHTML read-aloud");
+  assert.equal(choiceView.exampleSpeak, true, "example line should use koTextHTML read-aloud");
+  assert.ok(choiceView.fontPx >= 18, `example sentence too small (${choiceView.fontPx}px)`);
+  assert.match(choiceView.fontFamily, /sans-serif|PingFang|Noto Sans|Segoe UI/i);
+
+  await clickNav(page, "词库");
+  assert.equal(await waitFor(page, ".reveal-mask"), true);
+  await page.evaluate("document.querySelector('.reveal-mask').click()");
+  assert.equal(await waitFor(page, ".example .ko-example-sentence"), true);
+  const cardView = await page.evaluate(`(() => {
+    const ko = document.querySelector(".example .ko-example-sentence");
+    return { hasKo: !!ko, speak: !!(ko && ko.querySelector(".gloss-speak")) };
+  })()`);
+  assert.equal(cardView.hasKo, true);
+  assert.equal(cardView.speak, true, "word card example should keep gloss-speak");
 });

@@ -1,7 +1,7 @@
 import { createAuthService } from "./auth-service.js";
 import { createBrowserAuthClient } from "./supabase-client.js";
 import { createMemoryAuthClient } from "./local-harness.js";
-import { localHarnessAllowed } from "./paths.js";
+import { homePagePath, localHarnessAllowed } from "./paths.js";
 import { fetchAuthSettings } from "./config.js";
 import { publicConfig } from "./public-config.js";
 import { loginPageView, pendingLoginEmailKey, readRegisteredFlag, registeredLoginPath } from "./login-view.js";
@@ -330,7 +330,7 @@ root.append(
   h("div", { className: "note" }, [
     h("p", { id: "auth-privacy", text: "学习记录只留在本机。这个登录页不会读取或上传，云同步暂未启用。" }),
     h("p", { className: "muted", text: "自定义 SMTP 配置之前，找回密码邮件不能送到普通访客邮箱。手机短信、微信、QQ 和 Kakao 没有配置，所以不显示这些入口。" }),
-    h("p", {}, [h("a", { href: "../index.html", text: "返回学习首页（游客可继续练习）" })]),
+    h("p", {}, [h("a", { href: homePagePath(window.location), text: "返回学习首页（游客可继续练习）" })]),
   ]),
 );
 
