@@ -1,0 +1,14 @@
+.daily-goal-card { margin-bottom: 10px; }
+.daily-goal-card .goal-progress-label { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.9rem; }
+.daily-goal-card .goal-streak-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 0.88rem; }
+.daily-goal-card .goal-streak-row strong { font-weight: 600; }
+.daily-goal-cal { margin-top: 12px; }
+.daily-goal-cal-head { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; font-size: 0.7rem; color: var(--muted, #666); text-align: center; margin-bottom: 4px; }
+.daily-goal-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.daily-goal-cal-cell { aspect-ratio: 1; max-width: 36px; border-radius: 6px; background: var(--border, #e8e8e8); font-size: 0.65rem; display: flex; align-items: center; justify-content: center; color: var(--muted, #888); }
+.daily-goal-cal-cell.done { background: var(--primary, #3a6b9a); color: #fff; }
+.daily-goal-cal-cell.today { box-shadow: 0 0 0 2px var(--primary, #3a6b9a); }
+.daily-goal-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.daily-goal-custom { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+.daily-goal-custom input[type="number"] { width: 5rem; }
+.daily-goal-kind { margin-bottom: 8px; }
