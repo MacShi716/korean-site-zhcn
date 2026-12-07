@@ -24,6 +24,17 @@ export function authPageUrl(locationLike, page) {
   return `${origin}${base}${file}`;
 }
 
+export function homePagePath(locationLike) {
+  const base = detectSiteBase(locationLike?.pathname, locationLike?.hostname);
+  return `${base}/index.html`;
+}
+
+export function homePageUrl(locationLike) {
+  const origin = locationLike?.origin;
+  if (!origin) return "";
+  return `${origin}${homePagePath(locationLike)}`;
+}
+
 export function readAuthParams(href) {
   const url = new URL(href);
   const hash = new URLSearchParams(url.hash.startsWith("#") ? url.hash.slice(1) : url.hash);

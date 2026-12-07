@@ -166,13 +166,12 @@ test("video panel cues survive load races, stream errors, header gloss toggles, 
     assert.equal(await waitCueRows(page), 25);
   });
 
-  await t.test("header gloss toggle hides Chinese lines on the video panel", async () => {
+  await t.test("panel caption toggle hides Chinese lines without using global gloss state", async () => {
     await page.open(`${site.origin}/index.html?panel=video`);
     assert.equal(await waitCueRows(page), 25);
     const hidden = await page.evaluate(`(() => {
-      const zhToggle = document.getElementById("tog-zh");
-      if (!zhToggle || !zhToggle.classList.contains("active")) zhToggle.click();
-      zhToggle.click();
+      const box = document.getElementById("cap-zh");
+      if (box.checked) box.click();
       const nodes = [...document.querySelectorAll("#cue-list [data-lang='zh'], #cue-now [data-lang='zh']")];
       return nodes.length > 0 && nodes.every((node) => node.classList.contains("lang-off"));
     })()`);
@@ -180,8 +179,50 @@ test("video panel cues survive load races, stream errors, header gloss toggles, 
     assert.equal(await page.evaluate("document.querySelectorAll('.cue-row').length"), 25);
   });
 
+  await t.test("new zh users still see Korean cue lines when global showKO is false", async () => {
+    await page.open(`${site.origin}/index.html?panel=video`);
+    const visible = await page.evaluate(`(() => {
+      const state = window.__koreanSite.getState();
+      state.showKO = false;
+      window.__koreanSite.setState(state);
+      window.__koreanSite.renderVideo();
+      const nodes = [...document.querySelectorAll("#cue-list [data-lang='ko']")];
+      return nodes.length >= 25 && nodes.every((node) => !node.classList.contains("lang-off"));
+    })()`);
+    assert.equal(visible, true);
+  });
+
+  await t.test("unchecking Korean on the video panel does not change practice gloss settings", async () => {
+    await page.open(`${site.origin}/index.html?panel=video`);
+    assert.equal(await waitCueRows(page), 25);
+    const isolated = await page.evaluate(`(() => {
+    const st = window.__koreanSite.getState();
+    st.showKO = true;
+    st.showZH = true;
+    window.__koreanSite.setState(st);
+    window.__koreanSite.saveState();
+    const cap = document.getElementById("cap-ko");
+    if (cap.checked) cap.click();
+    return {
+      videoKoHidden: [...document.querySelectorAll("#cue-list [data-lang='ko']")].every((node) => node.classList.contains("lang-off")),
+      globalShowKo: window.__koreanSite.getState().showKO,
+    };
+  })()`);
+    assert.equal(isolated.videoKoHidden, true);
+    assert.equal(isolated.globalShowKo, true);
+  });
+
   await t.test("video stream error still leaves 25 cues and the stream fallback copy", async () => {
     await page.open(`${site.origin}/index.html?panel=video`);
+    await page.evaluate(`(() => {
+      const st = window.__koreanSite.getState();
+      st.uiLang = "zh";
+      window.__koreanSite.setState(st);
+      window.__koreanSite.saveState();
+      const button = document.querySelector('#ui-lang-seg button[data-lang="zh"]');
+      if (button) button.click();
+      window.__koreanSite.showPanel("video");
+    })()`);
     assert.equal(await waitCueRows(page), 25);
     await page.evaluate("document.getElementById('study-video').dispatchEvent(new Event('error'))");
     const panelText = await page.evaluate("document.querySelector('#panel-video').innerText");
@@ -189,6 +230,36 @@ test("video panel cues survive load races, stream errors, header gloss toggles, 
     assert.equal(await page.evaluate("document.querySelectorAll('.cue-row').length"), 25);
     assert.equal(await page.evaluate("document.querySelectorAll('.cue-read').length"), 25);
     await page.shot("video-stream-fallback");
+  });
+
+  await t.test("video panel works under zh, ko, and en UI languages", async () => {
+    for (const lang of ["zh", "ko", "en"]) {
+      await page.open(`${site.origin}/index.html?panel=video`);
+      const summary = await page.evaluate(`((uiLang) => {
+        const order = { zh: 0, ko: 1, en: 2 };
+        const seg = document.getElementById("ui-lang-seg");
+        const button = seg?.querySelector('button[data-lang="' + uiLang + '"]');
+        if (button) button.click();
+        window.__koreanSite.showPanel("video");
+        const start = Date.now();
+        return new Promise((resolve) => {
+          const tick = () => {
+            const cues = document.querySelectorAll(".cue-row").length;
+            const koLines = [...document.querySelectorAll("#cue-list [data-lang='ko']")];
+            const koVisible = koLines.length >= 25 && koLines.every((node) => !node.classList.contains("lang-off"));
+            if (cues === 25 && koVisible) {
+              resolve({ uiLang: window.__koreanSite.getState().uiLang, cues, koVisible, nav: document.querySelector("#main-nav button.active")?.textContent || "" });
+            } else if (Date.now() - start > 8000) {
+              resolve({ uiLang: window.__koreanSite.getState().uiLang, cues, koVisible, nav: "" });
+            } else setTimeout(tick, 40);
+          };
+          tick();
+        });
+      })(${JSON.stringify(lang)})`);
+      assert.equal(summary.uiLang, lang);
+      assert.equal(summary.cues, 25);
+      assert.equal(summary.koVisible, true);
+    }
   });
 
 });

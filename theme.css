@@ -1068,6 +1068,22 @@ html[data-theme="dark"] .tr-roma { color: var(--muted); }
   gap: 10px;
   min-width: 0;
 }
+.auth-page .auth-topbar-leading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.auth-page .site-home-link {
+  flex: 0 0 auto;
+  color: var(--primary);
+  text-decoration: none;
+  font-size: var(--gr-fs-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.auth-page .site-home-link:hover { text-decoration: underline; }
 .auth-page .auth-brand {
   display: inline-flex;
   align-items: baseline;
