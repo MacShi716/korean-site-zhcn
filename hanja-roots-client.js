@@ -172,6 +172,59 @@
     return null;
   }
 
+  function shouldApplyHanjaPaint(paintId, latestPaintId) {
+    return paintId === latestPaintId;
+  }
+
+  function shardFetchPlan(slice, cache) {
+    const shardIds = [];
+    (slice || []).forEach((row) => {
+      if (row && row.shard && shardIds.indexOf(row.shard) < 0) shardIds.push(row.shard);
+    });
+    const uncachedIds = shardIds.filter((id) => !(cache && cache[id]));
+    return { shardIds: shardIds, uncachedIds: uncachedIds, allCached: uncachedIds.length === 0 };
+  }
+
+  function shardsByIdFromResults(shardIds, results, cache) {
+    const map = {};
+    (shardIds || []).forEach((id, i) => {
+      const row = results && results[i];
+      if (row && row.roots && row.words) map[id] = row;
+      else if (cache && cache[id]) map[id] = cache[id];
+    });
+    return map;
+  }
+
+  function failedShardsForSlice(slice, shardsById) {
+    const failed = [];
+    (slice || []).forEach((row) => {
+      if (!row || !row.shard) return;
+      const shard = shardsById && shardsById[row.shard];
+      if (!shard || !Array.isArray(shard.roots) || !shard.words) {
+        if (failed.indexOf(row.shard) < 0) failed.push(row.shard);
+        return;
+      }
+      const root = shard.roots.find((r) => r.char === row.char);
+      if (!root) {
+        if (failed.indexOf(row.shard) < 0) failed.push(row.shard);
+        return;
+      }
+      if ((root.wordIds || []).length > 0 && resolveRootWords(root, shard.words).length === 0) {
+        if (failed.indexOf(row.shard) < 0) failed.push(row.shard);
+      }
+    });
+    return failed;
+  }
+
+  function rootDetailFromShards(indexRow, shardsById) {
+    const shard = shardsById && shardsById[indexRow.shard];
+    if (!shard) return { root: indexRow, words: [], ok: false };
+    const root = shard.roots.find((r) => r.char === indexRow.char);
+    if (!root) return { root: indexRow, words: [], ok: false };
+    const words = resolveRootWords(root, shard.words);
+    return { root: root, words: words, ok: words.length > 0 || root.wordIds.length === 0 };
+  }
+
   global.__hanjaRoots = {
     practiceRoots,
     preparePracticeCache,
@@ -184,5 +237,10 @@
     findMistake,
     parseHanjaToken,
     cjkChars,
+    shouldApplyHanjaPaint,
+    shardFetchPlan,
+    shardsByIdFromResults,
+    failedShardsForSlice,
+    rootDetailFromShards,
   };
 })(typeof window !== "undefined" ? window : globalThis);

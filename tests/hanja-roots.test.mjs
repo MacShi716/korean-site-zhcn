@@ -127,3 +127,45 @@ test("dictZhForChar uses krdict when a single-character headword exists", () => 
 test("legacy monolith hanja-roots.json is not shipped", () => {
   assert.throws(() => readFileSync(new URL("../data/hanja-roots/hanja-roots.json", import.meta.url)), /ENOENT/);
 });
+
+test("browse paint: stale async responses are ignored", async () => {
+  await import("../hanja-roots-client.js");
+  const { shouldApplyHanjaPaint } = globalThis.__hanjaRoots;
+  const latest = 3;
+  assert.equal(shouldApplyHanjaPaint(2, latest), false);
+  assert.equal(shouldApplyHanjaPaint(3, latest), true);
+});
+
+test("browse paint: cached shards skip fetch plan", async () => {
+  await import("../hanja-roots-client.js");
+  const { shardFetchPlan } = globalThis.__hanjaRoots;
+  const slice = [{ char: "學", shard: "000" }, { char: "校", shard: "001" }];
+  const cache = { "000": { id: "000" }, "001": { id: "001" } };
+  const plan = shardFetchPlan(slice, cache);
+  assert.equal(plan.allCached, true);
+  assert.deepEqual(plan.uncachedIds, []);
+  assert.deepEqual(plan.shardIds, ["000", "001"]);
+  const cold = shardFetchPlan(slice, { "000": { id: "000" } });
+  assert.equal(cold.allCached, false);
+  assert.deepEqual(cold.uncachedIds, ["001"]);
+});
+
+test("browse paint: missing shard data is reported as failure", async () => {
+  await import("../hanja-roots-client.js");
+  const { failedShardsForSlice, shardsByIdFromResults } = globalThis.__hanjaRoots;
+  const slice = [{ char: "學", shard: "000" }];
+  assert.deepEqual(failedShardsForSlice(slice, {}), ["000"]);
+  const shardsById = shardsByIdFromResults(["000"], [null], {});
+  assert.deepEqual(failedShardsForSlice(slice, shardsById), ["000"]);
+  const good = {
+    "000": {
+      id: "000",
+      roots: [{ char: "學", wordIds: ["k1-s1", "k2-s1"] }],
+      words: {
+        "k1-s1": { id: "k1-s1", ko: "학교", hanja: "學校", zh: "学校" },
+        "k2-s1": { id: "k2-s1", ko: "학생", hanja: "學生", zh: "学生" },
+      },
+    },
+  };
+  assert.deepEqual(failedShardsForSlice(slice, good), []);
+});

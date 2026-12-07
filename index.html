@@ -3921,12 +3921,43 @@ function fetchHanjaBrowseShard(shardId) {
   });
 }
 function hanjaRootDetailFromShards(indexRow, shardsById) {
-  const shard = shardsById[indexRow.shard];
-  if (!shard) return { root: indexRow, words: [] };
   const helper = hanjaRootsHelper();
-  const root = shard.roots.find(function (r) { return r.char === indexRow.char; }) || indexRow;
-  const words = helper ? helper.resolveRootWords(root, shard.words) : [];
-  return { root: root, words: words };
+  if (helper && helper.rootDetailFromShards) return helper.rootDetailFromShards(indexRow, shardsById);
+  return { root: indexRow, words: [], ok: false };
+}
+function renderHanjaRootCardsHtml(slice, shardsById) {
+  let html = '';
+  slice.forEach(function (indexRow) {
+    const detail = hanjaRootDetailFromShards(indexRow, shardsById);
+    const root = detail.root;
+    const words = detail.words;
+    const head = '<span class="badge hanja" style="font-size:1.1rem">'+esc(root.char)+'</span>'
+      + (root.readingKo ? ' <strong>'+esc(root.readingKo)+'</strong>' : '')
+      + (root.zh ? ' <span class="muted">'+esc(t('hanjaRootCharZh'))+'：'+esc(root.zh)+'</span>' : '')
+      + (root.unihanGlossEn && state.showEN ? ' <span class="muted">('+esc(root.unihanGlossEn)+')</span>' : '');
+    const list = words.map(function (w) {
+      return '<li><strong>'+esc(w.ko)+'</strong>'
+        +(w.hanja ? ' <span class="gloss-hanja">'+esc(w.hanja)+'</span>' : '')
+        +' <span class="muted">'+esc(w.zh || '')+'</span></li>';
+    }).join('');
+    html += '<div class="card"><h3 style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">'+head
+      +' <span class="muted">'+esc(tf('hanjaRootWordCount', { n: words.length }))+'</span></h3>'
+      +'<ul style="margin:8px 0 0;padding-left:18px">'+list+'</ul></div>';
+  });
+  return html;
+}
+function bindHanjaShardRetry(failedShardIds) {
+  const btn = document.getElementById('hanja-shard-retry');
+  if (!btn) return;
+  btn.onclick = function () {
+    (failedShardIds || []).forEach(function (id) { delete hanjaShardCache[id]; });
+    paintHanjaRootList();
+  };
+}
+function showHanjaShardError(listEl, failedShardIds) {
+  listEl.innerHTML = '<div class="card" role="alert"><p>'+esc(t('hanjaPackError'))+'</p>'
+    +'<button type="button" class="btn" id="hanja-shard-retry">'+esc(t('packRetry'))+'</button></div>';
+  bindHanjaShardRetry(failedShardIds);
 }
 function scheduleHanjaSearchRefresh() {
   if (hanjaSearchTimer) clearTimeout(hanjaSearchTimer);
@@ -4002,42 +4033,40 @@ function paintHanjaRootList() {
   const listEl = document.getElementById('hanja-roots-list');
   const countEl = document.getElementById('hanja-roots-count');
   const moreBtn = document.getElementById('hanja-load-more');
-  if (!listEl || hanjaBrowseStatus !== 'ready' || !hanjaBrowseIndex) return;
+  const helper = hanjaRootsHelper();
+  if (!listEl || hanjaBrowseStatus !== 'ready' || !hanjaBrowseIndex || !helper) return;
+  hanjaRootPaintSeq += 1;
+  const paintId = hanjaRootPaintSeq;
   const filtered = hanjaBrowseRowsFiltered();
   if (countEl) countEl.textContent = tf('itemsCount', { n: filtered.length });
   const slice = filtered.slice(0, hanjaBrowseVisible);
   if (moreBtn) moreBtn.hidden = slice.length >= filtered.length;
-  listEl.innerHTML = '<div class="card"><p class="muted">'+esc(t('hanjaPackLoading'))+'</p></div>';
-  const shardIds = [];
-  slice.forEach(function (row) {
-    if (shardIds.indexOf(row.shard) < 0) shardIds.push(row.shard);
-  });
-  Promise.all(shardIds.map(fetchHanjaBrowseShard)).then(function (shards) {
+  const plan = helper.shardFetchPlan(slice, hanjaShardCache);
+  function finishPaint(shardsById) {
+    if (!helper.shouldApplyHanjaPaint(paintId, hanjaRootPaintSeq)) return;
     if (currentPanel !== 'hanja-roots') return;
-    const shardsById = {};
-    shards.forEach(function (s) { if (s && s.id) shardsById[s.id] = s; });
-    let html = '';
-    slice.forEach(function (indexRow) {
-      const detail = hanjaRootDetailFromShards(indexRow, shardsById);
-      const root = detail.root;
-      const words = detail.words;
-      const head = '<span class="badge hanja" style="font-size:1.1rem">'+esc(root.char)+'</span>'
-        + (root.readingKo ? ' <strong>'+esc(root.readingKo)+'</strong>' : '')
-        + (root.zh ? ' <span class="muted">'+esc(t('hanjaRootCharZh'))+'：'+esc(root.zh)+'</span>' : '')
-        + (root.unihanGlossEn && state.showEN ? ' <span class="muted">('+esc(root.unihanGlossEn)+')</span>' : '');
-      const list = words.map(function (w) {
-        return '<li><strong>'+esc(w.ko)+'</strong>'
-          +(w.hanja ? ' <span class="gloss-hanja">'+esc(w.hanja)+'</span>' : '')
-          +' <span class="muted">'+esc(w.zh || '')+'</span></li>';
-      }).join('');
-      html += '<div class="card"><h3 style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">'+head
-        +' <span class="muted">'+esc(tf('hanjaRootWordCount', { n: words.length }))+'</span></h3>'
-        +'<ul style="margin:8px 0 0;padding-left:18px">'+list+'</ul></div>';
-    });
+    const failed = helper.failedShardsForSlice(slice, shardsById);
+    if (failed.length) {
+      showHanjaShardError(listEl, failed);
+      return;
+    }
+    const html = renderHanjaRootCardsHtml(slice, shardsById);
     listEl.innerHTML = html || '<div class="card empty">'+esc(t('none'))+'</div>';
     bindGlossSpeak(listEl);
+  }
+  if (plan.allCached) {
+    const shardsById = {};
+    plan.shardIds.forEach(function (id) { shardsById[id] = hanjaShardCache[id]; });
+    finishPaint(shardsById);
+    return;
+  }
+  listEl.innerHTML = '<div class="card"><p class="muted">'+esc(t('hanjaPackLoading'))+'</p></div>';
+  Promise.all(plan.shardIds.map(fetchHanjaBrowseShard)).then(function (shards) {
+    const shardsById = helper.shardsByIdFromResults(plan.shardIds, shards, hanjaShardCache);
+    finishPaint(shardsById);
   }).catch(function () {
-    listEl.innerHTML = '<div class="card" role="alert"><p>'+esc(t('hanjaPackError'))+'</p></div>';
+    if (!helper.shouldApplyHanjaPaint(paintId, hanjaRootPaintSeq)) return;
+    showHanjaShardError(listEl, plan.uncachedIds);
   });
 }
 function renderHanjaRoots() {
@@ -6464,6 +6493,7 @@ let hanjaBrowseIndex = null;
 let hanjaBrowseStatus = 'idle';
 let hanjaBrowsePromise = null;
 let hanjaShardCache = {};
+let hanjaRootPaintSeq = 0;
 let hanjaBrowseShellReady = false;
 let hanjaBrowseVisible = 50;
 let hanjaRound = null;
