@@ -723,6 +723,7 @@ const I18N = {
     nav_compose: "Make a sentence",
     nav_mistakes: "Mistakes",
     nav_review: "Review",
+    nav_topik_mock: "TOPIK mock",
     resumeLabel: "Last time",
     resumeGo: "Continue",
     resumeDismiss: "Hide",
@@ -1341,6 +1342,7 @@ const I18N = {
     nav_compose: "단어로 문장 만들기",
     nav_mistakes: "오답",
     nav_review: "오답 복습",
+    nav_topik_mock: "TOPIK 모의고사",
     resumeLabel: "지난번 학습",
     resumeGo: "이어서 하기",
     resumeDismiss: "닫기",
@@ -1956,6 +1958,7 @@ const I18N = {
     nav_compose: "选词造句",
     nav_mistakes: "错题",
     nav_review: "错题复习",
+    nav_topik_mock: "TOPIK 模考",
     resumeLabel: "上次学到",
     resumeGo: "继续学习",
     resumeDismiss: "收起",
@@ -3912,6 +3915,7 @@ const NAV = [
   {id:'settings', icon:'⚙️', key:'nav_settings'},
   {spacer:true},
   {id:'grammar', icon:'🧩', key:'nav_grammar'},
+  {id:'topik-mock', icon:'📝', key:'nav_topik_mock'},
   {id:'browse', icon:'📚', key:'nav_browse'},
   {id:'hanja-roots', icon:'🀄', key:'nav_hanja_roots'},
 ];
@@ -3979,7 +3983,6 @@ function markResume(entry) {
   try { localStorage.setItem(RESUME_KEY, JSON.stringify(row)); } catch (e) { /* private mode */ }
 }
 function resumePanelLabel(panel) {
-  if (panel === 'topik-mock') return t('mat_topik_mock');
   const n = NAV.find(function (x) { return x.id === panel; });
   return n && n.key ? t(n.key) : panel;
 }
@@ -5369,7 +5372,7 @@ function renderCompose() {
 let reviewQuiz = null;
 
 function reviewPanelLabel(panel) {
-  const map = { 'hanja-roots': 'nav_hanja_roots', practice: 'nav_practice', grammar: 'nav_grammar', 'hangul-basics': 'nav_hangul_basics', 'topik-mock': 'mat_topik_mock' };
+  const map = { 'hanja-roots': 'nav_hanja_roots', practice: 'nav_practice', grammar: 'nav_grammar', 'hangul-basics': 'nav_hangul_basics', 'topik-mock': 'nav_topik_mock' };
   const key = map[panel];
   return key ? t(key) : panel;
 }
