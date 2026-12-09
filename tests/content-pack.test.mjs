@@ -183,10 +183,12 @@ async function clickButton(page, label) {
     const started = Date.now();
     const tick = () => {
       const found = [...document.querySelectorAll(selector)].find((button) => {
+        const hit = (text) => text === label || text.endsWith(label) || text.startsWith(label + " ") || text.startsWith(label + " ·");
         const text = button.textContent.replace(/\\s+/g, " ").trim();
-        return !button.disabled && (text === label || text.endsWith(label) || text.startsWith(label + " ") || text.startsWith(label + " ·"));
+        const aria = String(button.getAttribute("aria-label") || "").trim();
+        return !button.disabled && (hit(text) || (aria && hit(aria)));
       });
-      if (found) { found.click(); resolve("clicked"); return; }
+      if (found) { if (found.closest("#practice-more-list[hidden]")) document.getElementById("practice-more-toggle").click(); found.click(); resolve("clicked"); return; }
       if (Date.now() - started > 8000) resolve("missing");
       else setTimeout(tick, 40);
     };
@@ -204,7 +206,7 @@ async function fresh(page, origin) {
     const start = Date.now();
     const tick = () => {
       const button = document.querySelector("[data-grade='beginner']");
-      if (button && button.textContent.includes("100")) resolve(true);
+      if (button && String(button.getAttribute("aria-label") || "").includes("100")) resolve(true);
       else if (Date.now() - start > 8000) resolve(false);
       else setTimeout(tick, 40);
     };
@@ -243,7 +245,8 @@ test("graded practice, video, and real sign-in entry", async (t) => {
         start: start ? start.textContent.trim() : "",
         beginner: beginner.textContent.trim(),
         beginnerOn: beginner.classList.contains("active"),
-        grades: [...document.querySelectorAll("[data-grade]")].map((button) => button.textContent.trim()),
+        grades: [...document.querySelectorAll("[data-grade]")].map((button) => button.getAttribute("aria-label")),
+        gradeChips: [...document.querySelectorAll("[data-grade]")].map((button) => button.textContent.trim()),
         topik: [...document.querySelectorAll("[data-level]")].filter((button) => button.getAttribute("data-level") !== "ungraded").map((button) => button.textContent.trim()),
         text: document.body.innerText,
         sources: document.querySelector(".practice-sources") ? document.querySelector(".practice-sources").textContent : "",
@@ -259,6 +262,7 @@ test("graded practice, video, and real sign-in entry", async (t) => {
     assert.equal(view.stem.length > 0, true);
     assert.equal(view.options, 4);
     assert.deepEqual(view.grades, ["词典初级 · 100", "词典中级 · 100", "词典高级 · 100", "实用阅读 · 55"]);
+    assert.deepEqual(view.gradeChips, ["初级", "中级", "高级", "阅读"]);
     assert.deepEqual(view.topik, ["TOPIK 1 · 0", "TOPIK 2 · 0", "TOPIK 3 · 0", "TOPIK 4 · 0", "TOPIK 5 · 0", "TOPIK 6 · 0"]);
     assert.match(view.sources, /TOPIK 1–6 官方核定：0（待官方授权词表）/);
     assert.match(view.text, /국립국어원/);
@@ -273,12 +277,15 @@ test("graded practice, video, and real sign-in entry", async (t) => {
     for (const [label, mode, count] of [["词义选择", "choice", "100"], ["选词拼句", "tiles", "30"], ["选项连线", "match", "15"], ["听写", "dictation", "100"]]) {
       await clickButton(page, label);
       const line = await page.evaluate(`[...document.querySelectorAll("#panel-practice p")].map((p) => p.textContent.trim())`);
-      assert.equal(line.includes(`本档本题: ${count}`), true, label);
+      // The question total is shown once, in the progress bar.
+      const progress = await page.evaluate(`document.querySelector(".practice-toolbar .session-progress strong").textContent.replace(/\\s+/g, "")`);
+      assert.equal(progress, `0/${count}`, label);
+      assert.equal(await page.evaluate(`document.querySelector(".practice-toolbar").innerText.includes("本档本题")`), false, label);
       assert.equal(line.some((item) => item.startsWith("已核实题目: ") && item !== "已核实题目: 0" && !item.startsWith("已核实题目: 0")), false, label);
     }
     await clickButton(page, "词典中级 · 100");
     await clickButton(page, "词典高级 · 100");
-    const grades = await page.evaluate(`[...document.querySelectorAll("[data-grade]")].map((button) => button.textContent.trim())`);
+    const grades = await page.evaluate(`[...document.querySelectorAll("[data-grade]")].map((button) => button.getAttribute("aria-label"))`);
     assert.deepEqual(grades, ["词典初级 · 100", "词典中级 · 100", "词典高级 · 100", "实用阅读 · 55"]);
   });
 
@@ -535,7 +542,7 @@ test("graded practice, video, and real sign-in entry", async (t) => {
       const start = Date.now();
       const tick = () => {
         const button = document.querySelector("[data-grade='beginner']");
-        if (button && button.textContent.includes("100")) resolve(location.pathname);
+        if (button && String(button.getAttribute("aria-label") || "").includes("100")) resolve(location.pathname);
         else if (Date.now() - start > 8000) resolve("");
         else setTimeout(tick, 40);
       };

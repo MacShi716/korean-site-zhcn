@@ -153,6 +153,12 @@ a { color: var(--primary); }
 .practice-scroll .btn { flex:0 0 auto; min-height:34px; padding:4px 10px; font-size:.78rem; }
 .practice-credit { margin:4px 0 0; font-size:.75rem; }
 .practice-sources { margin-top:6px; }
+/* Compact practice header: rows wrap instead of scrolling sideways, so no button is ever cut. */
+.practice-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:6px 0; min-width:0; }
+.practice-row .btn { flex:0 0 auto; min-height:34px; padding:4px 10px; font-size:.78rem; }
+.practice-row .practice-help { min-width:34px; padding:4px 8px; }
+.practice-more-list { flex-basis:100%; display:flex; flex-wrap:wrap; gap:6px; }
+.practice-more-list[hidden] { display:none; }
 .practice-sources summary { cursor:pointer; color:var(--muted); font-size:.82rem; }
 .practice-question h3 { font-size:.9rem; margin-bottom:4px; }
 .practice-question p { margin:4px 0; }
@@ -1151,6 +1157,11 @@ const I18N = {
     sub_choice: "Word meaning",
     modeTaskCount: "Questions in this grade",
     dictGradeBeginner: "Dictionary beginner",
+    gradeShortBeginner: "Basic",
+    gradeShortIntermediate: "Mid",
+    gradeShortAdvanced: "Adv.",
+    gradeShortReading: "Reading",
+    moreModes: "More",
     dictGradeIntermediate: "Dictionary intermediate",
     dictGradeAdvanced: "Dictionary advanced",
     topikOfficialZero: "Official TOPIK 1–6: 0 (waiting for an authorized word list)",
@@ -1770,6 +1781,11 @@ const I18N = {
     sub_choice: "뜻 고르기",
     modeTaskCount: "이 등급 문제",
     dictGradeBeginner: "사전 초급",
+    gradeShortBeginner: "초급",
+    gradeShortIntermediate: "중급",
+    gradeShortAdvanced: "고급",
+    gradeShortReading: "읽기",
+    moreModes: "더보기",
     dictGradeIntermediate: "사전 중급",
     dictGradeAdvanced: "사전 고급",
     topikOfficialZero: "TOPIK 1–6 공식 검정: 0 (공식 어휘 목록 대기)",
@@ -2389,6 +2405,11 @@ const I18N = {
     sub_choice: "词义选择",
     modeTaskCount: "本档本题",
     dictGradeBeginner: "词典初级",
+    gradeShortBeginner: "初级",
+    gradeShortIntermediate: "中级",
+    gradeShortAdvanced: "高级",
+    gradeShortReading: "阅读",
+    moreModes: "更多",
     dictGradeIntermediate: "词典中级",
     dictGradeAdvanced: "词典高级",
     topikOfficialZero: "TOPIK 1–6 官方核定：0（待官方授权词表）",
@@ -9665,57 +9686,70 @@ function progressHTML() {
     + '<strong>'+done+' / '+total+'</strong></div>';
 }
 function countLineHTML(mode) {
-  if (isHanjaMode(mode)) {
-    const n = hanjaSessionTokens(mode).length;
-    return n ? '<p>'+esc(t('modeTaskCount'))+': '+n+'</p>' : '<p class="muted">'+esc(t('hanjaPackError'))+'</p>';
-  }
-  if (mode === 'reading' || draftLevel === 'reading') {
-    if (readingStatus !== 'ready') return '';
-    return '<p>'+esc(t('modeTaskCount'))+': '+readingItems().length+'</p>';
-  }
-  if (mode === 'grammar' || draftLevel === 'ungraded') {
-    const n = mode === 'grammar' ? GRAMMAR.length : ungradedPoolCount(mode);
-    return '<p>'+esc(t('gradeNone'))+': '+n+'</p>';
-  }
-  if (isDictGrade(draftLevel)) return '<p>'+esc(t('modeTaskCount'))+': '+taskCountFor(mode)+'</p>';
+  // Question totals live in the progress bar only; this line is kept for load errors.
+  if (isHanjaMode(mode) && !hanjaSessionTokens(mode).length) return '<p class="muted">'+esc(t('hanjaPackError'))+'</p>';
   return '';
 }
+const GRADE_SHORT_KEYS = { beginner: 'gradeShortBeginner', intermediate: 'gradeShortIntermediate', advanced: 'gradeShortAdvanced' };
+let practiceSourcesOpen = false;
+let practiceMoreOpen = false;
 function scopeButtonsHTML(mode) {
-  let h = '<div class="practice-scroll" role="group" aria-label="'+esc(t('levelPick'))+'">';
+  // One short row: 初级 中级 高级 阅读 未分级 ?  (full label with counts stays in title / aria-label)
+  let h = '<div class="practice-row practice-grades" role="group" aria-label="'+esc(t('levelPick'))+'">';
   DICT_GRADES.forEach(function (grade) {
     const on = draftLevel === grade && practiceMode !== 'reading';
-    h += '<button type="button" data-grade="'+grade+'" class="btn'+(on ? ' active' : ' secondary')+'">'+esc(dictGradeButtonLabel(grade))+'</button>';
+    const full = dictGradeButtonLabel(grade);
+    h += '<button type="button" data-grade="'+grade+'" class="btn'+(on ? ' active' : ' secondary')+'" aria-pressed="'+(on ? 'true' : 'false')+'" title="'+esc(full)+'" aria-label="'+esc(full)+'">'+esc(t(GRADE_SHORT_KEYS[grade]))+'</button>';
   });
   const onReading = draftLevel === 'reading' || practiceMode === 'reading';
-  h += '<button type="button" data-grade="reading" class="btn'+(onReading ? ' active' : ' secondary')+'">'+esc(readingButtonLabel())+'</button>';
+  const readingFull = readingButtonLabel();
+  h += '<button type="button" data-grade="reading" class="btn'+(onReading ? ' active' : ' secondary')+'" aria-pressed="'+(onReading ? 'true' : 'false')+'" title="'+esc(readingFull)+'" aria-label="'+esc(readingFull)+'">'+esc(t('gradeShortReading'))+'</button>';
   const poolMode = mode === 'reading' ? 'tiles' : mode;
   const poolN = ungradedPoolCount(poolMode);
   const onU = draftLevel === 'ungraded' && practiceMode !== 'reading';
-  const ungradedText = poolN ? (t('gradeNone') + ' · ' + poolN) : t('gradeNone');
-  h += '<button type="button" data-level="ungraded" class="btn'+(onU ? ' active' : ' secondary')+'">'+esc(ungradedText)+'</button>';
+  const ungradedFull = poolN ? (t('gradeNone') + ' · ' + poolN) : t('gradeNone');
+  h += '<button type="button" data-level="ungraded" class="btn'+(onU ? ' active' : ' secondary')+'" aria-pressed="'+(onU ? 'true' : 'false')+'" title="'+esc(ungradedFull)+'" aria-label="'+esc(ungradedFull)+'">'+esc(t('gradeNone'))+'</button>';
+  h += '<button type="button" class="btn ghost practice-help" id="practice-sources-toggle" aria-expanded="'+(practiceSourcesOpen ? 'true' : 'false')+'" aria-controls="practice-sources" title="'+esc(t('sourcesSummary'))+'" aria-label="'+esc(t('sourcesSummary'))+'">?</button>';
   h += '</div>';
   return h;
 }
+const PRACTICE_MODES = [
+  ['choice', 'sub_choice'],
+  ['pic-word', 'pmPicWord'],
+  ['pic-word-reverse', 'pmPicReverse'],
+  ['listen-meaning', 'pmListenMeaning'],
+  ['spelling', 'pmSpelling'],
+  ['flashcard', 'pmFlashcard'],
+  ['tiles', 'sub_tiles'],
+  ['match', 'sub_match'],
+  ['dictation', 'nav_dictation'],
+  ['grammar', 'nav_grammar'],
+  ['reading', 'readingGrade'],
+  ['hanja-pick-word', 'pmHanjaPickWord'],
+  ['hanja-pick-root', 'pmHanjaPickRoot']
+];
+// Three chips are shown directly and everything else sits behind 更多.
+// The current mode is always one of the three: if it is not a common one it takes the last common slot,
+// so the row fits on one line at 375px without scrolling or cut-off buttons.
+const PRACTICE_MODES_COMMON = ['choice', 'listen-meaning', 'spelling'];
+const PRACTICE_MODES_VISIBLE = 3;
+function practiceModeButtonHTML(pair, mode) {
+  const on = mode === pair[0];
+  return '<button type="button" role="tab" data-pmode="'+pair[0]+'" class="btn'+(on ? ' active' : ' secondary')+'" aria-selected="'+(on ? 'true' : 'false')+'">'+esc(t(pair[1]))+'</button>';
+}
 function modeButtonsHTML(mode) {
-  const modes = [
-    ['choice', 'sub_choice'],
-    ['pic-word', 'pmPicWord'],
-    ['pic-word-reverse', 'pmPicReverse'],
-    ['listen-meaning', 'pmListenMeaning'],
-    ['spelling', 'pmSpelling'],
-    ['flashcard', 'pmFlashcard'],
-    ['tiles', 'sub_tiles'],
-    ['match', 'sub_match'],
-    ['dictation', 'nav_dictation'],
-    ['grammar', 'nav_grammar'],
-    ['reading', 'readingGrade'],
-    ['hanja-pick-word', 'pmHanjaPickWord'],
-    ['hanja-pick-root', 'pmHanjaPickRoot']
-  ];
-  return '<div class="practice-scroll" role="tablist">'+modes.map(function (pair) {
-    const on = mode === pair[0];
-    return '<button type="button" role="tab" data-pmode="'+pair[0]+'" class="btn'+(on ? ' active' : ' secondary')+'" aria-selected="'+(on ? 'true' : 'false')+'">'+esc(t(pair[1]))+'</button>';
-  }).join('')+'</div>';
+  const isCommon = PRACTICE_MODES_COMMON.indexOf(mode) >= 0;
+  const keepCommon = PRACTICE_MODES_COMMON.slice(0, isCommon ? PRACTICE_MODES_VISIBLE : PRACTICE_MODES_VISIBLE - 1);
+  const shown = PRACTICE_MODES.filter(function (pair) { return keepCommon.indexOf(pair[0]) >= 0 || pair[0] === mode; });
+  const rest = PRACTICE_MODES.filter(function (pair) { return shown.indexOf(pair) < 0; });
+  return '<div class="practice-row practice-modes" role="tablist">'
+    + shown.map(function (pair) { return practiceModeButtonHTML(pair, mode); }).join('')
+    + '<button type="button" class="btn secondary" id="practice-more-toggle" aria-expanded="'+(practiceMoreOpen ? 'true' : 'false')+'" aria-controls="practice-more-list">'+esc(t('moreModes'))+' '+(practiceMoreOpen ? '▴' : '▾')+'</button>'
+    + '<div class="practice-more-list" id="practice-more-list"'+(practiceMoreOpen ? '' : ' hidden')+'>'
+    + rest.map(function (pair) { return practiceModeButtonHTML(pair, mode); }).join('')
+    + '<button type="button" class="btn ghost" id="pmode-quiz">'+esc(t('quizSecondary'))+'</button>'
+    + '<button type="button" class="btn ghost" id="pmode-compose">'+esc(t('freeWriteOpen'))+'</button>'
+    + '</div></div>';
 }
 function sourcesDetailsHTML(mode) {
   let levels = '';
@@ -9724,7 +9758,8 @@ function sourcesDetailsHTML(mode) {
     levels += '<button type="button" data-level="'+n+'" class="btn'+(on ? ' active' : ' secondary')+'">TOPIK '+n+' · '+verifiedTopikCount()+'</button>';
   }
   const ungradedN = ungradedPoolCount(mode === 'reading' ? 'tiles' : mode);
-  return '<details class="practice-sources"><summary>'+esc(t('sourcesSummary'))+'</summary>'
+  return '<div class="practice-sources" id="practice-sources"'+(practiceSourcesOpen ? '' : ' hidden')+'>'
+    + '<p class="muted"><strong>'+esc(t('sourcesSummary'))+'</strong></p>'
     + '<p class="muted">'+esc(t('draftScopeNote'))+'</p>'
     + '<p class="muted">'+esc(t('dictGradeSource'))+'</p>'
     + '<p class="dict-credit">'+dictCreditHTML()+'</p>'
@@ -9742,9 +9777,7 @@ function sourcesDetailsHTML(mode) {
     + '<p class="muted">'+esc(t('levelVerifiedNote'))+'</p>'
     + '<p>'+esc(t('gradeVerifiedCount'))+': 0</p>'
     + (draftLevel === 'ungraded' ? '<p class="muted">'+esc(t('levelUngradedNote'))+'</p><p>'+esc(t('gradeVerifiedCount'))+': 0 · '+esc(t('gradeNone'))+': '+ungradedN+'</p>' : '')
-    + '<div class="row"><button type="button" class="btn ghost" id="pmode-quiz">'+esc(t('quizSecondary'))+'</button>'
-    + '<button type="button" class="btn ghost" id="pmode-compose">'+esc(t('freeWriteOpen'))+'</button></div>'
-    + '</details>';
+    + '</div>';
 }
 function practiceChromeHTML(mode) {
   const answering = session && session.phase === 'question';
@@ -9768,6 +9801,7 @@ function practiceChromeHTML(mode) {
 }
 function onPickMode(mode) {
   if (!mode) return;
+  practiceMoreOpen = false;
   if (mode !== 'reading') lastDrillMode = mode;
   practiceMode = mode;
   if (isHanjaMode(mode)) draftLevel = 'hanja';
@@ -9828,14 +9862,21 @@ function retryPack() {
   });
 }
 function bindPracticeChrome(el) {
-  el.querySelectorAll('.practice-scroll .btn.active').forEach(function (button) {
-    const scroller = button.closest('.practice-scroll');
-    if (!scroller) return;
-    const left = button.offsetLeft;
-    const right = left + button.offsetWidth;
-    if (left < scroller.scrollLeft) scroller.scrollLeft = left;
-    else if (right > scroller.scrollLeft + scroller.clientWidth) scroller.scrollLeft = right - scroller.clientWidth;
-  });
+  const helpBtn = el.querySelector('#practice-sources-toggle');
+  if (helpBtn) helpBtn.onclick = function () {
+    practiceSourcesOpen = !practiceSourcesOpen;
+    const box = el.querySelector('#practice-sources');
+    if (box) box.hidden = !practiceSourcesOpen;
+    helpBtn.setAttribute('aria-expanded', practiceSourcesOpen ? 'true' : 'false');
+  };
+  const moreBtn = el.querySelector('#practice-more-toggle');
+  if (moreBtn) moreBtn.onclick = function () {
+    practiceMoreOpen = !practiceMoreOpen;
+    const list = el.querySelector('#practice-more-list');
+    if (list) list.hidden = !practiceMoreOpen;
+    moreBtn.setAttribute('aria-expanded', practiceMoreOpen ? 'true' : 'false');
+    moreBtn.textContent = t('moreModes') + ' ' + (practiceMoreOpen ? '▴' : '▾');
+  };
   const endBtn = el.querySelector('#session-end');
   if (endBtn) endBtn.onclick = endSession;
   el.querySelectorAll('[data-pmode]').forEach(function (btn) {
