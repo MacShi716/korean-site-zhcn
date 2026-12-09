@@ -10,6 +10,7 @@ import { userMessage, socialBlockedMessage } from "./messages.js";
 import { clearLinkNonce, clearPendingOtp, readLinkNonce, redirectWithLinkNonce } from "./link-nonce.js";
 import { addressWithoutAuthParams, authPageUrl, readAuthParams } from "./paths.js";
 import { cloudSyncStatus } from "./privacy.js";
+import { NO_CAPTCHA } from "./captcha.js";
 import { isRejectedDemoCode, normalizePhone } from "./phone.js";
 
 const EMAIL_OTP_TYPES = new Set(["signup", "magiclink", "recovery", "email"]);
@@ -46,9 +47,31 @@ function blocked(code, extra = {}) {
   };
 }
 
-export function createAuthService({ config, client, location, loadAuthSettings }) {
+export function createAuthService({ config, client, location, loadAuthSettings, captcha = NO_CAPTCHA }) {
   let recoveryReady = false;
   let settingsCache = null;
+  const guard = captcha && captcha.enabled ? captcha : NO_CAPTCHA;
+
+  /**
+   * CAPTCHA off: run the request exactly as before (no captchaToken anywhere).
+   * CAPTCHA on: require a token, pass it once, then always reset the widget,
+   * because Turnstile/hCaptcha tokens are single-use.
+   */
+  async function withCaptcha(task) {
+    if (!guard.enabled) return task(null);
+    let token = null;
+    try {
+      token = await guard.getToken();
+    } catch {
+      token = null;
+    }
+    if (!token) return blocked("captcha_required");
+    try {
+      return await task(token);
+    } finally {
+      try { guard.reset(); } catch { /* ignore */ }
+    }
+  }
 
   async function currentSettings() {
     if (settingsCache) return settingsCache;
@@ -170,6 +193,8 @@ export function createAuthService({ config, client, location, loadAuthSettings }
    * non-enumerating confirmation copy for either case.
    */
   async function tryPasswordLogin(normalizedEmail, password) {
+    // The CAPTCHA token was already spent on signUp; a second call would fail.
+    if (guard.enabled) return null;
     try {
       const { data, error } = await client.auth.signInWithPassword({ email: normalizedEmail, password });
       if (error) return null;
@@ -288,11 +313,13 @@ export function createAuthService({ config, client, location, loadAuthSettings }
       const policy = emailPolicyFrom(await currentSettings());
       const redirectTo = redirectFor("preview", { bindLinkNonce: true });
       if (typeof redirectTo !== "string") return redirectTo;
-      const { data, error } = await client.auth.signUp({
+      const result = await withCaptcha((captchaToken) => client.auth.signUp({
         email: normalized,
         password,
-        options: { emailRedirectTo: redirectTo },
-      });
+        options: captchaToken ? { emailRedirectTo: redirectTo, captchaToken } : { emailRedirectTo: redirectTo },
+      }));
+      if (result?.status === "blocked") return result;
+      const { data, error } = result;
       if (error) {
         const mapped = mapAuthError(error);
         if (mapped.code === "user_already_exists" || mapped.code === "email_exists") {
@@ -320,7 +347,11 @@ export function createAuthService({ config, client, location, loadAuthSettings }
       if (typeof password !== "string" || password.length === 0) return blocked("password_required");
       const stopped = requireClient();
       if (stopped) return stopped;
-      const { data, error } = await client.auth.signInWithPassword({ email: normalized, password });
+      const result = await withCaptcha((captchaToken) => client.auth.signInWithPassword(
+        captchaToken ? { email: normalized, password, options: { captchaToken } } : { email: normalized, password },
+      ));
+      if (result?.status === "blocked") return result;
+      const { data, error } = result;
       if (error) return mapAuthError(error);
       if (!data?.session) return blocked("email_not_confirmed");
       recoveryReady = false;
@@ -344,7 +375,12 @@ export function createAuthService({ config, client, location, loadAuthSettings }
       const policy = emailPolicyFrom(await currentSettings());
       const redirectTo = redirectFor("recovery", { bindLinkNonce: true });
       if (typeof redirectTo !== "string") return redirectTo;
-      const { error } = await client.auth.resetPasswordForEmail(normalized, { redirectTo });
+      const result = await withCaptcha((captchaToken) => client.auth.resetPasswordForEmail(
+        normalized,
+        captchaToken ? { redirectTo, captchaToken } : { redirectTo },
+      ));
+      if (result?.status === "blocked") return result;
+      const { error } = result;
       if (error) return mapAuthError(error);
       const messageKey = policy.mode === "builtin_admin_only"
         ? "reset_builtin_admin"
@@ -443,7 +479,12 @@ export function createAuthService({ config, client, location, loadAuthSettings }
       if (stopped) return stopped;
       const verdict = assessPublicConfig(config);
       if (!verdict.smsReady) return blocked("sms_provider_not_configured");
-      const { error } = await client.auth.signInWithOtp({ phone: normalized.e164, options: { shouldCreateUser: true } });
+      const result = await withCaptcha((captchaToken) => client.auth.signInWithOtp({
+        phone: normalized.e164,
+        options: captchaToken ? { shouldCreateUser: true, captchaToken } : { shouldCreateUser: true },
+      }));
+      if (result?.status === "blocked") return result;
+      const { error } = result;
       if (error) return mapAuthError(error);
       return {
         ok: true,

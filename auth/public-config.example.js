@@ -15,4 +15,8 @@ export const publicConfig = {
     kakao: { configured: false },
   },
   cloudSyncConsent: false,
+  // CAPTCHA is off until provider + siteKey are filled in. Only the public site key
+  // goes here; the secret key belongs in Supabase Dashboard → Bot and Abuse Protection.
+  // provider: "turnstile" (recommended) or "hcaptcha".
+  captcha: { provider: "", siteKey: "" },
 };
