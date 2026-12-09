@@ -1,13 +1,19 @@
 import { createAuthService } from "./auth-service.js";
 import { createBrowserAuthClient } from "./supabase-client.js";
 import { createMemoryAuthClient } from "./local-harness.js";
-import { homePagePath, localHarnessAllowed } from "./paths.js";
+import { hrefWithPendingOtp, readPendingOtp, stashOtpFromAddressBar } from "./link-nonce.js";
+import { addressWithoutAuthParams, authPageUrl, homePagePath, localHarnessAllowed } from "./paths.js";
+import { userMessage } from "./messages.js";
 import { fetchAuthSettings } from "./config.js";
 import { publicConfig } from "./public-config.js";
 import { loginPageView, pendingLoginEmailKey, readRegisteredFlag, registeredLoginPath } from "./login-view.js";
+import { buildAuthUiModel } from "./ui-availability.js";
+import { COUNTRY_CODES } from "./phone.js";
 
 const root = document.querySelector("#auth-app");
-const flow = document.body.dataset.authFlow === "recovery" ? "recovery" : "signup";
+const flow = document.body.dataset.authFlow === "recovery"
+  ? "recovery"
+  : (document.body.dataset.authFlow === "forgot" ? "forgot" : "signup");
 const harnessOn = localHarnessAllowed(window.location);
 
 const harnessConfig = {
@@ -25,6 +31,33 @@ const harnessConfig = {
 
 const memory = harnessOn ? createMemoryAuthClient() : null;
 const activeConfig = harnessOn ? harnessConfig : publicConfig;
+let mailerAutoconfirm;
+let smsCooldownUntil = 0;
+let smsCooldownTimer = null;
+const SMS_RESEND_COOLDOWN_MS = 60_000;
+
+function paintSmsCooldown() {
+  const waitMs = smsCooldownUntil - Date.now();
+  if (waitMs <= 0) {
+    smsRequestButton.disabled = false;
+    smsRequestButton.textContent = "发送验证码";
+    if (smsCooldownTimer) {
+      clearInterval(smsCooldownTimer);
+      smsCooldownTimer = null;
+    }
+    return;
+  }
+  smsRequestButton.disabled = true;
+  smsRequestButton.textContent = `重新发送 (${Math.ceil(waitMs / 1000)}s)`;
+}
+
+function startSmsCooldown() {
+  smsCooldownUntil = Date.now() + SMS_RESEND_COOLDOWN_MS;
+  paintSmsCooldown();
+  if (!smsCooldownTimer) {
+    smsCooldownTimer = setInterval(paintSmsCooldown, 1000);
+  }
+}
 let service = createAuthService({
   config: activeConfig,
   client: memory ? memory.client : null,
@@ -59,22 +92,60 @@ const email = h("input", { id: "auth-email", type: "email", autocomplete: "usern
 const password = h("input", { id: "auth-password", type: "password", autocomplete: "current-password" });
 const newPassword = h("input", { id: "auth-new-password", type: "password", autocomplete: "new-password" });
 const resetEmail = h("input", { id: "auth-reset-email", type: "email", autocomplete: "username" });
+const phoneCc = h("select", { id: "auth-phone-cc" });
+const phoneNumber = h("input", { id: "auth-phone", type: "tel", autocomplete: "tel" });
+const phoneCode = h("input", { id: "auth-sms-code", type: "text", inputmode: "numeric", autocomplete: "one-time-code" });
+
+for (const item of COUNTRY_CODES.filter((row) => row.cc === "+86" || row.cc === "+82")) {
+  phoneCc.append(h("option", { value: item.cc, text: `${item.label} ${item.cc}` }));
+}
+
+const forgotNote = h("p", { id: "auth-forgot-unavailable", className: "muted", hidden: "hidden" });
+const forgotLink = h("p", { id: "auth-forgot-link", hidden: "hidden" });
+const footerExtra = h("div", { id: "auth-footer-notes" });
+
+function uiModel() {
+  return buildAuthUiModel(activeConfig, { harnessOn, flow, mailerAutoconfirm });
+}
 
 function paintAvailability() {
+  const model = uiModel();
   blockers.replaceChildren();
-  const info = service.availability();
-  const lines = [];
-  if (!info.emailPasswordLogin) {
-    lines.push("邮箱登录暂时不可用：公开配置不完整，没有登录成功。");
-  } else {
-    lines.push("邮箱和密码可以注册、登录。");
-    lines.push("当前不要求确认邮件：自定义 SMTP 尚未配置，注册时由服务器直接确认邮箱。");
-    lines.push("找回密码暂时不能送到普通访客邮箱，要等自定义 SMTP 配好。");
+  for (const line of model.availabilityBullets) {
+    blockers.append(h("li", { text: line }));
   }
-  if (harnessOn) lines.push("当前是本机模拟，不会真正发信。");
-  lines.push("手机短信、微信、QQ 和 Kakao 都没有配置，所以页面不显示这些入口。");
-  lines.push("云同步暂未启用，不会上传学习记录。游客可以随时返回继续练习。");
-  for (const line of lines) blockers.append(h("li", { text: line }));
+  footerExtra.replaceChildren();
+  for (const line of model.footerNotes) {
+    footerExtra.append(h("p", { className: "muted", text: line }));
+  }
+  forgotNote.hidden = model.showForgotUnavailable ? null : "hidden";
+  forgotNote.textContent = model.forgotBlockedMessage || "";
+  forgotLink.hidden = model.showForgotLink ? null : "hidden";
+  if (model.showForgotLink) {
+    forgotLink.replaceChildren(
+      h("a", { href: authPageUrl(window.location, "forgot"), text: "忘记密码？发送重置邮件" }),
+    );
+  }
+  credentialsForm.hidden = model.showCredentials ? null : "hidden";
+  forgotForm.hidden = model.showForgotForm ? null : "hidden";
+  recoveryForm.hidden = model.showRecoveryPassword ? null : "hidden";
+  mountOptionalBlock(smsCard, model.showSmsBlock);
+  mountOptionalBlock(socialCard, model.showSocialBlock);
+  resetButton.hidden = model.showForgotForm || harnessOn ? null : "hidden";
+  if (!model.passwordResetReady && !harnessOn) {
+    resetButton.hidden = "hidden";
+  }
+}
+
+function mountOptionalBlock(node, show) {
+  if (show) {
+    if (!node.isConnected) {
+      root.insertBefore(node, bottomActions);
+    }
+    node.hidden = null;
+    return;
+  }
+  if (node.isConnected) node.remove();
 }
 
 function readPendingEmail() {
@@ -102,7 +173,6 @@ function replaceAddress(href) {
 }
 
 function applyAuthView(view) {
-  credentialsForm.hidden = !view.showCredentials;
   registerButton.hidden = !view.showRegister;
   loginButton.hidden = !view.showLogin;
   registerAnother.hidden = view.notice !== "registered";
@@ -112,6 +182,7 @@ function applyAuthView(view) {
   if (view.mode === "signed-in") {
     signedEmail.textContent = view.email || "";
     credentialsTitle.textContent = "邮箱和密码";
+    credentialsForm.hidden = flow === "signup" ? null : "hidden";
     return;
   }
   if (view.email) email.value = view.email;
@@ -125,6 +196,11 @@ function show(result) {
   }
   if (harnessOn && result?.status === "reset_requested") {
     text = "本地模拟记下了重置请求。没有发送邮件，也不会说明账号是否存在。";
+  }
+  if (result?.status === "oauth_redirect" && result.url) {
+    status.textContent = result.message || "正在跳转…";
+    window.location.assign(result.url);
+    return;
   }
   const emailText = result?.status === "registered" ? "" : (result?.user?.email ? ` ${result.user.email}` : "");
   status.textContent = `${text}${emailText}`;
@@ -162,6 +238,7 @@ async function run(button, task) {
 }
 
 function paramsNeedAttention() {
+  if (readPendingOtp()) return true;
   const url = new URL(window.location.href);
   const hash = new URLSearchParams(url.hash.replace(/^#/, ""));
   return url.searchParams.has("code")
@@ -169,18 +246,30 @@ function paramsNeedAttention() {
     || url.searchParams.has("error")
     || url.searchParams.has("error_code")
     || hash.has("access_token")
+    || hash.has("token_hash")
     || hash.has("error");
 }
 
+function scrubOtpFromAddressBar() {
+  if (!stashOtpFromAddressBar(window.location.href)) return;
+  const next = addressWithoutAuthParams(window.location.href);
+  window.history.replaceState({}, "", next);
+}
+
 function showCallback() {
+  if (flow !== "recovery" && flow !== "signup") {
+    callbackBox.hidden = true;
+    return;
+  }
   if (!paramsNeedAttention()) {
     callbackBox.hidden = true;
     return;
   }
   callbackBox.hidden = false;
+  const confirmLine = userMessage("link_confirm_required");
   callbackText.textContent = flow === "recovery"
-    ? "这是密码重置页。点按钮后才会用 PKCE code 或 token_hash 向认证服务兑换。兑换成功后请设置新密码。地址栏里的 access_token 不会被保存。"
-    : "点按钮后才会兑换邮件里的一次性 code 或 token_hash。页面打开本身不会登录。PKCE 需要和发起请求相同的浏览器。";
+    ? `${confirmLine} 这是密码重置页。点继续后才会兑换 PKCE code 或已暂存的 token_hash，然后请设置新密码。`
+    : `${confirmLine} 点继续后才会兑换邮件里的一次性 code 或已暂存的 token_hash。PKCE 需要在发起请求的同一标签页里打开。`;
 }
 
 const registerButton = h("button", { id: "auth-register", type: "button", text: "注册" });
@@ -188,8 +277,14 @@ const loginButton = h("button", { id: "auth-login", type: "button", className: "
 const registerAnother = h("button", { id: "auth-show-register", type: "button", className: "secondary", text: "注册另一个邮箱", hidden: "hidden" });
 const resetButton = h("button", { id: "auth-reset", type: "button", text: "发送重置邮件" });
 const setPasswordButton = h("button", { id: "auth-set-password", type: "button", text: "保存新密码" });
+const smsRequestButton = h("button", { id: "auth-sms-request", type: "button", text: "发送验证码" });
+const smsLoginButton = h("button", { id: "auth-sms-login", type: "button", className: "secondary", text: "用验证码登录" });
+const kakaoButton = h("button", { id: "auth-kakao", type: "button", text: "Kakao 登录" });
+const wechatButton = h("button", { id: "auth-wechat", type: "button", text: "微信登录" });
+const qqButton = h("button", { id: "auth-qq", type: "button", text: "QQ 登录" });
 const guest = h("button", { id: "auth-guest", type: "button", text: "先不登录，继续练习" });
 const logout = h("button", { id: "auth-logout", type: "button", className: "secondary", text: "退出此浏览器" });
+const bottomActions = h("div", { className: "actions" }, [guest, logout]);
 const logoutThenLogin = h("button", { id: "auth-logout-again", type: "button", text: "退出后重新登录" });
 const credentialsTitle = h("h2", { id: "auth-credentials-title", text: "邮箱和密码" });
 const registeredNote = h("p", {
@@ -212,7 +307,38 @@ const credentialsForm = h("form", { id: "auth-credentials", className: "card", o
   email,
   h("label", { for: "auth-password", text: "密码（至少 8 位）" }),
   password,
+  forgotLink,
   h("div", { className: "actions" }, [registerButton, loginButton, registerAnother]),
+]);
+const forgotForm = h("form", { id: "auth-forgot-form", className: "card", onSubmit: (event) => event.preventDefault(), hidden: "hidden" }, [
+  h("h2", { text: "发送重置邮件" }),
+  h("p", { className: "muted", text: "如果这个邮箱已注册且邮件可以投递，你会收到重置链接。服务不会说明账号是否存在。" }),
+  h("label", { for: "auth-reset-email", text: "接收重置邮件的邮箱" }),
+  resetEmail,
+  h("div", { className: "actions" }, [resetButton]),
+  h("p", {}, [h("a", { href: authPageUrl(window.location, "preview"), text: "返回登录" })]),
+]);
+const recoveryForm = h("form", { id: "auth-recovery-form", className: "card", onSubmit: (event) => event.preventDefault(), hidden: "hidden" }, [
+  h("h2", { text: "设置新密码" }),
+  h("p", { className: "muted", text: "请从重置邮件进入并完成上方链接兑换后，在这里填写新密码。" }),
+  h("label", { for: "auth-new-password", text: "新密码（至少 8 位）" }),
+  newPassword,
+  h("div", { className: "actions" }, [setPasswordButton]),
+]);
+const smsCard = h("div", { id: "auth-sms-card", className: "card", hidden: "hidden" }, [
+  h("h2", { text: "短信验证码登录" }),
+  h("p", { className: "muted", text: "验证码由 Supabase 配置的短信服务商发出，不是演示码。" }),
+  h("label", { for: "auth-phone-cc", text: "区号" }),
+  phoneCc,
+  h("label", { for: "auth-phone", text: "手机号" }),
+  phoneNumber,
+  h("label", { for: "auth-sms-code", text: "验证码" }),
+  phoneCode,
+  h("div", { className: "actions" }, [smsRequestButton, smsLoginButton]),
+]);
+const socialCard = h("div", { id: "auth-social-card", className: "card", hidden: "hidden" }, [
+  h("h2", { text: "其他登录方式" }),
+  h("div", { className: "actions" }, [kakaoButton, wechatButton, qqButton]),
 ]);
 
 async function finishSignOut() {
@@ -257,16 +383,39 @@ resetButton.addEventListener("click", () => run(resetButton, () => service.reque
 setPasswordButton.addEventListener("click", () => run(setPasswordButton, () => service.completePasswordReset({
   password: newPassword.value,
 })));
+smsRequestButton.addEventListener("click", () => {
+  const waitMs = smsCooldownUntil - Date.now();
+  if (waitMs > 0) {
+    status.textContent = `请稍后再请求验证码。${Math.ceil(waitMs / 1000)} 秒内不能重复发送。`;
+    return;
+  }
+  run(smsRequestButton, async () => {
+    const result = await service.requestPhoneCode({
+      cc: phoneCc.value,
+      phone: phoneNumber.value,
+    });
+    if (result?.ok && result.status === "sms_requested") startSmsCooldown();
+    return result;
+  });
+});
+smsLoginButton.addEventListener("click", () => run(smsLoginButton, () => service.signInWithPhoneCode({
+  cc: phoneCc.value,
+  phone: phoneNumber.value,
+  code: phoneCode.value,
+})));
+kakaoButton.addEventListener("click", () => run(kakaoButton, () => service.signInWithSocial("kakao")));
+wechatButton.addEventListener("click", () => run(wechatButton, () => service.signInWithSocial("wechat")));
+qqButton.addEventListener("click", () => run(qqButton, () => service.signInWithSocial("qq")));
 guest.addEventListener("click", () => run(guest, () => Promise.resolve(service.continueAsGuest())));
 logout.addEventListener("click", () => run(logout, () => finishSignOut()));
 logoutThenLogin.addEventListener("click", () => run(logoutThenLogin, () => finishSignOut()));
 callbackButton.addEventListener("click", () => run(callbackButton, async () => {
-  const result = await service.consumeEmailLink({ href: window.location.href, flow });
+  const result = await service.consumeEmailLink({ href: hrefWithPendingOtp(window.location.href), flow });
   if (result.clearAddressBar) {
     const next = result.clearedPath || window.location.pathname;
     window.history.replaceState({}, "", next);
-    showCallback();
   }
+  showCallback();
   return result;
 }));
 
@@ -294,15 +443,21 @@ if (harnessOn) {
   );
 }
 
+const pageTitle = flow === "recovery"
+  ? "设置新密码"
+  : (flow === "forgot" ? "找回密码" : (harnessOn ? "本地模拟登录（不是真实账号）" : "账号登录"));
+
 const banner = h("div", {
   className: harnessOn ? "banner harness" : "banner",
   id: "auth-banner",
 });
 banner.append(
-  h("h1", { text: harnessOn ? "本地模拟登录（不是真实账号）" : (flow === "recovery" ? "设置新密码" : "账号登录") }),
+  h("h1", { text: pageTitle }),
   h("p", { text: harnessOn
     ? "这是内存里的合成账号。没有网络请求，没有真实邮件或短信，不能当成端到端通过。"
-    : "这是线上账号登录页。游客可以随时返回继续学习。这里不会读取或上传本机练习记录。" }),
+    : (flow === "forgot"
+      ? "输入邮箱以接收密码重置链接。SMTP 未配置时不会显示发送按钮。"
+      : "这是线上账号登录页。游客可以随时返回继续学习。这里不会读取或上传本机练习记录。") }),
 );
 
 root.append(
@@ -312,24 +467,17 @@ root.append(
     h("h2", { text: "当前可用性" }),
     blockers,
   ]),
+  forgotNote,
   callbackBox,
   signedCard,
   credentialsForm,
-  h("form", { className: "card", onSubmit: (event) => event.preventDefault() }, [
-    h("h2", { text: "找回密码" }),
-    h("p", { className: "muted", text: "找回密码暂时不可用：自定义 SMTP 尚未配置，重置邮件不能送到普通访客邮箱。服务不会说明账号是否存在。" }),
-    h("label", { for: "auth-reset-email", text: "接收重置邮件的邮箱" }),
-    resetEmail,
-    h("div", { className: "actions" }, [resetButton]),
-    h("label", { for: "auth-new-password", text: "新密码" }),
-    newPassword,
-    h("div", { className: "actions" }, [setPasswordButton]),
-  ]),
-  h("div", { className: "actions" }, [guest, logout]),
+  forgotForm,
+  recoveryForm,
+  bottomActions,
   harnessBox,
   h("div", { className: "note" }, [
     h("p", { id: "auth-privacy", text: "学习记录只留在本机。这个登录页不会读取或上传，云同步暂未启用。" }),
-    h("p", { className: "muted", text: "自定义 SMTP 配置之前，找回密码邮件不能送到普通访客邮箱。手机短信、微信、QQ 和 Kakao 没有配置，所以不显示这些入口。" }),
+    footerExtra,
     h("p", {}, [h("a", { href: homePagePath(window.location), text: "返回学习首页（游客可继续练习）" })]),
   ]),
 );
@@ -353,10 +501,11 @@ function stripSecretsFromAddress() {
 async function boot() {
   const registered = readRegisteredFlag(window.location.href);
   stripSecretsFromAddress();
-  paintAvailability();
+  scrubOtpFromAddressBar();
   showCallback();
   showLoggedOutLogin(registered);
   if (harnessOn) {
+    paintAvailability();
     service.attachListener(() => {});
     show(service.continueAsGuest());
     status.textContent = "本地模拟已就绪。可以注册一个合成邮箱。不会发信，也不会改动本机练习记录。";
@@ -367,6 +516,7 @@ async function boot() {
   if (!created.ok) {
     const guestResult = service.continueAsGuest();
     status.textContent = guestResult.message;
+    paintAvailability();
     showLoggedOutLogin(registered);
     return;
   }
@@ -374,7 +524,11 @@ async function boot() {
     config: activeConfig,
     client: created.client,
     location: window.location,
-    loadAuthSettings: () => fetchAuthSettings(activeConfig),
+    loadAuthSettings: async () => {
+      const settings = await fetchAuthSettings(activeConfig);
+      mailerAutoconfirm = settings.mailerAutoconfirm;
+      return settings;
+    },
   });
   await service.refreshEmailPolicy();
   paintAvailability();
@@ -393,4 +547,5 @@ async function boot() {
   if (!restored.signedIn) showLoggedOutLogin(registered);
 }
 
+paintAvailability();
 boot();

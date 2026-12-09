@@ -1,12 +1,32 @@
-import { assessPublicConfig, describeEmailPolicy, normalizeEmail, passwordIssue } from "./config.js";
+import {
+  assessPublicConfig,
+  describeEmailPolicy,
+  isOAuthReservedEmailDomain,
+  normalizeEmail,
+  passwordIssue,
+} from "./config.js";
 import { mapAuthError } from "./errors.js";
 import { userMessage, socialBlockedMessage } from "./messages.js";
+import { clearLinkNonce, clearPendingOtp, readLinkNonce, redirectWithLinkNonce } from "./link-nonce.js";
 import { addressWithoutAuthParams, authPageUrl, readAuthParams } from "./paths.js";
 import { cloudSyncStatus } from "./privacy.js";
 import { isRejectedDemoCode, normalizePhone } from "./phone.js";
 
-const EMAIL_OTP_TYPES = new Set(["signup", "invite", "magiclink", "recovery", "email_change", "email"]);
+const EMAIL_OTP_TYPES = new Set(["signup", "magiclink", "recovery", "email"]);
 const BUILTIN_SOCIAL = new Set(["kakao"]);
+const EDGE_SOCIAL = new Set(["wechat", "qq"]);
+
+function edgeOAuthStartUrl(config, provider, redirectTo) {
+  const base = String(config?.supabaseUrl || "").replace(/\/$/, "");
+  if (!base) return "";
+  try {
+    const url = new URL(`/functions/v1/oauth-${provider}/start`, base);
+    url.searchParams.set("redirect_to", redirectTo);
+    return url.toString();
+  } catch {
+    return "";
+  }
+}
 
 function publicUser(user) {
   if (!user || typeof user !== "object") return null;
@@ -66,9 +86,10 @@ export function createAuthService({ config, client, location, loadAuthSettings }
     return null;
   }
 
-  function redirectFor(page) {
+  function redirectFor(page, { bindLinkNonce = false } = {}) {
     const url = authPageUrl(location, page);
     if (!url) return blocked("bad_url", { message: "无法计算这个页面的回跳地址。没有提交。" });
+    if (bindLinkNonce) return redirectWithLinkNonce(url);
     return url;
   }
 
@@ -184,8 +205,9 @@ export function createAuthService({ config, client, location, loadAuthSettings }
         emailPolicy: emailPolicy.mode,
         phoneSms: verdict.smsReady,
         kakao: verdict.kakaoReady,
-        wechat: false,
-        qq: false,
+        wechat: verdict.wechatReady,
+        qq: verdict.qqReady,
+        passwordReset: verdict.emailDeliveryReady,
         guest: true,
         cloudSync: verdict.cloudSync,
         blockers: verdict.blockers.map((item) => item.code),
@@ -255,6 +277,8 @@ export function createAuthService({ config, client, location, loadAuthSettings }
     },
 
     async registerWithEmail({ email, password }) {
+      const raw = String(email || "").trim().toLowerCase();
+      if (isOAuthReservedEmailDomain(raw)) return blocked("oauth_reserved_email");
       const normalized = normalizeEmail(email);
       if (!normalized) return blocked("email_invalid");
       const passwordCode = passwordIssue(password);
@@ -262,7 +286,7 @@ export function createAuthService({ config, client, location, loadAuthSettings }
       const stopped = requireClient();
       if (stopped) return stopped;
       const policy = emailPolicyFrom(await currentSettings());
-      const redirectTo = redirectFor("preview");
+      const redirectTo = redirectFor("preview", { bindLinkNonce: true });
       if (typeof redirectTo !== "string") return redirectTo;
       const { data, error } = await client.auth.signUp({
         email: normalized,
@@ -318,7 +342,7 @@ export function createAuthService({ config, client, location, loadAuthSettings }
       const stopped = requireClient();
       if (stopped) return stopped;
       const policy = emailPolicyFrom(await currentSettings());
-      const redirectTo = redirectFor("recovery");
+      const redirectTo = redirectFor("recovery", { bindLinkNonce: true });
       if (typeof redirectTo !== "string") return redirectTo;
       const { error } = await client.auth.resetPasswordForEmail(normalized, { redirectTo });
       if (error) return mapAuthError(error);
@@ -342,6 +366,10 @@ export function createAuthService({ config, client, location, loadAuthSettings }
       if (stopped) return stopped;
       const { data, error } = await client.auth.updateUser({ password });
       if (error) return mapAuthError(error);
+      const { error: signOutError } = await client.auth.signOut({ scope: "others" });
+      if (signOutError) {
+        /* Password already changed; do not block the user if other sessions fail to revoke. */
+      }
       recoveryReady = false;
       return {
         ok: true,
@@ -366,6 +394,7 @@ export function createAuthService({ config, client, location, loadAuthSettings }
         return { ...blocked("implicit_token_rejected"), clearAddressBar, clearedPath };
       }
       if (params.error || params.errorCode) {
+        clearPendingOtp();
         const mapped = mapAuthError({ code: params.errorCode || params.error });
         return { ...mapped, clearAddressBar, clearedPath };
       }
@@ -376,11 +405,19 @@ export function createAuthService({ config, client, location, loadAuthSettings }
       if (stopped) return { ...stopped, clearAddressBar, clearedPath };
       if (params.tokenHash) {
         if (!EMAIL_OTP_TYPES.has(params.type)) {
+          clearPendingOtp();
           return { ...blocked("invalid_callback"), clearAddressBar, clearedPath };
         }
+        const expectedNonce = readLinkNonce();
+        if (!expectedNonce || expectedNonce !== params.authNonce) {
+          clearPendingOtp();
+          return { ...blocked("link_nonce_mismatch"), clearAddressBar, clearedPath };
+        }
         const { data, error } = await client.auth.verifyOtp({ token_hash: params.tokenHash, type: params.type });
+        clearPendingOtp();
         if (error) return { ...mapAuthError(error), clearAddressBar, clearedPath };
         if (!data?.session?.user) return { ...blocked("auth_request_failed"), clearAddressBar, clearedPath };
+        clearLinkNonce();
         recoveryReady = params.type === "recovery";
         const status = recoveryReady ? "recovery_ready" : "signed_in";
         return { ...viewFromSession(data.session, status), clearAddressBar, clearedPath };
@@ -389,10 +426,12 @@ export function createAuthService({ config, client, location, loadAuthSettings }
       const { data, error } = exchangeOptions
         ? await client.auth.exchangeCodeForSession(params.code, exchangeOptions)
         : await client.auth.exchangeCodeForSession(params.code);
+      clearPendingOtp();
       if (error) return { ...mapAuthError(error), clearAddressBar, clearedPath };
       recoveryReady = flow === "recovery" || params.type === "recovery";
       const session = data?.session || null;
       if (!session?.user) return { ...blocked("auth_request_failed"), clearAddressBar, clearedPath };
+      clearLinkNonce();
       const status = recoveryReady ? "recovery_ready" : "signed_in";
       return { ...viewFromSession(session, status), clearAddressBar, clearedPath };
     },
@@ -433,32 +472,53 @@ export function createAuthService({ config, client, location, loadAuthSettings }
     },
 
     async signInWithSocial(provider) {
-      if (provider === "wechat" || provider === "qq" || !BUILTIN_SOCIAL.has(provider)) {
-        return blocked(provider === "kakao" ? "provider_disabled" : "oauth_provider_not_supported", {
-          message: socialBlockedMessage(provider),
-        });
+      if (!BUILTIN_SOCIAL.has(provider) && !EDGE_SOCIAL.has(provider)) {
+        return blocked("oauth_provider_not_supported", { message: socialBlockedMessage(provider) });
       }
       const stopped = requireClient();
       if (stopped) return { ...stopped, message: socialBlockedMessage(provider) };
       const verdict = assessPublicConfig(config);
-      if (!verdict.kakaoReady) {
-        return blocked("provider_disabled", { message: socialBlockedMessage("kakao") });
+      if (provider === "kakao") {
+        if (!verdict.kakaoReady) {
+          return blocked("provider_disabled", { message: socialBlockedMessage("kakao") });
+        }
+        const redirectTo = redirectFor("preview", { bindLinkNonce: true });
+        if (typeof redirectTo !== "string") return redirectTo;
+        const { data, error } = await client.auth.signInWithOAuth({
+          provider: "kakao",
+          options: { redirectTo, skipBrowserRedirect: false },
+        });
+        if (error) return mapAuthError(error);
+        return {
+          ok: true,
+          status: "oauth_redirect",
+          signedIn: false,
+          provider: "kakao",
+          url: data?.url || null,
+          message: "正在转到 Kakao。完成前还没有登录。",
+        };
       }
-      const redirectTo = redirectFor("preview");
-      if (typeof redirectTo !== "string") return redirectTo;
-      const { data, error } = await client.auth.signInWithOAuth({
-        provider: "kakao",
-        options: { redirectTo, skipBrowserRedirect: false },
-      });
-      if (error) return mapAuthError(error);
-      return {
-        ok: true,
-        status: "oauth_redirect",
-        signedIn: false,
-        provider: "kakao",
-        url: data?.url || null,
-        message: "正在转到 Kakao。完成前还没有登录。",
-      };
+      if (EDGE_SOCIAL.has(provider)) {
+        const ready = provider === "wechat" ? verdict.wechatReady : verdict.qqReady;
+        if (!ready) {
+          return blocked("provider_disabled", { message: socialBlockedMessage(provider) });
+        }
+        const redirectTo = redirectFor("preview", { bindLinkNonce: true });
+        if (typeof redirectTo !== "string") return redirectTo;
+        const url = edgeOAuthStartUrl(config, provider, redirectTo);
+        if (!url) return blocked("bad_url", { message: "无法计算 OAuth 起始地址。没有跳转。" });
+        return {
+          ok: true,
+          status: "oauth_redirect",
+          signedIn: false,
+          provider,
+          url,
+          message: provider === "wechat"
+            ? "正在转到微信开放平台。完成前还没有登录。"
+            : "正在转到 QQ 互联。完成前还没有登录。",
+        };
+      }
+      return blocked("oauth_provider_not_supported", { message: socialBlockedMessage(provider) });
     },
 
     markRecoveryForLocalHarness() {

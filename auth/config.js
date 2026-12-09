@@ -93,13 +93,23 @@ export function assessPublicConfig(config) {
     }),
     smsReady: ok && config?.smsProviderConfigured === true,
     kakaoReady: ok && config?.social?.kakao?.configured === true,
+    wechatReady: ok && config?.social?.wechat?.configured === true,
+    qqReady: ok && config?.social?.qq?.configured === true,
     cloudSync: cloudSyncStatus(config),
   };
+}
+
+export const OAUTH_RESERVED_EMAIL_DOMAIN = "users.oauth.korean-site.local";
+
+export function isOAuthReservedEmailDomain(email) {
+  const parts = String(email || "").trim().toLowerCase().split("@");
+  return parts.length === 2 && parts[1] === OAUTH_RESERVED_EMAIL_DOMAIN;
 }
 
 export function normalizeEmail(value) {
   const email = String(value || "").trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "";
+  if (isOAuthReservedEmailDomain(email)) return "";
   return email;
 }
 

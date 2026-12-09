@@ -1,12 +1,12 @@
+import { createClient } from "./vendor/supabase-js.bundle.js";
 import { assessPublicConfig, publishableKeyOf } from "./config.js";
 import { createIsolatedAuthStorage } from "./storage-guard.js";
 
 export const SUPABASE_JS_VERSION = "2.119.2";
-export const SUPABASE_JS_URL = `https://cdn.jsdelivr.net/npm/@supabase/supabase-js@${SUPABASE_JS_VERSION}/+esm`;
 export const AUTH_STORAGE_KEY = "korean-site-auth-session";
 
 export async function loadSupabaseCreateClient() {
-  return import(SUPABASE_JS_URL);
+  return { createClient };
 }
 
 /**

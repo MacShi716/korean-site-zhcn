@@ -6,7 +6,7 @@
 
 export function detectSiteBase(pathname, hostname) {
   const path = pathname || "/";
-  const cut = path.search(/\/auth\/(?:preview|recovery)\.html$/);
+  const cut = path.search(/\/auth\/(?:preview|recovery|forgot)\.html$/);
   if (cut >= 0) return path.slice(0, cut);
   const host = String(hostname || "");
   if (host.endsWith(".github.io")) {
@@ -20,7 +20,12 @@ export function authPageUrl(locationLike, page) {
   const origin = locationLike?.origin;
   if (!origin) return "";
   const base = detectSiteBase(locationLike.pathname, locationLike.hostname);
-  const file = page === "recovery" ? "/auth/recovery.html" : "/auth/preview.html";
+  const files = {
+    recovery: "/auth/recovery.html",
+    forgot: "/auth/forgot.html",
+    preview: "/auth/preview.html",
+  };
+  const file = files[page] || files.preview;
   return `${origin}${base}${file}`;
 }
 
@@ -40,8 +45,9 @@ export function readAuthParams(href) {
   const hash = new URLSearchParams(url.hash.startsWith("#") ? url.hash.slice(1) : url.hash);
   return {
     code: url.searchParams.get("code") || "",
-    tokenHash: url.searchParams.get("token_hash") || "",
-    type: url.searchParams.get("type") || "",
+    tokenHash: url.searchParams.get("token_hash") || hash.get("token_hash") || "",
+    type: url.searchParams.get("type") || hash.get("type") || "",
+    authNonce: url.searchParams.get("auth_nonce") || hash.get("auth_nonce") || "",
     error: url.searchParams.get("error") || hash.get("error") || "",
     errorCode: url.searchParams.get("error_code") || hash.get("error_code") || "",
     hasImplicitAccessToken: hash.has("access_token"),
@@ -51,7 +57,7 @@ export function readAuthParams(href) {
 
 export function addressWithoutAuthParams(href) {
   const url = new URL(href);
-  for (const key of ["code", "token_hash", "type", "error", "error_code", "error_description", "sb_flow_id"]) {
+  for (const key of ["code", "token_hash", "type", "auth_nonce", "error", "error_code", "error_description", "sb_flow_id"]) {
     url.searchParams.delete(key);
   }
   url.hash = "";
