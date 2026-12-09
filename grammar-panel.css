@@ -94,3 +94,18 @@
 #panel-grammar .grammar-hidden {
   display: none !important;
 }
+/* Entry card for the "11 ways to say because" unit (loaded on demand). */
+#panel-grammar .because-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 10px;
+}
+#panel-grammar .because-entry .because-entry-text {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+#panel-grammar .because-entry p {
+  margin: 2px 0 0;
+}

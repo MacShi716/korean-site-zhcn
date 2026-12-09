@@ -1,0 +1,52 @@
+/* Grammar unit: 11 ways to say "because" (because-unit.js). Loaded on demand. */
+#panel-grammar .bu-root { min-width: 0; }
+#panel-grammar .bu-card { margin-top: 10px; min-width: 0; }
+#panel-grammar .bu-head h2 { margin: 8px 0 4px; }
+#panel-grammar .bu-back { margin-bottom: 2px; }
+#panel-grammar .bu-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+#panel-grammar .bu-tab { flex: 1 1 auto; }
+#panel-grammar .bu-tab.active { background: var(--primary-soft); color: var(--ink); border-color: var(--primary); font-weight: 700; }
+#panel-grammar .bu-flow { margin: 12px 0 0; padding-left: 1.4em; display: grid; gap: 12px; }
+#panel-grammar .bu-flow li { line-height: 1.5; }
+#panel-grammar .bu-flow-q { font-weight: 600; }
+#panel-grammar .bu-flow-a { margin-top: 2px; font-size: 1.1rem; overflow-wrap: anywhere; }
+#panel-grammar .bu-arrow { color: var(--primary); }
+#panel-grammar .bu-flow-n { margin-top: 2px; }
+#panel-grammar .bu-pattern-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+#panel-grammar .bu-pattern-name { font-size: 1.45rem; font-weight: 700; overflow-wrap: anywhere; }
+#panel-grammar .bu-meaning { margin: 8px 0; line-height: 1.55; }
+#panel-grammar .bu-rules { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 8px 0; }
+#panel-grammar .bu-rules dt { color: var(--muted, #666); font-size: 0.92rem; }
+#panel-grammar .bu-rules dd { margin: 0; overflow-wrap: anywhere; }
+#panel-grammar .bu-example { margin-top: 10px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+#panel-grammar .bu-example-ko { font-size: 1.35rem; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+#panel-grammar .bu-example-ko .ko-speak-row { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+#panel-grammar .bu-tip { margin: 8px 0 0; }
+#panel-grammar .bu-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+#panel-grammar .bu-table th,
+#panel-grammar .bu-table td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+#panel-grammar .bu-table thead th { font-size: 0.92rem; color: var(--muted, #666); }
+#panel-grammar .bu-cell-name { font-size: 1.1rem; white-space: nowrap; }
+#panel-grammar .bu-exercise { margin-top: 10px; padding: 12px; border: 1px dashed var(--border); border-radius: 8px; background: var(--primary-soft); }
+#panel-grammar .bu-exercise.done-ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, var(--surface)); }
+#panel-grammar .bu-exercise.done-bad { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, var(--surface)); }
+#panel-grammar .bu-q { line-height: 1.55; overflow-wrap: anywhere; }
+#panel-grammar .bu-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 10px; }
+#panel-grammar .bu-choice.right { border-color: var(--ok); }
+#panel-grammar .bu-choice.picked:not(.right) { border-color: var(--danger); }
+#panel-grammar .bu-fill-row { display: flex; gap: 8px; margin-top: 10px; }
+#panel-grammar .bu-fill { flex: 1 1 auto; min-width: 0; }
+#panel-grammar .bu-feedback { margin-top: 10px; }
+#panel-grammar .bu-feedback p { margin: 4px 0 8px; }
+#panel-grammar .bu-sources summary { cursor: pointer; }
+#panel-grammar .bu-sources ul { margin: 8px 0 0; padding-left: 1.2em; }
+#panel-grammar .bu-sources li { margin: 4px 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  #panel-grammar .bu-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  #panel-grammar .bu-table, #panel-grammar .bu-table tbody, #panel-grammar .bu-table tr, #panel-grammar .bu-table th, #panel-grammar .bu-table td { display: block; }
+  #panel-grammar .bu-table tr { margin-top: 10px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+  #panel-grammar .bu-table th, #panel-grammar .bu-table td { padding: 4px 0; border-bottom: 0; }
+  #panel-grammar .bu-table td::before { content: attr(data-label); display: block; font-size: 0.85rem; color: var(--muted, #666); }
+  #panel-grammar .bu-rules { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  #panel-grammar .bu-rules dd { margin-bottom: 6px; }
+}
