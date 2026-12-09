@@ -91,7 +91,15 @@ async function launchChrome() {
     if (result.exceptionDetails) throw new Error(result.exceptionDetails.text || "evaluate failed");
     return result.result.value;
   }
-  return { browser, chrome, dir, evaluate, sessionId, send };
+  async function open(url) {
+    await send("Page.navigate", { url }, sessionId);
+    for (let i = 0; i < 80; i += 1) {
+      const ready = await evaluate("document.readyState");
+      if (ready === "complete") break;
+      await new Promise((r) => setTimeout(r, 50));
+    }
+  }
+  return { browser, chrome, dir, evaluate, open, sessionId, send };
 }
 
 test("review panel empty state and due queue UI", async (t) => {
@@ -104,7 +112,7 @@ test("review panel empty state and due queue UI", async (t) => {
     chrome.chrome.kill("SIGKILL");
   });
 
-  await chrome.evaluate(`location.href = ${JSON.stringify(origin + "/index.html?panel=review")}; null`);
+  await chrome.open(`${origin}/index.html?panel=review`);
   await chrome.evaluate(`new Promise((resolve) => {
     let n = 0;
     (function wait() {
