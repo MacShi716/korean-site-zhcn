@@ -98,7 +98,7 @@
       "ibtScale": null,
       "schemaVersion": 1,
       "exampleSource": "site",
-      "stemKo": "남자：소설을 다 읽었어요? 여자：아니요, 바빠서 절반만 읽었어요. 여자는 소설을?",
+      "stemKo": "남자：소설을 다 읽었어요? 여자：아니요, 바빠서 절반만 읽었어요. 여자는 소설을 어떻게 했습니까?",
       "choices": [
         "다 읽음",
         "절반 읽음",

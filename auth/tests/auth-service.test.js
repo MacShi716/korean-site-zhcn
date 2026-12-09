@@ -721,3 +721,28 @@ test("source files ship no usable secret and keep the demo out of the home page"
   assert.equal(home.includes("DEMO_SMS_CODE"), false);
   assert.equal(home.includes("korean-site-auth-session"), true);
 });
+
+test("restoreSession without a user reports guest status instead of signed_out copy", async () => {
+  const mock = mockAuth({
+    getUser: async () => ({ data: { user: null }, error: null }),
+  });
+  const service = createAuthService({
+    config: readyConfig(),
+    client: mock.client,
+    location: { pathname: "/auth/preview.html", hostname: "example.github.io", origin: "https://example.github.io" },
+  });
+  const restored = await service.restoreSession();
+  assert.equal(restored.signedIn, false);
+  assert.equal(restored.status, "guest");
+  assert.match(restored.message, /游客/);
+  assert.doesNotMatch(restored.message, /已退出/);
+});
+
+test("auth preview and recovery pages set home href early and link favicon", () => {
+  const preview = readFileSync(join(authDir, "preview.html"), "utf8");
+  const recovery = readFileSync(join(authDir, "recovery.html"), "utf8");
+  assert.match(preview, /rel="icon"[^>]+favicon\.ico/);
+  assert.match(recovery, /rel="icon"[^>]+favicon\.ico/);
+  assert.match(preview, /function homeHref\(\)/);
+  assert.match(recovery, /function homeHref\(\)/);
+});

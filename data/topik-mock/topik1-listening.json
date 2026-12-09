@@ -296,7 +296,7 @@
       "ibtScale": null,
       "schemaVersion": 1,
       "exampleSource": "site",
-      "stemKo": "여자：사진 찍어 줄까요? 남자：네, 여기 서 주세요. 남자는 무엇을 합니까?",
+      "stemKo": "여자：사진 찍어 줄까요? 남자：네, 여기 서 주세요. 여자는 무엇을 하겠다고 합니까?",
       "choices": [
         "사진을 찍어 줌",
         "지도를 봄",
@@ -304,9 +304,9 @@
         "표를 삼"
       ],
       "correctIndex": 0,
-      "explanationZh": "女方提出帮忙拍照，男方同意并让对方站好。",
-      "explanationEn": "女方提出帮忙拍照，男方同意并让对方站好。",
-      "explanationKo": "女方提出帮忙拍照，男方同意并让对方站好。",
+      "explanationZh": "女方提议帮忙拍照。",
+      "explanationEn": "女方提议帮忙拍照。",
+      "explanationKo": "女方提议帮忙拍照。",
       "listenScript": "여자: 사진 찍어 줄까요? 남자: 네, 여기 서 주세요."
     },
     {

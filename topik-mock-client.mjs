@@ -58,6 +58,17 @@ let setupExam = "topik1";
 let setupKind = "full";
 let setupSection = "all";
 
+/** Listening: show only the question, never the dialogue script (it must be heard, max plays). */
+export function listeningQuestionKo(item) {
+  if (item.questionKo) return item.questionKo;
+  const stem = String(item.stemKo || "").replace(/：/g, ": ");
+  const script = String(item.listenScript || "").trim();
+  if (script && stem.startsWith(script)) return stem.slice(script.length).trim();
+  if (!script) return stem;
+  const m = stem.match(/[^.?!。]+[?？]\s*$/);
+  return m ? m[0].trim() : "";
+}
+
 function explanationForItem(item) {
   const lang = globalThis.__koreanSite?.state?.uiLang || "zh";
   if (lang === "en" && item.explanationEn) return item.explanationEn;
@@ -253,7 +264,7 @@ function renderListeningItem(item, index) {
   return `
     <h3>${esc(tmT("sectionListening"))}</h3>
     ${voiceNote}
-    <p class="topik-mock-stem">${esc(item.stemKo || "")}${siteSpeakDelegationHTML(item.stemKo)}</p>
+    <p class="topik-mock-stem">${esc(listeningQuestionKo(item))}</p>
     <button type="button" class="btn secondary" data-listen-play ${left <= 0 ? "disabled" : ""}>${esc(tmT("listenPlay"))}</button>
     <span class="muted">${esc(tmTf("listenPlaysLeft", { n: Math.max(0, left) }))}</span>
     <div class="topik-mock-choices">${choices}</div>`;

@@ -1095,6 +1095,9 @@ html[data-theme="dark"] .tr-roma { color: var(--muted); }
   text-decoration: none;
   font-size: 1.02rem;
 }
+.auth-page .auth-brand[aria-hidden="true"] {
+  pointer-events: none;
+}
 .auth-page .auth-brand small {
   font-size: var(--gr-fs-sm);
   font-weight: 500;
@@ -1374,6 +1377,9 @@ body.auth-page #auth-app :is(#auth-wechat, #auth-qq, #auth-kakao, #auth-sms-requ
 .brand small { font-size: var(--gr-fs-sm); }
 .card h2, .card > h2 { font-size: var(--gr-fs-md); line-height: var(--gr-lh-tight); }
 .practice-question .ko-big { font-size: var(--gr-fs-lg); line-height: var(--gr-lh-tight); }
+.practice-question .ko-example-sentence {
+  margin: var(--gr-space-xs) 0 var(--gr-space-sm);
+}
 .study-video,
 .study-video video,
 .study-video iframe,
@@ -1477,7 +1483,46 @@ h1, h2, .brand, .card h2, .card h3 {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "Noto Sans SC", "Apple SD Gothic Neo", "Noto Sans KR", monospace;
   letter-spacing: -0.01em;
 }
-.example { font-size: 0.92rem; }
+.example { font-size: var(--gr-fs-base); }
+.example .ko-example-sentence {
+  display: block;
+  margin: 0;
+}
+.example .en.muted,
+.example .zh.muted {
+  /* Keep gloss at legacy ~0.92rem (~14.7px); do not shrink below that. */
+  font-size: max(0.92rem, var(--gr-fs-base));
+  font-weight: 400;
+}
+.practice-question #listen-result,
+.practice-question #spell-result {
+  margin-top: var(--gr-space-sm);
+}
+.practice-question #listen-result .ko-example-sentence,
+.practice-question #spell-result .ko-example-sentence {
+  margin-top: var(--gr-space-xs);
+  clear: both;
+}
+.practice-question #listen-result .ko-example-sentence .chip.gloss-speak,
+.practice-question #spell-result .ko-example-sentence .chip.gloss-speak,
+#spell-card .spell-answer .chip.gloss-speak,
+#spell-card .spell-bank .chip.gloss-speak {
+  display: inline-block;
+  vertical-align: middle;
+  margin-top: 0.15rem;
+  margin-left: 0;
+  flex-shrink: 0;
+}
+#spell-card .spell-answer,
+#spell-card .spell-bank {
+  margin-bottom: var(--gr-space-xs);
+}
+#spell-card .ko-speak-row,
+#listen-card .ko-speak-row {
+  max-width: 100%;
+  flex-wrap: wrap;
+  row-gap: 0.35rem;
+}
 .gloss-roma { font-style: normal; color: var(--muted); }
 .meaning .en,
 .meaning .zh,
