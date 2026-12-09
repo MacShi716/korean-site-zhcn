@@ -439,13 +439,23 @@ test("practice defects: tile mistakes, same-day review, and ungraded labels", as
     assert.equal(view.gateHidden, true);
     assert.equal(view.mistakes.p01.count, 3);
     await clickNav(page, "语法");
-    await page.evaluate(`(() => {
-      const button = document.querySelector(".panel.active [data-jump='materials']");
-      if (!button) return "missing";
-      button.click();
-      return "clicked";
-    })()`);
-    view = await storage(page);
+    // The grammar panel renders its jump button asynchronously; wait for it, then for the switch.
+    let jumped = "missing";
+    for (let i = 0; i < 100 && jumped !== "clicked"; i += 1) {
+      jumped = await page.evaluate(`(() => {
+        const button = document.querySelector(".panel.active [data-jump='materials']");
+        if (!button) return "missing";
+        button.click();
+        return "clicked";
+      })()`);
+      if (jumped !== "clicked") await new Promise((resolve) => setTimeout(resolve, 30));
+    }
+    assert.equal(jumped, "clicked");
+    for (let i = 0; i < 100; i += 1) {
+      view = await storage(page);
+      if (view.active === "panel-materials") break;
+      await new Promise((resolve) => setTimeout(resolve, 30));
+    }
     assert.equal(view.active, "panel-materials");
     assert.match(view.text, /学习资料/);
     await clickNav(page, "练习");

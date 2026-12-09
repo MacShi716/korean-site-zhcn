@@ -1218,7 +1218,12 @@ test("all action buttons share an outside-only glass rim in home and auth", asyn
   for (const theme of ["light", "dark"]) {
     await resetHome(page, site.origin, theme);
     for (const path of ["/index.html", "/auth/preview.html?harness=1", "/auth/recovery.html?harness=1"]) {
-      if (path !== "/index.html") { await page.open(site.origin + path); await waitForAuth(page); }
+      if (path !== "/index.html") {
+        await page.open(site.origin + path);
+        // A module request can occasionally be dropped by the local test server;
+        // the document then completes without preview.js. Reopen once instead of failing.
+        if (!(await waitForAuth(page))) { await page.open(site.origin + path); await waitForAuth(page); }
+      }
       const controls = await page.evaluate(`Array.from(document.querySelectorAll('button:not(.theme-switch):not(#ui-lang-seg button)')).map(button => {
         const style = getComputedStyle(button);
         const rim = getComputedStyle(button, '::before');

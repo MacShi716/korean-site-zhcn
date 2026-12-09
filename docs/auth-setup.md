@@ -66,10 +66,30 @@
    - **Twilio**：需购买可控号码；中国往往不是默认开通，韩国相对常见，以 Twilio 控制台国家能力为准。
    - **Vonage**：需申请中国/韩国 sender 与合规模板；韩国一般比中国容易落地。
    - 具体能否发到两国号码以你签约的套餐为准，部署前用真实号码各测一条。
-3. **在打开短信登录之前必须先开 CAPTCHA**（Supabase Dashboard → **Authentication** → **Bot and Abuse Protection** → **Enable CAPTCHA**）。推荐 **Cloudflare Turnstile** 或 **hCaptcha**。在 Dashboard 开启 CAPTCHA 后，**邮箱注册、邮箱登录与找回密码** 也会要求验证码，不只短信。
-4. **仓库尚未接入 CAPTCHA**：`auth/auth-service.js` 里的 `signInWithOtp`（短信）目前**没有**传 `captchaToken`。在 Dashboard 打开 CAPTCHA 并改 `smsProviderConfigured: true` 之前，必须先改前端并在真实页面上测通，否则短信与邮箱流程都会失败。
+3. **在打开短信登录之前必须先开 CAPTCHA**。推荐 **Cloudflare Turnstile**，也支持 **hCaptcha**。在 Dashboard 开启 CAPTCHA 后，**邮箱注册、邮箱登录与找回密码** 也会要求验证码，不只短信。按下面「CAPTCHA 接入顺序」做，顺序不能反。
+4. 前端已接入：配置 `captcha` 后，`signUp`、`signInWithPassword`、`resetPasswordForEmail`、`signInWithOtp`（短信）都会带 `options.captchaToken`；未配置时不加载任何第三方脚本、请求与之前完全一样。
 5. 同时配置 **Rate limits**。若只开短信、不接 CAPTCHA，攻击者可刷接口耗尽 **整项目默认约 30 条/小时** 的短信额度并产生费用。
 6. 上述 CAPTCHA 与限流都就绪后，再把 `auth/public-config.js` → `smsProviderConfigured: true`。
+
+### CAPTCHA 接入顺序（先前端、后 Dashboard）
+
+> 反过来做（先在 Dashboard 开 CAPTCHA）会让注册、登录、找回密码、短信**全部失败**，因为前端还没送 token。
+
+1. **拿密钥**（二选一，推荐 Turnstile）：
+   - Turnstile：Cloudflare Dashboard → **Turnstile** → **Add widget**。Hostname 填 `korean-site-zhcn.vercel.app` 和 `macshi716.github.io`（本地测可加 `localhost`），Widget mode 选 **Managed**。得到 **Site Key**（公开）和 **Secret Key**（保密）。
+   - hCaptcha：hcaptcha.com 控制台 → **Sites** → **New Site**，Hostnames 同上。Site Key 在站点设置里，**Secret Key** 在账号 Settings 里。
+2. **配置 site key**：`auth/public-config.js` 里填
+   ```js
+   captcha: { provider: "turnstile", siteKey: "<Site Key>" },   // 或 provider: "hcaptcha"
+   ```
+   这里只放 **Site Key**。**Secret Key 绝不进仓库**。
+3. **部署**：合并到 `main`，Vercel 与 GitHub Pages 发布。
+4. **真实页面测试**（此时 Dashboard 仍未开 CAPTCHA，服务端会忽略 token，所以流程不受影响）：打开 `/auth/preview.html` 与 `/auth/forgot.html`，确认「人机验证」卡片出现、能通过验证；点登录/注册/找回密码后组件会自动重置；浏览器控制台无报错。不登录仍可从首页继续学习。
+5. **最后才开 Dashboard**：Supabase Dashboard → **Authentication** → **Bot and Abuse Protection**（旧版在 Settings → Auth → Bot and Abuse Protection）→ **Enable CAPTCHA protection**，Provider 选与第 2 步一致，粘贴 **Secret Key**，保存。
+6. 开完后再在真实页面各测一次：邮箱注册、邮箱登录、找回密码（以及已开通的短信）。若出现「人机验证没有通过或已过期」，先核对 provider 是否一致、Hostname 是否包含当前域名。
+7. **回滚**：先在 Dashboard 关 CAPTCHA，再把 `captcha.provider` 清空并部署。
+
+行为说明：未完成验证就点按钮，不会发请求，页面提示「请先完成下面的人机验证」；token 用过一次或过期都会自动重置组件；`/auth/recovery.html`（设置新密码）不需要也不加载 CAPTCHA；本地模拟（`?harness=1`）不加载 CAPTCHA。开启 CAPTCHA 后，注册成功但没拿到会话时不会再自动用同一密码补登录（token 只能用一次），会提示用户去登录。
 
 前端：`signInWithOtp` + `verifyOtp`（type `sms`）。登录页对「发送验证码」有 **60 秒** 重发倒计时；不接受 `000000` 演示码。
 
@@ -132,8 +152,9 @@ supabase functions deploy oauth-qq --no-verify-jwt
 | `social.kakao.configured` | 显示 Kakao |
 | `social.wechat.configured` | 显示微信 |
 | `social.qq.configured` | 显示 QQ |
+| `captcha.provider` + `captcha.siteKey` | 加载 Turnstile / hCaptcha 组件，所有登录、注册、找回密码、短信请求带 `captchaToken` |
 
-**默认均为 `false`**，合并后主站外观与现在一致。
+**默认均为 `false`（`captcha` 为空字符串，即关闭）**，合并后主站外观与现在一致。
 
 浏览器端使用仓库自托管的 `@supabase/supabase-js` **2.119.2**（`auth/vendor/supabase-js.bundle.js`，esbuild 单文件打包；通过静态 `import` 加载，**不能**再套 SRI）。Edge Functions 使用 `npm:@supabase/supabase-js@2.119.2`，与前端版本一致。
 
@@ -158,7 +179,7 @@ supabase functions deploy oauth-qq --no-verify-jwt
 - [ ] 已设置 `OAUTH_STATE_HMAC_KEY`
 - [ ] 微信/QQ 回调域与互联平台登记一致
 - [ ] 集成时核对微信/QQ token 交换：部分文档写成 GET，本仓库 Edge Function 对 token 端点使用 **POST form**；以 `supabase/functions/oauth-wechat` / `oauth-qq` 源码为准联调
-- [ ] 若 Dashboard 已开 CAPTCHA，前端已传 `captchaToken`（短信与邮箱）后再打开对应开关
+- [ ] CAPTCHA：先填 `captcha.siteKey` 并部署、真实页面测通，**最后**才在 Dashboard 开 CAPTCHA 并填 Secret Key
 
 ## 已知限制
 

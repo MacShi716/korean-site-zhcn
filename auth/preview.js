@@ -9,6 +9,7 @@ import { publicConfig } from "./public-config.js";
 import { loginPageView, pendingLoginEmailKey, readRegisteredFlag, registeredLoginPath } from "./login-view.js";
 import { buildAuthUiModel } from "./ui-availability.js";
 import { COUNTRY_CODES } from "./phone.js";
+import { createCaptchaController } from "./captcha.js";
 
 const root = document.querySelector("#auth-app");
 const flow = document.body.dataset.authFlow === "recovery"
@@ -58,8 +59,11 @@ function startSmsCooldown() {
     smsCooldownTimer = setInterval(paintSmsCooldown, 1000);
   }
 }
+// Real pages only: the local harness never loads a third-party CAPTCHA script.
+const captcha = harnessOn ? createCaptchaController(null) : createCaptchaController(activeConfig);
 let service = createAuthService({
   config: activeConfig,
+  captcha,
   client: memory ? memory.client : null,
   location: window.location,
   loadAuthSettings: harnessOn ? async () => ({ mailerAutoconfirm: false }) : () => fetchAuthSettings(activeConfig),
@@ -460,6 +464,26 @@ banner.append(
       : "这是线上账号登录页。游客可以随时返回继续学习。这里不会读取或上传本机练习记录。") }),
 );
 
+const captchaBox = h("div", { id: "auth-captcha", className: "card", hidden: "hidden" }, []);
+const captchaSlot = h("div", { id: "auth-captcha-widget" }, []);
+
+function mountCaptcha() {
+  if (!captcha.enabled || flow === "recovery") return;
+  captchaBox.hidden = false;
+  captchaBox.replaceChildren(
+    h("h2", { text: "人机验证" }),
+    h("p", { className: "muted", text: "登录、注册、发验证码或找回密码前，请先完成这一步。不登录也能继续学习。" }),
+    captchaSlot,
+  );
+  captcha.setOnChange((state) => {
+    if (state === "expired") status.textContent = "人机验证已过期，请重新验证一次。";
+    else if (state === "error") status.textContent = userMessage("captcha_failed");
+  });
+  captcha.mount(captchaSlot).catch(() => {
+    status.textContent = userMessage("captcha_unavailable");
+  });
+}
+
 root.append(
   banner,
   status,
@@ -470,6 +494,7 @@ root.append(
   forgotNote,
   callbackBox,
   signedCard,
+  captchaBox,
   credentialsForm,
   forgotForm,
   recoveryForm,
@@ -522,6 +547,7 @@ async function boot() {
   }
   service = createAuthService({
     config: activeConfig,
+    captcha,
     client: created.client,
     location: window.location,
     loadAuthSettings: async () => {
@@ -548,4 +574,5 @@ async function boot() {
 }
 
 paintAvailability();
+mountCaptcha();
 boot();

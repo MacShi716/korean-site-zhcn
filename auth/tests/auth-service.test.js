@@ -764,7 +764,7 @@ test("source files ship no usable secret and keep the demo out of the home page"
     assert.match(html, /data-site-home/);
     assert.match(html, /回主页/);
     assert.match(html, /auth-chrome\.js\?v=20261208a/);
-    assert.match(html, /preview\.js\?v=20261208a/);
+    assert.match(html, /preview\.js\?v=20261209a/);
     assert.match(html, /<meta name="referrer" content="no-referrer">/);
     assert.match(html, /auth-topbar-leading/);
   }
