@@ -248,7 +248,7 @@ test("standalone translate page: chrome, layout, swap, live API, theme, and prac
     assert.ok(nav.others.some((href) => href === "nebula.html"));
     assert.ok(nav.others.some((href) => href === "index.html?panel=video"));
     assert.ok(nav.others.some((href) => href === "index.html?panel=3d"));
-    assert.ok(nav.others.some((href) => href === "index.html?panel=daily"));
+    assert.ok(nav.others.some((href) => href === "index.html?panel=review-hub"));
     assert.equal(nav.themeSwitches, 1);
     assert.deepEqual(nav.langLabels, ["中文", "한국어", "English"]);
   });

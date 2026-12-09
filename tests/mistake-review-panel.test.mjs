@@ -127,7 +127,7 @@ test("review panel empty state and due queue UI", async (t) => {
     let n = 0;
     (function check() {
       const el = document.getElementById('panel-review');
-      const ok = !!el && el.classList.contains('active')
+      const ok = !!el && !el.hidden && !!document.querySelector('#panel-review-hub.active')
         && (el.textContent.includes('今天没有到期') || el.textContent.includes('Nothing due today'));
       if (ok || ++n > 200) return resolve(ok);
       setTimeout(check, 25);

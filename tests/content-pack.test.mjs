@@ -29,6 +29,25 @@ const FILES = {
 const PACK = JSON.parse(readFileSync(new URL("../data/krdict-graded-300/graded-exercises-pack.json", import.meta.url), "utf8"));
 const VOCAB = JSON.parse(readFileSync(new URL("../data/krdict-graded-300/graded-vocab-300.json", import.meta.url), "utf8"));
 
+
+// 复习 merged the old 每日复习 / 错题复习 nav entries; open it on the 今日 tab.
+async function openTodayReview(page) {
+  const status = await page.evaluate(`new Promise((resolve) => {
+    const started = Date.now();
+    const tick = () => {
+      const nav = document.querySelector('#main-nav button[data-panel="review-hub"]');
+      if (nav && !document.querySelector('#panel-review-hub.active')) nav.click();
+      const tab = document.querySelector('#panel-review-hub.active [data-review-tab="today"]');
+      if (tab) { tab.click(); resolve("clicked"); return; }
+      if (Date.now() - started > 8000) resolve("missing");
+      else setTimeout(tick, 40);
+    };
+    tick();
+  })`);
+  assert.equal(status, "clicked", "复习 · 今日 not reachable");
+  await page.evaluate("new Promise((resolve) => requestAnimationFrame(() => resolve('ok')))");
+}
+
 test("content files keep the supplied SHA256", () => {
   for (const [rel, expected] of Object.entries(FILES)) {
     const body = readFileSync(new URL("../" + rel, import.meta.url));
@@ -287,7 +306,7 @@ test("graded practice, video, and real sign-in entry", async (t) => {
     await page.evaluate("document.getElementById('choice-check') && document.getElementById('choice-check').click()");
     assert.equal((await page.evaluate(`JSON.parse(localStorage.getItem('koreanSite_zhcn_draft_v01')).mistakes[${JSON.stringify(id)}].count`)), 1);
     await page.open(`${site.origin}/index.html`);
-    await clickButton(page, "每日复习");
+    await openTodayReview(page);
     await clickButton(page, "开始今日复习");
     const review = await page.evaluate("document.querySelector('#panel-practice').innerText");
     assert.equal(review.includes(item.targetKo), true);
@@ -313,7 +332,7 @@ test("graded practice, video, and real sign-in entry", async (t) => {
     assert.equal(saved.count, 1);
     assert.equal(saved.due, saved.id);
     await page.open(`${site.origin}/index.html`);
-    await clickButton(page, "每日复习");
+    await openTodayReview(page);
     const sawHint = await page.evaluate(`new Promise((resolve) => {
       const start = Date.now();
       const tick = () => {
@@ -358,7 +377,7 @@ test("graded practice, video, and real sign-in entry", async (t) => {
     assert.equal(saved.id, "match:" + item.id);
     assert.equal(saved.count, 1);
     await page.open(`${site.origin}/index.html`);
-    await clickButton(page, "每日复习");
+    await openTodayReview(page);
     await clickButton(page, "开始今日复习");
     const texts = await page.evaluate(`[...document.querySelectorAll(".match-item")].map((button) => button.textContent.trim()).sort()`);
     const expected = item.left.map((side) => side.textKo).concat(item.right.map((side) => side.textZh)).sort();
@@ -388,7 +407,7 @@ test("graded practice, video, and real sign-in entry", async (t) => {
     assert.equal(saved.count, 1);
     assert.equal(saved.text.includes(item.answerKo), false);
     await page.open(`${site.origin}/index.html`);
-    await clickButton(page, "每日复习");
+    await openTodayReview(page);
     await clickButton(page, "开始今日复习");
     const review = await page.evaluate("document.querySelector('#dictation-mount').innerText");
     assert.equal(review.includes(item.meaningHintZh), true);
@@ -412,7 +431,7 @@ test("graded practice, video, and real sign-in entry", async (t) => {
     const id = await page.evaluate(`Object.keys(JSON.parse(localStorage.getItem("koreanSite_zhcn_draft_v01")).mistakes)[0]`);
     assert.match(id, /^grammar:/);
     await page.open(`${site.origin}/index.html`);
-    await clickButton(page, "每日复习");
+    await openTodayReview(page);
     await clickButton(page, "开始今日复习");
     const reviewed = await page.evaluate("document.querySelector('#gex-choices').previousElementSibling.textContent.trim()");
     assert.equal(reviewed, prompt);

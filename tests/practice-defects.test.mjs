@@ -211,6 +211,25 @@ function storage(page) {
   })()`);
 }
 
+
+// 复习 merged the old 每日复习 / 错题复习 nav entries; open it on the 今日 tab.
+async function openTodayReview(page) {
+  const status = await page.evaluate(`new Promise((resolve) => {
+    const started = Date.now();
+    const tick = () => {
+      const nav = document.querySelector('#main-nav button[data-panel="review-hub"]');
+      if (nav && !document.querySelector('#panel-review-hub.active')) nav.click();
+      const tab = document.querySelector('#panel-review-hub.active [data-review-tab="today"]');
+      if (tab) { tab.click(); resolve("clicked"); return; }
+      if (Date.now() - started > 8000) resolve("missing");
+      else setTimeout(tick, 40);
+    };
+    tick();
+  })`);
+  assert.equal(status, "clicked", "复习 · 今日 not reachable");
+  await page.evaluate("new Promise((resolve) => requestAnimationFrame(() => resolve('ok')))");
+}
+
 test("practice defects: tile mistakes, same-day review, and ungraded labels", async (t) => {
   const site = await startSite();
   const page = await launchChrome();
@@ -255,7 +274,7 @@ test("practice defects: tile mistakes, same-day review, and ungraded labels", as
     assert.equal(kept.mistakes[ids[0]].count, 1);
     assert.equal(kept.active, "panel-practice");
     assert.equal(kept.gateHidden, true);
-    await clickButton(page, "每日复习");
+    await openTodayReview(page);
     const daily = await storage(page);
     assert.equal(daily.text.includes("开始今日复习"), true);
     assert.equal(await page.evaluate("document.getElementById('daily-start').disabled"), false);
@@ -287,7 +306,7 @@ test("practice defects: tile mistakes, same-day review, and ungraded labels", as
     assert.equal(ids.length, 1);
     assert.equal(saved.mistakes[ids[0]].count, 1);
     assert.equal(saved.reviewQueue.length, 1);
-    await clickButton(page, "每日复习");
+    await openTodayReview(page);
     const daily = await storage(page);
     assert.equal(await page.evaluate("document.getElementById('daily-start').disabled"), false);
     assert.doesNotMatch(daily.text, /今天没有到期条目/);
@@ -335,7 +354,7 @@ test("practice defects: tile mistakes, same-day review, and ungraded labels", as
     assert.equal((await storage(page)).mistakes[ids[0]].count, 1);
     await page.open(`${site.origin}/index.html`);
     assert.equal((await storage(page)).mistakes[ids[0]].count, 1);
-    await clickButton(page, "每日复习");
+    await openTodayReview(page);
     const daily = await storage(page);
     assert.equal(await page.evaluate("document.getElementById('daily-start').disabled"), false);
     for (const word of words) assert.equal(daily.text.includes(word), true, word);
@@ -379,7 +398,7 @@ test("practice defects: tile mistakes, same-day review, and ungraded labels", as
     assert.equal((await storage(page)).mistakes[ids[0]].count, 1);
     await page.open(`${site.origin}/index.html`);
     assert.equal((await storage(page)).mistakes[ids[0]].count, 1);
-    await clickButton(page, "每日复习");
+    await openTodayReview(page);
     const daily = await storage(page);
     assert.equal(await page.evaluate("document.getElementById('daily-start').disabled"), false);
     assert.equal(daily.text.includes(prompt), true);
