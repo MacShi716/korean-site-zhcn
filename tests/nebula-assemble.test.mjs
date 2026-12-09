@@ -191,4 +191,6 @@ test("the builtin catalog keeps known teaching items and the page does not uploa
   assert.match(translate, /nebula\.html/);
   assert.match(translate, /korean-site-auth-session/);
   assert.match(translate, /classList\.add\('signed'\)/);
+  assert.match(page, /glossSpeakBtnHTML/);
+  assert.match(page, /installKoSpeakDelegation/);
 });

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1",
+  "places": [
+    {
+      "id": "convenience",
+      "ko": "편의점",
+      "zh": "便利店",
+      "en": "convenience store",
+      "exampleKo": "편의점에서 물을 샀어요.",
+      "exampleZh": "在便利店买了水。",
+      "exampleEn": "I bought water at the convenience store.",
+      "x": -4.2,
+      "z": -1.5,
+      "w": 1.4,
+      "h": 1.1,
+      "d": 1,
+      "hue": 210
+    },
+    {
+      "id": "bus_stop",
+      "ko": "버스 정류장",
+      "zh": "公交车站",
+      "en": "bus stop",
+      "exampleKo": "버스 정류장에서 기다려요.",
+      "exampleZh": "在公交车站等车。",
+      "exampleEn": "Wait at the bus stop.",
+      "x": -1.4,
+      "z": -2.8,
+      "w": 0.6,
+      "h": 1.6,
+      "d": 0.5,
+      "hue": 45
+    },
+    {
+      "id": "subway",
+      "ko": "지하철역",
+      "zh": "地铁站",
+      "en": "subway station",
+      "exampleKo": "지하철역 입구가 저기예요.",
+      "exampleZh": "地铁入口在那边。",
+      "exampleEn": "The subway entrance is over there.",
+      "x": 1.6,
+      "z": -2.2,
+      "w": 1.8,
+      "h": 0.7,
+      "d": 1.4,
+      "hue": 280
+    },
+    {
+      "id": "cafe",
+      "ko": "카페",
+      "zh": "咖啡馆",
+      "en": "café",
+      "exampleKo": "카페에서 공부해요.",
+      "exampleZh": "在咖啡馆学习。",
+      "exampleEn": "I study at a café.",
+      "x": 3.8,
+      "z": -0.8,
+      "w": 1.3,
+      "h": 1.2,
+      "d": 1.1,
+      "hue": 25
+    },
+    {
+      "id": "school",
+      "ko": "학교",
+      "zh": "学校",
+      "en": "school",
+      "exampleKo": "학교에 갑니다.",
+      "exampleZh": "去学校。",
+      "exampleEn": "I go to school.",
+      "x": 0.2,
+      "z": 2.4,
+      "w": 2.2,
+      "h": 1.8,
+      "d": 1.6,
+      "hue": 160
+    }
+  ]
+}
