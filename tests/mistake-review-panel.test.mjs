@@ -114,12 +114,17 @@ test("review panel empty state and due queue UI", async (t) => {
     })();
   })`);
 
-  const emptyText = await chrome.evaluate(`
-    (function () {
+  // Poll: the panel may still show its loading card for a moment under load (was flaky in full runs).
+  const emptyText = await chrome.evaluate(`new Promise((resolve) => {
+    let n = 0;
+    (function check() {
       const el = document.getElementById('panel-review');
-      return el && el.classList.contains('active') && el.textContent.includes('今天没有到期') || el.textContent.includes('Nothing due today');
-    })()
-  `);
+      const ok = !!el && el.classList.contains('active')
+        && (el.textContent.includes('今天没有到期') || el.textContent.includes('Nothing due today'));
+      if (ok || ++n > 200) return resolve(ok);
+      setTimeout(check, 25);
+    })();
+  })`);
   assert.equal(emptyText, true);
 
   const store = emptyStore();
