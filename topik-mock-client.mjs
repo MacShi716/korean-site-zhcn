@@ -395,8 +395,34 @@ function submitExam(fromTimer) {
     levelLabel,
     shortened: activeSession.shortened,
   });
+  feedMistakeReview(lastResult);
   phase = "review";
   renderReview();
+}
+
+/** Wrong answered MC items go to the site's local mistake review; correct ones advance it. */
+function feedMistakeReview(result) {
+  const ks = globalThis.__koreanSite;
+  if (!ks || typeof ks.recordPanelAnswer !== "function" || !result || !Array.isArray(result.reviewMc)) return;
+  result.reviewMc.forEach((r) => {
+    if (!r || !r.item || r.pickedIndex < 0) return;
+    const item = r.item;
+    const listening = item.section === "listening";
+    const q = listening
+      ? listeningQuestionKo(item)
+      : [item.passageKo, item.stemKo].filter(Boolean).join("\n");
+    const prompt = { kind: "mcq", q, options: (item.choices || []).slice(), answerIndex: r.correctIndex };
+    if (listening && item.listenScript) prompt.speakKo = item.listenScript;
+    try {
+      ks.recordPanelAnswer({
+        panel: "topik-mock",
+        itemId: item.id,
+        ok: !!r.ok,
+        prompt,
+        answer: item.choices ? item.choices[r.pickedIndex] : null,
+      });
+    } catch (err) { /* never block results */ }
+  });
 }
 
 function renderReview() {
