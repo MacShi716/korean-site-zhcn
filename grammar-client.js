@@ -14,7 +14,7 @@
   let unitPromise = null;
   let unitUrlUsed = false;
 
-  const UNIT_VERSION = "20261209a";
+  const UNIT_VERSION = "20261209b";
   const UNIT_TEXT = {
     zh: { title: "表示「因为」的 11 种说法", hint: "-아/어서、-(으)니까、-느라고……一次对比清楚：卡片、对比表、怎么选、11 道练习。", open: "打开对比", loading: "加载中…", error: "没能打开，请刷新后再试。" },
     en: { title: "11 ways to say \"because\"", hint: "-아/어서, -(으)니까, -느라고 and more, side by side: cards, a table, how to choose, 11 drills (Chinese notes).", open: "Open", loading: "Loading…", error: "Could not open this unit. Please refresh." },

@@ -228,6 +228,9 @@ test("browser: one click from the grammar page, lazy load, cards, table, drills,
   })()`);
   assert.ok(covered.back >= covered.header - 1, `back button hidden under header: ${JSON.stringify(covered)}`);
 
+  // Active tab uses the site's active/secondary pairing (no secondary on the active one).
+  assert.equal(await chrome.evaluate(`(() => { const a = document.querySelector('.bu-tab.active'); return a && a.dataset.tab + ':' + a.classList.contains("secondary"); })()`), "flow:false");
+
   // Default tab is the chooser; cards tab shows 11 cards.
   assert.ok(await chrome.evaluate(`document.querySelectorAll("#panel-grammar .bu-flow li").length >= 5`));
   await chrome.evaluate(`document.querySelector('.bu-tab[data-tab="cards"]').click()`);
