@@ -197,6 +197,12 @@ a { color: var(--primary); }
 }
 .nav button .ico { font-size: 1.15rem; line-height: 1; }
 .nav button.active { color: var(--primary); background: var(--primary-soft); font-weight: 700; }
+.nav .nav-link, .nav button { position: relative; }
+.nav-due-badge {
+  position: absolute; top: 2px; right: 2px; min-width: 16px; height: 16px; padding: 0 4px;
+  border-radius: 999px; background: var(--danger); color: #fff; font-size: .55rem; font-weight: 700; line-height: 16px;
+  text-align: center; pointer-events: none;
+}
 
 .empty { text-align: center; padding: 28px 12px; color: var(--muted); }
 .toast {
@@ -515,9 +521,9 @@ body.draft-return-open { padding-bottom: 72px; }
 
 </style>
 <link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="golden-ratio.css?v=20261207b">
-<link rel="stylesheet" href="scene3d/scene3d.css?v=20261207b">
-<script src="theme.js?v=20261207b" defer></script>
+<link rel="stylesheet" href="golden-ratio.css?v=20261207d">
+<link rel="stylesheet" href="scene3d/scene3d.css?v=20261207d">
+<script src="theme.js?v=20261207d" defer></script>
 </head>
 <body>
 <div class="app-header">
@@ -565,6 +571,8 @@ body.draft-return-open { padding-bottom: 72px; }
   <section class="panel" id="panel-settings" data-panel="settings"></section>
   <!-- AI -->
   <section class="panel" id="panel-ai" data-panel="ai"></section>
+  <!-- MISTAKE REVIEW (spaced repetition) -->
+  <section class="panel" id="panel-review" data-panel="review"></section>
   <!-- DAILY REVIEW -->
   <section class="panel" id="panel-daily" data-panel="daily"></section>
   <!-- FAVORITES -->
@@ -583,8 +591,9 @@ body.draft-return-open { padding-bottom: 72px; }
 <div class="toast" id="toast"></div>
 <div class="auth-gate" id="auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden></div>
 
-<script type="module" src="hanja-roots-browse-search-loader.mjs?v=20261207b"></script>
-<script defer src="hanja-roots-client.js?v=20261207c"></script>
+<script type="module" src="hanja-roots-browse-search-loader.mjs?v=20261207d"></script>
+<script type="module" src="mistake-review-loader.mjs?v=20261207d"></script>
+<script defer src="hanja-roots-client.js?v=20261207d"></script>
 <script>
 
 /********************
@@ -659,6 +668,16 @@ const I18N = {
     nav_grammar: "Grammar",
     nav_compose: "Make a sentence",
     nav_mistakes: "Mistakes",
+    nav_review: "Review",
+    reviewTitle: "Mistake review",
+    reviewHint: "Wrong answers return on a spaced schedule (1, 3, 7, 14 days). Correct clears the step; wrong resets to 1 day.",
+    reviewDueToday: "{n} due today",
+    reviewEmpty: "Nothing due today. Keep practicing — mistakes will show up here when they are due.",
+    reviewStart: "Review due items",
+    reviewNext: "Next",
+    reviewCheck: "Check",
+    reviewStoredFrom: "From: {panel}",
+    reviewUnsupported: "This item cannot be replayed yet. Skip or practice the original panel.",
     nav_settings: "Settings",
     nav_ai: "AI Tutor",
     meaningShow: "Show meanings:",
@@ -1197,6 +1216,16 @@ const I18N = {
     nav_grammar: "문법",
     nav_compose: "단어로 문장 만들기",
     nav_mistakes: "오답",
+    nav_review: "오답 복습",
+    reviewTitle: "오답 복습",
+    reviewHint: "틀린 항목은 1·3·7·14일 간격으로 다시 나옵니다. 맞히면 다음 단계, 틀리면 1일부터 다시 시작합니다.",
+    reviewDueToday: "오늘 복습 {n}개",
+    reviewEmpty: "오늘 복습할 오답이 없습니다. 연습을 이어가면 기한이 되면 여기에 표시됩니다.",
+    reviewStart: "복습 시작",
+    reviewNext: "다음",
+    reviewCheck: "확인",
+    reviewStoredFrom: "출처: {panel}",
+    reviewUnsupported: "아직 이 항목을 다시 풀 수 없습니다. 건너뛰거나 원래 패널에서 연습하세요.",
     nav_settings: "설정",
     nav_ai: "AI 튜터",
     meaningShow: "의미 표시:",
@@ -1732,6 +1761,16 @@ const I18N = {
     nav_grammar: "语法",
     nav_compose: "选词造句",
     nav_mistakes: "错题",
+    nav_review: "错题复习",
+    reviewTitle: "错题复习",
+    reviewHint: "答错的题按 1、3、7、14 天间隔再次出现；答对进入下一档，再错则从 1 天重来。",
+    reviewDueToday: "今日待复习 {n} 道",
+    reviewEmpty: "今天没有到期的错题。继续练习，到期后会出现在这里。",
+    reviewStart: "开始复习",
+    reviewNext: "下一题",
+    reviewCheck: "核对",
+    reviewStoredFrom: "来源：{panel}",
+    reviewUnsupported: "此题暂无法在复习里重做，可跳过或回对应面板练习。",
     nav_settings: "设置",
     nav_ai: "AI 导师",
     meaningShow: "显示释义:",
@@ -2732,7 +2771,7 @@ function detectWrongPart(typed, correct) {
   return 'other';
 }
 
-function recordMistake(itemId, stage, part, typed, correct) {
+function recordMistake(itemId, stage, part, typed, correct, reviewEntry) {
   if (!state.mistakes[itemId]) {
     state.mistakes[itemId] = { count:0, stages:{}, parts:{}, lastAt:null, lastStage:null, lastPart:null, lastTyped:null, lastCorrect:null };
   }
@@ -2748,6 +2787,9 @@ function recordMistake(itemId, stage, part, typed, correct) {
   m.lastCorrect = correct || null;
   saveState();
   enqueueReview(itemId, 0);
+  if (reviewEntry && window.__mistakeReview && typeof window.__mistakeReview.recordMistake === 'function') {
+    try { window.__mistakeReview.recordMistake(reviewEntry); } catch (err) { console.warn(err); }
+  }
   return p;
 }
 
@@ -3606,6 +3648,7 @@ const NAV = [
   {id:'nebula', icon:'🌌', key:'nav_nebula', href:'nebula.html'},
   {id:'3d', icon:'🧊', key:'nav_3d'},
   {id:'video', icon:'🎬', key:'nav_video'},
+  {id:'review', icon:'🔁', key:'nav_review'},
   {id:'daily', icon:'📅', key:'nav_daily'},
   {id:'favorites', icon:'⭐', key:'nav_favorites'},
   {id:'ai', icon:'🤖', key:'nav_ai'},
@@ -3615,6 +3658,15 @@ const NAV = [
   {id:'browse', icon:'📚', key:'nav_browse'},
   {id:'hanja-roots', icon:'🀄', key:'nav_hanja_roots'},
 ];
+function reviewDueCount() {
+  if (!window.__mistakeReview || typeof window.__mistakeReview.countDue !== 'function') return 0;
+  try { return window.__mistakeReview.countDue() || 0; } catch { return 0; }
+}
+function navDueBadgeHTML() {
+  const n = reviewDueCount();
+  if (!n) return '';
+  return '<span class="nav-due-badge">'+esc(String(n > 99 ? '99+' : n))+'</span>';
+}
 let currentPanel = 'practice';
 
 document.getElementById('nav-toggle').onclick = () => document.body.classList.toggle('nav-open');
@@ -3624,12 +3676,13 @@ function renderNav() {
   nav.innerHTML = NAV.map(n => {
     if (n.spacer) return '<div class="nav-spacer"></div>';
     if (n.sep) return '<div class="nav-sep" role="separator"></div>';
+    const badge = n.id === 'review' ? navDueBadgeHTML() : '';
     if (n.href) {
       return '<a class="nav-link'+(currentPanel===n.id?' active':'')+'" href="'+esc(n.href)+'" data-panel="'+n.id+'">'
-        +'<span class="ico">'+n.icon+'</span><span>'+esc(t(n.key))+'</span></a>';
+        +badge+'<span class="ico">'+n.icon+'</span><span>'+esc(t(n.key))+'</span></a>';
     }
     return '<button type="button" data-panel="'+n.id+'" class="'+(currentPanel===n.id?'active':'')+'">'
-      +'<span class="ico">'+n.icon+'</span><span>'+esc(t(n.key))+'</span></button>';
+      +badge+'<span class="ico">'+n.icon+'</span><span>'+esc(t(n.key))+'</span></button>';
   }).join('');
   nav.querySelectorAll('button').forEach(btn => {
     btn.onclick = () => { document.body.classList.remove('nav-open'); showPanel(btn.dataset.panel); };
@@ -3672,6 +3725,7 @@ function showPanel(id) {
     grammar: renderGrammar,
     compose: renderCompose,
     mistakes: renderMistakes,
+    review: renderReview,
     daily: renderDaily,
     translate: renderTranslate,
     favorites: renderFavorites,
@@ -4616,7 +4670,11 @@ function onChooseMeaning(i, btn) {
   } else {
     btn.classList.add('wrong');
     const stage = quiz._usage ? 'usage' : 'recognition';
-    recordMistake(it.id, stage, 'other', chosen.label, it.en);
+    const correctChoice = choices.find(function (c) { return c.correct; });
+    recordMistake(it.id, stage, 'other', chosen.label, it.en, {
+      panel: 'practice', itemId: it.id, prompt: { kind: 'meaning', id: it.id, usage: !!quiz._usage },
+      answer: correctChoice ? correctChoice.label : it.en
+    });
     toast(t('incorrect'));
   }
   showQuizResult(ok, it);
@@ -4635,7 +4693,9 @@ function onSpellingCheck(val) {
     quiz.correct += 1;
     toast(t('correct'));
   } else {
-    recordMistake(it.id, 'spelling', null, val, it.ko);
+    recordMistake(it.id, 'spelling', null, val, it.ko, {
+      panel: 'practice', itemId: it.id, prompt: { kind: 'spelling', id: it.id }, answer: it.ko
+    });
     toast(t('incorrect'));
   }
   const fb = document.getElementById('q-feedback');
@@ -4742,7 +4802,9 @@ function renderDictation() {
     const ok = normalizeAnswer(val) === normalizeAnswer(it.ko);
     const fb = document.getElementById('d-feedback');
     const first = sessionRecord();
-    dictAttempt = { id: it.id, ok: ok, explainOpen: false, part: (!ok && (first || !session)) ? recordMistake(it.id, 'listening', null, val, it.ko) : null };
+    dictAttempt = { id: it.id, ok: ok, explainOpen: false, part: (!ok && (first || !session)) ? recordMistake(it.id, 'listening', null, val, it.ko, {
+      panel: 'practice', itemId: it.id, prompt: { kind: 'dictation', id: it.id }, answer: it.ko
+    }) : null };
     if (typeof restoreDictAttempt === 'function') restoreDictAttempt();
     else fb.innerHTML = '<span class="'+(ok?'result-ok':'result-bad')+'">'+esc(ok?t('correct'):t('incorrect'))+'</span>';
     toast(ok ? t('correct') : t('incorrect'));
@@ -4985,6 +5047,261 @@ function renderCompose() {
   } else {
     paintWordList([]);
   }
+}
+
+/********************
+ * Mistake review panel (?panel=review)
+ ********************/
+let reviewQuiz = null;
+
+function reviewPanelLabel(panel) {
+  const map = { 'hanja-roots': 'nav_hanja_roots', practice: 'nav_practice', grammar: 'nav_grammar' };
+  const key = map[panel];
+  return key ? t(key) : panel;
+}
+
+function renderReview() {
+  const el = document.getElementById('panel-review');
+  if (!el) return;
+  const due = (window.__mistakeReview && window.__mistakeReview.listDue) ? (window.__mistakeReview.listDue() || []) : [];
+  const dueN = due.length;
+  if (!reviewQuiz || !reviewQuiz.active || reviewQuiz.queue.length === 0) {
+    reviewQuiz = null;
+  }
+  let head = '<div class="card"><h2>'+esc(t('reviewTitle'))+'</h2>'
+    +'<p class="muted">'+esc(t('reviewHint'))+'</p>'
+    +'<p class="muted"><strong>'+esc(tf('reviewDueToday', { n: dueN }))+'</strong></p>';
+  if (!dueN) {
+    head += '</div><div class="card empty">'+esc(t('reviewEmpty'))+'</div>';
+    el.innerHTML = head;
+    installKoSpeakDelegation();
+    return;
+  }
+  if (!reviewQuiz) {
+    head += '<div class="row"><button type="button" class="btn" id="review-start">'+esc(t('reviewStart'))+'</button></div></div>';
+    el.innerHTML = head;
+    const start = document.getElementById('review-start');
+    if (start) start.onclick = function () {
+      reviewQuiz = { active: true, queue: due.slice(), index: 0, round: { picked: null, checked: false, ok: false } };
+      renderReview();
+    };
+    installKoSpeakDelegation();
+    return;
+  }
+  head += '</div>';
+  const cur = reviewQuiz.queue[reviewQuiz.index];
+  if (!cur) {
+    reviewQuiz = null;
+    renderReview();
+    return;
+  }
+  el.innerHTML = head + '<div id="review-question-mount"><p class="muted">'+esc(t('hanjaPackLoading'))+'</p></div>';
+  paintReviewQuestion(document.getElementById('review-question-mount'), cur, reviewQuiz.round);
+  installKoSpeakDelegation();
+}
+
+function paintReviewQuestion(mount, stored, round) {
+  if (!mount || !stored) return;
+  const meta = '<p class="muted">'+esc(tf('reviewStoredFrom', { panel: reviewPanelLabel(stored.panel) }))+'</p>';
+  if (stored.panel === 'hanja-roots') {
+    ensureHanjaPractice().then(function (ok) {
+      if (!ok || !hanjaRootsHelper() || !hanjaPracticePack) {
+        mount.innerHTML = meta + '<div class="card empty">'+esc(t('hanjaPackError'))+'</div>';
+        return;
+      }
+      const spec = stored.prompt || {};
+      const token = spec.token || '';
+      const q = spec.mode === 'hanja-pick-word'
+        ? hanjaRootsHelper().buildPickWordQuestion(hanjaPracticePack, token)
+        : hanjaRootsHelper().buildPickRootQuestion(hanjaPracticePack, token);
+      mount.innerHTML = meta + reviewHanjaQuestionHTML(q, spec.mode, round);
+      bindReviewHanjaHandlers(mount, stored, q, spec.mode, round);
+    });
+    return;
+  }
+  if (stored.panel === 'practice') {
+    const html = reviewPracticeQuestionHTML(stored, round);
+    if (html) {
+      mount.innerHTML = meta + html;
+      bindReviewPracticeHandlers(mount, stored, round);
+      return;
+    }
+  }
+  mount.innerHTML = meta + '<div class="card empty">'+esc(t('reviewUnsupported'))+'</div>'
+    +'<div class="row"><button type="button" class="btn secondary" id="review-skip">'+esc(t('reviewNext'))+'</button></div>';
+  const skip = document.getElementById('review-skip');
+  if (skip) skip.onclick = function () { reviewAdvanceQueue(); };
+}
+
+function reviewHanjaQuestionHTML(q, mode, round) {
+  if (!q || !q.word) return '<div class="card empty">'+esc(t('reviewUnsupported'))+'</div>';
+  let body = '<div class="card practice-question"><h3>'+esc(mode === 'hanja-pick-word' ? t('pmHanjaPickWord') : t('pmHanjaPickRoot'))+'</h3>';
+  if (mode === 'hanja-pick-root') {
+    body += '<p>'+koTextHTML(q.word.ko)+'</p><div class="row">';
+    (q.options || []).forEach(function (ch) {
+      const on = round.picked === ch;
+      body += '<button type="button" class="btn '+(on ? '' : 'secondary')+' hanja-opt" data-pick="'+esc(ch)+'"'+(round.checked ? ' disabled' : '')+'><span class="badge hanja">'+esc(ch)+'</span></button>';
+    });
+    body += '</div>';
+  } else {
+    body += '<p><span class="badge hanja">'+esc(q.root && q.root.char ? q.root.char : '')+'</span></p><div class="choices">';
+    (q.options || []).forEach(function (w) {
+      if (!w) return;
+      const on = round.picked === w.id;
+      body += '<button type="button" class="choice-opt btn '+(on ? '' : 'secondary')+'" data-pick="'+esc(w.id)+'"'+(round.checked ? ' disabled' : '')+'>'+koTextHTML(w.ko)+'</button>';
+    });
+    body += '</div>';
+  }
+  body += '<div class="row" style="margin-top:10px"><button type="button" class="btn" id="review-check"'+(round.picked && !round.checked ? '' : ' disabled')+'>'+esc(t('reviewCheck'))+'</button>';
+  if (round.checked) body += '<button type="button" class="btn" id="review-next">'+esc(t('reviewNext'))+'</button>';
+  body += '</div><div id="review-result"></div></div>';
+  return body;
+}
+
+function bindReviewHanjaHandlers(mount, stored, q, mode, round) {
+  mount.querySelectorAll('[data-pick]').forEach(function (btn) {
+    btn.onclick = function () {
+      if (round.checked) return;
+      round.picked = btn.getAttribute('data-pick');
+      paintReviewQuestion(mount, stored, round);
+    };
+  });
+  const check = mount.querySelector('#review-check');
+  if (check) check.onclick = function () {
+    if (!round.picked || round.checked) return;
+    round.checked = true;
+    round.ok = mode === 'hanja-pick-root' ? round.picked === q.answerChar : round.picked === q.answerWordId;
+    reviewGradeStored(stored, round.ok);
+    const fb = mount.querySelector('#review-result');
+    if (fb) fb.innerHTML = resultBarHTML(round.ok) + (mode === 'hanja-pick-word' && q.word ? '<p>'+koTextHTML(q.word.ko)+'</p>' : '');
+    paintReviewQuestion(mount, stored, round);
+  };
+  const next = mount.querySelector('#review-next');
+  if (next) next.onclick = function () { reviewAdvanceQueue(); };
+}
+
+function reviewPracticeQuestionHTML(stored, round) {
+  const spec = stored.prompt || {};
+  const kind = spec.kind;
+  if (kind === 'choice') {
+    const item = gradedById('choice', spec.id);
+    if (!item) return null;
+    const options = (item.options || []).slice();
+    let h = '<div class="card practice-question"><h3>'+esc(t('sub_choice'))+'</h3><p>'+esc(item.promptZh || '')+'</p>'
+      +'<div>'+koBigHTML(item.targetKo || '')+'</div><div class="row">';
+    options.forEach(function (opt) {
+      const on = round.picked === opt.id;
+      h += '<button type="button" class="btn '+(on ? '' : 'secondary')+'" data-pick="'+esc(opt.id)+'"'+(round.checked ? ' disabled' : '')+'>'+esc(opt.textZh || '')+'</button>';
+    });
+    h += '</div>'+reviewCheckRowHTML(round)+'</div>';
+    return h;
+  }
+  if (kind === 'reading') {
+    const item = readingById(spec.id);
+    if (!item) return null;
+    let h = '<div class="card practice-question"><h3>'+esc(t('readingGrade'))+'</h3>'
+      +'<div>'+koBigHTML(item.contextKo || '')+'</div><p>'+koTextHTML(item.promptKo || '')+'</p><div class="choices">';
+    (item.options || []).forEach(function (opt) {
+      const on = round.picked === opt.id;
+      const label = opt.text || '';
+      h += '<span class="ko-speak-row"><button type="button" class="btn '+(on ? '' : 'secondary')+'" data-pick="'+esc(opt.id)+'"'+(round.checked ? ' disabled' : '')+'>'+esc(label)+'</button>'+glossSpeakBtnHTML(label)+'</span>';
+    });
+    h += '</div>'+reviewCheckRowHTML(round)+'</div>';
+    return h;
+  }
+  if (kind === 'meaning' || kind === 'spelling') {
+    const it = getItem(spec.id);
+    if (!it) return null;
+    let h = '<div class="card practice-question"><h3>'+esc(t('nav_practice'))+'</h3><div>'+koBigHTML(it.ko)+'</div>';
+    if (kind === 'spelling') {
+      h += '<div class="field"><input type="text" id="review-spell" autocomplete="off"'+(round.checked ? ' disabled' : '')+' value="'+esc(round.picked || '')+'"></div>';
+    } else {
+      h += '<p class="muted">'+meaningHTML(it)+'</p>';
+    }
+    h += reviewCheckRowHTML(round, { spelling: kind === 'spelling' })+'</div>';
+    return h;
+  }
+  return null;
+}
+
+function reviewCheckRowHTML(round, opts) {
+  const spelling = opts && opts.spelling;
+  const canCheck = !round.checked && (spelling ? true : !!round.picked);
+  let h = '<div class="row" style="margin-top:10px"><button type="button" class="btn" id="review-check"'+(canCheck ? '' : ' disabled')+'>'+esc(t('reviewCheck'))+'</button>';
+  if (round.checked) h += '<button type="button" class="btn" id="review-next">'+esc(t('reviewNext'))+'</button>';
+  h += '</div><div id="review-result"></div>';
+  return h;
+}
+
+function bindReviewPracticeHandlers(mount, stored, round) {
+  const spec = stored.prompt || {};
+  mount.querySelectorAll('[data-pick]').forEach(function (btn) {
+    btn.onclick = function () {
+      if (round.checked) return;
+      round.picked = btn.getAttribute('data-pick');
+      const box = document.getElementById('review-question-mount');
+      if (box) paintReviewQuestion(box, stored, round);
+    };
+  });
+  const spell = mount.querySelector('#review-spell');
+  if (spell && !round.checked) {
+    spell.oninput = function () { round.picked = spell.value; };
+  }
+  const check = mount.querySelector('#review-check');
+  if (check) check.onclick = function () {
+    if (round.checked) return;
+    if (spec.kind === 'spelling' && spell) round.picked = spell.value;
+    if (!round.picked && spec.kind !== 'spelling') return;
+    round.checked = true;
+    if (spec.kind === 'choice') {
+      const item = gradedById('choice', spec.id);
+      round.ok = item && round.picked === item.answerOptionId;
+    } else if (spec.kind === 'reading') {
+      const item = readingById(spec.id);
+      round.ok = item && round.picked === item.answerOptionId;
+    } else if (spec.kind === 'spelling') {
+      const it = getItem(spec.id);
+      round.ok = it && normalizeAnswer(round.picked) === normalizeAnswer(it.ko);
+    } else if (spec.kind === 'meaning') {
+      round.ok = String(round.picked) === String(stored.answer);
+    }
+    reviewGradeStored(stored, round.ok);
+    const fb = mount.querySelector('#review-result');
+    if (fb) fb.innerHTML = resultBarHTML(round.ok);
+    const box = document.getElementById('review-question-mount');
+    if (box) paintReviewQuestion(box, stored, round);
+  };
+  const next = mount.querySelector('#review-next');
+  if (next) next.onclick = function () { reviewAdvanceQueue(); };
+}
+
+function reviewGradeStored(stored, ok) {
+  if (!window.__mistakeReview) return;
+  if (ok && typeof window.__mistakeReview.recordCorrect === 'function') {
+    window.__mistakeReview.recordCorrect({ panel: stored.panel, itemId: stored.itemId });
+    toast(t('correct'));
+  } else if (!ok && typeof window.__mistakeReview.recordMistake === 'function') {
+    window.__mistakeReview.recordMistake({
+      panel: stored.panel,
+      itemId: stored.itemId,
+      prompt: stored.prompt,
+      answer: stored.answer
+    });
+    toast(t('incorrect'));
+  }
+  renderNav();
+}
+
+function reviewAdvanceQueue() {
+  if (!reviewQuiz) { renderReview(); return; }
+  reviewQuiz.index += 1;
+  const fresh = (window.__mistakeReview && window.__mistakeReview.listDue) ? (window.__mistakeReview.listDue() || []) : [];
+  if (reviewQuiz.index >= reviewQuiz.queue.length) {
+    reviewQuiz = fresh.length ? { active: true, queue: fresh.slice(), index: 0, round: { picked: null, checked: false, ok: false } } : null;
+  } else {
+    reviewQuiz.round = { picked: null, checked: false, ok: false };
+  }
+  renderReview();
 }
 
 /********************
@@ -6580,7 +6897,7 @@ function renderAll() {
 const KNOWN_ENTRY_PANELS = {
   about:1, features:1, 'login-help':1, 'ai-help':1, 'site-status':1,
   browse:1, 'hanja-roots':1, practice:1, dictation:1, grammar:1, compose:1, mistakes:1,
-  'grammar-ex':1, daily:1, translate:1, favorites:1, materials:1, settings:1, ai:1, video:1, '3d':1
+  'grammar-ex':1, review:1, daily:1, translate:1, favorites:1, materials:1, settings:1, ai:1, video:1, '3d':1
 };
 const KNOWN_ENTRY_MODES = { tiles:1, match:1, dictation:1, grammar:1, quiz:1, choice:1, reading:1, 'hanja-pick-word':1, 'hanja-pick-root':1 };
 function bootEntry() {
@@ -7364,7 +7681,14 @@ function renderHanjaExercise() {
     if (session.mode === 'hanja-pick-root') hanjaRound.ok = hanjaRound.picked === q.answerChar;
     else hanjaRound.ok = hanjaRound.picked === q.answerWordId;
     const first = sessionRecord();
-    if (!hanjaRound.ok && first) recordMistake(q.mistakeId, 'recognition', null, hanjaRound.picked, session.mode === 'hanja-pick-root' ? q.answerChar : q.answerWordId);
+    if (!hanjaRound.ok && first) {
+      const hrToken = session.order[session.index];
+      recordMistake(q.mistakeId, 'recognition', null, hanjaRound.picked, session.mode === 'hanja-pick-root' ? q.answerChar : q.answerWordId, {
+        panel: 'hanja-roots', itemId: q.mistakeId,
+        prompt: { mode: session.mode, token: hrToken },
+        answer: session.mode === 'hanja-pick-root' ? q.answerChar : q.answerWordId
+      });
+    }
     const fb = document.getElementById('hanja-result');
     if (fb) fb.innerHTML = hanjaExerciseFeedbackHTML(q, hanjaRound);
     renderPractice();
@@ -7696,7 +8020,9 @@ function renderGradedChoice() {
     choiceRound.checked = true;
     choiceRound.ok = choiceRound.picked === item.answerOptionId;
     const first = sessionRecord();
-    if (!choiceRound.ok && first) recordMistake('choice:' + item.id, 'recognition', null, choiceRound.picked, '');
+    if (!choiceRound.ok && first) recordMistake('choice:' + item.id, 'recognition', null, choiceRound.picked, '', {
+      panel: 'practice', itemId: 'choice:' + item.id, prompt: { kind: 'choice', id: item.id }, answer: item.answerOptionId
+    });
     renderPractice();
   };
   const next = document.getElementById('choice-next');
@@ -7746,7 +8072,9 @@ function renderReading() {
     readingRound.checked = true;
     readingRound.ok = readingRound.picked === item.answerOptionId;
     const first = sessionRecord();
-    if (!readingRound.ok && first) recordMistake('reading:' + item.id, 'recognition', null, readingRound.picked, '');
+    if (!readingRound.ok && first) recordMistake('reading:' + item.id, 'recognition', null, readingRound.picked, '', {
+      panel: 'practice', itemId: 'reading:' + item.id, prompt: { kind: 'reading', id: item.id }, answer: item.answerOptionId
+    });
     renderPractice();
   };
   const next = document.getElementById('choice-next');
@@ -7802,7 +8130,9 @@ function renderGradedTile() {
     gradedTileRound.checked = true;
     gradedTileRound.ok = gradedTileRound.picked.join(',') === item.answerTokenIds.join(',');
     const first = sessionRecord();
-    if (!gradedTileRound.ok && first) recordMistake('tile:' + item.id, 'spelling', null, gradedTileRound.picked.join(' '), '');
+    if (!gradedTileRound.ok && first) recordMistake('tile:' + item.id, 'spelling', null, gradedTileRound.picked.join(' '), '', {
+      panel: 'practice', itemId: 'tile:' + item.id, prompt: { kind: 'tile', id: item.id }, answer: item.targetKo || ''
+    });
     renderPractice();
   };
   const next = document.getElementById('tile-next');
@@ -7830,7 +8160,9 @@ function startGradedMatchTimer(item) {
       gradedMatchRound.ok = false;
       gradedMatchRound.timedOut = true;
       const first = sessionRecord();
-      if (first) recordMistake('match:' + item.id, 'recognition', null, '', '');
+      if (first) recordMistake('match:' + item.id, 'recognition', null, '', '', {
+        panel: 'practice', itemId: 'match:' + item.id, prompt: { kind: 'match', id: item.id }, answer: item.id
+      });
       renderPractice();
     }
   }, 200);
@@ -7919,7 +8251,9 @@ function renderGradedMatch() {
     gradedMatchRound.ok = gradedMatchRound.links.every(function (pair) { return expected[pair.l] === pair.r; });
     stopMatchTimer();
     const first = sessionRecord();
-    if (!gradedMatchRound.ok && first) recordMistake('match:' + item.id, 'recognition', null, '', '');
+    if (!gradedMatchRound.ok && first) recordMistake('match:' + item.id, 'recognition', null, '', '', {
+      panel: 'practice', itemId: 'match:' + item.id, prompt: { kind: 'match', id: item.id }, answer: item.id
+    });
     renderPractice();
   };
   const next = document.getElementById('match-next');
@@ -7957,7 +8291,9 @@ function renderGradedDictation() {
     const ok = (item.acceptedAnswersKo || []).some(function (answer) { return normalizeAnswer(answer) === normalizeAnswer(val); });
     const first = sessionRecord();
     dictAttempt = { id: item.id, ok: ok };
-    if (!ok && first) recordMistake('dict:' + item.id, 'listening', null, val, '');
+    if (!ok && first) recordMistake('dict:' + item.id, 'listening', null, val, '', {
+      panel: 'practice', itemId: 'dict:' + item.id, prompt: { kind: 'dict', id: item.id }, answer: item.ko || ''
+    });
     renderPractice();
   };
   const next = document.getElementById('d-next-session');
@@ -8024,7 +8360,9 @@ function renderPicWord() {
     picRound.checked = true;
     picRound.ok = picRound.picked === item.id;
     const first = sessionRecord();
-    if (!picRound.ok && first) recordMistake(newModeMistakeId('pic-word', item.id), 'recognition', null, picRound.picked, item.id);
+    if (!picRound.ok && first) recordMistake(newModeMistakeId('pic-word', item.id), 'recognition', null, picRound.picked, item.id, {
+      panel: 'practice', itemId: newModeMistakeId('pic-word', item.id), prompt: { kind: 'pic-word', id: item.id }, answer: item.id
+    });
     renderPractice();
   };
   const next = document.getElementById('pic-next');
@@ -8069,7 +8407,9 @@ function renderPicWordReverse() {
     picReverseRound.checked = true;
     picReverseRound.ok = picReverseRound.picked === item.id;
     const first = sessionRecord();
-    if (!picReverseRound.ok && first) recordMistake(newModeMistakeId('pic-word-reverse', item.id), 'recognition', null, picReverseRound.picked, item.id);
+    if (!picReverseRound.ok && first) recordMistake(newModeMistakeId('pic-word-reverse', item.id), 'recognition', null, picReverseRound.picked, item.id, {
+      panel: 'practice', itemId: newModeMistakeId('pic-word-reverse', item.id), prompt: { kind: 'pic-word-reverse', id: item.id }, answer: item.id
+    });
     renderPractice();
   };
   const next = document.getElementById('picrev-next');
@@ -8115,7 +8455,9 @@ function renderListenMeaning() {
     listenRound.checked = true;
     listenRound.ok = listenRound.picked === item.id;
     const first = sessionRecord();
-    if (!listenRound.ok && first) recordMistake(newModeMistakeId('listen-meaning', item.id), 'listening', null, listenRound.picked, item.id);
+    if (!listenRound.ok && first) recordMistake(newModeMistakeId('listen-meaning', item.id), 'listening', null, listenRound.picked, item.id, {
+      panel: 'practice', itemId: newModeMistakeId('listen-meaning', item.id), prompt: { kind: 'listen-meaning', id: item.id }, answer: item.id
+    });
     renderPractice();
   };
   const next = document.getElementById('listen-next');
@@ -8232,7 +8574,9 @@ function renderSpelling() {
     spellRound.ok = ok;
     spellRound.typed = typed;
     const first = sessionRecord();
-    if (!ok && first) recordMistake(newModeMistakeId('spelling', spellRound.token), 'spelling', null, typed, item.headwordKo);
+    if (!ok && first) recordMistake(newModeMistakeId('spelling', spellRound.token), 'spelling', null, typed, item.headwordKo, {
+      panel: 'practice', itemId: newModeMistakeId('spelling', spellRound.token), prompt: { kind: 'spelling-vocab', token: spellRound.token, id: item.id }, answer: item.headwordKo
+    });
     renderPractice();
   };
   const next = document.getElementById('spell-next');
@@ -8284,7 +8628,9 @@ function renderFlashcard() {
     flashRound.typed = typed || '';
     sessionRecord();
     if (!ok) {
-      recordMistake(newModeMistakeId('flashcard', item.id), 'recognition', null, typed || '', item.headwordKo);
+      recordMistake(newModeMistakeId('flashcard', item.id), 'recognition', null, typed || '', item.headwordKo, {
+        panel: 'practice', itemId: newModeMistakeId('flashcard', item.id), prompt: { kind: 'flashcard', id: item.id }, answer: item.headwordKo
+      });
       if (!flashRound.requeued) {
         flashRound.requeued = true;
         requeueFlashcard(item.id);
@@ -9196,7 +9542,9 @@ function renderTileMode() {
       }
     }
     const firstRecord = sessionRecord();
-    if (!tileRound.ok && firstRecord) recordMistake(tileMistakeId(sent), 'spelling', null, got.join(' '), answer.join(' '));
+    if (!tileRound.ok && firstRecord) recordMistake(tileMistakeId(sent), 'spelling', null, got.join(' '), answer.join(' '), {
+      panel: 'practice', itemId: tileMistakeId(sent), prompt: { kind: 'legacy-tile', sentenceId: sent && sent.id }, answer: answer.join(' ')
+    });
     renderPractice();
   };
   if (tileRound.checked) {
@@ -9359,7 +9707,9 @@ function renderMatchMode() {
       matchRound.lastWrongId = bad ? bad.l : null;
     }
     const firstRecord = sessionRecord();
-    if (!matchRound.ok && firstRecord) recordMistake(matchMistakeId(matchRound.ids), 'recognition', 'other', 'mismatch', matchRound.ids.join(','));
+    if (!matchRound.ok && firstRecord) recordMistake(matchMistakeId(matchRound.ids), 'recognition', 'other', 'mismatch', matchRound.ids.join(','), {
+      panel: 'practice', itemId: matchMistakeId(matchRound.ids), prompt: { kind: 'legacy-match', ids: matchRound.ids.slice() }, answer: matchRound.ids.join(',')
+    });
     renderPractice();
   };
   const matchNext = document.getElementById('match-next');
@@ -9463,7 +9813,9 @@ function renderGrammarExercise() {
       gex.ok = gex.choice === g.id;
       gex.explainOpen = false;
       const firstRecord = sessionRecord();
-      if (!gex.ok && firstRecord) recordMistake(grammarMistakeId(g), 'usage', 'other', gex.choice, g.id);
+      if (!gex.ok && firstRecord) recordMistake(grammarMistakeId(g), 'usage', 'other', gex.choice, g.id, {
+        panel: 'grammar', itemId: grammarMistakeId(g), prompt: { kind: 'grammar-ex', id: g.id }, answer: g.id
+      });
       renderPractice();
     };
   } else {
@@ -9582,9 +9934,12 @@ window.__koreanSite = {
   speakKo, speakKoFallback, speakKoWithEngineOrDevice, speakText, siteAsset, sanitizeKoVoiceChoice, applyKoVoiceEngine,
   getKoVoiceChoice, setKoVoiceChoice, KO_VOICE_ENGINE, KO_VOICE_ENGINES, KO_VOICE_ASSET_BASE, KO_VOICE_WORKER_REL, KO_TTS_RATE, KO_AUDIO_MANIFEST,
   glossSpeakBtnHTML, koBigHTML, koTextHTML, hasHangul, handleKoSpeakActivation, installKoSpeakDelegation,
-  videoStudy, ensureVideoStudyMeta, renderVideo,
+  videoStudy, ensureVideoStudyMeta, renderVideo, renderReview, reviewDueCount,
   renderScene3d, disposeScene3d, ensureScene3dModule, SCENE3D_ASSET_V
 };
+window.addEventListener('mistake-review-ready', function () {
+  if (typeof renderNav === 'function') renderNav();
+});
 </script>
 <script type="module">
   import { watchSiteSession } from "./auth/site-session.js";
