@@ -644,3 +644,65 @@ test("six new practice modes work with real clicks", async (t) => {
     }
   });
 });
+
+test("ko-example-sentence marks context lines and keeps read-aloud buttons", async (t) => {
+  const site = await startSite();
+  const page = await launchChrome();
+  t.after(async () => {
+    await page.close();
+    await new Promise((resolve) => site.server.close(resolve));
+  });
+
+  await page.setSize(390, 844, true);
+  await openFresh(page, site.origin);
+
+  const choiceView = await page.evaluate(`(() => {
+    const ex = document.querySelector(".practice-question .ko-example-sentence");
+    const stemSpeak = document.querySelector("#question-stem .gloss-speak");
+    const exSpeak = ex ? ex.querySelector(".gloss-speak") : null;
+    const styles = ex ? getComputedStyle(ex) : null;
+    return {
+      hasExample: !!ex,
+      exampleLong: !!(ex && ex.textContent.replace(/\\s+/g, " ").trim().length > 8),
+      stemSpeak: !!stemSpeak,
+      exampleSpeak: !!exSpeak,
+      fontPx: styles ? parseFloat(styles.fontSize) : 0,
+      fontFamily: styles ? styles.fontFamily : "",
+    };
+  })()`);
+  assert.equal(choiceView.hasExample, true, "choice question should render .ko-example-sentence");
+  assert.equal(choiceView.exampleLong, true);
+  assert.equal(choiceView.stemSpeak, true, "target word keeps koBigHTML read-aloud");
+  assert.equal(choiceView.exampleSpeak, true, "example line should use koTextHTML read-aloud");
+  assert.ok(choiceView.fontPx >= 18, `example sentence too small (${choiceView.fontPx}px)`);
+  assert.match(choiceView.fontFamily, /sans-serif|PingFang|Noto Sans|Segoe UI/i);
+
+  await clickNav(page, "词库");
+  assert.equal(await waitFor(page, ".reveal-mask"), true);
+  await page.evaluate("document.querySelector('.reveal-mask').click()");
+  assert.equal(await waitFor(page, ".example .ko-example-sentence"), true);
+  const cardView = await page.evaluate(`(() => {
+    const ko = document.querySelector(".example .ko-example-sentence");
+    return { hasKo: !!ko, speak: !!(ko && ko.querySelector(".gloss-speak")) };
+  })()`);
+  assert.equal(cardView.hasKo, true);
+  assert.equal(cardView.speak, true, "word card example should keep gloss-speak");
+
+  const browseGloss = await page.evaluate(`(() => {
+    const nodes = [...document.querySelectorAll("#panel-browse .example .en.muted, #panel-browse .example .zh.muted")];
+    const px = nodes.map((el) => parseFloat(getComputedStyle(el).fontSize));
+    return { minPx: px.length ? Math.min(...px) : null, count: px.length };
+  })()`);
+  if (browseGloss.count > 0) {
+    assert.ok(browseGloss.minPx >= 14.7, `word card EN/ZH gloss too small (${browseGloss.minPx}px)`);
+  }
+
+  await clickNav(page, "语法");
+  assert.equal(await waitFor(page, "#panel-grammar .grammar-example-list li"), true);
+  const glossSizes = await page.evaluate(`(() => {
+    const nodes = [...document.querySelectorAll("#panel-grammar .grammar-example-list li > .muted")];
+    const rows = nodes.map((el) => parseFloat(getComputedStyle(el).fontSize));
+    return { minPx: rows.length ? Math.min(...rows) : 0, rows };
+  })()`);
+  assert.ok(glossSizes.minPx >= 14.7, `example EN/ZH gloss too small (${glossSizes.minPx}px)`);
+});
