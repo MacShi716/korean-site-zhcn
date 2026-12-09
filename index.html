@@ -198,6 +198,9 @@ a { color: var(--primary); }
 .nav button .ico { font-size: 1.15rem; line-height: 1; }
 .nav button.active { color: var(--primary); background: var(--primary-soft); font-weight: 700; }
 .nav .nav-link, .nav button { position: relative; }
+.resume-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 12px; margin-bottom: 10px; }
+.resume-bar .resume-text { flex: 1 1 auto; min-width: 0; }
+.resume-bar .btn { padding: 6px 14px; }
 .nav-due-badge {
   position: absolute; top: 2px; right: 2px; min-width: 16px; height: 16px; padding: 0 4px;
   border-radius: 999px; background: var(--danger); color: #fff; font-size: .55rem; font-weight: 700; line-height: 16px;
@@ -720,6 +723,9 @@ const I18N = {
     nav_compose: "Make a sentence",
     nav_mistakes: "Mistakes",
     nav_review: "Review",
+    resumeLabel: "Last time",
+    resumeGo: "Continue",
+    resumeDismiss: "Hide",
     reviewTitle: "Mistake review",
     reviewHint: "Wrong answers return on a spaced schedule (1, 3, 7, 14 days). Correct clears the step; wrong resets to 1 day.",
     reviewDueToday: "{n} due today",
@@ -1335,6 +1341,9 @@ const I18N = {
     nav_compose: "단어로 문장 만들기",
     nav_mistakes: "오답",
     nav_review: "오답 복습",
+    resumeLabel: "지난번 학습",
+    resumeGo: "이어서 하기",
+    resumeDismiss: "닫기",
     reviewTitle: "오답 복습",
     reviewHint: "틀린 항목은 1·3·7·14일 간격으로 다시 나옵니다. 맞히면 다음 단계, 틀리면 1일부터 다시 시작합니다.",
     reviewDueToday: "오늘 복습 {n}개",
@@ -1947,6 +1956,9 @@ const I18N = {
     nav_compose: "选词造句",
     nav_mistakes: "错题",
     nav_review: "错题复习",
+    resumeLabel: "上次学到",
+    resumeGo: "继续学习",
+    resumeDismiss: "收起",
     reviewTitle: "错题复习",
     reviewHint: "答错的题按 1、3、7、14 天间隔再次出现；答对进入下一档，再错则从 1 天重来。",
     reviewDueToday: "今日待复习 {n} 道",
@@ -3942,6 +3954,89 @@ function bindPanelJumps(root) {
     btn.onclick = () => showPanel(btn.getAttribute('data-jump'));
   });
 }
+/********************
+ * Continue where you left off (local only, never auto-redirects the homepage)
+ ********************/
+const RESUME_KEY = 'korean_site_resume_v1';
+const RESUMABLE_PANELS = {
+  grammar:1, 'hangul-basics':1, 'hanja-roots':1, browse:1, review:1, daily:1, video:1, '3d':1,
+  'topik-mock':1, favorites:1, materials:1
+};
+let resumeBooting = true;
+let resumeDismissed = false;
+let pendingHangulTab = null;
+function readResume() {
+  try {
+    const row = JSON.parse(localStorage.getItem(RESUME_KEY) || 'null');
+    return row && RESUMABLE_PANELS[row.panel] ? row : null;
+  } catch (e) { return null; }
+}
+function markResume(entry) {
+  if (!entry || !RESUMABLE_PANELS[entry.panel]) return;
+  const prev = readResume();
+  const keepItem = prev && prev.panel === entry.panel ? prev.itemId : null;
+  const row = { panel: entry.panel, itemId: entry.itemId != null ? String(entry.itemId) : (keepItem || null), at: Date.now() };
+  try { localStorage.setItem(RESUME_KEY, JSON.stringify(row)); } catch (e) { /* private mode */ }
+}
+function resumePanelLabel(panel) {
+  if (panel === 'topik-mock') return t('mat_topik_mock');
+  const n = NAV.find(function (x) { return x.id === panel; });
+  return n && n.key ? t(n.key) : panel;
+}
+function resumeLabel(row) {
+  let label = resumePanelLabel(row.panel);
+  if (row.panel === 'grammar' && row.itemId) {
+    const pack = window.__grammarPanelClient && window.__grammarPanelClient.getPack ? window.__grammarPanelClient.getPack() : null;
+    const pt = pack && pack.points ? pack.points.find(function (p) { return p.id === row.itemId; }) : null;
+    if (pt) label += ' · ' + pt.pattern;
+  } else if (row.panel === 'hangul-basics' && (row.itemId === 'practice' || row.itemId === 'learn')) {
+    label += ' · ' + t(row.itemId === 'practice' ? 'hangulTabPractice' : 'hangulTabLearn');
+  }
+  return label;
+}
+function resumeBarHTML() {
+  const row = resumeDismissed ? null : readResume();
+  if (!row) return '';
+  return '<div class="card soft resume-bar" id="resume-bar" role="region" aria-label="'+esc(t('resumeLabel'))+'">'
+    +'<span class="resume-text muted">'+esc(t('resumeLabel'))+'：<strong>'+esc(resumeLabel(row))+'</strong></span>'
+    +'<button type="button" class="btn" id="resume-go">'+esc(t('resumeGo'))+'</button>'
+    +'<button type="button" class="btn ghost" id="resume-dismiss">'+esc(t('resumeDismiss'))+'</button></div>';
+}
+function mountResumeBar(el) {
+  if (!el) return;
+  const html = resumeBarHTML();
+  if (!html) return;
+  el.insertAdjacentHTML('afterbegin', html);
+  const go = el.querySelector('#resume-go');
+  if (go) go.onclick = goResume;
+  const no = el.querySelector('#resume-dismiss');
+  if (no) no.onclick = function () {
+    resumeDismissed = true;
+    const bar = document.getElementById('resume-bar');
+    if (bar) bar.remove();
+  };
+}
+function goResume() {
+  const row = readResume();
+  if (!row) return;
+  resumeDismissed = true;
+  if (row.panel === 'grammar' && row.itemId && window.__grammarPanelClient && window.__grammarPanelClient.openPoint) {
+    window.__grammarPanelClient.openPoint(row.itemId);
+  }
+  if (row.panel === 'hangul-basics' && (row.itemId === 'practice' || row.itemId === 'learn')) {
+    if (hangulBasicsPanel && typeof hangulBasicsPanel.setTab === 'function') hangulBasicsPanel.setTab(row.itemId);
+    else pendingHangulTab = row.itemId;
+  }
+  showPanel(row.panel);
+  if (row.panel === 'grammar' && row.itemId) {
+    let tries = 0;
+    (function scrollToPoint() {
+      const det = document.querySelector('#panel-grammar details[data-point-id="'+String(row.itemId).replace(/"/g, '')+'"]');
+      if (det) { det.open = true; det.scrollIntoView({ block: 'start' }); return; }
+      if (++tries < 60 && currentPanel === 'grammar') setTimeout(scrollToPoint, 50);
+    })();
+  }
+}
 function showPanel(id) {
   if (currentPanel === '3d' && id !== '3d') disposeScene3d();
   if (id === 'translate') { location.replace('translate.html'); return; }
@@ -3950,6 +4045,7 @@ function showPanel(id) {
   else if (id === 'mistakes') { id = 'daily'; dailyJumpMistakes = true; }
   else if (id === 'grammar-ex') { quiz = null; practiceMode = 'grammar'; id = 'practice'; }
   currentPanel = id;
+  if (!resumeBooting) markResume({ panel: id });
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.dataset.panel === id));
   const mainEl = document.querySelector('.main');
   if (mainEl) {
@@ -5081,6 +5177,8 @@ function renderGrammar() {
       toast: toast,
       showPanel: showPanel,
       onOpenPractice: function () { quiz = null; practiceMode = 'grammar'; showPanel('practice'); },
+      onAnswer: recordPanelAnswer,
+      onOpenPoint: function (id) { markResume({ panel: 'grammar', itemId: id }); },
     });
   }
   el.innerHTML = '<div class="card"><p class="muted">'+esc(t('grammarLoadError'))+'</p></div>';
@@ -5271,7 +5369,7 @@ function renderCompose() {
 let reviewQuiz = null;
 
 function reviewPanelLabel(panel) {
-  const map = { 'hanja-roots': 'nav_hanja_roots', practice: 'nav_practice', grammar: 'nav_grammar' };
+  const map = { 'hanja-roots': 'nav_hanja_roots', practice: 'nav_practice', grammar: 'nav_grammar', 'hangul-basics': 'nav_hangul_basics', 'topik-mock': 'mat_topik_mock' };
   const key = map[panel];
   return key ? t(key) : panel;
 }
@@ -5333,6 +5431,12 @@ function paintReviewQuestion(mount, stored, round) {
       mount.innerHTML = meta + reviewHanjaQuestionHTML(q, spec.mode, round);
       bindReviewHanjaHandlers(mount, stored, q, spec.mode, round);
     });
+    return;
+  }
+  const gspec = stored.prompt || {};
+  if (gspec.kind === 'mcq' || gspec.kind === 'fill') {
+    mount.innerHTML = meta + reviewGenericQuestionHTML(stored, round);
+    bindReviewGenericHandlers(mount, stored, round);
     return;
   }
   if (stored.panel === 'practice') {
@@ -5486,6 +5590,90 @@ function bindReviewPracticeHandlers(mount, stored, round) {
     if (fb) fb.innerHTML = resultBarHTML(round.ok);
     const box = document.getElementById('review-question-mount');
     if (box) paintReviewQuestion(box, stored, round);
+  };
+  const next = mount.querySelector('#review-next');
+  if (next) next.onclick = function () { reviewAdvanceQueue(); };
+}
+
+/** Answers from grammar / hangul / TOPIK mock: feed mistake review + daily goal (local only). */
+function recordPanelAnswer(ev) {
+  if (!ev || !ev.panel || !ev.itemId) return;
+  const api = window.__mistakeReview;
+  try {
+    if (api && ev.ok && typeof api.recordCorrect === 'function') {
+      api.recordCorrect({ panel: ev.panel, itemId: ev.itemId });
+    } else if (api && !ev.ok && typeof api.recordMistake === 'function') {
+      api.recordMistake({ panel: ev.panel, itemId: ev.itemId, prompt: ev.prompt || null, answer: ev.answer == null ? null : ev.answer });
+    }
+  } catch (err) { console.warn(err); }
+  if (!ev.noDailyGoal) emitPracticeAnswer({ source: ev.panel, ok: !!ev.ok });
+  renderNav();
+}
+
+function reviewGenericQuestionHTML(stored, round) {
+  const spec = stored.prompt || {};
+  let h = '<div class="card practice-question">';
+  if (spec.hint) h += '<p class="muted">'+koTextHTML(String(spec.hint))+'</p>';
+  if (spec.q) h += '<p>'+koTextHTML(String(spec.q))+'</p>';
+  if (spec.speakKo) {
+    h += '<p><button type="button" class="btn secondary" id="review-generic-play">'+esc(t('hangulExPlay'))+'</button></p>';
+  }
+  if (spec.kind === 'mcq') {
+    h += '<div class="choices">';
+    (spec.options || []).forEach(function (opt, i) {
+      const on = round.picked === String(i);
+      h += '<button type="button" class="btn '+(on ? '' : 'secondary')+'" data-pick="'+i+'"'+(round.checked ? ' disabled' : '')+'>'+esc(String(opt))+'</button>';
+    });
+    h += '</div>';
+  } else {
+    h += '<div class="field"><input type="text" id="review-spell" autocomplete="off"'+(round.checked ? ' disabled' : '')+' value="'+esc(round.picked || '')+'"></div>';
+  }
+  if (round.checked && !round.ok) {
+    const right = spec.kind === 'mcq' ? (spec.options || [])[spec.answerIndex] : (spec.accept || [])[0];
+    if (right != null) h += '<p class="muted">'+esc(t('incorrect'))+' · '+koTextHTML(String(right))+'</p>';
+  }
+  h += reviewCheckRowHTML(round, { spelling: spec.kind !== 'mcq' })+'</div>';
+  return h;
+}
+
+function reviewGenericNormalize(s) {
+  return String(s == null ? '' : s).normalize('NFC').replace(/\s+/g, '').replace(/[.。!！?？~～]+$/g, '');
+}
+
+function bindReviewGenericHandlers(mount, stored, round) {
+  const spec = stored.prompt || {};
+  const play = mount.querySelector('#review-generic-play');
+  if (play) play.onclick = function () { speakKo(spec.speakKo); };
+  mount.querySelectorAll('[data-pick]').forEach(function (btn) {
+    btn.onclick = function () {
+      if (round.checked) return;
+      round.picked = btn.getAttribute('data-pick');
+      const box = document.getElementById('review-question-mount');
+      if (box) paintReviewQuestion(box, stored, round);
+    };
+  });
+  const spell = mount.querySelector('#review-spell');
+  if (spell && !round.checked) {
+    spell.oninput = function () { round.picked = spell.value; };
+    spell.onkeydown = function (e) { if (e.key === 'Enter') { const c = mount.querySelector('#review-check'); if (c) c.click(); } };
+  }
+  const check = mount.querySelector('#review-check');
+  if (check) check.onclick = function () {
+    if (round.checked) return;
+    if (spec.kind !== 'mcq' && spell) round.picked = spell.value;
+    if (spec.kind === 'mcq' && round.picked == null) return;
+    round.checked = true;
+    if (spec.kind === 'mcq') {
+      round.ok = Number(round.picked) === Number(spec.answerIndex);
+    } else {
+      const v = reviewGenericNormalize(round.picked);
+      round.ok = !!v && (spec.accept || []).some(function (a) { return reviewGenericNormalize(a) === v; });
+    }
+    reviewGradeStored(stored, round.ok);
+    const box = document.getElementById('review-question-mount');
+    if (box) paintReviewQuestion(box, stored, round);
+    const fb = document.querySelector('#review-question-mount #review-result');
+    if (fb) fb.innerHTML = resultBarHTML(round.ok);
   };
   const next = mount.querySelector('#review-next');
   if (next) next.onclick = function () { reviewAdvanceQueue(); };
@@ -6880,6 +7068,7 @@ function renderHangulBasics() {
     if (window.__hangulBasicsInit) {
       window.__hangulBasicsInit().then(function (panel) {
         hangulBasicsPanel = panel;
+        if (pendingHangulTab && typeof panel.setTab === 'function') { panel.setTab(pendingHangulTab); pendingHangulTab = null; }
         panel.render(el);
       }).catch(function () {
         showHangulBootError();
@@ -7166,6 +7355,8 @@ function bootEntry() {
   }
   if (requested && KNOWN_ENTRY_PANELS[requested]) showPanel(requested);
   else showPanel('practice');
+  resumeBooting = false;
+  if (requested && KNOWN_ENTRY_PANELS[requested]) markResume({ panel: currentPanel });
   const mode = qs.get('mode');
   if (mode && currentPanel === 'practice' && KNOWN_ENTRY_MODES[mode]) {
     quiz = null;
@@ -9635,6 +9826,7 @@ function renderPractice() {
   }
   el.innerHTML = practiceChromeHTML(mode);
   bindPracticeChrome(el);
+  mountResumeBar(el);
   notifyDailyGoalRender();
   const body = document.getElementById('practice-body');
   if (session && session.phase === 'done') {
@@ -10216,7 +10408,8 @@ window.__koreanSite = {
   glossSpeakBtnHTML, koBigHTML, koTextHTML, hasHangul, handleKoSpeakActivation, installKoSpeakDelegation,
   isPracticeActiveForDailyGoal, emitPracticeAnswer,
   videoStudy, ensureVideoStudyMeta, renderVideo, renderReview, reviewDueCount,
-  renderScene3d, disposeScene3d, ensureScene3dModule, SCENE3D_ASSET_V
+  renderScene3d, disposeScene3d, ensureScene3dModule, SCENE3D_ASSET_V,
+  recordPanelAnswer, markResume, readResume, goResume, RESUME_KEY
 };
 window.addEventListener('mistake-review-ready', function () {
   if (typeof renderNav === 'function') renderNav();
@@ -10234,6 +10427,8 @@ window.addEventListener('mistake-review-ready', function () {
       glossSpeakBtnHTML: (ko) => ks.glossSpeakBtnHTML(ko),
       romanizeHangul: (x) => ks.romanizeHangul(x),
       uiLang: () => ks.getState().uiLang,
+      onAnswer: (ev) => { if (typeof ks.recordPanelAnswer === "function") ks.recordPanelAnswer(ev); },
+      onTab: (tab) => { if (typeof ks.markResume === "function") ks.markResume({ panel: "hangul-basics", itemId: tab }); },
     };
     return Promise.resolve(createHangulBasicsPanel(deps));
   };

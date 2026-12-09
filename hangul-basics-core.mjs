@@ -288,6 +288,8 @@ export function htmlHasNestedButtons(html) {
 /**
  * @param {object} deps — esc, t, tf, speakKo, glossSpeakBtnHTML, romanizeHangul, uiLang
  */
+export const AUTO_NEXT_MS = 900;
+
 export function createHangulBasicsPanel(deps) {
   let data = null;
   let loadPromise = null;
@@ -458,6 +460,30 @@ export function createHangulBasicsPanel(deps) {
         root.querySelectorAll(".hangul-ex-opt").forEach((b) => {
           b.disabled = true;
         });
+        if (typeof deps.onAnswer === "function") {
+          const answerIndex = exercise.options.indexOf(exercise.kind === "listen" ? exercise.correctChar : exercise.correctSyllable);
+          const itemId = exercise.kind === "listen" ? "listen:" + exercise.correctChar : "read:" + exercise.correctSyllable;
+          try {
+            deps.onAnswer({
+              panel: "hangul-basics",
+              itemId,
+              ok,
+              answer: exercise.options[i],
+              prompt: exercise.kind === "listen"
+                ? { kind: "mcq", q: deps.t("hangulExListenHint"), speakKo: exercise.promptSpeak, options: exercise.options.slice(), answerIndex }
+                : { kind: "mcq", q: exercise.cho + " + " + exercise.jung, options: exercise.options.slice(), answerIndex },
+            });
+          } catch (err) { /* never block the drill */ }
+        }
+        if (ok) {
+          // Correct: go on by itself so learners don't have to tap "next" every time.
+          const answered = exercise;
+          setTimeout(() => {
+            if (exercise !== answered || !root.isConnected) return;
+            exercise = null;
+            render(root);
+          }, AUTO_NEXT_MS);
+        }
       };
     });
     const next = root.querySelector("#hangul-ex-next");
@@ -481,6 +507,7 @@ export function createHangulBasicsPanel(deps) {
       btn.onclick = () => {
         tab = btn.getAttribute("data-hangul-tab");
         exercise = null;
+        if (typeof deps.onTab === "function") deps.onTab(tab);
         render(root);
       };
     });
@@ -538,5 +565,16 @@ export function createHangulBasicsPanel(deps) {
       });
   }
 
-  return { render, ensureData, getData: () => data };
+  return {
+    render,
+    ensureData,
+    getData: () => data,
+    getTab: () => tab,
+    setTab: (next) => {
+      if (next === "learn" || next === "practice") {
+        tab = next;
+        exercise = null;
+      }
+    },
+  };
 }

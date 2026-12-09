@@ -35,6 +35,31 @@
     writeProgress(all);
   }
 
+  /** Spaces and end punctuation are not part of the answer (물 좀 주세요. == 물좀주세요). */
+  function normalizeFill(s) {
+    return String(s == null ? "" : s).normalize("NFC").replace(/\s+/g, "").replace(/[.。!！?？~～]+$/g, "");
+  }
+
+  function fillMatches(ex, val) {
+    const accept = ex.accept && ex.accept.length ? ex.accept : [ex.answer];
+    const v = normalizeFill(val);
+    return !!v && accept.some(function (a) { return normalizeFill(a) === v; });
+  }
+
+  function notifyAnswer(point, ex, ok, picked) {
+    if (!ui || typeof ui.onAnswer !== "function") return;
+    const prompt = ex.type === "choice"
+      ? { kind: "mcq", q: ex.promptZh, options: (ex.options || []).slice(), answerIndex: ex.answerIndex, hint: point.pattern }
+      : { kind: "fill", q: ex.promptZh, accept: (ex.accept && ex.accept.length ? ex.accept : [ex.answer]).slice(), hint: point.pattern };
+    try {
+      ui.onAnswer({ panel: "grammar", itemId: point.id + "/" + ex.id, ok: !!ok, prompt: prompt, answer: picked == null ? null : String(picked) });
+    } catch (e) { /* never block grading */ }
+  }
+
+  function openPoint(id) {
+    openId = id ? String(id) : null;
+  }
+
   function loadPack(siteAsset) {
     if (pack) return Promise.resolve(pack);
     if (loadPromise) return loadPromise;
@@ -145,7 +170,10 @@
   function bindInteractions(root, data) {
     root.querySelectorAll("details.grammar-point-card").forEach(function (det) {
       det.addEventListener("toggle", function () {
-        if (det.open) openId = det.getAttribute("data-point-id");
+        if (det.open) {
+          openId = det.getAttribute("data-point-id");
+          if (typeof ui.onOpenPoint === "function") ui.onOpenPoint(openId);
+        }
       });
     });
     const searchEl = root.querySelector("#grammar-search-input");
@@ -166,6 +194,7 @@
         if (!ex || ex.type !== "choice") return;
         const ok = idx === ex.answerIndex;
         recordAnswer(pid, eid, ok);
+        notifyAnswer(point, ex, ok, ex.options && ex.options[idx]);
         ui.toast(ok ? ui.t("grammarExCorrect") : ui.t("grammarExWrong"));
         paint(root, data);
       };
@@ -179,9 +208,9 @@
         const input = root.querySelector(".grammar-ex-fill[data-pid=\"" + pid + "\"][data-eid=\"" + eid + "\"]");
         if (!ex || ex.type !== "fill" || !input) return;
         const val = String(input.value || "").trim();
-        const accept = ex.accept || [ex.answer];
-        const ok = accept.some(function (a) { return String(a).trim() === val; });
+        const ok = fillMatches(ex, val);
         recordAnswer(pid, eid, ok);
+        notifyAnswer(point, ex, ok, val);
         ui.toast(ok ? ui.t("grammarExCorrect") : ui.t("grammarExWrong"));
         paint(root, data);
       };
@@ -313,6 +342,10 @@
     loadPack: loadPack,
     renderPanel: renderPanel,
     validatePoint: validatePoint,
+    fillMatches: fillMatches,
+    normalizeFill: normalizeFill,
+    openPoint: openPoint,
+    getOpenId: function () { return openId; },
     getPack: function () { return pack; },
     STORAGE_KEY: STORAGE_KEY,
   };
