@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "syllableTable": {
+    "consonants": ["ㄱ", "ㄴ", "ㄷ", "ㄹ", "ㅁ", "ㅂ", "ㅅ", "ㅇ", "ㅈ", "ㅎ"],
+    "vowels": ["ㅏ", "ㅓ", "ㅗ", "ㅜ", "ㅣ"]
+  },
+  "sections": [
+    {
+      "id": "vowels-basic",
+      "titleZh": "基本元音",
+      "titleEn": "Basic vowels",
+      "titleKo": "기본 모음",
+      "items": [
+        { "char": "ㅏ", "roma": "a", "zh": "大开口，舌位低，类似中文「啊」", "en": "open low vowel, like \"ah\"", "example": { "ko": "아이", "zh": "孩子", "en": "child" } },
+        { "char": "ㅑ", "roma": "ya", "zh": "在ㅏ前加 y 滑音，类似「呀」", "en": "ya, as in \"yah\"", "example": { "ko": "야구", "zh": "棒球", "en": "baseball" } },
+        { "char": "ㅓ", "roma": "eo", "zh": "开口的中元音、嘴唇不圆，介于「嗯」的舌位与「噢」的开口度之间", "en": "mid vowel, lips unrounded, between \"uh\" and open \"aw\"", "example": { "ko": "어머니", "zh": "母亲", "en": "mother" } },
+        { "char": "ㅕ", "roma": "yeo", "zh": "ㅓ加 y 滑音", "en": "yeo", "example": { "ko": "여자", "zh": "女子", "en": "woman" } },
+        { "char": "ㅗ", "roma": "o", "zh": "圆唇，类似「噢」", "en": "rounded o", "example": { "ko": "오늘", "zh": "今天", "en": "today" } },
+        { "char": "ㅛ", "roma": "yo", "zh": "ㅗ加 y 滑音", "en": "yo", "example": { "ko": "요리", "zh": "做菜", "en": "cooking" } },
+        { "char": "ㅜ", "roma": "u", "zh": "双唇突出，类似「乌」", "en": "rounded u", "example": { "ko": "우유", "zh": "牛奶", "en": "milk" } },
+        { "char": "ㅠ", "roma": "yu", "zh": "ㅜ加 y 滑音", "en": "yu", "example": { "ko": "유치원", "zh": "幼儿园", "en": "kindergarten" } },
+        { "char": "ㅡ", "roma": "eu", "zh": "扁唇、舌位中，韩语特有元音", "en": "unrounded \"eu\"", "example": { "ko": "음악", "zh": "音乐", "en": "music" } },
+        { "char": "ㅣ", "roma": "i", "zh": "扁唇前高元音，类似「衣」", "en": "high front i", "example": { "ko": "이름", "zh": "名字", "en": "name" } }
+      ]
+    },
+    {
+      "id": "vowels-compound",
+      "titleZh": "复合元音",
+      "titleEn": "Compound vowels",
+      "titleKo": "복합 모음",
+      "items": [
+        { "char": "ㅐ", "roma": "ae", "zh": "ㅏ与ㅣ合成音", "en": "ae", "example": { "ko": "개", "zh": "狗", "en": "dog" } },
+        { "char": "ㅒ", "roma": "yae", "zh": "ㅑ与ㅣ合成音", "en": "yae", "example": { "ko": "얘기", "zh": "话；이야기 的缩略", "en": "talk; short for 이야기" } },
+        { "char": "ㅔ", "roma": "e", "zh": "ㅓ与ㅣ趋向，接近「诶」", "en": "e", "example": { "ko": "세수", "zh": "洗脸", "en": "wash face" } },
+        { "char": "ㅖ", "roma": "ye", "zh": "ㅕ与ㅣ合成", "en": "ye", "example": { "ko": "예문", "zh": "例句", "en": "example sentence" } },
+        { "char": "ㅘ", "roma": "wa", "zh": "ㅗ+ㅏ", "en": "wa", "example": { "ko": "과자", "zh": "零食", "en": "snack" } },
+        { "char": "ㅙ", "roma": "wae", "zh": "ㅗ+ㅐ", "en": "wae", "example": { "ko": "왜", "zh": "为什么", "en": "why" } },
+        { "char": "ㅚ", "roma": "oe", "zh": "ㅗ+ㅣ，常读接近「weh」", "en": "oe (often [we])", "example": { "ko": "외국", "zh": "外国", "en": "foreign country" } },
+        { "char": "ㅝ", "roma": "wo", "zh": "ㅜ+ㅓ", "en": "wo", "example": { "ko": "원", "zh": "圆；韩元", "en": "circle; won" } },
+        { "char": "ㅞ", "roma": "we", "zh": "ㅜ+ㅔ", "en": "we", "example": { "ko": "웨이터", "zh": "服务员", "en": "waiter" } },
+        { "char": "ㅟ", "roma": "wi", "zh": "ㅜ+ㅣ", "en": "wi", "example": { "ko": "위", "zh": "上", "en": "above" } },
+        { "char": "ㅢ", "roma": "ui", "zh": "ㅡ+ㅣ，读音随位置变化", "en": "ui (varies by position)", "example": { "ko": "의자", "zh": "椅子", "en": "chair" } }
+      ]
+    },
+    {
+      "id": "consonants-basic",
+      "titleZh": "基本辅音",
+      "titleEn": "Basic consonants",
+      "titleKo": "기본 자음",
+      "items": [
+        { "char": "ㄱ", "roma": "g", "zh": "清软颚塞音，词首接近 g，收音接近 k", "en": "g / k (batchim)", "example": { "ko": "가다", "zh": "去", "en": "go" } },
+        { "char": "ㄴ", "roma": "n", "zh": "齿龈鼻音 n", "en": "n", "example": { "ko": "나무", "zh": "树", "en": "tree" } },
+        { "char": "ㄷ", "roma": "d", "zh": "清齿龈塞音，词首 d，收音 t", "en": "d / t (batchim)", "example": { "ko": "다리", "zh": "腿；桥", "en": "leg; bridge" } },
+        { "char": "ㄹ", "roma": "r", "zh": "颤音/闪音，词首近 r，收音近 l", "en": "r / l (batchim)", "example": { "ko": "라면", "zh": "泡面", "en": "ramen" } },
+        { "char": "ㅁ", "roma": "m", "zh": "双唇鼻音 m", "en": "m", "example": { "ko": "마음", "zh": "心", "en": "heart" } },
+        { "char": "ㅂ", "roma": "b", "zh": "清双唇塞音，词首 b，收音 p", "en": "b / p (batchim)", "example": { "ko": "바다", "zh": "海", "en": "sea" } },
+        { "char": "ㅅ", "roma": "s", "zh": "清齿龈擦音 s", "en": "s", "example": { "ko": "사과", "zh": "苹果", "en": "apple" } },
+        { "char": "ㅇ", "roma": "", "zh": "零声母占位；收音为鼻音 ng", "en": "zero onset; ng batchim", "example": { "ko": "아이", "zh": "孩子", "en": "child" } },
+        { "char": "ㅈ", "roma": "j", "zh": "清齿龈塞擦音，接近 j", "en": "j", "example": { "ko": "자다", "zh": "睡", "en": "sleep" } },
+        { "char": "ㅊ", "roma": "ch", "zh": "送气齿龈塞擦音 ch", "en": "aspirated ch", "example": { "ko": "차", "zh": "车；茶", "en": "car; tea" } },
+        { "char": "ㅋ", "roma": "k", "zh": "送气软颚塞音 k", "en": "aspirated k", "example": { "ko": "키", "zh": "钥匙；身高", "en": "key; height" } },
+        { "char": "ㅌ", "roma": "t", "zh": "送气齿龈塞音 t", "en": "aspirated t", "example": { "ko": "타다", "zh": "乘坐", "en": "ride" } },
+        { "char": "ㅍ", "roma": "p", "zh": "送气双唇塞音 p", "en": "aspirated p", "example": { "ko": "파도", "zh": "波浪", "en": "wave" } },
+        { "char": "ㅎ", "roma": "h", "zh": "声门擦音 h", "en": "h", "example": { "ko": "하다", "zh": "做", "en": "do" } }
+      ]
+    },
+    {
+      "id": "consonants-tense",
+      "titleZh": "紧音（双写）",
+      "titleEn": "Tense consonants",
+      "titleKo": "된소리",
+      "items": [
+        { "char": "ㄲ", "roma": "kk", "zh": "紧音 g，声带紧张、短促", "en": "tense kk", "example": { "ko": "꽃", "zh": "花", "en": "flower" } },
+        { "char": "ㄸ", "roma": "tt", "zh": "紧音 d", "en": "tense tt", "example": { "ko": "땅", "zh": "地", "en": "ground" } },
+        { "char": "ㅃ", "roma": "pp", "zh": "紧音 b", "en": "tense pp", "example": { "ko": "빵", "zh": "面包", "en": "bread" } },
+        { "char": "ㅆ", "roma": "ss", "zh": "紧音 s，更长更有力", "en": "tense ss", "example": { "ko": "쓰다", "zh": "写；用", "en": "write; use" } },
+        { "char": "ㅉ", "roma": "jj", "zh": "紧音 j", "en": "tense jj", "example": { "ko": "짜다", "zh": "咸；编织", "en": "salty; weave" } }
+      ]
+    },
+    {
+      "id": "consonants-aspirated",
+      "titleZh": "送气音",
+      "titleEn": "Aspirated consonants",
+      "titleKo": "거센소리",
+      "items": [
+        { "char": "ㅋ", "roma": "k", "zh": "ㄱ的送气版，带明显气流", "en": "aspirated k (from ㄱ)", "example": { "ko": "코", "zh": "鼻子", "en": "nose" } },
+        { "char": "ㅌ", "roma": "t", "zh": "ㄷ的送气版", "en": "aspirated t (from ㄷ)", "example": { "ko": "토끼", "zh": "兔子", "en": "rabbit" } },
+        { "char": "ㅍ", "roma": "p", "zh": "ㅂ的送气版", "en": "aspirated p (from ㅂ)", "example": { "ko": "포도", "zh": "葡萄", "en": "grape" } },
+        { "char": "ㅊ", "roma": "ch", "zh": "ㅈ的送气版", "en": "aspirated ch (from ㅈ)", "example": { "ko": "축구", "zh": "足球", "en": "soccer" } }
+      ]
+    },
+    {
+      "id": "batchim",
+      "titleZh": "收音（七种代表音）",
+      "titleEn": "Batchim (7 representative sounds)",
+      "titleKo": "받침 (대표 7음)",
+      "items": [
+        { "char": "ㄱ", "roma": "k", "zh": "收音读 k（如 각→[gak]）", "en": "batchim [k]", "example": { "ko": "책", "zh": "书", "en": "book" } },
+        { "char": "ㄴ", "roma": "n", "zh": "收音 n", "en": "batchim [n]", "example": { "ko": "산", "zh": "山", "en": "mountain" } },
+        { "char": "ㄷ", "roma": "t", "zh": "收音 t：舌尖抵住齿龈不放开；ㄷ、ㅅ、ㅈ、ㅊ、ㅌ、ㅎ 作收音都读 t（낫 读 [낟]）", "en": "batchim [t]: unreleased; ㄷ ㅅ ㅈ ㅊ ㅌ ㅎ all sound [t] (낫 → [낟])", "example": { "ko": "낫", "zh": "镰刀", "en": "sickle" } },
+        { "char": "ㄹ", "roma": "l", "zh": "收音 l", "en": "batchim [l]", "example": { "ko": "달", "zh": "月亮", "en": "moon" } },
+        { "char": "ㅁ", "roma": "m", "zh": "收音 m", "en": "batchim [m]", "example": { "ko": "밤", "zh": "夜晚；栗子", "en": "night; chestnut" } },
+        { "char": "ㅂ", "roma": "p", "zh": "收音 p（唇塞收住）", "en": "batchim [p]", "example": { "ko": "밥", "zh": "饭", "en": "rice/meal" } },
+        { "char": "ㅇ", "roma": "ng", "zh": "收音 ng", "en": "batchim [ng]", "example": { "ko": "강", "zh": "江", "en": "river" } }
+      ]
+    }
+  ]
+}
