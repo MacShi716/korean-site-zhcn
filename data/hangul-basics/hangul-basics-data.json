@@ -97,7 +97,7 @@
       "items": [
         { "char": "ㄱ", "roma": "k", "zh": "收音读 k（如 각→[gak]）", "en": "batchim [k]", "example": { "ko": "책", "zh": "书", "en": "book" } },
         { "char": "ㄴ", "roma": "n", "zh": "收音 n", "en": "batchim [n]", "example": { "ko": "산", "zh": "山", "en": "mountain" } },
-        { "char": "ㄷ", "roma": "t", "zh": "收音 t：舌尖抵齿龈成阻、除阻不明显", "en": "batchim [t]: alveolar stop, unreleased", "example": { "ko": "낫", "zh": "镰刀", "en": "sickle" } },
+        { "char": "ㄷ", "roma": "t", "zh": "收音 t：舌尖抵住齿龈不放开；ㄷ、ㅅ、ㅈ、ㅊ、ㅌ、ㅎ 作收音都读 t（낫 读 [낟]）", "en": "batchim [t]: unreleased; ㄷ ㅅ ㅈ ㅊ ㅌ ㅎ all sound [t] (낫 → [낟])", "example": { "ko": "낫", "zh": "镰刀", "en": "sickle" } },
         { "char": "ㄹ", "roma": "l", "zh": "收音 l", "en": "batchim [l]", "example": { "ko": "달", "zh": "月亮", "en": "moon" } },
         { "char": "ㅁ", "roma": "m", "zh": "收音 m", "en": "batchim [m]", "example": { "ko": "밤", "zh": "夜晚；栗子", "en": "night; chestnut" } },
         { "char": "ㅂ", "roma": "p", "zh": "收音 p（唇塞收住）", "en": "batchim [p]", "example": { "ko": "밥", "zh": "饭", "en": "rice/meal" } },

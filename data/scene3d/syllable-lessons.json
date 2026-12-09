@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1",
+  "lessons": [
+    { "id": "ga", "cho": 0, "jung": 0, "jong": 0, "zh": "辅音 ㄱ + 元音 ㅏ，常作助词或语法标记。", "en": "Consonant ㄱ + vowel ㅏ; often a particle marker.", "ko": "자음 ㄱ + 모음 ㅏ, 조사로 자주 씁니다." },
+    { "id": "na", "cho": 2, "jung": 0, "jong": 0, "zh": "“我”的基本口语形 나。", "en": "Casual first-person 나 (“I”).", "ko": "1인칭 나의 기본형." },
+    { "id": "da", "cho": 3, "jung": 0, "jong": 0, "zh": "ㄷ + ㅏ；动词、形容词原形都以 -다 结尾。", "en": "ㄷ + ㅏ; dictionary forms of verbs end in -다.", "ko": "동사·형용사 기본형은 -다로 끝납니다." },
+    { "id": "ha", "cho": 18, "jung": 0, "jong": 0, "zh": "ㅎ + ㅏ；하다（做）的核心音节。", "en": "Core of 하다 (“to do”).", "ko": "하다의 핵심 음절." },
+    { "id": "geo", "cho": 0, "jung": 4, "jong": 0, "zh": "ㄱ + ㅓ；如 거기（那里）。", "en": "ㄱ + ㅓ; as in 거기.", "ko": "거기 등에 쓰는 음절." },
+    { "id": "meo", "cho": 6, "jung": 4, "jong": 0, "zh": "ㅁ + ㅓ；如 머리（头）。", "en": "ㅁ + ㅓ; as in 머리 (head).", "ko": "머리 등에 나옵니다." },
+    { "id": "gil", "cho": 0, "jung": 20, "jong": 8, "zh": "ㄱ + ㅣ + 收音 ㄹ；路 길。", "en": "ㄱ + ㅣ + final ㄹ: 길 (road).", "ko": "받침 ㄹ이 있는 길." },
+    { "id": "hak", "cho": 18, "jung": 0, "jong": 1, "zh": "학교的 학；收音 ㄱ。", "en": "학 in 학교; final ㄱ.", "ko": "학교의 학, 받침 ㄱ." },
+    { "id": "bak", "cho": 7, "jung": 0, "jong": 1, "zh": "ㅂ + ㅏ + 收音 ㄱ；如 수박（西瓜）。", "en": "ㅂ + ㅏ + final ㄱ: as in 수박 (watermelon).", "ko": "수박의 박, 받침 ㄱ." },
+    { "id": "an", "cho": 11, "jung": 0, "jong": 4, "zh": "안（不/里面）；鼻音收音 ㄴ。", "en": "안; final nasal ㄴ.", "ko": "안, 받침 ㄴ." }
+  ]
+}
