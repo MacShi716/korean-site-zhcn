@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "id": "grammar-short-topik-20261207",
-  "generatedAt": "2026-12-07T12:06:16.235Z",
+  "generatedAt": "2026-12-09T10:02:10.905Z",
   "attribution": {
     "krdict": {
       "name": "National Institute of Korean Language Basic Korean Dictionary (한국어기초사전)",
@@ -1910,9 +1910,9 @@
         {
           "type": "choice",
           "id": "gp25-ex2",
-          "promptZh": "가 + 敬语？",
+          "promptZh": "가다 + -(으)세요（尊敬的请求/陈述）？",
           "options": [
-            "가십시오",
+            "가라",
             "갑니다",
             "가요",
             "가세요"
@@ -2059,7 +2059,8 @@
           "promptZh": "주다 的请求形：请写「请给我水」的韩语句子。",
           "answer": "물 좀 주세요",
           "accept": [
-            "물 좀 주세요"
+            "물 좀 주세요",
+            "물 주세요"
           ]
         },
         {
@@ -3621,8 +3622,10 @@
           "promptZh": "学到的东西很多：배운 ___ 많아요。",
           "answer": "것이",
           "accept": [
-            "것이"
-          ]
+            "것이",
+            "게"
+          ],
+          "acceptNote": "게 是 것이 的口语缩略。"
         }
       ]
     },

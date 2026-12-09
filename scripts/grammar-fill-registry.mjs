@@ -152,7 +152,7 @@ export const GRAMMAR_FILL_REGISTRY = {
   "gp27-ex2": {
     promptZh: "주다 的请求形：请写「请给我水」的韩语句子。",
     answer: "물 좀 주세요",
-    accept: ["물 좀 주세요"],
+    accept: ["물 좀 주세요", "물 주세요"],
   },
   "gp30-ex2": {
     promptZh: "要吃的东西：먹을 ___。",
@@ -256,7 +256,8 @@ export const GRAMMAR_FILL_REGISTRY = {
   "gp48-ex3": {
     promptZh: "学到的东西很多：배운 ___ 많아요。",
     answer: "것이",
-    accept: ["것이"],
+    accept: ["것이", "게"],
+    acceptNote: "게 是 것이 的口语缩略。",
   },
   "gp49-ex2": {
     promptZh: "过得好吗（非正式）：잘 지내 ___?",
