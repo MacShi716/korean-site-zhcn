@@ -568,39 +568,39 @@ test("day/night switch: one control, drag/click/keyboard, persistence, sync, and
     }
   });
 
-  await t.test("grade/type chips scroll horizontally with hidden native scrollbars and a glowing active pill", async () => {
+  await t.test("grade/type chips sit in compact wrapping rows with no sideways scroll and a glowing active pill", async () => {
     await resetHome(page, site.origin, "light");
     const chips = await page.evaluate(`(() => {
-      const scrollers = [...document.querySelectorAll(".practice-scroll")];
-      let scrollbarDisplay = "";
-      for (const sheet of document.styleSheets) {
-        let rules = [];
-        try { rules = [...sheet.cssRules]; } catch (error) { continue; }
-        for (const rule of rules) {
-          if (rule.selectorText && rule.selectorText.includes(".practice-scroll::-webkit-scrollbar")) scrollbarDisplay = rule.style.display;
-        }
-      }
-      return scrollers.map((node) => {
+      const rows = [...document.querySelectorAll(".practice-toolbar .practice-row")];
+      return rows.map((node) => {
         const style = getComputedStyle(node);
         const active = node.querySelector(".btn.active");
+        const box = node.getBoundingClientRect();
+        const cut = [...node.querySelectorAll(".btn")].filter((b) => b.offsetParent !== null).some((b) => {
+          const r = b.getBoundingClientRect();
+          return r.left < box.left - 0.5 || r.right > box.right + 0.5;
+        });
         return {
           count: node.querySelectorAll(".btn").length,
-          scrollable: node.scrollWidth > node.clientWidth,
-          scrollbarWidth: style.scrollbarWidth,
-          webkitHidden: scrollbarDisplay,
+          scrollable: node.scrollWidth > node.clientWidth + 1,
+          wrap: style.flexWrap,
+          overflowX: style.overflowX,
+          cut,
+          radius: active ? getComputedStyle(active).borderRadius : "",
           activeShadow: active ? getComputedStyle(active).boxShadow : "",
-          overflowX: style.overflowX
         };
       });
     })()`);
     assert.equal(chips.length >= 2, true);
+    assert.equal(await page.evaluate(`document.querySelectorAll(".practice-toolbar .practice-scroll").length`), 0);
     for (const row of chips) {
       assert.equal(row.count >= 2, true);
-      assert.equal(row.scrollable, true);
-      assert.equal(row.scrollbarWidth, "none");
-      assert.equal(row.webkitHidden, "none");
-      assert.equal(row.overflowX, "auto");
+      assert.equal(row.scrollable, false);
+      assert.equal(row.wrap, "wrap");
+      assert.equal(row.overflowX, "visible");
+      assert.equal(row.cut, false);
       assert.notEqual(row.activeShadow, "none");
+      assert.equal(row.radius, "999px");
     }
   });
 

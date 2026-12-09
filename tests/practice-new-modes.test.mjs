@@ -149,8 +149,8 @@ async function clickButton(page, label) {
     const tick = () => {
       const roots = [document.querySelector("#panel-practice"), document.querySelector("#panel-daily"), document.querySelector("#main-nav"), document.body].filter(Boolean);
       for (const root of roots) {
-        const found = [...root.querySelectorAll("button")].find((button) => matches(textOf(button)) && !button.disabled);
-        if (found) { found.click(); resolve("clicked"); return; }
+        const found = [...root.querySelectorAll("button")].find((button) => (matches(textOf(button)) || matches(String(button.getAttribute("aria-label") || "").trim())) && !button.disabled);
+        if (found) { if (found.closest("#practice-more-list[hidden]")) document.getElementById("practice-more-toggle").click(); found.click(); resolve("clicked"); return; }
       }
       if (Date.now() - started > 8000) resolve("missing");
       else setTimeout(tick, 40);
@@ -324,7 +324,7 @@ test("six new practice modes work with real clicks", async (t) => {
 
     await clickButton(page, "看词选图");
     let id = await currentItemId(page);
-    let countText = await page.evaluate("document.querySelector('.practice-countline').innerText");
+    let countText = await page.evaluate("document.querySelector('.practice-toolbar .session-progress strong').innerText");
     assert.match(countText, /55/);
     assert.equal(await page.evaluate(`!!document.querySelector('#pic-word-card img')`), true);
     assert.equal(await page.evaluate(`document.querySelector('#pic-word-card').innerText.includes(${JSON.stringify(VOCAB.items.find((row) => row.id === id).glossZh)})`), false);
@@ -334,7 +334,7 @@ test("six new practice modes work with real clicks", async (t) => {
 
     await clickButton(page, "看图选词");
     id = await currentItemId(page);
-    countText = await page.evaluate("document.querySelector('.practice-countline').innerText");
+    countText = await page.evaluate("document.querySelector('.practice-toolbar .session-progress strong').innerText");
     assert.match(countText, /55/);
     assert.equal(await page.evaluate("!!document.querySelector('#pic-prompt')"), true);
     await page.evaluate(`document.querySelector('.word-opt[data-word-id="${id}"]').click()`);
@@ -343,7 +343,7 @@ test("six new practice modes work with real clicks", async (t) => {
 
     await clickButton(page, "听音选义");
     id = await currentItemId(page);
-    countText = await page.evaluate("document.querySelector('.practice-countline').innerText");
+    countText = await page.evaluate("document.querySelector('.practice-toolbar .session-progress strong').innerText");
     assert.match(countText, /100/);
     const listenBefore = await page.evaluate(`(() => {
       const item = ${JSON.stringify(VOCAB.items.find((row) => row.id === id))};
@@ -392,7 +392,7 @@ test("six new practice modes work with real clicks", async (t) => {
     await clickButton(page, "文字闪卡");
     id = await currentItemId(page);
     const word = VOCAB.items.find((row) => row.id === id).headwordKo;
-    countText = await page.evaluate("document.querySelector('.practice-countline').innerText");
+    countText = await page.evaluate("document.querySelector('.practice-toolbar .session-progress strong').innerText");
     assert.match(countText, /100/);
     await page.evaluate(`(() => {
       const input = document.getElementById("flash-input");
@@ -643,11 +643,11 @@ test("six new practice modes work with real clicks", async (t) => {
     await clickButton(page, "词典中级");
     await clickButton(page, "听音选义");
     assert.equal(await page.evaluate("document.querySelectorAll('.gloss-opt').length"), 4);
-    assert.match(await page.evaluate("document.querySelector('.practice-countline').innerText"), /100/);
+    assert.match(await page.evaluate("document.querySelector('.practice-toolbar .session-progress strong').innerText"), /100/);
     await clickButton(page, "词典高级");
     await clickButton(page, "看图选词");
     assert.equal(await page.evaluate("!!document.querySelector('#pic-prompt')"), true);
-    const advancedCount = await page.evaluate("document.querySelector('.practice-countline').innerText");
+    const advancedCount = await page.evaluate("document.querySelector('.practice-toolbar .session-progress strong').innerText");
     assert.match(advancedCount, /6/);
     const grade = await page.evaluate("window.__draft.session.level");
     assert.equal(grade, "advanced");

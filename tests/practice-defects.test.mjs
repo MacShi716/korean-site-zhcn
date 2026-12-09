@@ -173,8 +173,8 @@ async function clickButton(page, label) {
         : [document.querySelector("#panel-practice"), document.querySelector("#main-nav"), document.body];
       for (const root of roots) {
         if (!root) continue;
-        const found = [...root.querySelectorAll("button")].find((button) => matches(textOf(button)) && !button.disabled);
-        if (found) { found.click(); resolve("clicked"); return; }
+        const found = [...root.querySelectorAll("button")].find((button) => (matches(textOf(button)) || matches(String(button.getAttribute("aria-label") || "").trim())) && !button.disabled);
+        if (found) { if (found.closest("#practice-more-list[hidden]")) document.getElementById("practice-more-toggle").click(); found.click(); resolve("clicked"); return; }
       }
       if (Date.now() - started > 8000) resolve("missing");
       else setTimeout(tick, 40);
@@ -426,7 +426,11 @@ test("practice defects: tile mistakes, same-day review, and ungraded labels", as
       await clickButton(page, "未分级");
       const lines = await page.evaluate(`[...document.querySelectorAll("#panel-practice p")].map((p) => p.textContent.trim())`);
       assert.equal(lines.some((line) => line === `已核实题目: ${count}`), false, mode);
-      assert.equal(lines.some((line) => line === `未分级: ${count}`), true, mode);
+      // The ungraded pool size is on the 未分级 chip's label and in the progress total, never as a verified count.
+      const ungraded = await page.evaluate(`document.querySelector("[data-level='ungraded']").getAttribute("aria-label")`);
+      assert.equal(ungraded, `未分级 · ${count}`, mode);
+      const progress = await page.evaluate(`(document.querySelector(".practice-toolbar .session-progress strong") || {}).textContent || ""`);
+      assert.equal(progress.replace(/\s+/g, ""), `0/${count}`, mode);
       if (mode === "选词拼句") await page.shot("ungraded-tiles-label");
       assert.equal(lines.some((line) => line.startsWith("已核实题目: 0")), true, mode);
     }

@@ -843,7 +843,8 @@ input[type="checkbox"] { accent-color: var(--primary); }
   mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
 }
 .practice-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
-.practice-scroll .btn {
+.practice-scroll .btn,
+.practice-row .btn {
   flex: 0 0 auto;
   min-height: 32px;
   padding: 4px 10px;
@@ -851,7 +852,8 @@ input[type="checkbox"] { accent-color: var(--primary); }
   border-radius: 999px;
   white-space: nowrap;
 }
-.practice-scroll .btn.active {
+.practice-scroll .btn.active,
+.practice-row .btn.active {
   box-shadow: 0 0 0 1px var(--primary);
 }
 .practice-sources summary {
@@ -1549,13 +1551,13 @@ h1, h2, .brand, .card h2, .card h3 {
 body :is(button, [role="button"]):not(.theme-switch):not(#ui-lang-seg button).btn:not(.secondary):not(.ghost):not(.danger):not(:disabled) {
   color: var(--btn-primary-ink) !important;
 }
-body .practice-scroll :is(button, [role="button"]):not(.theme-switch):not(#ui-lang-seg button).btn:not(.active):not(:disabled) {
+body :is(.practice-scroll, .practice-row) :is(button, [role="button"]):not(.theme-switch):not(#ui-lang-seg button).btn:not(.active):not(:disabled) {
   background: linear-gradient(180deg, var(--surface), var(--surface)) !important;
   color: var(--ink) !important;
   border-color: var(--border) !important;
   box-shadow: inset 0 0 0 1px var(--border) !important;
 }
-body .practice-scroll :is(button, [role="button"]):not(.theme-switch):not(#ui-lang-seg button).btn.active {
+body :is(.practice-scroll, .practice-row) :is(button, [role="button"]):not(.theme-switch):not(#ui-lang-seg button).btn.active {
   background: linear-gradient(180deg, var(--primary), var(--primary)) !important;
   color: var(--btn-primary-ink) !important;
   border-color: var(--primary) !important;
