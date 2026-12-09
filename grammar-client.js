@@ -10,6 +10,70 @@
   let ui = null;
   let searchQuery = "";
   let openId = null;
+  let unitOpen = false;
+  let unitPromise = null;
+  let unitUrlUsed = false;
+
+  const UNIT_VERSION = "20261209a";
+  const UNIT_TEXT = {
+    zh: { title: "表示「因为」的 11 种说法", hint: "-아/어서、-(으)니까、-느라고……一次对比清楚：卡片、对比表、怎么选、11 道练习。", open: "打开对比", loading: "加载中…", error: "没能打开，请刷新后再试。" },
+    en: { title: "11 ways to say \"because\"", hint: "-아/어서, -(으)니까, -느라고 and more, side by side: cards, a table, how to choose, 11 drills (Chinese notes).", open: "Open", loading: "Loading…", error: "Could not open this unit. Please refresh." },
+    ko: { title: "‘때문에’ 11가지 표현", hint: "-아/어서, -(으)니까, -느라고 등을 한눈에: 카드, 비교표, 고르는 법, 연습 11문제(중국어 설명).", open: "열기", loading: "불러오는 중…", error: "열 수 없습니다. 새로고침 해 주세요." },
+  };
+
+  function unitText() {
+    const lang = ui && typeof ui.lang === "function" ? ui.lang() : "zh";
+    return UNIT_TEXT[lang] || UNIT_TEXT.zh;
+  }
+
+  /** Cards, table and drills for the "because" unit are fetched only when the learner opens it. */
+  function loadUnit() {
+    if (global.__becauseUnit) return Promise.resolve(global.__becauseUnit);
+    if (unitPromise) return unitPromise;
+    unitPromise = new Promise(function (resolve, reject) {
+      if (!document.getElementById("because-unit-css")) {
+        const link = document.createElement("link");
+        link.id = "because-unit-css";
+        link.rel = "stylesheet";
+        link.href = ui.siteAsset("because-unit.css?v=" + UNIT_VERSION);
+        document.head.appendChild(link);
+      }
+      const script = document.createElement("script");
+      script.src = ui.siteAsset("because-unit.js?v=" + UNIT_VERSION);
+      script.onload = function () { resolve(global.__becauseUnit); };
+      script.onerror = function () { unitPromise = null; reject(new Error("because unit load failed")); };
+      document.head.appendChild(script);
+    });
+    return unitPromise;
+  }
+
+  /** Bring the panel top into view below the sticky app header. */
+  function scrollPanelTop(root) {
+    try {
+      const header = document.querySelector(".app-header");
+      const offset = header ? header.getBoundingClientRect().height : 0;
+      const top = root.getBoundingClientRect().top + (window.pageYOffset || 0) - offset - 8;
+      window.scrollTo(0, Math.max(0, top));
+    } catch (e) { /* non-browser */ }
+  }
+
+  function openUnit(root, data) {
+    unitOpen = true;
+    const txt = unitText();
+    const entry = root.querySelector("#open-because");
+    if (entry) { entry.disabled = true; entry.textContent = txt.loading; }
+    return loadUnit().then(function (unit) {
+      return unit.render(root, Object.assign({}, ui, {
+        onBack: function () { unitOpen = false; paint(root, data); scrollPanelTop(root); },
+      }));
+    }).then(function () {
+      scrollPanelTop(root);
+    }).catch(function () {
+      unitOpen = false;
+      paint(root, data);
+      ui.toast(txt.error);
+    });
+  }
 
   function readProgress() {
     try {
@@ -215,6 +279,8 @@
         paint(root, data);
       };
     });
+    const becauseBtn = root.querySelector("#open-because");
+    if (becauseBtn) becauseBtn.onclick = function () { openUnit(root, data); };
     const practiceBtn = root.querySelector("#goto-grammar-ex");
     if (practiceBtn) practiceBtn.onclick = ui.onOpenPractice;
     root.querySelectorAll("[data-jump]").forEach(function (btn) {
@@ -259,6 +325,10 @@
       html += "<p class=\"dict-credit muted\">" + esc(ui.t("grammarKrdictNote")) + "</p>";
     }
     html += "<p class=\"muted\">" + esc(ui.tf("grammarPointCount", { n: (data.points || []).length })) + "</p></div>";
+    const ut = unitText();
+    html += "<div class=\"card because-entry\"><div class=\"because-entry-text\"><strong>" + esc(ut.title) + "</strong>"
+      + "<p class=\"muted\">" + esc(ut.hint) + "</p></div>"
+      + "<button type=\"button\" class=\"btn\" id=\"open-because\">" + esc(ut.open) + "</button></div>";
 
     let shown = 0;
     grouped.cats.forEach(function (cat) {
@@ -305,6 +375,12 @@
     ui = hooks;
     el.innerHTML = "<div class=\"card\"><p class=\"muted\">" + hooks.esc(hooks.t("grammarLoading")) + "</p></div>";
     return loadPack(hooks.siteAsset).then(function (data) {
+      let wantUnit = unitOpen;
+      if (!unitUrlUsed) {
+        unitUrlUsed = true;
+        try { wantUnit = wantUnit || new URLSearchParams(location.search).get("unit") === "because"; } catch (e) { /* no location */ }
+      }
+      if (wantUnit) return openUnit(el, data);
       paint(el, data);
     }).catch(function () {
       el.innerHTML = "<div class=\"card\"><p class=\"muted\">" + hooks.esc(hooks.t("grammarLoadError")) + "</p></div>";
