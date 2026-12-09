@@ -9,9 +9,10 @@ const sql = readFileSync(
   "utf8",
 );
 
-test("oauth synthetic email SQL exempts wechat/qq relay inserts and blocks email updates", () => {
-  assert.match(sql, /raw_app_meta_data->>'provider'/);
-  assert.match(sql, /not in \('wechat', 'qq'\)/);
+test("oauth synthetic email SQL uses signup allow list, not insert-time provider", () => {
+  assert.match(sql, /oauth_signup_allow/);
+  assert.match(sql, /grant_oauth_signup_allow/);
   assert.match(sql, /before update of email on auth\.users/);
-  assert.match(sql, /service-role relay/i);
+  assert.match(sql, /reject_oauth_synthetic_email_update/);
+  assert.match(sql, /GoTrue INSERT still has provider=email/);
 });

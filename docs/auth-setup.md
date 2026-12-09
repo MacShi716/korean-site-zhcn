@@ -87,7 +87,7 @@
 
 微信 **不是** Supabase 内置 Provider。仓库提供 Edge Function `oauth-wechat`：
 
-1. 在 SQL Editor **先执行** `api/sql/oauth-provider-identity.sql`（OAuth 用户映射表，仅 service_role 可写），以及 `api/sql/reject-oauth-synthetic-email.sql`（禁止用 `users.oauth.korean-site.local` 域名做邮箱注册）。
+1. 在 SQL Editor **先执行** `api/sql/oauth-provider-identity.sql`（OAuth 用户映射表，仅 service_role 可写），以及 `api/sql/reject-oauth-synthetic-email.sql`（禁止普通用户占用 `users.oauth.korean-site.local`；微信/QQ 中转在 `createUser` 前调用 `grant_oauth_signup_allow` 写入短时效许可，因 GoTrue 初次 INSERT 时 `app_metadata.provider` 仍为 `email`）。
 2. [微信开放平台](https://open.weixin.qq.com/) → **网站应用**，拿到 **AppID**、**AppSecret**。
 3. **授权回调域** 填：`fehowefhgzjmdlpaoqig.supabase.co`（OAuth 回调落在  
    `https://fehowefhgzjmdlpaoqig.supabase.co/functions/v1/oauth-wechat/callback`）。

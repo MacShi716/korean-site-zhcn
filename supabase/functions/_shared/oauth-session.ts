@@ -32,6 +32,12 @@ export function syntheticEmail(provider: string, providerId: string) {
   return `${provider}+${safe}@${OAUTH_SYNTHETIC_EMAIL_DOMAIN}`;
 }
 
+/** GoTrue INSERT uses provider=email; SQL trigger allows synthetic domain only via oauth_signup_allow. */
+export async function grantOAuthSignupAllow(admin: SupabaseClient, email: string) {
+  const { error } = await admin.rpc("grant_oauth_signup_allow", { p_email: email });
+  if (error) throw error;
+}
+
 const IDENTITY_TABLE = "oauth_provider_identity";
 
 type SubjectType = "unionid" | "openid" | "qq_openid";
@@ -86,6 +92,7 @@ export async function findOrCreateOAuthUser(
     return { email: await userEmail(admin, existingId, email), userId: existingId };
   }
 
+  await grantOAuthSignupAllow(admin, email);
   const { data: created, error: createError } = await admin.auth.admin.createUser({
     email,
     email_confirm: true,
