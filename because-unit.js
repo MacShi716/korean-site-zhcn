@@ -305,6 +305,7 @@
     root.querySelectorAll(".bu-tab").forEach(function (b) {
       const on = b.getAttribute("data-tab") === tab;
       b.classList.toggle("active", on);
+      b.classList.toggle("secondary", !on); // same active/secondary pairing as the practice mode tabs
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
     if (tab === "drill") bindDrill(ui, root);

@@ -5,7 +5,6 @@
 #panel-grammar .bu-back { margin-bottom: 2px; }
 #panel-grammar .bu-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 #panel-grammar .bu-tab { flex: 1 1 auto; }
-#panel-grammar .bu-tab.active { background: var(--primary-soft); color: var(--ink); border-color: var(--primary); font-weight: 700; }
 #panel-grammar .bu-flow { margin: 12px 0 0; padding-left: 1.4em; display: grid; gap: 12px; }
 #panel-grammar .bu-flow li { line-height: 1.5; }
 #panel-grammar .bu-flow-q { font-weight: 600; }
