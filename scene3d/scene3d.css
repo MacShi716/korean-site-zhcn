@@ -1,0 +1,24 @@
+#panel-3d .scene3d-shell { max-width: 720px; margin: 0 auto; }
+#panel-3d .scene3d-stage {
+  position: relative;
+  width: 100%;
+  height: min(52vh, 420px);
+  min-height: 280px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: var(--surface);
+  touch-action: none;
+}
+#panel-3d #scene3d-canvas { display: block; width: 100%; height: 100%; }
+#panel-3d .scene3d-detail { margin-top: 10px; min-height: 4rem; }
+#panel-3d .scene3d-fallback-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+#panel-3d .scene3d-card { min-width: 0; }
+@media (max-width: 420px) {
+  #panel-3d .scene3d-stage { height: min(46vh, 380px); min-height: 240px; }
+}
