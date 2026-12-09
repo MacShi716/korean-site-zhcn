@@ -1,0 +1,96 @@
+/* Grammar short-lesson panel (grammar-client.js) */
+#panel-grammar .grammar-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0;
+}
+#panel-grammar .grammar-search {
+  flex: 1 1 220px;
+  min-width: 160px;
+}
+#panel-grammar .grammar-group-title {
+  margin: 20px 0 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+#panel-grammar .grammar-point-card {
+  margin-top: 10px;
+}
+#panel-grammar .grammar-point-card summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+#panel-grammar .grammar-point-card summary::-webkit-details-marker {
+  display: none;
+}
+#panel-grammar .grammar-pattern {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+#panel-grammar .grammar-body {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+#panel-grammar .grammar-explain p {
+  margin: 0 0 8px;
+  line-height: 1.55;
+}
+#panel-grammar .grammar-example-list {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+#panel-grammar .grammar-example-list li {
+  margin: 10px 0;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+#panel-grammar .grammar-example-list li > .muted {
+  font-size: max(0.92rem, 1em);
+}
+#panel-grammar .grammar-example-ko {
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+#panel-grammar .grammar-example-ko .ko-speak-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+#panel-grammar .grammar-exercise {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  background: var(--primary-soft);
+}
+#panel-grammar .grammar-exercise.done-ok {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 12%, var(--surface));
+}
+#panel-grammar .grammar-exercise.done-bad {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+}
+#panel-grammar .grammar-ex-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+#panel-grammar .grammar-hidden {
+  display: none !important;
+}

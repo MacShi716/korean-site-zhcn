@@ -129,6 +129,24 @@ video.gr-media-portrait {
   line-height: var(--gr-lh-body);
 }
 
+/* Korean example sentences: readable body size + primary ink (practice, cards, grammar). */
+.ko-example-sentence {
+  font-size: var(--gr-fs-md);
+  line-height: var(--gr-lh-body);
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.011em;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+
+.ko-example-sentence .chip.gloss-speak {
+  font-size: max(0.92rem, var(--gr-fs-sm));
+  font-weight: 600;
+  vertical-align: middle;
+  margin-left: 0.25rem;
+  white-space: nowrap;
+}
+
 .gr-pad { padding: var(--gr-space-lg); }
 .gr-pad-sm { padding: var(--gr-space-sm); }
 .gr-gap { gap: var(--gr-space-md); }

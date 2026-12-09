@@ -1,0 +1,425 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "t1-r-01",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "저는 매일 아침 일찍 일어납니다. 운동을 하고 간단한 아침을 먹습니다. ‘저’는 아침에 무엇을 합니까?",
+      "choices": [
+        "늦게 잠",
+        "운동 후 아침을 먹음",
+        "점심만 먹음",
+        "운동을 안 함"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "早起、运动、吃早饭。",
+      "explanationEn": "早起、运动、吃早饭。",
+      "explanationKo": "早起、运动、吃早饭。"
+    },
+    {
+      "id": "t1-r-02",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "이 가게는 토요일에 문을 닫습니다. 일요일에는 열지만 오후 세 시부터입니다. 토요일에 이 가게는 어떻습니까?",
+      "choices": [
+        "열림",
+        "닫힘",
+        "24시간",
+        "오전만"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "周六关门。",
+      "explanationEn": "周六关门。",
+      "explanationKo": "周六关门。"
+    },
+    {
+      "id": "t1-r-03",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "민수 씨는 버스보다 지하철을 자주 탑니다. 지하철이 더 빠르기 때문입니다. 민수 씨가 지하철을 타는 이유는?",
+      "choices": [
+        "싸서",
+        "빨라서",
+        "조용해서",
+        "넓어서"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "因为更快。",
+      "explanationEn": "因为更快。",
+      "explanationKo": "因为更快。"
+    },
+    {
+      "id": "t1-r-04",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "오늘은 바람이 많이 붑니다. 그래서 창문을 닫았습니다. 창문을 닫은 이유는?",
+      "choices": [
+        "더워서",
+        "추워서",
+        "바람이 많이 불어서",
+        "비가 와서"
+      ],
+      "correctIndex": 2,
+      "explanationZh": "风很大。",
+      "explanationEn": "风很大。",
+      "explanationKo": "风很大。"
+    },
+    {
+      "id": "t1-r-05",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "어제 친구와 영화를 봤습니다. 영화가 재미있어서 두 시간이 금방 지나갔습니다. 영화는 어땠습니까?",
+      "choices": [
+        "지루함",
+        "재미있음",
+        "슬픔",
+        "무서움"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "电影有趣。",
+      "explanationEn": "电影有趣。",
+      "explanationKo": "电影有趣。"
+    },
+    {
+      "id": "t1-r-06",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "이 책은 3천 원입니다. 오늘 할인해서 2천 원입니다. 오늘 값은?",
+      "choices": [
+        "5천 원",
+        "3천 원",
+        "2천 원",
+        "1천 원"
+      ],
+      "correctIndex": 2,
+      "explanationZh": "打折后两千韩元。",
+      "explanationEn": "打折后两千韩元。",
+      "explanationKo": "打折后两千韩元。"
+    },
+    {
+      "id": "t1-r-07",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "저는 고양이를 키웁니다. 고양이 이름은 나비입니다. ‘나비’는 무엇입니까?",
+      "choices": [
+        "개",
+        "고양이 이름",
+        "친구",
+        "장소"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "是猫的名字。",
+      "explanationEn": "是猫的名字。",
+      "explanationKo": "是猫的名字。"
+    },
+    {
+      "id": "t1-r-08",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "박물관은 사진 촬영을 할 수 없습니다. 조용히 관람해 주세요. 박물관에서 할 수 없는 것은?",
+      "choices": [
+        "관람",
+        "사진 촬영",
+        "걷기",
+        "말하기"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "不能拍照。",
+      "explanationEn": "不能拍照。",
+      "explanationKo": "不能拍照。"
+    },
+    {
+      "id": "t1-r-09",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "지하철 역은 지하 1층에 있습니다. 표는 자동판매기에서 삽니다. 표는 어디에서 삽니까?",
+      "choices": [
+        "버스",
+        "자동판매기",
+        "택시",
+        "가게"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "在自动售票机买票。",
+      "explanationEn": "在自动售票机买票。",
+      "explanationKo": "在自动售票机买票。"
+    },
+    {
+      "id": "t1-r-10",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "오늘 회의는 취소되었습니다. 다음 주 월요일에 다시 합니다. 회의는 언제 합니까?",
+      "choices": [
+        "오늘",
+        "내일",
+        "다음 주 월요일",
+        "다음 주 금요일"
+      ],
+      "correctIndex": 2,
+      "explanationZh": "改到下周一。",
+      "explanationEn": "改到下周一。",
+      "explanationKo": "改到下周一。"
+    },
+    {
+      "id": "t1-r-11",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "이 편지는 한국에서 왔습니다. 부모님이 보내셨습니다. 편지를 보낸 사람은?",
+      "choices": [
+        "친구",
+        "부모님",
+        "선생님",
+        "회사"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "父母寄的。",
+      "explanationEn": "父母寄的。",
+      "explanationKo": "父母寄的。"
+    },
+    {
+      "id": "t1-r-12",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "수진 씨는 한국 음식을 좋아합니다. 특히 김치찌개를 자주 먹습니다. 수진 씨가 좋아하는 음식은?",
+      "choices": [
+        "피자",
+        "김치찌개",
+        "빵",
+        "샐러드"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "特别喜欢泡菜汤。",
+      "explanationEn": "特别喜欢泡菜汤。",
+      "explanationKo": "特别喜欢泡菜汤。"
+    },
+    {
+      "id": "t1-r-13",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "교실에 들어가면 신발을 벗습니다. 바닥이 깨끗하기 위해서입니다. 신발을 벗는 이유는?",
+      "choices": [
+        "더워서",
+        "바닥을 깨끗하게 하려고",
+        "규칙이 없어서",
+        "친구 때문에"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "为了保持地面干净。",
+      "explanationEn": "为了保持地面干净。",
+      "explanationKo": "为了保持地面干净。"
+    },
+    {
+      "id": "t1-r-14",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "오늘은 체육 수업이 있습니다. 운동복을 가져오세요. 가져와야 하는 것은?",
+      "choices": [
+        "책",
+        "운동복",
+        "컴퓨터",
+        "우산"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "要带运动服。",
+      "explanationEn": "要带运动服。",
+      "explanationKo": "要带运动服。"
+    },
+    {
+      "id": "t1-r-15",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "이 지도는 무료입니다. 정보 센터에서 받을 수 있습니다. 지도 값은?",
+      "choices": [
+        "비쌈",
+        "무료",
+        "할인",
+        "모름"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "免费。",
+      "explanationEn": "免费。",
+      "explanationKo": "免费。"
+    },
+    {
+      "id": "t1-r-16",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "저는 주말에 책을 읽습니다. 가끔 공원에도 갑니다. ‘저’는 주말에 주로 무엇을 합니까?",
+      "choices": [
+        "일만 함",
+        "책을 읽음",
+        "운동만 함",
+        "여행만 함"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "周末读书。",
+      "explanationEn": "周末读书。",
+      "explanationKo": "周末读书。"
+    },
+    {
+      "id": "t1-r-17",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "비가 와서 시장에 사람이 적습니다. 상인들은 우산을 팝니다. 사람이 적은 이유는?",
+      "choices": [
+        "더워서",
+        "비가 와서",
+        "추워서",
+        "바람이 불어서"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "因为下雨。",
+      "explanationEn": "因为下雨。",
+      "explanationKo": "因为下雨。"
+    },
+    {
+      "id": "t1-r-18",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "동물원 표는 어린이가 반 값입니다. 어른은 만 원입니다. 어린이 표 값은?",
+      "choices": [
+        "만 원",
+        "오천 원",
+        "이천 원",
+        "무료"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "儿童半价，成人一万，儿童五千。",
+      "explanationEn": "儿童半价，成人一万，儿童五千。",
+      "explanationKo": "儿童半价，成人一万，儿童五千。"
+    },
+    {
+      "id": "t1-r-19",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "우체국은 오후 여섯 시에 문을 닫습니다. 우표는 우체국에서 삽니다. 우표를 살 수 있는 곳은?",
+      "choices": [
+        "편의점만",
+        "우체국",
+        "학교",
+        "공원"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "在邮局买邮票。",
+      "explanationEn": "在邮局买邮票。",
+      "explanationKo": "在邮局买邮票。"
+    },
+    {
+      "id": "t1-r-20",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "오늘은 친구 생일입니다. 작은 케이크를 만들었습니다. 무엇을 만들었습니까?",
+      "choices": [
+        "편지",
+        "케이크",
+        "옷",
+        "영화"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "做了小蛋糕。",
+      "explanationEn": "做了小蛋糕。",
+      "explanationKo": "做了小蛋糕。"
+    }
+  ]
+}
