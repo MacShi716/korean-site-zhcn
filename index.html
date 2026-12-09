@@ -540,6 +540,7 @@ body.draft-return-open { padding-bottom: 72px; }
 <link rel="stylesheet" href="scene3d/scene3d.css?v=20261207d">
 <link rel="stylesheet" href="daily-goal.css?v=20261207d">
 <link rel="stylesheet" href="grammar-panel.css?v=20261209a">
+<link rel="stylesheet" href="topik-mock.css?v=20261209a">
 <script src="theme.js?v=20261207d" defer></script>
 <script type="module" src="daily-goal-client.mjs?v=20261207d"></script>
 </head>
@@ -602,6 +603,7 @@ body.draft-return-open { padding-bottom: 72px; }
   <section class="panel panel-hangul-basics" id="panel-hangul-basics" data-panel="hangul-basics"></section>
   <!-- 3D INTERACTIVE -->
   <section class="panel" id="panel-3d" data-panel="3d"></section>
+  <section class="panel" id="panel-topik-mock" data-panel="topik-mock"></section>
 </main>
 <footer class="site-foot" id="site-foot"></footer>
 
@@ -612,6 +614,7 @@ body.draft-return-open { padding-bottom: 72px; }
 
 <script type="module" src="hanja-roots-browse-search-loader.mjs?v=20261207d"></script>
 <script type="module" src="mistake-review-loader.mjs?v=20261207d"></script>
+<script type="module" src="topik-mock-loader.mjs?v=20261209a"></script>
 <script defer src="hanja-roots-client.js?v=20261207d"></script>
 <script defer src="grammar-client.js?v=20261207d"></script>
 <script>
@@ -683,6 +686,8 @@ const I18N = {
     favSource: "Source",
     materialsTitle: "Study materials",
     materialsHint: "External self-study links only — content stays on each site.",
+    mat_topik_mock: "TOPIK timed mock (on this site)",
+    mat_topik_mock_hint: "Original practice items; unofficial scores. Opens ?panel=topik-mock",
     mat_naver_news: "NAVER News — Korean news reading practice",
     mat_naver_dict: "NAVER Dictionary — look up Korean words (Chinese UI)",
     mat_kornorms: "National Institute of Korean Language — spelling & norms",
@@ -1296,6 +1301,8 @@ const I18N = {
     favSource: "출처",
     materialsTitle: "학습 자료",
     materialsHint: "외부 자습 링크만 모았습니다. 내용은 각 사이트에 있습니다.",
+    mat_topik_mock: "TOPIK 모의고사 (이 사이트)",
+    mat_topik_mock_hint: "창작 연습문항·참고용 점수. ?panel=topik-mock",
     mat_naver_news: "네이버 뉴스 — 한국어 뉴스 읽기",
     mat_naver_dict: "네이버 사전 — 한국어 단어 검색(중문 UI)",
     mat_kornorms: "국립국어원 어문규범 — 맞춤법·규범",
@@ -1906,6 +1913,8 @@ const I18N = {
     favSource: "来源",
     materialsTitle: "学习资料",
     materialsHint: "仅提供自学入口链接，内容在各站点本身。",
+    mat_topik_mock: "TOPIK 计时模拟（本站）",
+    mat_topik_mock_hint: "原创练习题，成绩仅供参考。打开 ?panel=topik-mock",
     mat_naver_news: "NAVER 新闻 — 韩语新闻阅读",
     mat_naver_dict: "NAVER 词典 — 查韩语词（中文界面）",
     mat_kornorms: "国立国语院语文规范 — 拼写与规范",
@@ -3971,6 +3980,7 @@ function showPanel(id) {
     video: renderVideo,
     'hangul-basics': renderHangulBasics,
     '3d': renderScene3d,
+    'topik-mock': renderTopikMock,
   };
   (renderers[id]||function(){})();
 }
@@ -7105,6 +7115,8 @@ function renderMaterials() {
   el.innerHTML =
     '<div class="card"><h2>'+esc(t('materialsTitle'))+'</h2>'
     +'<p class="muted">'+esc(t('materialsHint'))+'</p></div>'
+    +'<div class="card"><a href="index.html?panel=topik-mock" style="font-weight:700;text-decoration:none">'+esc(t('mat_topik_mock'))+'</a>'
+    +'<div class="muted" style="margin-top:4px">'+esc(t('mat_topik_mock_hint'))+'</div></div>'
     + MATERIAL_LINKS.map(m =>
         '<div class="card">'
         +'<a href="'+esc(m.url)+'" target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:none">'
@@ -7139,7 +7151,7 @@ function renderAll() {
 const KNOWN_ENTRY_PANELS = {
   about:1, features:1, 'login-help':1, 'ai-help':1, 'site-status':1,
   browse:1, 'hanja-roots':1, 'hangul-basics':1, practice:1, dictation:1, grammar:1, compose:1, mistakes:1,
-  'grammar-ex':1, review:1, daily:1, translate:1, favorites:1, materials:1, settings:1, ai:1, video:1, '3d':1,
+  'grammar-ex':1, review:1, daily:1, translate:1, favorites:1, materials:1, settings:1, ai:1, video:1, '3d':1, 'topik-mock':1,
 };
 const KNOWN_ENTRY_MODES = { tiles:1, match:1, dictation:1, grammar:1, quiz:1, choice:1, reading:1, 'hanja-pick-word':1, 'hanja-pick-root':1 };
 function bootEntry() {
@@ -9022,6 +9034,23 @@ function ensureScene3dModule() {
   return scene3dImportPromise;
 }
 
+function renderTopikMock() {
+  const el = document.getElementById('panel-topik-mock');
+  if (!el) return;
+  const api = window.__topikMock;
+  if (api && typeof api.mount === 'function') {
+    api.mount(el);
+    return;
+  }
+  el.innerHTML = '<div class="card"><p class="muted">…</p></div>';
+  const tick = () => {
+    if (currentPanel !== 'topik-mock') return;
+    const retry = window.__topikMock;
+    if (retry && typeof retry.mount === 'function') retry.mount(el);
+    else setTimeout(tick, 50);
+  };
+  setTimeout(tick, 50);
+}
 function renderVideo() {
   const el = document.getElementById('panel-video');
   if (!el) return;

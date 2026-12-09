@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "q51": [
+    {
+      "id": "t2-w-51",
+      "exampleSource": "site",
+      "writingType": "q51",
+      "promptKo": "㉠에 들어갈 말로 가장 알맞은 것을 쓰시오.",
+      "contextKo": "환경을 보호하기 위해 우리는 작은 실천을 ( ㉠ ) 합니다. 예를 들어 장바구니를 가져갑니다.",
+      "charMin": 5,
+      "charMax": 40,
+      "sampleAnswerKo": "꾸준히 이어 가야",
+      "explanationZh": "空后是 합니다，要用 -아/어야 하다 表示「应该」：꾸준히 이어 가야 합니다。示例答案供自查。"
+    }
+  ],
+  "q52": [
+    {
+      "id": "t2-w-52",
+      "exampleSource": "site",
+      "writingType": "q52",
+      "promptKo": "㉡에 들어갈 말로 가장 알맞은 것을 쓰시오.",
+      "contextKo": "면접에서 긴장했지만, 준비한 내용을 차분히 말했 ( ㉡ ).",
+      "charMin": 5,
+      "charMax": 40,
+      "sampleAnswerKo": "기 때문에 통과할 수 있었다",
+      "explanationZh": "㉡需接结果：-기 때문에 … 等因果表达。"
+    }
+  ],
+  "q53": [
+    {
+      "id": "t2-w-53",
+      "exampleSource": "site",
+      "writingType": "q53",
+      "promptKo": "아래 주제에 대해 200–300자로 설명하시오.",
+      "contextKo": "주제: 도시에서 자전거 이용이 늘어나는 이유",
+      "charMin": 200,
+      "charMax": 300,
+      "sampleAnswerKo": "(자가 채점용 참고 답안은 제출 후 확인)",
+      "explanationZh": "说明文需写清理由、举例、小结；自评按内容7+结构7+语言16。"
+    }
+  ],
+  "q54": [
+    {
+      "id": "t2-w-54",
+      "exampleSource": "site",
+      "writingType": "q54",
+      "promptKo": "아래 주제에 대해 600–700자로 논술하시오.",
+      "contextKo": "주제: 대학생이 아르바이트를 해야 하는지에 대한 자신의 견해",
+      "charMin": 600,
+      "charMax": 700,
+      "sampleAnswerKo": "(논술은 자가 채점)",
+      "explanationZh": "议论文需立场、论据、反驳或让步、结论；自评12+12+26。"
+    }
+  ]
+}
