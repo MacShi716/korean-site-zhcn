@@ -55,6 +55,9 @@
   border: 1px solid var(--border);
   border-radius: 8px;
 }
+#panel-grammar .grammar-example-list li > .muted {
+  font-size: max(0.92rem, 1em);
+}
 #panel-grammar .grammar-example-ko {
   font-size: 1.55rem;
   font-weight: 700;

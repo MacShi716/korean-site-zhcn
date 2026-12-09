@@ -698,9 +698,9 @@ test("ko-example-sentence marks context lines and keeps read-aloud buttons", asy
   }
 
   await clickNav(page, "语法");
-  assert.equal(await waitFor(page, "#panel-grammar .example"), true);
+  assert.equal(await waitFor(page, "#panel-grammar .grammar-example-list li"), true);
   const glossSizes = await page.evaluate(`(() => {
-    const nodes = [...document.querySelectorAll("#panel-grammar .example .en.muted, #panel-grammar .example .zh.muted")];
+    const nodes = [...document.querySelectorAll("#panel-grammar .grammar-example-list li > .muted")];
     const rows = nodes.map((el) => parseFloat(getComputedStyle(el).fontSize));
     return { minPx: rows.length ? Math.min(...rows) : 0, rows };
   })()`);
