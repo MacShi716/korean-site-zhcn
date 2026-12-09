@@ -185,7 +185,8 @@ test("grammar wrong answer lands in mistake review and can be redone there; resu
 
   // resume: go home, bar shows grammar · 이/가, click returns to the open point
   const resume = await chrome.evaluate(`JSON.parse(localStorage.getItem('korean_site_resume_v1'))`);
-  assert.equal(resume.panel, "review");
+  assert.equal(resume.panel, "review-hub");
+  assert.equal(resume.itemId, "mistakes");
   await chrome.evaluate(`window.__koreanSite.showPanel('grammar'); true`);
   await waitFor(chrome, `document.querySelector('#panel-grammar details[data-point-id="gp02"]')`);
   await chrome.evaluate(`(function () {

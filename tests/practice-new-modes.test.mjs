@@ -223,6 +223,25 @@ async function clickCheck(page, selector) {
   await page.evaluate("new Promise((resolve) => requestAnimationFrame(() => resolve('ok')))");
 }
 
+
+// 复习 merged the old 每日复习 / 错题复习 nav entries; open it on the 今日 tab.
+async function openTodayReview(page) {
+  const status = await page.evaluate(`new Promise((resolve) => {
+    const started = Date.now();
+    const tick = () => {
+      const nav = document.querySelector('#main-nav button[data-panel="review-hub"]');
+      if (nav && !document.querySelector('#panel-review-hub.active')) nav.click();
+      const tab = document.querySelector('#panel-review-hub.active [data-review-tab="today"]');
+      if (tab) { tab.click(); resolve("clicked"); return; }
+      if (Date.now() - started > 8000) resolve("missing");
+      else setTimeout(tick, 40);
+    };
+    tick();
+  })`);
+  assert.equal(status, "clicked", "复习 · 今日 not reachable");
+  await page.evaluate("new Promise((resolve) => requestAnimationFrame(() => resolve('ok')))");
+}
+
 test("picture manifest is complete, local, text-free, and licensed", () => {
   assert.equal(MANIFEST.counts.total, 300);
   assert.equal(MANIFEST.counts.picturable, MANIFEST.images.length);
@@ -414,7 +433,7 @@ test("six new practice modes work with real clicks", async (t) => {
     await clickCheck(page, "#pic-check");
     assert.match(await page.evaluate("document.querySelector('#pic-result').innerText"), /不对/);
     assert.equal((await mistake(page, `picword:${picId}`)).count, 1);
-    await clickNav(page, "每日复习");
+    await openTodayReview(page);
     await waitFor(page, "#daily-start");
     await clickButton(page, "开始今日复习");
     const picReview = await page.evaluate(`new Promise((resolve) => {
@@ -443,7 +462,7 @@ test("six new practice modes work with real clicks", async (t) => {
     await clickCheck(page, "#picrev-check");
     assert.match(await page.evaluate("document.querySelector('#picrev-result').innerText"), /不对/);
     assert.equal((await mistake(page, `picwordrev:${revId}`)).count, 1);
-    await clickNav(page, "每日复习");
+    await openTodayReview(page);
     await waitFor(page, "#daily-start");
     await clickButton(page, "开始今日复习");
     const revReview = await page.evaluate(`new Promise((resolve) => {
@@ -471,7 +490,7 @@ test("six new practice modes work with real clicks", async (t) => {
     await clickCheck(page, "#spell-check");
     assert.match(await page.evaluate("document.querySelector('#spell-result').innerText"), /不对/);
     assert.equal((await mistake(page, `spell:${spell.token}`)).count, 1);
-    await clickNav(page, "每日复习");
+    await openTodayReview(page);
     await waitFor(page, "#daily-start");
     await clickButton(page, "开始今日复习");
     const spellReview = await page.evaluate(`new Promise((resolve) => {
@@ -550,7 +569,7 @@ test("six new practice modes work with real clicks", async (t) => {
     })()`);
     await clickCheck(page, "#flash-check");
     await clickButton(page, "下一题");
-    await clickNav(page, "每日复习");
+    await openTodayReview(page);
     await waitFor(page, "#daily-start");
     await clickButton(page, "开始今日复习");
     const reviewMode = await page.evaluate("window.__draft.mode");

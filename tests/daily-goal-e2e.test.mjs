@@ -189,6 +189,25 @@ function readQuestions(page, dayKey) {
   })()`);
 }
 
+
+// 复习 merged the old 每日复习 / 错题复习 nav entries; open it on the 今日 tab.
+async function openTodayReview(page) {
+  const status = await page.evaluate(`new Promise((resolve) => {
+    const started = Date.now();
+    const tick = () => {
+      const nav = document.querySelector('#main-nav button[data-panel="review-hub"]');
+      if (nav && !document.querySelector('#panel-review-hub.active')) nav.click();
+      const tab = document.querySelector('#panel-review-hub.active [data-review-tab="today"]');
+      if (tab) { tab.click(); resolve("clicked"); return; }
+      if (Date.now() - started > 8000) resolve("missing");
+      else setTimeout(tick, 40);
+    };
+    tick();
+  })`);
+  assert.equal(status, "clicked", "复习 · 今日 not reachable");
+  await page.evaluate("new Promise((resolve) => requestAnimationFrame(() => resolve('ok')))");
+}
+
 test("daily goal: empty mounts paint on daily review and settings panels", async (t) => {
   const site = await startSite();
   const page = await launchChrome(390, 844);
@@ -200,7 +219,7 @@ test("daily goal: empty mounts paint on daily review and settings panels", async
   await page.open(`${site.origin}/index.html`);
   await page.evaluate(`localStorage.removeItem(${JSON.stringify(DAILY_GOAL_STORAGE_KEY)})`);
 
-  await clickNav(page, "每日复习");
+  await openTodayReview(page);
   const dailyMount = await page.evaluate(`(() => ({
     html: (document.getElementById("daily-goal-settings") || {}).innerHTML || "",
     presets: document.querySelectorAll("#daily-goal-settings [data-goal-preset]").length,

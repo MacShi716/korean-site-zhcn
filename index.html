@@ -593,10 +593,13 @@ body.draft-return-open { padding-bottom: 72px; }
   <section class="panel" id="panel-settings" data-panel="settings"></section>
   <!-- AI -->
   <section class="panel" id="panel-ai" data-panel="ai"></section>
-  <!-- MISTAKE REVIEW (spaced repetition) -->
-  <section class="panel" id="panel-review" data-panel="review"></section>
-  <!-- DAILY REVIEW -->
-  <section class="panel" id="panel-daily" data-panel="daily"></section>
+  <!-- REVIEW: one entry, two tabs (mistakes = spaced repetition, today = daily review).
+       Old ?panel=review / ?panel=daily links land on the matching tab. -->
+  <section class="panel" id="panel-review-hub" data-panel="review-hub">
+    <div class="chip-row review-tabs" id="review-tabs" role="tablist"></div>
+    <div id="panel-review" data-review-pane="mistakes"></div>
+    <div id="panel-daily" data-review-pane="today" hidden></div>
+  </section>
   <!-- FAVORITES -->
   <section class="panel" id="panel-favorites" data-panel="favorites"></section>
   <!-- MATERIALS -->
@@ -635,6 +638,9 @@ const I18N = {
     nav_ai_help: "AI notes",
     nav_site_status: "Site notes",
     nav_daily: "Daily Review",
+    nav_review_hub: "Review",
+    reviewTabMistakes: "Mistakes",
+    reviewTabToday: "Today",
     nav_favorites: "Favorites",
     nav_materials: "Materials",
     aboutTitle: "About · Together With You",
@@ -1254,6 +1260,9 @@ const I18N = {
     nav_ai_help: "AI 안내",
     nav_site_status: "사이트 안내",
     nav_daily: "매일 복습",
+    nav_review_hub: "복습",
+    reviewTabMistakes: "오답",
+    reviewTabToday: "오늘",
     nav_favorites: "즐겨찾기",
     nav_materials: "학습 자료",
     aboutTitle: "소개 · 당신과 동행",
@@ -1870,6 +1879,9 @@ const I18N = {
     nav_ai_help: "AI 说明",
     nav_site_status: "站点说明",
     nav_daily: "每日复习",
+    nav_review_hub: "复习",
+    reviewTabMistakes: "错题",
+    reviewTabToday: "今日",
     nav_favorites: "收藏",
     nav_materials: "学习资料",
     aboutTitle: "简介 · 与你同行",
@@ -3908,8 +3920,7 @@ const NAV = [
   {id:'nebula', icon:'🌌', key:'nav_nebula', href:'nebula.html'},
   {id:'3d', icon:'🧊', key:'nav_3d'},
   {id:'video', icon:'🎬', key:'nav_video'},
-  {id:'review', icon:'🔁', key:'nav_review'},
-  {id:'daily', icon:'📅', key:'nav_daily'},
+  {id:'review-hub', icon:'🔁', key:'nav_review_hub'},
   {id:'favorites', icon:'⭐', key:'nav_favorites'},
   {id:'ai', icon:'🤖', key:'nav_ai'},
   {id:'settings', icon:'⚙️', key:'nav_settings'},
@@ -3923,8 +3934,11 @@ function reviewDueCount() {
   if (!window.__mistakeReview || typeof window.__mistakeReview.countDue !== 'function') return 0;
   try { return window.__mistakeReview.countDue() || 0; } catch { return 0; }
 }
+function todayDueCount() {
+  try { return typeof dueToday === 'function' ? (dueToday() || []).length : 0; } catch { return 0; }
+}
 function navDueBadgeHTML() {
-  const n = reviewDueCount();
+  const n = reviewDueCount() + todayDueCount();
   if (!n) return '';
   return '<span class="nav-due-badge">'+esc(String(n > 99 ? '99+' : n))+'</span>';
 }
@@ -3937,7 +3951,7 @@ function renderNav() {
   nav.innerHTML = NAV.map(n => {
     if (n.spacer) return '<div class="nav-spacer"></div>';
     if (n.sep) return '<div class="nav-sep" role="separator"></div>';
-    const badge = n.id === 'review' ? navDueBadgeHTML() : '';
+    const badge = n.id === 'review-hub' ? navDueBadgeHTML() : '';
     if (n.href) {
       return '<a class="nav-link'+(currentPanel===n.id?' active':'')+'" href="'+esc(n.href)+'" data-panel="'+n.id+'">'
         +badge+'<span class="ico">'+n.icon+'</span><span>'+esc(t(n.key))+'</span></a>';
@@ -3963,7 +3977,7 @@ function bindPanelJumps(root) {
  ********************/
 const RESUME_KEY = 'korean_site_resume_v1';
 const RESUMABLE_PANELS = {
-  grammar:1, 'hangul-basics':1, 'hanja-roots':1, browse:1, review:1, daily:1, video:1, '3d':1,
+  grammar:1, 'hangul-basics':1, 'hanja-roots':1, browse:1, 'review-hub':1, review:1, daily:1, video:1, '3d':1,
   'topik-mock':1, favorites:1, materials:1
 };
 let resumeBooting = true;
@@ -3983,6 +3997,8 @@ function markResume(entry) {
   try { localStorage.setItem(RESUME_KEY, JSON.stringify(row)); } catch (e) { /* private mode */ }
 }
 function resumePanelLabel(panel) {
+  // Old rows saved before the merge still say review / daily.
+  if (panel === 'review' || panel === 'daily') panel = 'review-hub';
   const n = NAV.find(function (x) { return x.id === panel; });
   return n && n.key ? t(n.key) : panel;
 }
@@ -3994,6 +4010,9 @@ function resumeLabel(row) {
     if (pt) label += ' · ' + pt.pattern;
   } else if (row.panel === 'hangul-basics' && (row.itemId === 'practice' || row.itemId === 'learn')) {
     label += ' · ' + t(row.itemId === 'practice' ? 'hangulTabPractice' : 'hangulTabLearn');
+  } else if (row.panel === 'review-hub' || row.panel === 'review' || row.panel === 'daily') {
+    const tab = row.panel === 'review' ? 'mistakes' : (row.panel === 'daily' ? 'today' : row.itemId);
+    if (tab === 'mistakes' || tab === 'today') label += ' · ' + t(tab === 'mistakes' ? 'reviewTabMistakes' : 'reviewTabToday');
   }
   return label;
 }
@@ -4030,6 +4049,10 @@ function goResume() {
     if (hangulBasicsPanel && typeof hangulBasicsPanel.setTab === 'function') hangulBasicsPanel.setTab(row.itemId);
     else pendingHangulTab = row.itemId;
   }
+  if (row.panel === 'review-hub' && (row.itemId === 'mistakes' || row.itemId === 'today')) {
+    showPanel(row.itemId === 'mistakes' ? 'review' : 'daily');
+    return;
+  }
   showPanel(row.panel);
   if (row.panel === 'grammar' && row.itemId) {
     let tries = 0;
@@ -4047,8 +4070,12 @@ function showPanel(id) {
   else if (id === 'compose') { quiz = null; practiceMode = 'tiles'; tileFocusCompose = true; id = 'practice'; }
   else if (id === 'mistakes') { id = 'daily'; dailyJumpMistakes = true; }
   else if (id === 'grammar-ex') { quiz = null; practiceMode = 'grammar'; id = 'practice'; }
+  // Old review / daily ids open the merged 复习 entry on the matching tab.
+  if (id === 'review') { reviewHubTab = 'mistakes'; id = 'review-hub'; }
+  else if (id === 'daily') { reviewHubTab = 'today'; id = 'review-hub'; }
+  else if (id === 'review-hub') { reviewHubTab = pickReviewHubTab(); }
   currentPanel = id;
-  if (!resumeBooting) markResume({ panel: id });
+  if (!resumeBooting) markResume(id === 'review-hub' ? { panel: id, itemId: reviewHubTab } : { panel: id });
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.dataset.panel === id));
   const mainEl = document.querySelector('.main');
   if (mainEl) {
@@ -4069,8 +4096,7 @@ function showPanel(id) {
     grammar: renderGrammar,
     compose: renderCompose,
     mistakes: renderMistakes,
-    review: renderReview,
-    daily: renderDaily,
+    'review-hub': renderReviewHub,
     translate: renderTranslate,
     favorites: renderFavorites,
     materials: renderMaterials,
@@ -5367,7 +5393,55 @@ function renderCompose() {
 }
 
 /********************
- * Mistake review panel (?panel=review)
+ * 复习 entry (?panel=review-hub): tabs 错题 (spaced repetition) and 今日 (daily review).
+ * Both tabs keep their own local storage; nothing is migrated.
+ ********************/
+let reviewHubTab = 'mistakes';
+function pickReviewHubTab() {
+  const m = reviewDueCount();
+  const d = todayDueCount();
+  if (m > 0) return 'mistakes';
+  if (d > 0) return 'today';
+  return 'mistakes';
+}
+function reviewTabCount(n) {
+  return '<span class="review-tab-count">'+esc(String(n > 99 ? '99+' : n))+'</span>';
+}
+function paintReviewTabs() {
+  const bar = document.getElementById('review-tabs');
+  if (!bar) return;
+  const tabs = [
+    { id: 'mistakes', key: 'reviewTabMistakes', n: reviewDueCount() },
+    { id: 'today', key: 'reviewTabToday', n: todayDueCount() },
+  ];
+  bar.innerHTML = tabs.map(function (tab) {
+    const on = reviewHubTab === tab.id;
+    return '<button type="button" class="chip'+(on ? ' active' : '')+'" role="tab" data-review-tab="'+tab.id+'"'
+      +' aria-selected="'+(on ? 'true' : 'false')+'" aria-pressed="'+(on ? 'true' : 'false')+'">'
+      +esc(t(tab.key))+' '+reviewTabCount(tab.n)+'</button>';
+  }).join('');
+  bar.querySelectorAll('[data-review-tab]').forEach(function (btn) {
+    btn.onclick = function () { setReviewHubTab(btn.getAttribute('data-review-tab')); };
+  });
+  const paneM = document.getElementById('panel-review');
+  const paneD = document.getElementById('panel-daily');
+  if (paneM) paneM.hidden = reviewHubTab !== 'mistakes';
+  if (paneD) paneD.hidden = reviewHubTab !== 'today';
+}
+function setReviewHubTab(tab) {
+  if (tab !== 'mistakes' && tab !== 'today') return;
+  reviewHubTab = tab;
+  if (currentPanel === 'review-hub') markResume({ panel: 'review-hub', itemId: tab });
+  renderReviewHub();
+}
+function renderReviewHub() {
+  paintReviewTabs();
+  if (reviewHubTab === 'today') renderDaily();
+  else renderReview();
+}
+
+/********************
+ * Mistake review pane (?panel=review → 复习 · 错题)
  ********************/
 let reviewQuiz = null;
 
@@ -5380,6 +5454,7 @@ function reviewPanelLabel(panel) {
 function renderReview() {
   const el = document.getElementById('panel-review');
   if (!el) return;
+  if (currentPanel === 'review-hub') paintReviewTabs();
   const due = (window.__mistakeReview && window.__mistakeReview.listDue) ? (window.__mistakeReview.listDue() || []) : [];
   const dueN = due.length;
   if (!reviewQuiz || !reviewQuiz.active || reviewQuiz.queue.length === 0) {
@@ -5719,7 +5794,7 @@ let mistakeFilter = { stage:'all', part:'all', sort:'count' };
 function renderMistakes() {
   const el = document.getElementById('mistakes-mount') || document.getElementById('panel-mistakes');
   ensureHanjaPracticeForMistakes().then(function () {
-    if (currentPanel === 'daily' || currentPanel === 'mistakes') paintMistakesPanel(el);
+    if (currentPanel === 'review-hub' && reviewHubTab === 'today') paintMistakesPanel(el);
   });
   paintMistakesPanel(el);
 }
@@ -7090,7 +7165,7 @@ function renderFeatures() {
     { textKey:'aboutFeatTopik', jumps:[{id:'practice', key:'nav_practice'}, {id:'grammar', key:'nav_grammar'}, {id:'hangul-basics', key:'nav_hangul_basics'}] },
     { textKey:'aboutFeatTranslate', jumps:[{id:'translate', key:'nav_translate'}] },
     { textKey:'aboutFeatAi', jumps:[{id:'ai', key:'nav_ai'}] },
-    { textKey:'aboutFeatMore', jumps:[{id:'daily', key:'nav_daily'}, {id:'favorites', key:'nav_favorites'}, {id:'materials', key:'nav_materials'}] },
+    { textKey:'aboutFeatMore', jumps:[{id:'review-hub', key:'nav_review_hub'}, {id:'favorites', key:'nav_favorites'}, {id:'materials', key:'nav_materials'}] },
   ];
   el.innerHTML =
     '<div class="card"><h2>'+esc(t('aboutFeatures'))+'</h2>'
@@ -7129,6 +7204,7 @@ function renderSiteStatus() {
  ********************/
 function renderDaily() {
   const el = document.getElementById('panel-daily');
+  if (currentPanel === 'review-hub') paintReviewTabs();
   const due = dueToday().slice();
   // most-missed parts first: sort by max part count, then total mistake count
   due.sort((a,b) => {
@@ -7343,7 +7419,7 @@ function renderAll() {
 const KNOWN_ENTRY_PANELS = {
   about:1, features:1, 'login-help':1, 'ai-help':1, 'site-status':1,
   browse:1, 'hanja-roots':1, 'hangul-basics':1, practice:1, dictation:1, grammar:1, compose:1, mistakes:1,
-  'grammar-ex':1, review:1, daily:1, translate:1, favorites:1, materials:1, settings:1, ai:1, video:1, '3d':1, 'topik-mock':1,
+  'grammar-ex':1, review:1, daily:1, 'review-hub':1, translate:1, favorites:1, materials:1, settings:1, ai:1, video:1, '3d':1, 'topik-mock':1,
 };
 const KNOWN_ENTRY_MODES = { tiles:1, match:1, dictation:1, grammar:1, quiz:1, choice:1, reading:1, 'hanja-pick-word':1, 'hanja-pick-root':1 };
 function bootEntry() {
@@ -7356,10 +7432,14 @@ function bootEntry() {
     location.replace('translate.html');
     return;
   }
-  if (requested && KNOWN_ENTRY_PANELS[requested]) showPanel(requested);
+  const tab = qs.get('tab');
+  if (requested === 'review-hub' && (tab === 'mistakes' || tab === 'today')) showPanel(tab === 'mistakes' ? 'review' : 'daily');
+  else if (requested && KNOWN_ENTRY_PANELS[requested]) showPanel(requested);
   else showPanel('practice');
   resumeBooting = false;
-  if (requested && KNOWN_ENTRY_PANELS[requested]) markResume({ panel: currentPanel });
+  if (requested && KNOWN_ENTRY_PANELS[requested]) {
+    markResume(currentPanel === 'review-hub' ? { panel: currentPanel, itemId: reviewHubTab } : { panel: currentPanel });
+  }
   const mode = qs.get('mode');
   if (mode && currentPanel === 'practice' && KNOWN_ENTRY_MODES[mode]) {
     quiz = null;
@@ -7374,7 +7454,7 @@ document.addEventListener('DOMContentLoaded', () => {
     maybeStartColdSession();
     renderFooter();
     if (currentPanel === 'practice') renderPractice();
-    else if (currentPanel === 'daily') renderDaily();
+    else if (currentPanel === 'review-hub') renderReviewHub();
     else if (currentPanel === 'video') renderVideo();
   });
 });
