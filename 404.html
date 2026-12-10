@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>找不到这个页面 · 동행 Together</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Noto Sans SC", "Noto Sans KR", sans-serif; line-height: 1.6; }
+  main { max-width: 28rem; text-align: center; }
+  h1 { font-size: 1.4rem; margin: 0 0 8px; }
+  p { margin: 0 0 16px; opacity: .8; }
+  a.home { display: inline-block; padding: 10px 18px; border: 1px solid currentColor; border-radius: 10px; text-decoration: none; color: inherit; font-weight: 600; }
+  small { display: block; margin-top: 18px; opacity: .6; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="t">找不到这个页面</h1>
+  <p id="d">地址可能输错了，或者这个页面已经换了位置。回到首页就能继续学习，不用登录。</p>
+  <a class="home" id="home" href="/">回到学习首页</a>
+  <small>페이지를 찾을 수 없습니다 · Page not found</small>
+</main>
+<script>
+  // GitHub Pages 项目站带仓库名前缀（/korean-site-zhcn/），Vercel 在根路径；404 页的网址层级不固定，所以用绝对路径。
+  (function () {
+    var base = '/';
+    if (/\.github\.io$/i.test(location.hostname)) {
+      var seg = location.pathname.split('/').filter(Boolean)[0];
+      if (seg) base = '/' + seg + '/';
+    }
+    document.getElementById('home').href = base;
+  })();
+</script>
+</body>
+</html>

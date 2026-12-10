@@ -21,6 +21,7 @@ export const ROOT_FILES = [
   "theme.css",
   "golden-ratio.css",
   "theme.js",
+  "site-nav.js",
   "favicon.ico",
   "favicon-32.png",
   "apple-touch-icon.png",

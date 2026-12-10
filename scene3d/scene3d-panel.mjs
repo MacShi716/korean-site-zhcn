@@ -469,6 +469,9 @@ export function createScene3D(mount, api) {
       btn.classList.toggle("active", btn.getAttribute("data-scene3d-scene") === id);
       btn.setAttribute("aria-pressed", btn.classList.contains("active") ? "true" : "false");
     });
+    // 「清空卡槽 / 下一个音节」只对音节拼字有用
+    const syllableActions = mount.querySelector("#scene3d-syllable-actions");
+    if (syllableActions) syllableActions.hidden = id !== "syllable";
     if (id === "syllable") buildSyllableScene();
     else if (id === "street") buildStreetScene();
     else buildHanjaScene();

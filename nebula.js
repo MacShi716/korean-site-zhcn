@@ -39,19 +39,10 @@ function installKoSpeakDelegation() {
   });
 }
 
-const NAV = [
-  { id: "translate", href: "translate.html", icon: "💬", key: "nav_translate" },
-  { id: "practice", href: "index.html", icon: "✏️", key: "nav_practice" },
-  { id: "nebula", href: "nebula.html", icon: "🌌", key: "nav_nebula" },
-  { id: "video", href: "index.html?panel=video", icon: "🎬", key: "nav_video" },
-  { id: "review-hub", href: "index.html?panel=review-hub", icon: "🔁", key: "nav_review_hub" },
-  { id: "favorites", href: "index.html?panel=favorites", icon: "⭐", key: "nav_favorites" },
-  { id: "ai", href: "index.html?panel=ai", icon: "🤖", key: "nav_ai" },
-  { id: "settings", href: "index.html?panel=settings", icon: "⚙️", key: "nav_settings" },
-  { spacer: true },
-  { id: "grammar", href: "index.html?panel=grammar", icon: "🧩", key: "nav_grammar" },
-  { id: "browse", href: "index.html?panel=browse", icon: "📚", key: "nav_browse" },
-];
+// 侧栏条目来自 site-nav.js（与首页、翻译页共用）
+const NAV = (window.SITE_NAV ? window.SITE_NAV.items : []).map((item) => (
+  item.spacer ? item : { id: item.id, href: window.SITE_NAV.hrefFor(item), icon: item.icon, key: item.key }
+));
 
 const I18N = {
   zh: {
@@ -155,6 +146,10 @@ const I18N = {
   },
 };
 
+function navLabel(lang, key) {
+  return window.SITE_NAV ? window.SITE_NAV.label(lang, key) : text(lang, key);
+}
+
 function text(lang, key, vars) {
   const table = I18N[lang] || I18N.zh;
   let value = table[key];
@@ -232,9 +227,9 @@ function renderChrome(lang) {
   nav.innerHTML = NAV.map((item) => {
     if (item.spacer) return '<div class="nav-spacer"></div>';
     const active = item.id === "nebula";
-    return '<a class="nav-link' + (active ? " active" : "") + '" href="' + item.href + '"'
+    return '<a class="nav-link' + (active ? " active" : "") + '" href="' + item.href + '" data-panel="' + item.id + '"'
       + (active ? ' aria-current="page"' : "") + ">"
-      + '<span class="ico">' + item.icon + "</span><span>" + text(lang, item.key) + "</span></a>";
+      + '<span class="ico">' + item.icon + "</span><span>" + navLabel(lang, item.key) + "</span></a>";
   }).join("");
 }
 

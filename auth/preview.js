@@ -82,6 +82,8 @@ function h(tag, props, children) {
 }
 
 const status = h("p", { id: "auth-status", role: "status", "aria-live": "polite", text: "正在打开账号登录。" });
+const STATUS_READY = "可以登录或注册；不登录也能正常学习。";
+const STATUS_UNAVAILABLE = "登录暂未开放，不登录也能正常学习。";
 const blockers = h("ul", { id: "auth-blockers" });
 const callbackBox = h("div", { id: "auth-callback", className: "card", hidden: "hidden" });
 const callbackText = h("p", { id: "auth-callback-text", text: "" });
@@ -272,8 +274,8 @@ function showCallback() {
   callbackBox.hidden = false;
   const confirmLine = userMessage("link_confirm_required");
   callbackText.textContent = flow === "recovery"
-    ? `${confirmLine} 这是密码重置页。点继续后才会兑换 PKCE code 或已暂存的 token_hash，然后请设置新密码。`
-    : `${confirmLine} 点继续后才会兑换邮件里的一次性 code 或已暂存的 token_hash。PKCE 需要在发起请求的同一标签页里打开。`;
+    ? `${confirmLine} 这是密码重置页。点继续后才会兑换这个重置链接，然后请设置新密码。`
+    : `${confirmLine} 点继续后才会兑换邮件里的一次性链接。请在发起请求的同一标签页里打开。`;
 }
 
 const registerButton = h("button", { id: "auth-register", type: "button", text: "注册" });
@@ -331,7 +333,7 @@ const recoveryForm = h("form", { id: "auth-recovery-form", className: "card", on
 ]);
 const smsCard = h("div", { id: "auth-sms-card", className: "card", hidden: "hidden" }, [
   h("h2", { text: "短信验证码登录" }),
-  h("p", { className: "muted", text: "验证码由 Supabase 配置的短信服务商发出，不是演示码。" }),
+  h("p", { className: "muted", text: "验证码会以短信发到你的手机。" }),
   h("label", { for: "auth-phone-cc", text: "区号" }),
   phoneCc,
   h("label", { for: "auth-phone", text: "手机号" }),
@@ -460,7 +462,7 @@ banner.append(
   h("p", { text: harnessOn
     ? "这是内存里的合成账号。没有网络请求，没有真实邮件或短信，不能当成端到端通过。"
     : (flow === "forgot"
-      ? "输入邮箱以接收密码重置链接。SMTP 未配置时不会显示发送按钮。"
+      ? "输入邮箱以接收密码重置链接。"
       : "这是线上账号登录页。游客可以随时返回继续学习。这里不会读取或上传本机练习记录。") }),
 );
 
@@ -542,6 +544,7 @@ async function boot() {
     const guestResult = service.continueAsGuest();
     status.textContent = guestResult.message;
     paintAvailability();
+    if (!uiModel().emailPassword) status.textContent = STATUS_UNAVAILABLE;
     showLoggedOutLogin(registered);
     return;
   }
@@ -556,6 +559,7 @@ async function boot() {
       return settings;
     },
   });
+  settleStatus(null);
   await service.refreshEmailPolicy();
   paintAvailability();
   service.attachListener(async (event) => {
@@ -571,6 +575,14 @@ async function boot() {
     show(restored);
   }
   if (!restored.signedIn) showLoggedOutLogin(registered);
+  settleStatus(restored);
+}
+
+// 状态行不能一直停在「正在打开」：启动结束后给出明确结果
+function settleStatus(restored) {
+  if (status.textContent !== "正在打开账号登录。") return;
+  if (restored && restored.signedIn) return;
+  status.textContent = uiModel().emailPassword ? STATUS_READY : STATUS_UNAVAILABLE;
 }
 
 paintAvailability();

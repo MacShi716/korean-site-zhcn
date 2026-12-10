@@ -21,4 +21,4 @@
 #panel-3d .scene3d-card { min-width: 0; }
 @media (max-width: 420px) {
   #panel-3d .scene3d-stage { height: min(46vh, 380px); min-height: 240px; }
-}
+}#scene3d-syllable-actions[hidden] { display: none; }

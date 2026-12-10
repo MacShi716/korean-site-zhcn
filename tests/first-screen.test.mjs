@@ -17,6 +17,7 @@ import { questionStemKoExpression } from "./question-stem.mjs";
 const STEM_KO = questionStemKoExpression();
 const ROOT = new URL("..", import.meta.url);
 const HANGIL = JSON.parse(readFileSync(new URL("../data/hangil-reading-55/hangil-text-mcq.json", import.meta.url), "utf8"));
+const ZH_NOTES = JSON.parse(readFileSync(new URL("../data/hangil-reading-55/explanations-zh.json", import.meta.url), "utf8"));
 const SHOTS = ensureArtifactDir();
 const VIEWPORTS = [
   { name: "375x667", width: 375, height: 667, mobile: true },
@@ -398,6 +399,7 @@ test("cold open shows a real question, reading works, video fits, and login copy
     assert.equal(before.text.includes(item.contextKo), true);
     assert.equal(before.text.includes(item.promptKo), true);
     assert.equal(before.text.includes(item.explanationEn), false);
+    assert.equal(before.text.includes(ZH_NOTES.explanationsZh[item.id]), false);
     assert.equal(before.html.includes("answerOptionId"), false);
     assert.equal(before.html.includes(item.explanationEn), false);
     assert.deepEqual(before.options.slice().sort(), item.options.map((option) => option.text).sort());
@@ -407,7 +409,8 @@ test("cold open shows a real question, reading works, video fits, and login copy
     await clickButton(page, "检查");
     const marked = await page.evaluate("document.querySelector('#choice-result').innerText");
     assert.match(marked, /不对/);
-    assert.equal(marked.includes(item.explanationEn), true);
+    assert.equal(marked.includes(ZH_NOTES.explanationsZh[item.id]), true, "中文界面显示中文解析");
+    assert.equal(marked.includes(item.explanationEn), false);
     const saved = await page.evaluate(`(() => {
       const raw = JSON.parse(localStorage.getItem("koreanSite_zhcn_draft_v01"));
       const id = "reading:" + ${JSON.stringify(item.id)};
@@ -529,7 +532,8 @@ test("cold open shows a real question, reading works, video fits, and login copy
     assert.match(view.text, /邮箱和密码可以注册、登录/);
     assert.match(view.text, /不要求确认邮件/);
     assert.match(view.text, /找回密码/);
-    assert.match(view.text, /自定义 SMTP/);
+    assert.equal(view.text.includes("SMTP"), false);
+    assert.equal(view.text.includes("public-config"), false);
     assert.match(view.text, /云同步/);
     assert.match(view.text, /游客/);
     assert.match(view.text, /不会读取或上传/);

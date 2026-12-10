@@ -28,7 +28,9 @@ test("committed public config hides optional auth entry points", () => {
   assert.equal(model.showKakaoButton, false);
   assert.equal(model.showWechatButton, false);
   assert.equal(model.showQqButton, false);
-  assert.match(model.forgotBlockedMessage, /customSmtpConfigured/);
+  assert.match(model.forgotBlockedMessage, /暂时不能通过邮件找回密码/);
+  assert.equal(/SMTP|public-config|customSmtpConfigured/.test(JSON.stringify(model)), false);
+  assert.deepEqual(model.footerNotes, []);
 });
 
 test("flags on expose matching blocks on login page", () => {
