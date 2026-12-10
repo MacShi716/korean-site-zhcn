@@ -4279,7 +4279,8 @@ function initKrdict() {
       else renderSiteStatus();
     }
   }).catch(e => console.warn('core overrides', e));
-  loadDictIndex().catch(e => console.warn('dict index', e));
+  // dict/index.json is ~1.2 MB gzipped. It is fetched only when a panel needs it
+  // (browse, compose / tiles search, saved sentences with dictionary words), not on every visit.
 }
 
 /********************
@@ -5269,6 +5270,10 @@ function composeKoOfId(id) {
   }
   return id;
 }
+// Compose lives in the tiles view and in the practice "free write" pane; re-render whenever its mount is on screen.
+function composeMounted() {
+  return currentPanel==='compose' || !!document.getElementById('compose-mount');
+}
 function renderCompose() {
   const el = document.getElementById('compose-mount') || document.getElementById('panel-compose');
   const q = (composeQuery || '').trim().toLowerCase();
@@ -5279,6 +5284,9 @@ function renderCompose() {
   });
   const selectedItems = composeSelectedItems();
   const saved = (state.composedSentences || []).slice().reverse();
+  if (!dictIndex && saved.some(function (m) { return (m.wordIds || []).some(function (id) { return !getItem(id); }); })) {
+    loadDictIndex().then(function () { if (composeMounted()) renderCompose(); }).catch(function (e) { console.warn('dict index', e); });
+  }
 
   function paintWordList(dictRows) {
     const seen = {};
@@ -5386,7 +5394,7 @@ function renderCompose() {
       const list = document.getElementById('compose-word-list');
       if (list && !list.innerHTML) list.innerHTML = '<p class="muted">'+esc(t('dictLoading'))+'</p>';
       else if (list) list.insertAdjacentHTML('afterbegin', '<p class="muted">'+esc(t('dictLoading'))+'</p>');
-      loadDictIndex().then(function () { if (currentPanel==='compose' || (currentPanel==='practice' && practiceMode==='tiles')) renderCompose(); }).catch(function (e) {
+      loadDictIndex().then(function () { if (composeMounted()) renderCompose(); }).catch(function (e) {
         console.warn(e);
         const box = document.getElementById('compose-word-list');
         if (box) box.insertAdjacentHTML('beforeend', '<p class="muted">'+esc(t('dictLoadError'))+'</p>');
