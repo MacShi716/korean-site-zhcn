@@ -168,7 +168,7 @@ test("practice header is short, uncut, and keeps every mode and grade", async (t
   const { server, origin } = await startSite();
   t.after(() => new Promise((resolve) => server.close(resolve)));
   const chrome = await launchChrome();
-  t.after(() => { chrome.browser.close(); chrome.chrome.kill("SIGKILL"); rmSync(chrome.dir, { recursive: true, force: true }); });
+  t.after(() => { chrome.browser.close(); chrome.chrome.kill("SIGKILL"); try { rmSync(chrome.dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* profile cleanup is best effort */ } });
 
   for (const [name, w, h, mobile] of [["375px", 375, 667, true], ["desktop", 1280, 800, false]]) {
     await t.test(`${name}: at most three lines, no cut buttons, no sideways scroll, one question total`, async () => {

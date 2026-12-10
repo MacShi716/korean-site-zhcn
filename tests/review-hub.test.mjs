@@ -179,7 +179,7 @@ test("复习 is one sidebar entry with 错题 / 今日 tabs, counts, and a sensi
   const { server, origin } = await startSite();
   t.after(() => new Promise((resolve) => server.close(resolve)));
   const chrome = await launchChrome();
-  t.after(() => { chrome.browser.close(); chrome.chrome.kill("SIGKILL"); rmSync(chrome.dir, { recursive: true, force: true }); });
+  t.after(() => { chrome.browser.close(); chrome.chrome.kill("SIGKILL"); try { rmSync(chrome.dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* profile cleanup is best effort */ } });
 
   await t.test("nav: one 复习 entry, old two entries gone", async () => {
     await boot(chrome, origin, "/index.html", seedScript());
@@ -260,7 +260,7 @@ test("old ?panel= links and old resume rows land on the right 复习 tab", async
   const { server, origin } = await startSite();
   t.after(() => new Promise((resolve) => server.close(resolve)));
   const chrome = await launchChrome();
-  t.after(() => { chrome.browser.close(); chrome.chrome.kill("SIGKILL"); rmSync(chrome.dir, { recursive: true, force: true }); });
+  t.after(() => { chrome.browser.close(); chrome.chrome.kill("SIGKILL"); try { rmSync(chrome.dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* profile cleanup is best effort */ } });
 
   const cases = [
     ["/index.html?panel=review", "mistakes"],
