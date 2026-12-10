@@ -53,14 +53,19 @@ function checkRate(req, route, limit, windowMs, now = Date.now()) {
     buckets.set(key, entry);
   }
   entry.count += 1;
+  const remaining = Math.max(0, limit - entry.count);
   if (entry.count > limit) {
-    return { limited: true, retryAfter: Math.max(1, Math.ceil((entry.resetAt - now) / 1000)) };
+    return { limited: true, remaining, retryAfter: Math.max(1, Math.ceil((entry.resetAt - now) / 1000)) };
   }
-  return { limited: false };
+  return { limited: false, remaining };
 }
 
 function rejectIfLimited(req, res, route, limit, windowMs) {
   const verdict = checkRate(req, route, limit, windowMs);
+  if (typeof verdict.remaining === 'number') {
+    res.setHeader('X-RateLimit-Limit', String(limit));
+    res.setHeader('X-RateLimit-Remaining', String(verdict.remaining));
+  }
   if (!verdict.limited) return false;
   res.setHeader('Retry-After', String(verdict.retryAfter));
   res.status(429).json({ error: 'too many requests', code: 'rate_limited' });
