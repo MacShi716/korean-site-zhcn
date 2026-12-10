@@ -22,7 +22,12 @@ export const CAPTCHA_PROVIDERS = {
 
 const SITE_KEY_RE = /^[A-Za-z0-9_-]{8,128}$/;
 
-/** Returns { provider, siteKey } when CAPTCHA is configured, otherwise null. */
+/**
+ * Returns { provider, siteKey, enforced } when CAPTCHA is configured, otherwise null.
+ * enforced:false means Supabase Auth is not checking tokens yet: the widget is shown,
+ * but a missing token (widget blocked or slow, e.g. on some networks) does not stop
+ * the request. Set enforced:true (the default) once the secret is saved in Supabase.
+ */
 export function captchaSettings(config) {
   const raw = config && typeof config === "object" ? config.captcha : null;
   if (!raw || typeof raw !== "object") return null;
@@ -30,7 +35,7 @@ export function captchaSettings(config) {
   const siteKey = String(raw.siteKey || "").trim();
   if (!CAPTCHA_PROVIDERS[provider]) return null;
   if (!SITE_KEY_RE.test(siteKey)) return null;
-  return { provider, siteKey };
+  return { provider, siteKey, enforced: raw.enforced !== false };
 }
 
 export function captchaEnabled(config) {
@@ -40,6 +45,7 @@ export function captchaEnabled(config) {
 /** A captcha that never asks for anything (used when CAPTCHA is off). */
 export const NO_CAPTCHA = Object.freeze({
   enabled: false,
+  enforced: false,
   async getToken() { return null; },
   reset() {},
 });
@@ -90,6 +96,7 @@ export function createCaptchaController(config, env = {}) {
 
   return {
     enabled: true,
+    enforced: settings.enforced,
     provider: settings.provider,
     providerLabel: meta.label,
     setOnChange(fn) { onChange = typeof fn === "function" ? fn : () => {}; },

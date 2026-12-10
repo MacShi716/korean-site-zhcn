@@ -68,22 +68,44 @@ function tokenOf(call) {
   return args[0]?.options?.captchaToken;
 }
 
-test("committed and example config keep CAPTCHA off", () => {
-  assert.deepEqual(publicConfig.captcha, { provider: "", siteKey: "" });
+test("committed config has the public Turnstile site key (not enforced yet); example config keeps CAPTCHA off", () => {
+  assert.equal(publicConfig.captcha.provider, "turnstile");
+  assert.match(publicConfig.captcha.siteKey, /^0x4[A-Za-z0-9_-]{10,}$/, "Turnstile site keys start with 0x4");
+  assert.equal(publicConfig.captcha.enforced, false);
+  assert.equal(Object.keys(publicConfig.captcha).some((k) => /secret/i.test(k)), false, "no secret in public config");
   assert.deepEqual(exampleConfig.captcha, { provider: "", siteKey: "" });
-  assert.equal(captchaEnabled(publicConfig), false);
+  assert.equal(captchaEnabled(publicConfig), true);
   assert.equal(captchaEnabled(exampleConfig), false);
   assert.equal(captchaSettings(undefined), null);
   assert.equal(captchaSettings({ captcha: { provider: "recaptcha", siteKey: TURNSTILE_KEY } }), null);
   assert.equal(captchaSettings({ captcha: { provider: "turnstile", siteKey: "" } }), null);
   assert.equal(captchaSettings({ captcha: { provider: "turnstile", siteKey: "bad key with spaces" } }), null);
-  assert.deepEqual(captchaSettings({ captcha: { provider: "Turnstile", siteKey: TURNSTILE_KEY } }), { provider: "turnstile", siteKey: TURNSTILE_KEY });
+  assert.deepEqual(captchaSettings({ captcha: { provider: "Turnstile", siteKey: TURNSTILE_KEY } }), { provider: "turnstile", siteKey: TURNSTILE_KEY, enforced: true });
+  assert.equal(captchaSettings({ captcha: { provider: "turnstile", siteKey: TURNSTILE_KEY, enforced: false } }).enforced, false);
+});
+
+test("CAPTCHA shown but not enforced: a missing token (blocked widget) still sends the request without one", async () => {
+  const captcha = Object.assign(fakeCaptcha([]), { enforced: false });
+  const mock = mockAuth();
+  const service = createAuthService({ config: readyConfig(), client: mock.client, location: vercel, captcha });
+  const out = await runAllFlows(service);
+  assert.equal(out.login.signedIn, true);
+  for (const result of Object.values(out)) assert.notEqual(result.code, "captcha_required");
+  assert.equal(JSON.stringify(mock.calls).includes("captchaToken"), false);
+});
+
+test("CAPTCHA not enforced but passed: the token is still sent", async () => {
+  const captcha = Object.assign(fakeCaptcha(["t1", "t2", "t3", "t4"]), { enforced: false });
+  const mock = mockAuth();
+  const service = createAuthService({ config: readyConfig(), client: mock.client, location: vercel, captcha });
+  await runAllFlows(service);
+  assert.deepEqual(mock.calls.map(tokenOf), ["t1", "t2", "t3", "t4"]);
 });
 
 test("CAPTCHA off: no script is loaded and no call carries captchaToken", async () => {
   let created = 0;
   const doc = { createElement() { created += 1; return {}; }, head: { append() {} } };
-  const controller = createCaptchaController(publicConfig, { document: doc, window: {} });
+  const controller = createCaptchaController({ ...publicConfig, captcha: { provider: "", siteKey: "" } }, { document: doc, window: {} });
   assert.equal(controller, NO_CAPTCHA);
   const mock = mockAuth();
   const service = createAuthService({ config: readyConfig(), client: mock.client, location: vercel, captcha: controller });
