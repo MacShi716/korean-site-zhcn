@@ -27,7 +27,75 @@ export const ROOT_FILES = [
   "apple-touch-icon.png",
 ];
 
-export const CONTENT_DIRS = ["auth", "assets", "data", "dict", "nebula", "vendor", "voices"];
+export const CONTENT_DIRS = ["auth", "assets", "data", "dict", "nebula", "scene3d", "vendor", "voices"];
+
+/**
+ * Everything else the site publishes is discovered from the repository root, so a new
+ * page script (translate.js, grammar-client.js, scene3d/…) cannot be left out of the APK.
+ * ROOT_FILES / CONTENT_DIRS above are the minimum that must exist.
+ */
+export const WEB_FILE_EXT = /\.(?:html|js|mjs|css|ico|png|svg|jpg|jpeg|webp|gif|webmanifest|txt|woff2?)$/i;
+export const EXCLUDED_ROOT_FILES = new Set(["vercel.json", "package.json", "package-lock.json"]);
+export const EXCLUDED_DIRS = new Set(["api", "supabase", "docs", "scripts", "tests", "test", "mobile-android", "node_modules"]);
+
+export async function discoverSiteEntries(repoRoot) {
+  const entries = await readdir(repoRoot, { withFileTypes: true });
+  const files = new Set(ROOT_FILES);
+  const dirs = new Set(CONTENT_DIRS);
+  for (const entry of entries) {
+    const name = entry.name;
+    if (name.startsWith(".")) continue;
+    if (entry.isFile() && WEB_FILE_EXT.test(name) && !EXCLUDED_ROOT_FILES.has(name) && !/\.test\.m?js$/.test(name)) files.add(name);
+    else if (entry.isDirectory() && !EXCLUDED_DIRS.has(name)) dirs.add(name);
+  }
+  return { files: [...files].sort(), dirs: [...dirs].sort() };
+}
+
+const REF_PATTERNS = [
+  /\b(?:src|href)\s*=\s*["']([^"'#?]+)(?:[?#][^"']*)?["']/gi,
+  /\bfrom\s*["']([^"'?#]+)(?:[?#][^"']*)?["']/g,
+  /\bimport\s*\(\s*["']([^"'?#]+)(?:[?#][^"']*)?["']\s*\)/g,
+  /\bimport\s*["']([^"'?#]+)(?:[?#][^"']*)?["']/g,
+  /\bsiteAsset\(\s*["']([^"'?#]+)(?:[?#][^"']*)?["']/g,
+];
+
+/** Local files referenced by the synced pages and modules that are not in www. */
+export async function findMissingLocalRefs(wwwRoot) {
+  const missing = new Set();
+  async function walk(dir, rel) {
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      const relative = rel ? path.posix.join(rel, entry.name) : entry.name;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        if (relative.startsWith("vendor") || relative.startsWith("dict") || relative.startsWith("voices")) continue;
+        await walk(full, relative);
+        continue;
+      }
+      if (!/\.(?:html|mjs|js)$/.test(entry.name) || /\.min\.js$/.test(entry.name) || relative.startsWith("auth/vendor/")) continue;
+      const text = await readFile(full, "utf8");
+      for (const pattern of REF_PATTERNS) {
+        pattern.lastIndex = 0;
+        let m;
+        while ((m = pattern.exec(text))) {
+          const ref = m[1].trim();
+          if (!ref || /^(?:[a-z]+:|\/\/|#|\$|\{)/i.test(ref) || ref.includes("${") || ref.includes("'+") || ref.endsWith("/")) continue;
+          if (!/\.[a-z0-9]+$/i.test(ref)) continue;
+          // index.html builds data paths with siteAsset() from the site root.
+          const base = pattern.source.includes("siteAsset") ? "" : path.posix.dirname(relative);
+          const target = ref.startsWith("/") ? ref.slice(1) : path.posix.normalize(path.posix.join(base, ref));
+          if (target === "android-shell.js" || target.startsWith("..")) continue;
+          try {
+            await stat(path.join(wwwRoot, target));
+          } catch {
+            missing.add(`${relative} -> ${target}`);
+          }
+        }
+      }
+    }
+  }
+  await walk(wwwRoot, "");
+  return [...missing].sort();
+}
 
 const SKIP_DIR_NAMES = new Set([
   "tests",
@@ -93,14 +161,15 @@ export async function syncWww({ repoRoot = REPO_ROOT, wwwRoot = WWW_ROOT } = {})
   await rm(wwwRoot, { recursive: true, force: true });
   await mkdir(wwwRoot, { recursive: true });
 
-  for (const file of ROOT_FILES) {
+  const site = await discoverSiteEntries(repoRoot);
+  for (const file of site.files) {
     const source = path.join(repoRoot, file);
     await assertNonEmptyFile(source, file);
     await cp(source, path.join(wwwRoot, file));
   }
 
-  let copied = ROOT_FILES.length;
-  for (const dir of CONTENT_DIRS) {
+  let copied = site.files.length;
+  for (const dir of site.dirs) {
     const source = path.join(repoRoot, dir);
     const info = await stat(source);
     if (!info.isDirectory()) throw new Error(`required directory missing: ${dir}`);
@@ -113,6 +182,9 @@ export async function syncWww({ repoRoot = REPO_ROOT, wwwRoot = WWW_ROOT } = {})
   copied += 1;
 
   const htmlFiles = ["index.html", "translate.html", "nebula.html", "auth/preview.html", "auth/recovery.html"];
+  for (const extra of ["auth/forgot.html", "404.html"]) {
+    try { await stat(path.join(wwwRoot, extra)); htmlFiles.push(extra); } catch { /* optional page */ }
+  }
   for (const relative of htmlFiles) {
     const target = path.join(wwwRoot, relative);
     let html = ensureViewportCover(await readFile(target, "utf8"));
@@ -154,6 +226,9 @@ export async function syncWww({ repoRoot = REPO_ROOT, wwwRoot = WWW_ROOT } = {})
   for (const relative of required) {
     await assertNonEmptyFile(path.join(wwwRoot, relative), relative);
   }
+
+  const missingRefs = await findMissingLocalRefs(wwwRoot);
+  if (missingRefs.length) throw new Error(`synced www is missing referenced files: ${missingRefs.join(", ")}`);
 
   const leaked = [];
   async function scan(dir, relativeBase) {
