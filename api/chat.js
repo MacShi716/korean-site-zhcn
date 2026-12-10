@@ -2,6 +2,7 @@
 
 const { createHash } = require('crypto');
 const { setCors, jsonError, readBody } = require('./lib/http');
+const { rejectIfLimited } = require('./lib/rate-limit');
 const { hasLLMKey, llmChat, sanitizeProfile } = require('./lib/llm');
 const { buildChatSystem } = require('./lib/chat-prompt');
 const {
@@ -15,6 +16,8 @@ const {
 const MAX_MESSAGE_CHARS = 4000;
 const MAX_MESSAGES = 20;
 const LOCALES = new Set(['zh', 'en', 'ko']);
+const RATE_LIMIT = 15; // requests per minute per client IP, on top of the member quota
+const RATE_WINDOW_MS = 60 * 1000;
 
 function headerValue(req, name) {
   const headers = req && req.headers;
@@ -69,6 +72,10 @@ module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') {
     return fail(res, 405, 'method not allowed', 'method_not_allowed', { user: 'absent' });
+  }
+  if (rejectIfLimited(req, res, 'chat', RATE_LIMIT, RATE_WINDOW_MS)) {
+    logRoute({ route: 'chat', status: 429, code: 'rate_limited', user: 'absent' });
+    return undefined;
   }
 
   const body = readBody(req);
@@ -148,5 +155,6 @@ module.exports = async function handler(req, res) {
 
 module.exports.MAX_MESSAGE_CHARS = MAX_MESSAGE_CHARS;
 module.exports.MAX_MESSAGES = MAX_MESSAGES;
+module.exports.RATE_LIMIT = RATE_LIMIT;
 module.exports.normalizeMessages = normalizeMessages;
 module.exports.normalizeLocale = normalizeLocale;

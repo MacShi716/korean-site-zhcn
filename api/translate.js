@@ -1,10 +1,13 @@
 'use strict';
 
 const { setCors, jsonError } = require('./lib/http');
+const { rejectIfLimited } = require('./lib/rate-limit');
 const { hasLLMKey, llmTranslate } = require('./lib/llm');
 const { machineTranslate } = require('./lib/mt');
 
 const MAX_TEXT = 4000;
+const RATE_LIMIT = 30; // requests per minute per client IP
+const RATE_WINDOW_MS = 60 * 1000;
 const LANGS = new Set(['zh', 'ko', 'en']);
 const LANG_ALIASES = {
   'zh-cn': 'zh',
@@ -56,6 +59,7 @@ module.exports = async function handler(req, res) {
   setCors(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return jsonError(res, 405, 'method not allowed');
+  if (rejectIfLimited(req, res, 'translate', RATE_LIMIT, RATE_WINDOW_MS)) return undefined;
 
   const body = readBody(req);
   const rawText = typeof body.text === 'string' ? body.text : '';
@@ -112,5 +116,6 @@ module.exports = async function handler(req, res) {
 };
 
 module.exports.MAX_TEXT = MAX_TEXT;
+module.exports.RATE_LIMIT = RATE_LIMIT;
 module.exports.normalizeLang = normalizeLang;
 module.exports.readBody = readBody;
