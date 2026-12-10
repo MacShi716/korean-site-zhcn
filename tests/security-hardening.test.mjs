@@ -52,6 +52,8 @@ test('translate api returns 429 with Retry-After after the per-IP limit, before 
   assert.equal(res.statusCode, 429);
   assert.equal(res.body.code, 'rate_limited');
   assert.ok(Number(res.headers['retry-after']) >= 1);
+  assert.equal(res.headers['x-ratelimit-limit'], String(translate.RATE_LIMIT));
+  assert.equal(res.headers['x-ratelimit-remaining'], '0');
   assert.equal(upstream, 0);
 });
 
