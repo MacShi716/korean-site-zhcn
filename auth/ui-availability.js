@@ -27,44 +27,34 @@ export function buildAuthUiModel(config, options = {}) {
 
   const bullets = [];
   if (!emailPassword) {
-    bullets.push("邮箱登录暂时不可用：公开配置不完整，没有登录成功。");
+    bullets.push("登录暂未开放，不登录也能正常学习。");
   } else {
     bullets.push("邮箱和密码可以注册、登录。");
     if (policy.mode === "custom_smtp") {
-      bullets.push("自定义 SMTP 已启用：确认信和找回密码邮件可以发给普通访客（以服务商实际投递为准）。");
-    } else if (policy.mode === "autoconfirm_without_smtp") {
-      bullets.push("当前不要求确认邮件：项目在注册时直接确认邮箱。");
-      bullets.push("找回密码仍要先配置自有域名与自定义 SMTP，才能把重置邮件送到普通访客。");
+      bullets.push("确认信和找回密码邮件可以发到你的邮箱。");
     } else {
-      bullets.push("当前不要求确认邮件：自定义 SMTP 尚未配置，注册时由服务器直接确认邮箱。");
-      bullets.push("找回密码暂时不能送到普通访客邮箱，要等自定义 SMTP 配好。");
+      bullets.push("当前不要求确认邮件，注册后可直接登录。");
+      bullets.push("暂时不能通过邮件找回密码，请记好自己的密码。");
     }
   }
   if (harnessOn) bullets.push("当前是本机模拟，不会真正发信。");
-  if (!phoneSms) bullets.push("手机短信没有配置，页面不显示短信登录。");
-  if (!kakao && !wechat && !qq) {
-    bullets.push("微信、QQ 和 Kakao 都没有配置，所以页面不显示这些入口。");
-  } else {
+  const missingLogin = [];
+  if (!phoneSms) missingLogin.push("手机短信");
+  if (!kakao) missingLogin.push("Kakao");
+  if (!wechat) missingLogin.push("微信");
+  if (!qq) missingLogin.push("QQ");
+  if (missingLogin.length) bullets.push(`${missingLogin.join("、")}登录暂未开放。`);
+  if (kakao || wechat || qq) {
     const names = [];
     if (kakao) names.push("Kakao");
     if (wechat) names.push("微信");
     if (qq) names.push("QQ");
-    bullets.push(`已配置的第三方登录：${names.join("、")}。`);
+    bullets.push(`可用的第三方登录：${names.join("、")}。`);
   }
   bullets.push("云同步暂未启用，不会上传学习记录。游客可以随时返回继续练习。");
 
+  // 同样的话已经写在上面的列表里，页脚不再重复
   const footerNotes = [];
-  if (!passwordResetReady) {
-    footerNotes.push("自定义 SMTP 配置之前，找回密码邮件不能送到普通访客邮箱。");
-  }
-  const missingSocial = [];
-  if (!phoneSms) missingSocial.push("手机短信");
-  if (!kakao) missingSocial.push("Kakao");
-  if (!wechat) missingSocial.push("微信");
-  if (!qq) missingSocial.push("QQ");
-  if (missingSocial.length) {
-    footerNotes.push(`${missingSocial.join("、")}没有配置，所以不显示这些入口。`);
-  }
 
   return {
     flow,
@@ -90,6 +80,6 @@ export function buildAuthUiModel(config, options = {}) {
     footerNotes,
     forgotBlockedMessage: passwordResetReady
       ? ""
-      : "找回密码需要先配置自有域名与自定义 SMTP，并把 public-config.js 里的 customSmtpConfigured 设为 true。配置完成前这里不会提交重置请求。",
+      : "暂时不能通过邮件找回密码，这里不会发送重置请求。不登录也能正常学习。",
   };
 }

@@ -297,9 +297,13 @@ test("old ?panel= links and old resume rows land on the right 复习 tab", async
 });
 
 test("translate and nebula sidebars link to the merged 复习 entry", () => {
+  // 侧栏现在只有 site-nav.js 一份；其他页面用 index.html?panel=<id> 打开，所以 review-hub 条目就是合并后的复习入口
+  const nav = readFileSync(new URL("../site-nav.js", import.meta.url), "utf8");
+  assert.match(nav, /id: 'review-hub'/);
+  assert.equal(/id: 'daily'/.test(nav), false);
   for (const file of ["translate.js", "nebula.js"]) {
     const src = readFileSync(new URL("../" + file, import.meta.url), "utf8");
-    assert.match(src, /index\.html\?panel=review-hub/, file);
+    assert.match(src, /SITE_NAV/, file);
     assert.equal(/href: ['"]index\.html\?panel=daily['"]/.test(src), false, file);
   }
 });

@@ -22,7 +22,6 @@
     zh: {
       brandName: '与你同行',
       brandSub: 'v0.1',
-      draftBadge: '国内版初稿',
       nav_translate: '翻译',
       nav_practice: '练习',
       nav_nebula: '学习星云',
@@ -87,7 +86,6 @@
     ko: {
       brandName: '당신과 동행',
       brandSub: 'v0.1',
-      draftBadge: '국내판 초고',
       nav_translate: '번역',
       nav_practice: '연습',
       nav_nebula: '학습 성운',
@@ -152,7 +150,6 @@
     en: {
       brandName: 'Together With You',
       brandSub: 'v0.1',
-      draftBadge: 'CN draft',
       nav_translate: 'Translate',
       nav_practice: 'Practice',
       nav_nebula: 'Learning nebula',
@@ -216,20 +213,10 @@
     }
   };
 
-  var NAV = [
-    { id: 'translate', href: 'translate.html', icon: '💬', key: 'nav_translate' },
-    { id: 'practice', href: 'index.html', icon: '✏️', key: 'nav_practice' },
-    { id: 'nebula', href: 'nebula.html', icon: '🌌', key: 'nav_nebula' },
-    { id: '3d', href: 'index.html?panel=3d', icon: '🧊', key: 'nav_3d' },
-    { id: 'video', href: 'index.html?panel=video', icon: '🎬', key: 'nav_video' },
-    { id: 'review-hub', href: 'index.html?panel=review-hub', icon: '🔁', key: 'nav_review_hub' },
-    { id: 'favorites', href: 'index.html?panel=favorites', icon: '⭐', key: 'nav_favorites' },
-    { id: 'ai', href: 'index.html?panel=ai', icon: '🤖', key: 'nav_ai' },
-    { id: 'settings', href: 'index.html?panel=settings', icon: '⚙️', key: 'nav_settings' },
-    { spacer: true },
-    { id: 'grammar', href: 'index.html?panel=grammar', icon: '🧩', key: 'nav_grammar' },
-    { id: 'browse', href: 'index.html?panel=browse', icon: '📚', key: 'nav_browse' }
-  ];
+  // 侧栏条目来自 site-nav.js（与首页、星云页共用）
+  var NAV = (window.SITE_NAV ? window.SITE_NAV.items : []).map(function (item) {
+    return item.spacer ? item : { id: item.id, href: window.SITE_NAV.hrefFor(item), icon: item.icon, key: item.key };
+  });
 
   function defaultSides() {
     return {
@@ -391,11 +378,9 @@
   function renderHeader() {
     var brand = $('brand-name');
     var sub = $('brand-sub');
-    var badge = $('draft-badge');
     var auth = $('auth-top-btn');
     if (brand) brand.textContent = t('brandName');
     if (sub) sub.textContent = t('brandSub');
-    if (badge) badge.textContent = t('draftBadge');
     if (auth) {
       var session = readSiteAuthSessionNow();
       if (session) {
@@ -424,7 +409,7 @@
       return '<a class="nav-link' + (active ? ' active' : '') + '" href="' + esc(item.href) + '"'
         + ' data-panel="' + esc(item.id) + '"'
         + (active ? ' aria-current="page"' : '') + '>'
-        + '<span class="ico">' + item.icon + '</span><span>' + esc(t(item.key)) + '</span></a>';
+        + '<span class="ico">' + item.icon + '</span><span>' + esc(window.SITE_NAV ? window.SITE_NAV.label(state.uiLang, item.key) : t(item.key)) + '</span></a>';
     }).join('');
     nav.querySelectorAll('a.nav-link').forEach(function (link) {
       link.addEventListener('click', function () { document.body.classList.remove('nav-open'); });

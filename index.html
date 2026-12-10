@@ -1,6 +1,4 @@
 <!DOCTYPE html>
-<!-- REVIEW DRAFT only. Not production. Input sha256 5e4604f80091d14e9edcc69b73e6ae473fb5adb272b284a8224200a1fb9b08d7 bytes 250405. -->
-<!-- 国内版初稿 2026-11-18：面向中国大陆用户的页面与核心学习流程。等他看过再改；不要替换现有 index.html。这是国内版初稿的预览。目前仍是初稿，不会替换现有网站。以英+韩待发布稿为底复制改，未写入第4节新词条。 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -159,6 +157,7 @@ a { color: var(--primary); }
 .practice-row .practice-help { min-width:34px; padding:4px 8px; }
 .practice-more-list { flex-basis:100%; display:flex; flex-wrap:wrap; gap:6px; }
 .practice-more-list[hidden] { display:none; }
+#hanja-load-more[hidden] { display:none; }
 .practice-sources summary { cursor:pointer; color:var(--muted); font-size:.82rem; }
 .practice-question h3 { font-size:.9rem; margin-bottom:4px; }
 .practice-question p { margin:4px 0; }
@@ -397,7 +396,7 @@ body { padding-bottom: 0; }
   .ai-msgs { max-height: 56vh; }
 }
 
-/* —— Auth gate + draft badge (国内版初稿演示) —— */
+/* —— Auth gate + badge —— */
 .draft-badge {
   display: inline-block; padding: 2px 8px; border-radius: 999px;
   font-size: var(--gr-fs-sm); font-weight: 600; line-height: 1.4;
@@ -546,10 +545,11 @@ body.draft-return-open { padding-bottom: 72px; }
 </style>
 <link rel="stylesheet" href="theme.css?v=20261209a">
 <link rel="stylesheet" href="golden-ratio.css?v=20261209a">
-<link rel="stylesheet" href="scene3d/scene3d.css?v=20261207d">
+<link rel="stylesheet" href="scene3d/scene3d.css?v=20261210a">
 <link rel="stylesheet" href="daily-goal.css?v=20261207d">
 <link rel="stylesheet" href="grammar-panel.css?v=20261209b">
 <link rel="stylesheet" href="topik-mock.css?v=20261209a">
+<script src="site-nav.js?v=20261210a"></script>
 <script src="theme.js?v=20261207d" defer></script>
 <script type="module" src="daily-goal-client.mjs?v=20261207d"></script>
 </head>
@@ -557,7 +557,7 @@ body.draft-return-open { padding-bottom: 72px; }
 <div class="app-header">
   <div class="header-row">
     <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
-    <div class="brand"><span id="brand-name">당신과 동행</span> <small id="brand-sub">v0.1</small> <span class="draft-badge" id="draft-badge">国内版初稿</span></div>
+    <div class="brand"><span id="brand-name">당신과 동행</span> <small id="brand-sub">v0.1</small></div>
     <div class="header-actions">
       <button type="button" class="auth-top-btn" id="auth-top-btn">登录 / 注册</button>
     </div>
@@ -761,6 +761,7 @@ const I18N = {
     hanjaRootsTitle: "Hanja roots",
     hanjaRootsHint: "Words grouped by shared Chinese characters. Only roots with at least two words are shown.",
     hanjaRootSearchPh: "Hanja, reading, or Korean word",
+    hanjaNoResult: "No roots found for \"{q}\". Try another character, reading or Korean word.",
     hanjaRootReading: "Reading",
     hanjaRootCharZh: "Gloss (ZH)",
     hanjaRootZhFromKrdict: "Chinese gloss from the Basic Korean Dictionary (CC BY-SA 2.0 KR).",
@@ -990,7 +991,6 @@ const I18N = {
     aiErr: "Request failed",
     aiYou: "Me",
     aiBot: "Tutor",
-    aiExampleNote: "Model list is an EXAMPLE placeholder - replace with server data.",
     aiTutorTag: "Korean speaking practice",
     aiMembershipNote: "Tutor chat requires a paid membership. AI quota is bought through membership and is separate from site learning energy. Purchase is not connected yet.",
     aiPracticeFree: "The rest of the site's practice stays usable without login or membership.",
@@ -1020,7 +1020,6 @@ const I18N = {
     aiMembershipGap: "Purchase / checkout is not implemented.",
     aiHistoryLocal: "Chat history stays on this device only.",
     aiNoFakeReply: "No tutor reply was generated.",
-    draftBadge: "CN draft",
     authTitle: "Sign in / Register (optional)",
     authSubtitle: "Signing in is optional - practice stays open to guests. The account button opens the email and password page.",
     authLogin: "Sign in / Register",
@@ -1034,11 +1033,10 @@ const I18N = {
     authManage: "Manage account / sign out",
     authLogout: "Sign out",
     authAccount: "Account",
-    aboutDraftNote: "This is a preview of the mainland China draft. It is still a draft and does not replace the current site.",
-    aboutDomain: "Planned domain (placeholder, not purchased or registered): https://[域名前缀].example.cn",
+    aboutDraftNote: "You can study without signing in. Your learning records stay on this device. Dictionary credits are at the bottom of the page.",
     aboutLoginNote: "Sign-in is optional. The account button opens the email and password page. SMS, WeChat, QQ, and KakaoTalk have no provider credentials, so they are not shown. Learning records stay on this device and are not uploaded.",
-    aboutAiPlan: "The planned upstream is DeepSeek (reachable in mainland China). The proxy is planned for a mainland cloud (placeholder, to be decided later). Keys and prompts stay on the server only.",
-    aiDomesticPlan: "Planned upstream: DeepSeek (reachable in mainland China). Proxy planned for a mainland cloud (placeholder, to be decided later). Keys and prompts stay on the server only.",
+    aboutAiPlan: "The AI tutor uses DeepSeek, which is reachable in mainland China. Keys and prompts stay on the server only and are never written into the web page.",
+    aiDomesticPlan: "Upstream: DeepSeek (reachable in mainland China). Keys and prompts stay on the server only.",
     queueEmpty: "Review queue is empty for today.",
     queueCount: "{n} items due today",
     markKnown: "Mark reviewed",
@@ -1155,6 +1153,10 @@ const I18N = {
     scene3dMeaningEN: "English",
     scene3dExample: "Example",
     sub_choice: "Word meaning",
+    gprompt_choice: "What does this word mean in the original example sentence?",
+    gprompt_tile: "Rebuild the dictionary example sentence you studied. Only the original sentence is compared, not every possible word order.",
+    gprompt_match: "Match each Korean word with its meaning.",
+    gprompt_dictation: "Listen, then type the Korean word.",
     modeTaskCount: "Questions in this grade",
     dictGradeBeginner: "Dictionary beginner",
     gradeShortBeginner: "Basic",
@@ -1388,6 +1390,7 @@ const I18N = {
     hanjaRootsTitle: "한자 어근",
     hanjaRootsHint: "같은 한자를 공유하는 단어를 묶었습니다. 단어가 두 개 이상인 어근만 표시합니다.",
     hanjaRootSearchPh: "한자, 읽기, 한국어 단어",
+    hanjaNoResult: "\"{q}\"에 해당하는 어근이 없습니다. 다른 한자, 읽기 또는 한국어 단어로 찾아 보세요.",
     hanjaRootReading: "음",
     hanjaRootCharZh: "뜻(중국어)",
     hanjaRootZhFromKrdict: "한자 뜻(중국어)은 《한국어기초사전》(CC BY-SA 2.0 KR)에서 가져옵니다.",
@@ -1614,7 +1617,6 @@ const I18N = {
     aiErr: "요청 실패",
     aiYou: "나",
     aiBot: "튜터",
-    aiExampleNote: "모델 목록은 EXAMPLE 자리표시자입니다 - 서버 데이터로 교체하세요.",
     aiTutorTag: "한국어 회화 연습",
     aiMembershipNote: "튜터 대화는 유료 멤버십이 필요합니다. AI 할당량은 멤버십으로 구매하며 사이트 학습 에너지와 별개입니다. 결제는 아직 연결되지 않았습니다.",
     aiPracticeFree: "사이트의 나머지 연습은 로그인이나 멤버십 없이 사용할 수 있습니다.",
@@ -1644,7 +1646,6 @@ const I18N = {
     aiMembershipGap: "구매/결제는 아직 구현되지 않았습니다.",
     aiHistoryLocal: "대화 기록은 이 기기에만 저장됩니다.",
     aiNoFakeReply: "튜터 답변은 생성되지 않았습니다.",
-    draftBadge: "국내판 초고",
     authTitle: "로그인 / 가입 (선택)",
     authSubtitle: "로그인은 선택입니다. 게스트도 연습을 계속할 수 있습니다. 계정 버튼은 이메일과 비밀번호 로그인 페이지를 엽니다.",
     authLogin: "로그인 / 가입",
@@ -1658,11 +1659,10 @@ const I18N = {
     authManage: "계정 관리 / 로그아웃",
     authLogout: "로그아웃",
     authAccount: "계정",
-    aboutDraftNote: "중국 대륙판 초고의 미리보기입니다. 아직 초고이며 기존 사이트를 대체하지 않습니다.",
-    aboutDomain: "예정 도메인(자리표시자, 구매·등록하지 않음): https://[域名前缀].example.cn",
+    aboutDraftNote: "로그인하지 않아도 학습할 수 있습니다. 학습 기록은 이 기기에만 저장됩니다. 사전 출처는 페이지 맨 아래에 있습니다.",
     aboutLoginNote: "로그인은 선택입니다. 계정 버튼은 이메일과 비밀번호 로그인 페이지를 엽니다. 문자, WeChat, QQ, 카카오톡은 제공자 자격 증명이 없어 표시하지 않습니다. 학습 기록은 이 기기에만 있고 업로드하지 않습니다.",
-    aboutAiPlan: "업스트림은 DeepSeek(중국 대륙에서 접속 가능)를 쓸 예정입니다. 프록시는 국내 클라우드에 둘 계획입니다(자리표시자, 나중에 결정). 키와 프롬프트는 서버에만 둡니다.",
-    aiDomesticPlan: "업스트림은 DeepSeek(중국 대륙에서 접속 가능). 프록시는 국내 클라우드 예정(자리표시자, 나중에 결정). 키와 프롬프트는 서버에만 둡니다.",
+    aboutAiPlan: "AI 튜터는 DeepSeek(중국 대륙에서 접속 가능)를 사용합니다. 키와 프롬프트는 서버에만 두며 웹페이지에 쓰지 않습니다.",
+    aiDomesticPlan: "업스트림은 DeepSeek(중국 대륙에서 접속 가능). 키와 프롬프트는 서버에만 둡니다.",
     queueEmpty: "오늘 복습할 항목이 없습니다.",
     queueCount: "오늘 {n}개",
     markKnown: "복습 완료",
@@ -1779,6 +1779,10 @@ const I18N = {
     scene3dMeaningEN: "English",
     scene3dExample: "예문",
     sub_choice: "뜻 고르기",
+    gprompt_choice: "예문의 문맥에서 이 낱말은 무슨 뜻입니까?",
+    gprompt_tile: "배운 사전 예문을 다시 맞춰 보세요. 원문과 비교할 뿐, 가능한 모든 어순을 판단하지는 않습니다.",
+    gprompt_match: "한국어 낱말과 알맞은 뜻을 연결하세요.",
+    gprompt_dictation: "발음을 듣고 알맞은 한국어 낱말을 쓰세요.",
     modeTaskCount: "이 등급 문제",
     dictGradeBeginner: "사전 초급",
     gradeShortBeginner: "초급",
@@ -2012,6 +2016,7 @@ const I18N = {
     hanjaRootsTitle: "汉字词根记忆",
     hanjaRootsHint: "共用同一汉字的词归为一组；仅展示至少 2 个词共用的词根。",
     hanjaRootSearchPh: "汉字、读音或韩语词",
+    hanjaNoResult: "没找到「{q}」相关的词根，换个汉字、读音或韩语词试试。",
     hanjaRootReading: "读音",
     hanjaRootCharZh: "字义（中文）",
     hanjaRootZhFromKrdict: "单字中文释义来自《韩国语基础词典》（CC BY-SA 2.0 KR）。",
@@ -2238,7 +2243,6 @@ const I18N = {
     aiErr: "请求失败",
     aiYou: "我",
     aiBot: "导师",
-    aiExampleNote: "模型列表为 EXAMPLE 占位 - 请用服务器数据替换。",
     aiTutorTag: "韩语口语练习",
     aiMembershipNote: "导师聊天需要付费会员。AI 额度通过会员购买，和站点学习能量分开。购买尚未接入。",
     aiPracticeFree: "站内其他练习无需登录或会员，照常可用。",
@@ -2268,7 +2272,6 @@ const I18N = {
     aiMembershipGap: "购买 / 结账尚未实现。",
     aiHistoryLocal: "聊天记录只保存在本机。",
     aiNoFakeReply: "没有生成导师回复。",
-    draftBadge: "国内版初稿",
     authTitle: "登录 / 注册（可选）",
     authSubtitle: "登录是自愿的，游客也能继续练习。账号按钮会打开邮箱和密码登录页。",
     authLogin: "登录 / 注册",
@@ -2282,11 +2285,10 @@ const I18N = {
     authManage: "管理账号 / 退出登录",
     authLogout: "退出登录",
     authAccount: "账号",
-    aboutDraftNote: "这是国内版初稿的预览。目前仍是初稿，不会替换现有网站。",
-    aboutDomain: "计划域名（占位，尚未购买或注册）：https://[域名前缀].example.cn",
+    aboutDraftNote: "不登录也能正常学习，学习记录只保存在这台设备上。词典出处写在页面最下方。",
     aboutLoginNote: "登录可选。账号按钮打开邮箱和密码登录页。短信、微信、QQ、KakaoTalk 没有提供方凭据，所以不显示这些入口。学习记录只留在本机，不会上传。",
-    aboutAiPlan: "AI 上游打算用 DeepSeek（国内可访问）。代理打算放国内云（占位，等以后拍板）。密钥和提示词只放服务器，不会写进网页。",
-    aiDomesticPlan: "上游打算用 DeepSeek（国内可访问）；代理部署打算放国内云（占位，等以后拍板）。密钥和提示词只放服务器。",
+    aboutAiPlan: "AI 导师使用 DeepSeek（国内可访问）。密钥和提示词只放服务器，不会写进网页。",
+    aiDomesticPlan: "上游使用 DeepSeek（国内可访问）。密钥和提示词只放服务器。",
     queueEmpty: "今日复习队列为空。",
     queueCount: "今日 {n} 条",
     markKnown: "标记已复习",
@@ -2517,9 +2519,11 @@ function t(key) {
   const pack = I18N[lang] || I18N.zh;
   return pack[key] != null ? pack[key] : (I18N.en[key] || key);
 }
+// 冒号随界面语言：中文用全角「：」，韩语/英语用半角「: 」
+function uiColon() { return (state.uiLang || 'zh') === 'zh' ? '：' : ': '; }
 function tf(key, vars) {
   let s = t(key);
-  Object.keys(vars || {}).forEach(k => { s = s.replace('{'+k+'}', vars[k]); });
+  Object.keys(vars || {}).forEach(k => { s = s.split('{'+k+'}').join(String(vars[k])); });
   return s;
 }
 
@@ -2858,14 +2862,6 @@ function saveState() {
 /********************
  * Account header: real Supabase session only
  ********************/
-const DOMAIN_PLACEHOLDER = 'https://[域名前缀].example.cn';
-function domainPlaceholderHTML() {
-  const raw = t('aboutDomain') || '';
-  const url = DOMAIN_PLACEHOLDER;
-  const label = raw.split(url)[0].replace(/[：:]\s*$/, '').trim();
-  return esc(label) + '<br><span style="display:inline-block;margin-top:4px;font-size:.8rem;white-space:nowrap">'+esc(url)+'</span>';
-}
-
 /**
  * The header and settings read only the real Supabase session key. The old
  * phone demo account list is left in localStorage so no learning record is
@@ -3907,8 +3903,6 @@ function renderHeader() {
   const bn = document.getElementById('brand-name');
   if (bn) bn.textContent = t('brandName');
   document.getElementById('brand-sub').textContent = t('brandSub');
-  const db = document.getElementById('draft-badge');
-  if (db) db.textContent = t('draftBadge');
   document.title = '동행 · Together · 同行';
   const seg = document.getElementById('ui-lang-seg');
   const activeLang = UI_LANG_ORDER.indexOf(state.uiLang) < 0 ? 'zh' : state.uiLang;
@@ -3934,23 +3928,11 @@ function renderHeader() {
   document.getElementById('tog-zh').onclick = () => { state.showZH = !state.showZH; saveState(); renderAll(); };
 }
 
-const NAV = [
-  {id:'translate', icon:'💬', key:'nav_translate', href:'translate.html'},
-  {id:'practice', icon:'✏️', key:'nav_practice'},
-  {id:'hangul-basics', icon:'🔤', key:'nav_hangul_basics'},
-  {id:'nebula', icon:'🌌', key:'nav_nebula', href:'nebula.html'},
-  {id:'3d', icon:'🧊', key:'nav_3d'},
-  {id:'video', icon:'🎬', key:'nav_video'},
-  {id:'review-hub', icon:'🔁', key:'nav_review_hub'},
-  {id:'favorites', icon:'⭐', key:'nav_favorites'},
-  {id:'ai', icon:'🤖', key:'nav_ai'},
-  {id:'settings', icon:'⚙️', key:'nav_settings'},
-  {spacer:true},
-  {id:'grammar', icon:'🧩', key:'nav_grammar'},
-  {id:'topik-mock', icon:'📝', key:'nav_topik_mock'},
-  {id:'browse', icon:'📚', key:'nav_browse'},
-  {id:'hanja-roots', icon:'🀄', key:'nav_hanja_roots'},
-];
+// 侧栏条目来自 site-nav.js（首页、翻译页、星云页共用同一份）
+const NAV = (window.SITE_NAV ? window.SITE_NAV.items : []).map(function (n) {
+  if (n.spacer) return n;
+  return n.page ? { id: n.id, icon: n.icon, key: n.key, href: n.page } : { id: n.id, icon: n.icon, key: n.key };
+});
 function reviewDueCount() {
   if (!window.__mistakeReview || typeof window.__mistakeReview.countDue !== 'function') return 0;
   try { return window.__mistakeReview.countDue() || 0; } catch { return 0; }
@@ -4041,7 +4023,7 @@ function resumeBarHTML() {
   const row = resumeDismissed ? null : readResume();
   if (!row) return '';
   return '<div class="card soft resume-bar" id="resume-bar" role="region" aria-label="'+esc(t('resumeLabel'))+'">'
-    +'<span class="resume-text muted">'+esc(t('resumeLabel'))+'：<strong>'+esc(resumeLabel(row))+'</strong></span>'
+    +'<span class="resume-text muted">'+esc(t('resumeLabel'))+uiColon()+'<strong>'+esc(resumeLabel(row))+'</strong></span>'
     +'<button type="button" class="btn" id="resume-go">'+esc(t('resumeGo'))+'</button>'
     +'<button type="button" class="btn ghost" id="resume-dismiss">'+esc(t('resumeDismiss'))+'</button></div>';
 }
@@ -4528,7 +4510,7 @@ function renderHanjaRootCardsHtml(slice, shardsById) {
     }
     const head = '<span class="badge hanja" style="font-size:1.1rem">'+esc(root.char)+'</span>'
       + (root.readingKo ? ' <strong>'+esc(root.readingKo)+'</strong>' : '')
-      + (root.zh ? ' <span class="muted">'+esc(t('hanjaRootCharZh'))+'：'+esc(root.zh)+'</span>' : '')
+      + (root.zh ? ' <span class="muted">'+esc(t('hanjaRootCharZh'))+uiColon()+esc(root.zh)+'</span>' : '')
       + (root.unihanGlossEn && state.showEN ? ' <span class="muted">('+esc(root.unihanGlossEn)+')</span>' : '');
     const list = words.map(function (w) {
       return '<li><strong>'+esc(w.ko)+'</strong>'+glossSpeakBtnHTML(w.ko)
@@ -4654,6 +4636,11 @@ function paintHanjaRootList() {
       return;
     }
     const html = renderHanjaRootCardsHtml(slice, shardsById);
+    if (!filtered.length) {
+      const q = String(hanjaSearchDebounced || hanjaSearch || '').trim();
+      listEl.innerHTML = '<div class="card empty" id="hanja-no-result" role="status">'+esc(tf('hanjaNoResult', { q: q }))+'</div>';
+      return;
+    }
     listEl.innerHTML = html || '<div class="card empty">'+esc(t('none'))+'</div>';
   }
   if (plan.allCached) {
@@ -5592,7 +5579,9 @@ function bindReviewHanjaHandlers(mount, stored, q, mode, round) {
     round.ok = mode === 'hanja-pick-root' ? round.picked === q.answerChar : round.picked === q.answerWordId;
     reviewGradeStored(stored, round.ok);
     const fb = mount.querySelector('#review-result');
-    if (fb) fb.innerHTML = resultBarHTML(round.ok) + (mode === 'hanja-pick-word' && q.word ? '<p>'+koTextHTML(q.word.ko)+'</p>' : '');
+    if (fb) fb.innerHTML = resultBarHTML(round.ok)
+      + (!round.ok && mode === 'hanja-pick-root' && q.answerChar ? '<p class="hanja-correct">'+esc(t('correctAnswer'))+uiColon()+'<span class="badge hanja">'+esc(q.answerChar)+'</span></p>' : '')
+      + (q.word ? '<p>'+koTextHTML(q.word.ko)+(mode === 'hanja-pick-root' && q.word.hanja ? ' <span class="badge hanja">'+esc(q.word.hanja)+'</span>' : '')+'</p>' : '');
     paintReviewQuestion(mount, stored, round);
   };
   const next = mount.querySelector('#review-next');
@@ -5606,11 +5595,12 @@ function reviewPracticeQuestionHTML(stored, round) {
     const item = gradedById('choice', spec.id);
     if (!item) return null;
     const options = (item.options || []).slice();
-    let h = '<div class="card practice-question"><h3>'+esc(t('sub_choice'))+'</h3><p>'+esc(item.promptZh || '')+'</p>'
+    let h = '<div class="card practice-question"><h3>'+esc(t('sub_choice'))+'</h3><p>'+esc(gradedPromptText(item))+'</p>'
       +'<div>'+koBigHTML(item.targetKo || '')+'</div><div class="row">';
     options.forEach(function (opt) {
       const on = round.picked === opt.id;
-      h += '<button type="button" class="btn '+(on ? '' : 'secondary')+'" data-pick="'+esc(opt.id)+'"'+(round.checked ? ' disabled' : '')+'>'+esc(opt.textZh || '')+'</button>';
+      const mark = round.checked ? (opt.id === item.answerOptionId ? ' correct' : (on ? ' wrong' : '')) : '';
+      h += '<button type="button" class="btn '+(on ? '' : 'secondary')+mark+'" data-pick="'+esc(opt.id)+'"'+(round.checked ? ' disabled' : '')+'>'+esc(choiceOptionText(opt))+'</button>';
     });
     h += '</div>'+reviewCheckRowHTML(round)+'</div>';
     return h;
@@ -7135,7 +7125,7 @@ function renderAI() {
 function renderAbout() {
   const el = document.getElementById('panel-about');
   el.innerHTML =
-    '<div class="card"><h2>'+esc(t('aboutTitle'))+' <span class="draft-badge">'+esc(t('draftBadge'))+'</span></h2>'
+    '<div class="card"><h2>'+esc(t('aboutTitle'))+'</h2>'
     +'<p>'+esc(t('aboutIntro'))+'</p>'
     +'<p>'+esc(t('aboutLearn'))+'</p>'
     +'<p>'+esc(t('aboutLang'))+'</p>'
@@ -7215,9 +7205,7 @@ function renderSiteStatus() {
   const el = document.getElementById('panel-site-status');
   el.innerHTML =
     '<div class="card"><h2>'+esc(t('siteStatusTitle'))+'</h2>'
-    +'<p>'+esc(t('aboutDraftNote'))+'</p>'
-    +'<p class="dict-credit">'+dictCreditHTML()+'</p>'
-    +'<p class="muted">'+domainPlaceholderHTML()+'</p></div>';
+    +'<p>'+esc(t('aboutDraftNote'))+'</p></div>';
 }
 
 /********************
@@ -8140,6 +8128,34 @@ function gradedList(key) {
 function gradedById(key, id) {
   return gradedList(key).find(function (row) { return row.id === id; }) || null;
 }
+function gradedPromptText(item) {
+  // 题干随界面语言：中文用数据里的 promptZh，其他语言用 gprompt_<type> 文案
+  if (!item) return '';
+  const lang = state.uiLang || 'zh';
+  if (lang !== 'zh' && item.type) {
+    const key = 'gprompt_' + item.type;
+    const txt = t(key);
+    if (txt && txt !== key) return txt;
+  }
+  return item.promptZh || '';
+}
+function choiceOptionText(opt) {
+  // 选项释义随界面语言：en 用词表 glossEn，ko 用词典韩语释义；缺数据时回落到中文
+  if (!opt) return '';
+  const lang = state.uiLang || 'zh';
+  if (lang !== 'zh') {
+    const v = opt.entryId ? vocabById(opt.entryId) : null;
+    const txt = v ? (lang === 'en' ? v.glossEn : v.definitionKo) : '';
+    if (txt) return txt;
+  }
+  return opt.textZh || '';
+}
+function readingExplanationText(item) {
+  if (!item) return '';
+  const lang = state.uiLang || 'zh';
+  if (lang === 'zh') return item.explanationZh || item.explanationKo || item.explanationEn || '';
+  return item.explanationKo || item.explanationEn || item.explanationZh || '';
+}
 function gradedItems(mode, grade) {
   const key = packKeyForMode(mode);
   if (!key) return [];
@@ -8150,6 +8166,8 @@ const IMAGE_MODE_KEYS = ['pic-word', 'pic-word-reverse'];
 function isNewMode(mode) { return NEW_MODE_KEYS.indexOf(mode) >= 0; }
 function isImageMode(mode) { return IMAGE_MODE_KEYS.indexOf(mode) >= 0; }
 const HANJA_MODE_KEYS = ['hanja-pick-word', 'hanja-pick-root'];
+const HANJA_ROUND_SIZE = 10; // 一轮 10 题，与「今日 x/10」默认目标一致；词库本身有上万条
+
 function isHanjaMode(mode) { return HANJA_MODE_KEYS.indexOf(mode) >= 0; }
 function hanjaSessionTokens() {
   if (!hanjaPracticePack || hanjaPracticeStatus !== 'ready' || !hanjaRootsHelper()) return [];
@@ -8191,7 +8209,7 @@ function renderHanjaExercise() {
   let html = '<div class="card practice-question"><h3>'+esc(session.mode === 'hanja-pick-root' ? t('pmHanjaPickRoot') : t('pmHanjaPickWord'))+'</h3>';
   if (session.mode === 'hanja-pick-root') {
     html += koBigHTML(q.word ? q.word.ko : '')
-      + (q.word && q.word.hanja ? '<div class="badge hanja">'+esc(q.word.hanja)+'</div>' : '')
+      + (hanjaRound.checked && q.word && q.word.hanja ? '<div class="badge hanja" id="hanja-reveal">'+esc(q.word.hanja)+'</div>' : '')
       + '<p class="muted">'+esc(q.word ? q.word.zh : '')+'</p>';
   } else {
     html += '<p><span class="badge hanja" style="font-size:1.2rem">'+esc(q.root ? q.root.char : '')+'</span>'
@@ -8256,6 +8274,9 @@ function hanjaExerciseFeedbackHTML(q, round) {
     if (answer && answer.ko) extra = '<p>'+koTextHTML(answer.ko)+'</p>';
   } else if (session && session.mode === 'hanja-pick-root' && q && q.word && q.word.ko) {
     extra = '<p>'+koTextHTML(q.word.ko)+'</p>';
+  }
+  if (!round.ok && session && session.mode === 'hanja-pick-root' && q && q.answerChar) {
+    extra = '<p class="hanja-correct">'+esc(t('correctAnswer'))+uiColon()+'<span class="badge hanja">'+esc(q.answerChar)+'</span></p>' + extra;
   }
   return resultBarHTML(round.ok) + extra;
 }
@@ -8364,7 +8385,8 @@ function loadGradedPack() {
     fetchJsonOk(siteAsset('data/krdict-graded-300/graded-vocab-300.json')),
     fetchJsonOk(siteAsset('data/hangil-reading-55/hangil-text-mcq.json')),
     fetchJsonOk(siteAsset('data/practice-modes-20261128/image-manifest.json')),
-    fetchJsonOk(siteAsset('data/practice-modes-20261128/practice-modes-pack.json'))
+    fetchJsonOk(siteAsset('data/practice-modes-20261128/practice-modes-pack.json')),
+    fetchJsonOk(siteAsset('data/hangil-reading-55/explanations-zh.json'))
   ]).then(function (rows) {
     if (!rows[0] || !rows[1] || !Array.isArray(rows[0].choice)) {
       gradedPack = null;
@@ -8380,6 +8402,9 @@ function loadGradedPack() {
       readingStatus = 'error';
     } else {
       readingPack = rows[2];
+      // 中文解析放在单独文件里（原题文件保持不变），按题目 id 合并；没加载到就回落到原文说明
+      const zhNotes = rows[5] && rows[5].explanationsZh;
+      if (zhNotes) readingPack.items.forEach(function (row) { if (zhNotes[row.id]) row.explanationZh = zhNotes[row.id]; });
       readingStatus = 'ready';
     }
     if (rows[3] && Array.isArray(rows[3].images) && Array.isArray(rows[3].skipped)) {
@@ -8544,13 +8569,14 @@ function renderGradedChoice() {
     return item.options.find(function (opt) { return opt.id === id; });
   }).filter(Boolean);
   body.innerHTML = '<div class="card practice-question"><h3>'+esc(t('sub_choice'))+'</h3>'
-    + '<p>'+esc(item.promptZh || '')+'</p>'
+    + '<p>'+esc(gradedPromptText(item))+'</p>'
     + '<div id="question-stem" data-ko="'+esc(item.targetKo || '')+'">'+koBigHTML(item.targetKo || '')+'</div>'
     + (item.contextKo ? '<p class="ko-example-sentence">'+koTextHTML(item.contextKo)+'</p>' : '')
     + '<div class="row" id="choice-options">'
     + options.map(function (opt) {
         const on = choiceRound.picked === opt.id;
-        return '<button type="button" class="btn '+(on ? '' : 'secondary')+' choice-opt" data-choice="'+esc(opt.id)+'"'+(choiceRound.checked ? ' disabled' : '')+'>'+esc(opt.textZh || '')+'</button>';
+        const mark = choiceRound.checked ? (opt.id === item.answerOptionId ? ' correct' : (on ? ' wrong' : '')) : '';
+        return '<button type="button" class="btn '+(on ? '' : 'secondary')+' choice-opt'+mark+'" data-choice="'+esc(opt.id)+'"'+(choiceRound.checked ? ' disabled' : '')+'>'+esc(choiceOptionText(opt))+'</button>';
       }).join('')
     + '</div><div class="row" style="margin-top:10px">'
     + '<button type="button" class="btn" id="choice-check"'+(choiceRound.picked && !choiceRound.checked ? '' : ' disabled')+'>'+esc(t('check'))+'</button>'
@@ -8578,9 +8604,9 @@ function renderGradedChoice() {
   if (next) next.onclick = sessionNext;
   if (choiceRound.checked) {
     const result = document.getElementById('choice-result');
-    const chosen = item.options.find(function (opt) { return opt.id === choiceRound.picked; });
+    const answerOpt = item.options.find(function (opt) { return opt.id === item.answerOptionId; });
     result.innerHTML = '<p class="'+(choiceRound.ok ? 'result-ok' : 'result-bad')+'">'+esc(choiceRound.ok ? t('correct') : t('incorrect'))+'</p>'
-      + (chosen ? '<p>'+esc(chosen.textZh || '')+'</p>' : '')
+      + (answerOpt ? '<p class="choice-answer">'+(choiceRound.ok ? '' : esc(t('correctAnswer'))+uiColon())+'<strong>'+esc(choiceOptionText(answerOpt))+'</strong></p>' : '')
       + (item.explanationKo ? '<p class="muted">'+koTextHTML(item.explanationKo)+'</p>' : '');
   }
 }
@@ -8602,7 +8628,8 @@ function renderReading() {
     + options.map(function (opt) {
         const on = readingRound.picked === opt.id;
         const label = opt.text || '';
-        return '<span class="ko-speak-row"><button type="button" class="btn '+(on ? '' : 'secondary')+' choice-opt" data-choice="'+esc(opt.id)+'"'+(readingRound.checked ? ' disabled' : '')+'>'+esc(label)+'</button>'+glossSpeakBtnHTML(label)+'</span>';
+        const mark = readingRound.checked ? (opt.id === item.answerOptionId ? ' correct' : (on ? ' wrong' : '')) : '';
+        return '<span class="ko-speak-row"><button type="button" class="btn '+(on ? '' : 'secondary')+' choice-opt'+mark+'" data-choice="'+esc(opt.id)+'"'+(readingRound.checked ? ' disabled' : '')+'>'+esc(label)+'</button>'+glossSpeakBtnHTML(label)+'</span>';
       }).join('')
     + '</div><div class="row" style="margin-top:10px">'
     + '<button type="button" class="btn" id="choice-check"'+(readingRound.picked && !readingRound.checked ? '' : ' disabled')+'>'+esc(t('check'))+'</button>'
@@ -8630,9 +8657,10 @@ function renderReading() {
   if (next) next.onclick = sessionNext;
   if (readingRound.checked) {
     const result = document.getElementById('choice-result');
-    const note = item.explanationKo || item.explanationEn || '';
+    const note = readingExplanationText(item);
+    const noteIsZh = (state.uiLang || 'zh') === 'zh' && !!item.explanationZh;
     result.innerHTML = '<p class="'+(readingRound.ok ? 'result-ok' : 'result-bad')+'">'+esc(readingRound.ok ? t('correct') : t('incorrect'))+'</p>'
-      + (note ? '<p class="muted">'+koTextHTML(note)+'</p>' : '');
+      + (note ? '<p class="muted">'+(noteIsZh ? esc(note) : koTextHTML(note))+'</p>' : '');
   }
 }
 function renderGradedTile() {
@@ -8645,7 +8673,7 @@ function renderGradedTile() {
   const tileById = {};
   item.tiles.forEach(function (tile) { tileById[tile.id] = tile.text; });
   body.innerHTML = '<div class="card"><h3>'+esc(t('sub_tiles'))+'</h3>'
-    + '<p>'+esc(item.promptZh || '')+'</p>'
+    + '<p>'+esc(gradedPromptText(item))+'</p>'
     + '<p><strong>'+esc(item.meaningHintZh || '')+'</strong></p>'
     + '<div class="tile-answer">'+gradedTileRound.picked.map(function (id) {
         const tok = tileById[id] || '';
@@ -8739,7 +8767,7 @@ function renderGradedMatch() {
   const leftText = {};
   const rightText = {};
   item.left.forEach(function (side) { leftText[side.id] = side.textKo; });
-  item.right.forEach(function (side) { rightText[side.id] = side.textZh; });
+  item.right.forEach(function (side) { rightText[side.id] = choiceOptionText({ entryId: side.vocabId, textZh: side.textZh }); });
   function linked(id) { return gradedMatchRound.links.some(function (pair) { return pair.l === id || pair.r === id; }); }
   function col(side, ids, labels) {
     return ids.map(function (id) {
@@ -8758,7 +8786,7 @@ function renderGradedMatch() {
     ? '<div class="row match-timer-row"><span id="match-timer" class="match-timer'+(secondsLeft <= 10 ? ' low' : '')+'" role="timer" aria-live="off" data-seconds="'+secondsLeft+'">'+esc(t('matchTimeLeft'))+' '+secondsLeft+'s</span></div>'
     : '';
   body.innerHTML = '<div class="card" id="graded-match-card" data-timed="'+(gradedMatchRound.timed ? '1' : '0')+'"><h3>'+esc(t('sub_match'))+'</h3>'
-    + '<p>'+esc(item.promptZh || '')+'</p>'
+    + '<p>'+esc(gradedPromptText(item))+'</p>'
     + '<div class="row"><button type="button" class="btn '+(gradedMatchRound.timed ? '' : 'secondary')+'" id="match-timed-toggle" aria-pressed="'+(gradedMatchRound.timed ? 'true' : 'false')+'">'+esc(t('matchTimed'))+'</button>'
     + (gradedMatchRound.timed ? '<span class="muted">'+esc(tf('matchLimitInfo', { n: matchTimedSeconds }))+'</span>' : '')+'</div>'
     + timedText
@@ -8817,7 +8845,7 @@ function renderGradedDictation() {
   if (!el || !item) return;
   const answered = dictAttempt && dictAttempt.id === item.id;
   el.innerHTML = '<div class="card"><h3>'+esc(t('nav_dictation'))+'</h3>'
-    + '<p>'+esc(item.promptZh || '')+'</p>'
+    + '<p>'+esc(gradedPromptText(item))+'</p>'
     + '<p><strong>'+esc(item.meaningHintZh || '')+'</strong></p>'
     + '<div class="row"><button type="button" class="btn accent" id="d-play">🔊 '+esc(t('play'))+'</button></div>'
     + '<div class="field"><label>'+esc(t('typeKorean'))+'</label>'
@@ -9232,7 +9260,7 @@ function videoDataLoadFailedHTML() {
     + ' <a href="https://krdict.korean.go.kr/" target="_blank" rel="noopener noreferrer">국립국어원 《한국어기초사전》</a>'
     + esc(t('dictCreditAfter'))+'</p></div>';
 }
-const SCENE3D_ASSET_V = '20261207b';
+const SCENE3D_ASSET_V = '20261210a';
 let scene3dController = null;
 let scene3dImportPromise = null;
 let scene3dDataPromise = null;
@@ -9246,7 +9274,7 @@ function disposeScene3d() {
 
 function scene3dApi() {
   return {
-    t: t,
+    t: tf,
     romanizeHangul: romanizeHangul,
     speakKo: speakKo,
     glossSpeakBtnHTML: glossSpeakBtnHTML,
@@ -9275,7 +9303,7 @@ function renderScene3d() {
     +'<div id="scene3d-stage" class="scene3d-stage"><canvas id="scene3d-canvas" role="img" aria-label="'+esc(t('scene3dTitle'))+'"></canvas></div>'
     +'<div id="scene3d-fallback" class="scene3d-fallback" hidden></div>'
     +'<div id="scene3d-detail" class="scene3d-detail card soft"></div>'
-    +'<div class="row">'
+    +'<div class="row" id="scene3d-syllable-actions">'
     +'<button type="button" class="btn secondary" id="scene3d-clear-slots">'+esc(t('scene3dClearBtn'))+'</button>'
     +'<button type="button" class="btn" id="scene3d-next-lesson">'+esc(t('scene3dNextLesson'))+'</button>'
     +'</div></div>';
@@ -9284,6 +9312,8 @@ function renderScene3d() {
     const fb = el.querySelector('#scene3d-fallback');
     const stage = el.querySelector('#scene3d-stage');
     if (stage) stage.hidden = true;
+    const act = el.querySelector('#scene3d-syllable-actions');
+    if (act) act.hidden = true;
     if (!fb) return;
     fb.hidden = false;
     ensureScene3dData().then(function (pack) {
@@ -9547,7 +9577,7 @@ function taskCountFor(mode) {
   return 0;
 }
 function buildSessionOrder(mode) {
-  if (isHanjaMode(mode)) return shuffleCopy(hanjaSessionTokens(mode));
+  if (isHanjaMode(mode)) return shuffleCopy(hanjaSessionTokens(mode)).slice(0, HANJA_ROUND_SIZE);
   if (mode === 'grammar') return GRAMMAR.map(function (item) { return item.id; });
   if (isNewMode(mode)) return isDictGrade(draftLevel) ? newModeTokens(mode, draftLevel) : [];
   if (mode === 'reading' || draftLevel === 'reading') {
@@ -10525,7 +10555,7 @@ window.__koreanSite = {
   glossKo, meaningLabel, meaningHTML, buildMeaningChoices, startItemQuiz, ensureHanjaPractice, ensureHanjaBrowseIndex,
   get hanjaPracticePack() { return hanjaPracticePack; }, get hanjaPracticeStatus() { return hanjaPracticeStatus; },
   get hanjaBrowseStatus() { return hanjaBrowseStatus; },
-  STORAGE_KEY, ACCOUNTS_KEY, SITE_AUTH_STORAGE_KEY, DOMAIN_PLACEHOLDER, isAuthed, loginWithDemoCode, syncAuthGate, setSiteAuthSession, readSiteAuthSessionNow,
+  STORAGE_KEY, ACCOUNTS_KEY, SITE_AUTH_STORAGE_KEY, isAuthed, loginWithDemoCode, syncAuthGate, setSiteAuthSession, readSiteAuthSessionNow,
   openAuthPanel, closeAuthPanel, currentAccount, activeStorageKey, getAccounts: () => accounts,
   speakKo, speakKoFallback, speakKoWithEngineOrDevice, speakText, siteAsset, sanitizeKoVoiceChoice, applyKoVoiceEngine,
   getKoVoiceChoice, setKoVoiceChoice, KO_VOICE_ENGINE, KO_VOICE_ENGINES, KO_VOICE_ASSET_BASE, KO_VOICE_WORKER_REL, KO_TTS_RATE, KO_AUDIO_MANIFEST,

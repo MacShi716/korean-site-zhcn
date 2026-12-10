@@ -1,0 +1,53 @@
+/* 侧栏菜单的唯一来源：首页、翻译页、学习星云页都读这里，增删菜单只改这一个文件。
+ * 条目 page 表示它有独立页面；没有 page 的条目在首页内是面板，其他页面用 index.html?panel=<id> 打开。 */
+(function (global) {
+  var ITEMS = [
+    { id: 'translate', icon: '💬', key: 'nav_translate', page: 'translate.html' },
+    { id: 'practice', icon: '✏️', key: 'nav_practice' },
+    { id: 'hangul-basics', icon: '🔤', key: 'nav_hangul_basics' },
+    { id: 'nebula', icon: '🌌', key: 'nav_nebula', page: 'nebula.html' },
+    { id: '3d', icon: '🧊', key: 'nav_3d' },
+    { id: 'video', icon: '🎬', key: 'nav_video' },
+    { id: 'review-hub', icon: '🔁', key: 'nav_review_hub' },
+    { id: 'favorites', icon: '⭐', key: 'nav_favorites' },
+    { id: 'ai', icon: '🤖', key: 'nav_ai' },
+    { id: 'settings', icon: '⚙️', key: 'nav_settings' },
+    { spacer: true },
+    { id: 'grammar', icon: '🧩', key: 'nav_grammar' },
+    { id: 'topik-mock', icon: '📝', key: 'nav_topik_mock' },
+    { id: 'browse', icon: '📚', key: 'nav_browse' },
+    { id: 'hanja-roots', icon: '🀄', key: 'nav_hanja_roots' }
+  ];
+
+  var LABELS = {
+    zh: {
+      nav_translate: '翻译', nav_practice: '练习', nav_hangul_basics: '韩文字母', nav_nebula: '学习星云',
+      nav_3d: '3D 互动', nav_video: '视频学习', nav_review_hub: '复习', nav_favorites: '收藏', nav_ai: 'AI 导师',
+      nav_settings: '设置', nav_grammar: '语法', nav_topik_mock: 'TOPIK 模考', nav_browse: '词库', nav_hanja_roots: '汉字词根'
+    },
+    ko: {
+      nav_translate: '번역', nav_practice: '연습', nav_hangul_basics: '한글 기초', nav_nebula: '학습 성운',
+      nav_3d: '3D 체험', nav_video: '영상', nav_review_hub: '복습', nav_favorites: '즐겨찾기', nav_ai: 'AI 튜터',
+      nav_settings: '설정', nav_grammar: '문법', nav_topik_mock: 'TOPIK 모의고사', nav_browse: '목록', nav_hanja_roots: '한자 어근'
+    },
+    en: {
+      nav_translate: 'Translate', nav_practice: 'Practice', nav_hangul_basics: 'Hangul basics', nav_nebula: 'Learning nebula',
+      nav_3d: '3D practice', nav_video: 'Video', nav_review_hub: 'Review', nav_favorites: 'Favorites', nav_ai: 'AI Tutor',
+      nav_settings: 'Settings', nav_grammar: 'Grammar', nav_topik_mock: 'TOPIK mock', nav_browse: 'Browse', nav_hanja_roots: 'Hanja roots'
+    }
+  };
+
+  /** 其他页面（翻译、星云）用：每项都给出可点的 href。 */
+  function hrefFor(item) {
+    if (item.page) return item.page;
+    if (item.id === 'practice') return 'index.html';
+    return 'index.html?panel=' + item.id;
+  }
+  function label(lang, key) {
+    var pack = LABELS[lang] || LABELS.zh;
+    return pack[key] != null ? pack[key] : (LABELS.zh[key] || key);
+  }
+
+  global.SITE_NAV = { items: ITEMS, labels: LABELS, hrefFor: hrefFor, label: label };
+  if (typeof module !== 'undefined' && module.exports) module.exports = global.SITE_NAV;
+})(typeof window !== 'undefined' ? window : globalThis);

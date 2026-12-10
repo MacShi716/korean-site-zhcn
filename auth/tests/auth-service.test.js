@@ -205,8 +205,8 @@ test("builtin mail allows an admin-only request and says public mail is not read
   const reset = await service.requestPasswordReset({ email: "admin@example.com" });
   assert.equal(register.signedIn, false);
   assert.equal(register.emailPolicy, "builtin_admin_only");
-  assert.match(register.message, /内置发信仅限管理员测试邮箱，公网注册\/找回密码需先配置自有域名与自定义 SMTP/);
-  assert.match(reset.message, /内置发信仅限管理员测试邮箱/);
+  assert.match(register.message, /现在只能给少数测试邮箱发信/);
+  assert.match(reset.message, /现在只能给少数测试邮箱发信/);
   assert.equal(mock.calls.some((call) => call[0] === "signUp"), true);
   assert.equal(mock.calls.some((call) => call[0] === "resetPasswordForEmail"), true);
   assert.equal(JSON.stringify(mock.calls).includes("koreanSite_zhcn_draft_v01"), false);
@@ -229,10 +229,10 @@ test("turning off confirm-email allows a direct password session and still label
   assert.equal(register.registeredEmail, "learner@example.com");
   assert.equal(register.emailPolicy, "autoconfirm_without_smtp");
   assert.match(register.message, /注册已完成/);
-  assert.match(register.message, /自定义 SMTP/);
+  assert.equal(register.message.includes("SMTP"), false);
   assert.equal(JSON.stringify(register).includes("correct-horse"), false);
   assert.deepEqual(mock.calls.find((call) => call[0] === "signOut")[1], { scope: "local" });
-  assert.match(reset.message, /找回密码和邮箱验证仍要先配置自有域名与自定义 SMTP/);
+  assert.match(reset.message, /暂时不能通过邮件找回密码/);
   assert.equal(service.availability().autoOpenLogin, false);
 });
 
@@ -253,8 +253,8 @@ test("a signup session without custom SMTP uses the honest autoconfirm message",
   assert.equal(register.mode, "login");
   assert.equal(register.registeredEmail, "learner@example.com");
   assert.equal(register.emailPolicy, "builtin_admin_only");
-  assert.match(register.message, /直接确认了邮箱/);
-  assert.match(register.message, /自定义 SMTP/);
+  assert.match(register.message, /已直接确认邮箱/);
+  assert.equal(register.message.includes("SMTP"), false);
   assert.match(register.message, /没有保留注册会话/);
   assert.equal(register.message.includes("如果这个邮箱可以接收确认信"), false);
   assert.equal(register.message.includes("确认完成前，这里还没有登录"), false);
@@ -288,7 +288,7 @@ test("signup with no session retries the same password login once, then signs ou
   assert.equal(register.signedIn, false);
   assert.equal(register.status, "registered");
   assert.equal(register.registeredEmail, "learner@example.com");
-  assert.match(register.message, /直接确认了邮箱/);
+  assert.match(register.message, /已直接确认邮箱/);
   assert.equal(JSON.stringify(register).includes("correct-horse"), false);
   assert.deepEqual(signInArgs, { email: "learner@example.com", password: "correct-horse" });
   assert.equal(mock.calls.filter((call) => call[0] === "signInWithPassword").length, 1);
@@ -751,7 +751,7 @@ test("source files ship no usable secret and keep the demo out of the home page"
       assert.equal(text.includes("koreanSite_zhcn_draft_v01"), false, name);
     }
     assert.equal(/sb_secret_[a-z0-9]{8,}/i.test(text), false, name);
-    const mayNameTheSecretRole = new Set(["config.js", "messages.js"]);
+    const mayNameTheSecretRole = new Set(["config.js"]);
     assert.equal(text.includes("service_role"), mayNameTheSecretRole.has(name), name);
   }
   const preview = readFileSync(join(authDir, "preview.js"), "utf8");
@@ -775,7 +775,8 @@ test("source files ship no usable secret and keep the demo out of the home page"
   assert.equal(preview.includes("Vercel"), false);
   assert.equal(preview.includes("GitHub Pages"), false);
   assert.match(uiAvailability, /邮箱和密码可以注册、登录/);
-  assert.match(uiAvailability, /自定义 SMTP/);
+  assert.equal(uiAvailability.includes("SMTP"), false);
+  assert.equal(uiAvailability.includes("public-config"), false);
   assert.equal(preview.includes("auth-wechat"), true);
   assert.equal(preview.includes("auth-qq"), true);
   assert.equal(preview.includes("auth-kakao"), true);

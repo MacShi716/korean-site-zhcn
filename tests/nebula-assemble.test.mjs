@@ -185,10 +185,12 @@ test("the builtin catalog keeps known teaching items and the page does not uploa
   assert.equal(/https?:\/\/(cdn|unpkg|jsdelivr|cdnjs|fonts\.googleapis)/.test(page + html), false);
   assert.match(html, /koreanSite_theme_v1/);
   assert.match(html, /data-theme-switch/);
-  assert.match(home, /nav_nebula/);
-  assert.match(home, /nebula\.html/);
-  assert.match(translate, /nav_nebula/);
-  assert.match(translate, /nebula\.html/);
+  const siteNav = read("site-nav.js");
+  assert.match(siteNav, /nav_nebula/);
+  assert.match(siteNav, /nebula\.html/);
+  assert.match(home, /SITE_NAV/);
+  assert.match(translate, /SITE_NAV/);
+  assert.match(page, /SITE_NAV/);
   assert.match(translate, /korean-site-auth-session/);
   assert.match(translate, /classList\.add\('signed'\)/);
   assert.match(page, /glossSpeakBtnHTML/);
