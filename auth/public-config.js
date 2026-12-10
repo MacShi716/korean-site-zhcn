@@ -16,5 +16,8 @@ export const publicConfig = {
   // CAPTCHA is off until provider + siteKey are filled in. Only the public site key
   // goes here; the secret key belongs in Supabase Dashboard → Bot and Abuse Protection.
   // provider: "turnstile" (recommended) or "hcaptcha".
-  captcha: { provider: "", siteKey: "" },
+  // Turnstile widget "korean-site-zhcn login" (Cloudflare free plan) for
+  // korean-site-zhcn.vercel.app and macshi716.github.io. Public site key only.
+  // enforced:false until the secret is saved in Supabase Auth → Attack Protection.
+  captcha: { provider: "turnstile", siteKey: "0x4AAAAAAGo9RVZ4mqmAnemp", enforced: false },
 };

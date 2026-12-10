@@ -479,9 +479,15 @@ function mountCaptcha() {
   );
   captcha.setOnChange((state) => {
     if (state === "expired") status.textContent = "人机验证已过期，请重新验证一次。";
+    else if (state === "error" && captcha.enforced === false) captchaBox.hidden = true;
     else if (state === "error") status.textContent = userMessage("captcha_failed");
   });
   captcha.mount(captchaSlot).catch(() => {
+    if (captcha.enforced === false) {
+      // Supabase is not checking tokens yet; hide the empty box instead of blocking.
+      captchaBox.hidden = true;
+      return;
+    }
     status.textContent = userMessage("captcha_unavailable");
   });
 }

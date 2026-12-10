@@ -65,6 +65,8 @@ export function createAuthService({ config, client, location, loadAuthSettings, 
     } catch {
       token = null;
     }
+    // Not enforced yet: Supabase does not check tokens, so a blocked widget must not lock learners out.
+    if (!token && guard.enforced === false) return task(null);
     if (!token) return blocked("captcha_required");
     try {
       return await task(token);
