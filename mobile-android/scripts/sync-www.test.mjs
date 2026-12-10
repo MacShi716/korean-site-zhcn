@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
 
-import { ensureViewportCover, shouldSkip, syncWww, ROOT_FILES, CONTENT_DIRS } from "./sync-www.mjs";
+import { ensureViewportCover, shouldSkip, syncWww, ROOT_FILES, CONTENT_DIRS, discoverSiteEntries, findMissingLocalRefs } from "./sync-www.mjs";
 
 test("skip rules drop tests, VCS, and the android project itself", () => {
   assert.equal(shouldSkip("tests/first-screen.test.mjs"), true);
@@ -85,4 +85,35 @@ test("sync copies the runtime site and leaves tests behind", async () => {
   assert.ok(readFileSync(path.join(www, "data/hangil-reading-55/hangil-text-mcq.json"), "utf8").length > 0);
   assert.ok(readFileSync(path.join(www, "data/practice-modes-20261128/image-manifest.json"), "utf8").length > 0);
   assert.equal(readFileSync(path.join(www, "assets/practice-images/openmoji/1F392.svg"), "utf8"), "<svg></svg>");
+});
+
+test("new page scripts and folders are discovered automatically; server-only folders are not", async () => {
+  const repo = mkdtempSync(path.join(tmpdir(), "korean-site-discover-"));
+  for (const f of ["index.html", "translate.js", "new-panel.mjs", "vercel.json", "README.md", "x.test.mjs"]) writeFileSync(path.join(repo, f), "x");
+  for (const d of ["scene3d", "brand-new", "api", "supabase", "docs", "scripts", "tests", "mobile-android", ".github"]) mkdirSync(path.join(repo, d));
+  const { files, dirs } = await discoverSiteEntries(repo);
+  for (const f of ["index.html", "translate.js", "new-panel.mjs"]) assert.ok(files.includes(f), f);
+  for (const f of ["vercel.json", "README.md", "x.test.mjs"]) assert.ok(!files.includes(f), f);
+  for (const d of ["scene3d", "brand-new"]) assert.ok(dirs.includes(d), d);
+  for (const d of ["api", "supabase", "docs", "scripts", "tests", "mobile-android", ".github"]) assert.ok(!dirs.includes(d), d);
+});
+
+test("missing local references are reported", async () => {
+  const www = mkdtempSync(path.join(tmpdir(), "korean-www-refs-"));
+  mkdirSync(path.join(www, "scene3d"));
+  writeFileSync(path.join(www, "index.html"), '<link href="theme.css?v=1"><script src="gone.js?v=2"></script><a href="https://x.test/a.js">x</a><script>siteAsset("data/a.json")</script>');
+  writeFileSync(path.join(www, "theme.css"), "x");
+  writeFileSync(path.join(www, "scene3d", "p.mjs"), 'import { a } from "./missing.mjs"; import("../theme.css");');
+  const missing = await findMissingLocalRefs(www);
+  assert.deepEqual(missing, ["index.html -> data/a.json", "index.html -> gone.js", "scene3d/p.mjs -> scene3d/missing.mjs"]);
+});
+
+test("the real repository syncs with every referenced page file present", async () => {
+  const www = mkdtempSync(path.join(tmpdir(), "korean-www-real-"));
+  await syncWww({ wwwRoot: www });
+  for (const f of ["translate.js", "grammar-client.js", "scene3d/scene3d-panel.mjs", "data/scene3d/words.json", "topik-mock-loader.mjs"]) {
+    assert.equal(existsSync(path.join(www, f)), true, f);
+  }
+  assert.equal(existsSync(path.join(www, "api")), false);
+  assert.equal(existsSync(path.join(www, "supabase")), false);
 });
