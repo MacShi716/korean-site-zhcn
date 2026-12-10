@@ -3203,7 +3203,10 @@ function speakKoFallback(text) {
     return false;
   }
   refreshVoices();
-  if (!koVoice) {
+  // iOS Safari and Android Chrome often return an empty voice list until the first
+  // utterance; then lang="ko-KR" alone lets the system pick its Korean voice.
+  const voiceListEmpty = !(speechSynthesis.getVoices() || []).length;
+  if (!koVoice && !voiceListEmpty) {
     toast(t('noKoVoice'));
     return false;
   }
@@ -3211,7 +3214,7 @@ function speakKoFallback(text) {
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'ko-KR';
-  u.voice = koVoice;
+  if (koVoice) u.voice = koVoice;
   u.rate = KO_TTS_RATE;
   u.pitch = 1;
   speechSynthesis.speak(u);
