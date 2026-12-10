@@ -48,6 +48,8 @@ html:not([data-theme="dark"]) {
   --glow-gold: rgba(228, 228, 231, .55);
   --glow-mint: rgba(244, 244, 245, .2);
   --focus: #1a415f;
+  /* Form control outline: #8a8a93 on #fff = 3.4:1 (WCAG 1.4.11 non-text). */
+  --control-border: #8a8a93;
 
   --switch-track-left: #0b0d12;
   --switch-track-right: #f7f1e6;
@@ -94,6 +96,8 @@ html[data-theme="dark"] {
   --glow-gold: rgba(39, 39, 42, .28);
   --glow-mint: rgba(9, 9, 11, .2);
   --focus: #9ec0dc;
+  /* #71717a on #18181b = 3.7:1, on #141417 = 3.8:1. */
+  --control-border: #71717a;
 
   --switch-track-left: #080a0e;
   --switch-track-right: #f7f1e6;
@@ -1061,6 +1065,9 @@ html[data-theme="dark"] .tr-roma { color: var(--muted); }
   min-height: 100vh;
 }
 .auth-page .auth-topbar {
+  /* width:100% + horizontal padding must stay inside the body padding box;
+     content-box made it 2–3px wider than the viewport on phones. */
+  box-sizing: border-box;
   width: 100%;
   max-width: 40rem;
   margin: 0 auto 8px;
@@ -1180,7 +1187,7 @@ html[data-theme="dark"] .auth-page button.secondary {
 }
 .auth-page input, .auth-page select {
   background: var(--control-bg);
-  border-color: var(--glass-line);
+  border-color: var(--control-border);
   color: var(--ink);
   box-shadow: inset 0 1px 2px rgba(50, 40, 20, .06);
 }
@@ -1189,6 +1196,11 @@ html[data-theme="dark"] .auth-page select {
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, .36);
 }
 .auth-page input::placeholder { color: var(--muted); }
+.auth-page :is(input, select):focus { border-color: var(--focus); }
+.auth-page :is(input, select):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
 .auth-page a { color: var(--primary); }
 .auth-page ul { color: var(--muted); }
 .auth-page #auth-status { color: var(--ink); }
@@ -1240,6 +1252,8 @@ html[data-theme="dark"] .auth-page select {
   --action-surface: linear-gradient(180deg, #ffffff, #fafafa);
   --action-lit: linear-gradient(180deg, #1a415f, #16364f);
   --action-ink: #030712;
+  /* Text on the lit (selected / hover / pressed) fill. #fafafa on #1a415f..#16364f = 10.2–12.0:1. */
+  --action-lit-ink: #fafafa;
   --action-rim: #1a415f;
   --action-halo: transparent;
   --action-border: #e4e4e7;
@@ -1251,6 +1265,8 @@ html[data-theme="dark"] {
   --action-surface: linear-gradient(180deg, #18181b, #141417);
   --action-lit: linear-gradient(180deg, #9ec0dc, #8fb4d4);
   --action-ink: #fafafa;
+  /* #09090b on #9ec0dc..#8fb4d4 = 9.1–10.5:1. */
+  --action-lit-ink: #09090b;
   --action-rim: #9ec0dc;
   --action-halo: transparent;
   --action-border: #27272a;
@@ -1289,6 +1305,7 @@ body :is(button, [role="button"]):not(.theme-switch):not(#ui-lang-seg button)::b
 html[data-theme="dark"] body :is(button, [role="button"]):not(.theme-switch):not(#ui-lang-seg button)::before { background: linear-gradient(225deg, transparent 10%, var(--action-rim) 80%); }
 body :is(button, [role="button"]):not(.theme-switch):not(#ui-lang-seg button):is(:hover, :focus-visible, :active, .active, .selected, [aria-pressed="true"], .btn:not(.secondary):not(.ghost)):not(:disabled):not([aria-disabled="true"]) {
   background: var(--action-lit) !important;
+  color: var(--action-lit-ink) !important;
   border-color: color-mix(in srgb, var(--action-rim) 60%, transparent) !important;
   box-shadow: inset 0 1px 0 var(--action-highlight), var(--action-dx) var(--action-dy) 12px var(--action-halo), 0 0 4px color-mix(in srgb, var(--action-rim) 22%, transparent) !important;
 }
@@ -1325,6 +1342,7 @@ body :is(button, [role="button"]):not(.theme-switch):not(#ui-lang-seg button):is
 /* Authentication keeps unavailable providers informational, not luminous. */
 body.auth-page #auth-app :is(#auth-register, #auth-reset, #auth-set-password, #auth-guest):not(:disabled) {
   background: var(--action-lit) !important;
+  color: var(--action-lit-ink) !important;
   border-color: color-mix(in srgb, var(--action-rim) 60%, transparent) !important;
   box-shadow: inset 0 1px 0 var(--action-highlight), var(--action-dx) var(--action-dy) 12px var(--action-halo) !important;
 }
