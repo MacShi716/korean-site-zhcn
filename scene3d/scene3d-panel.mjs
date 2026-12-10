@@ -157,6 +157,16 @@ export function createScene3D(mount, api) {
   let hanjaGroup = new THREE.Group();
   scene.add(syllableGroup, streetGroup, hanjaGroup);
 
+  // Building names are DOM text over the canvas (not tiny textures), so they
+  // stay a real 13–14px on phones and desktops. pointer-events:none keeps
+  // taps and drags going to the canvas.
+  const labelLayer = document.createElement("div");
+  labelLayer.className = "scene3d-labels";
+  labelLayer.setAttribute("aria-hidden", "true");
+  stage.appendChild(labelLayer);
+  let streetLabels = [];
+  const labelVec = new THREE.Vector3();
+
   const ambient = new THREE.AmbientLight(0xffffff, 0.65);
   const dir = new THREE.DirectionalLight(0xffffff, 0.85);
   dir.position.set(4, 8, 5);
@@ -351,6 +361,7 @@ export function createScene3D(mount, api) {
 
   function buildStreetScene() {
     clearGroup(streetGroup);
+    clearStreetLabels();
     orbit.targetRadius = 11;
     orbit.targetTheta = 0.85;
     orbit.targetPhi = 0.55;
@@ -374,13 +385,12 @@ export function createScene3D(mount, api) {
       building.userData = { scene: "street", place };
       streetGroup.add(building);
 
-      const labelTex = makeTextTexture(place.ko.charAt(0), { size: 128 });
-      const sign = new THREE.Mesh(
-        new THREE.PlaneGeometry(0.5, 0.5),
-        new THREE.MeshBasicMaterial({ map: labelTex, transparent: true }),
-      );
-      sign.position.set(place.x || 0, h + 0.35, (place.z || 0) + 0.55);
-      streetGroup.add(sign);
+      const node = document.createElement("span");
+      node.className = "scene3d-label";
+      node.lang = "ko";
+      node.textContent = place.ko;
+      labelLayer.appendChild(node);
+      streetLabels.push({ node, x: place.x || 0, y: h + 0.3, z: place.z || 0, w: 0, h: 0 });
     }
     detail.innerHTML = `<p class="muted">${api.escape(t("scene3dStreetHint"))}</p>`;
   }
@@ -460,6 +470,41 @@ export function createScene3D(mount, api) {
     detail.innerHTML = `<p class="muted">${api.escape(t("scene3dHanjaHint"))}</p>`;
   }
 
+  function clearStreetLabels() {
+    streetLabels = [];
+    labelLayer.textContent = "";
+  }
+
+  function placeStreetLabels(w, h) {
+    labelLayer.hidden = activeScene !== "street" || !streetLabels.length;
+    if (labelLayer.hidden) return;
+    const placed = [];
+    const items = streetLabels.map((item) => {
+      if (!item.w) {
+        item.w = item.node.offsetWidth;
+        item.h = item.node.offsetHeight;
+      }
+      labelVec.set(item.x, item.y, item.z).project(camera);
+      return { item, sx: (labelVec.x * 0.5 + 0.5) * w, sy: (-labelVec.y * 0.5 + 0.5) * h, behind: labelVec.z > 1 };
+    }).sort((a, b) => b.sy - a.sy);
+    for (const it of items) {
+      const { item } = it;
+      const halfW = item.w / 2;
+      let left = Math.min(Math.max(it.sx - halfW, 4), Math.max(4, w - item.w - 4));
+      let top = it.sy - item.h - 6;
+      // Nudge up past any label already placed nearer the viewer.
+      for (let guard = 0; guard < 6; guard += 1) {
+        const hit = placed.find((r) => left < r.right + 4 && left + item.w > r.left - 4 && top < r.bottom + 2 && top + item.h > r.top - 2);
+        if (!hit) break;
+        top = hit.top - item.h - 4;
+      }
+      top = Math.max(4, top);
+      placed.push({ left, top, right: left + item.w, bottom: top + item.h });
+      item.node.style.visibility = it.behind ? "hidden" : "visible";
+      item.node.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
+    }
+  }
+
   function setActiveScene(id) {
     activeScene = id;
     syllableGroup.visible = id === "syllable";
@@ -496,6 +541,7 @@ export function createScene3D(mount, api) {
     camera.updateProjectionMatrix();
     renderer.setClearColor(themeBg(), 1);
     renderer.render(scene, camera);
+    placeStreetLabels(w, h);
   }
 
   function loop() {
@@ -656,6 +702,8 @@ export function createScene3D(mount, api) {
       clearGroup(syllableGroup);
       clearGroup(streetGroup);
       clearGroup(hanjaGroup);
+      clearStreetLabels();
+      labelLayer.remove();
       renderer.dispose();
     },
   };

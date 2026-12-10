@@ -22,3 +22,29 @@
 @media (max-width: 420px) {
   #panel-3d .scene3d-stage { height: min(46vh, 380px); min-height: 240px; }
 }#scene3d-syllable-actions[hidden] { display: none; }
+
+/* Building-name labels (DOM over the canvas). 0.875rem = 14px at every
+   width (floor 11px); padding follows the φ spacing scale. */
+#panel-3d .scene3d-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+#panel-3d .scene3d-labels[hidden] { display: none; }
+#panel-3d .scene3d-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: var(--gr-space-2xs, 0.236rem) var(--gr-space-xs, 0.382rem);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: var(--gr-lh-tight, 1.272);
+  white-space: nowrap;
+  box-shadow: var(--shadow);
+  will-change: transform;
+}
