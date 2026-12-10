@@ -180,3 +180,70 @@ test("grammar panel renders with speak controls and no console errors", async (t
   const noise = chrome.consoleErrors.filter((line) => !/favicon|manifest|MIME type|module script/i.test(line));
   assert.deepEqual(noise, []);
 });
+test("answering a grammar exercise redraws only that exercise and still feeds 错题", async (t) => {
+  const site = await startSite();
+  const chrome = await launchChrome();
+  t.after(() => { chrome.close(); site.server.close(); });
+  await chrome.open(`${site.origin}/index.html?panel=grammar`);
+  await chrome.evaluate(`localStorage.removeItem("korean_site_review_v1"); new Promise((resolve, reject) => {
+    let n = 0;
+    (function wait() {
+      if (document.querySelector('#panel-grammar .grammar-ex-choice[data-eid="gp01-ex1"]')) return resolve(true);
+      if (++n > 400) return reject(new Error("grammar panel timeout"));
+      setTimeout(wait, 25);
+    })();
+  })`);
+  const result = await chrome.evaluate(`(() => {
+    const root = document.getElementById("panel-grammar");
+    const card = root.querySelector('details[data-point-id="gp01"]');
+    card.open = true;
+    const search = root.querySelector("#grammar-search-input");
+    const otherCard = root.querySelector('details[data-point-id]:not([data-point-id="gp01"])');
+    const otherFill = root.querySelector('.grammar-ex-fill:not([data-pid="gp01"])');
+    otherFill.value = "draft";
+    const sibling = card.querySelector('.grammar-exercise[data-ex-id="gp01-ex2"]');
+    let added = 0;
+    const count = (list) => list.forEach((m) => m.addedNodes.forEach((node) => { if (node.nodeType === 1) added += 1 + node.querySelectorAll("*").length; }));
+    const mo = new MutationObserver(count);
+    mo.observe(root, { childList: true, subtree: true });
+    const t0 = performance.now();
+    card.querySelector('.grammar-ex-choice[data-eid="gp01-ex1"][data-idx="0"]').click();
+    const choiceMs = performance.now() - t0;
+    const fill = card.querySelector('.grammar-ex-fill[data-eid="gp01-ex3"]');
+    fill.value = "가";
+    card.querySelector('.grammar-ex-check[data-eid="gp01-ex3"]').click();
+    count(mo.takeRecords());
+    mo.disconnect();
+    const ex1 = card.querySelector('.grammar-exercise[data-ex-id="gp01-ex1"]');
+    const ex3 = card.querySelector('.grammar-exercise[data-ex-id="gp01-ex3"]');
+    const store = JSON.parse(localStorage.getItem("korean_site_review_v1") || "{}");
+    const items = Object.values(store.items || {});
+    const progress = JSON.parse(localStorage.getItem("koreanSite_grammar_ex_v01") || "null");
+    return {
+      sameSearch: root.querySelector("#grammar-search-input") === search,
+      sameOther: root.querySelector('details[data-point-id="' + otherCard.dataset.pointId + '"]') === otherCard,
+      sameSibling: card.querySelector('.grammar-exercise[data-ex-id="gp01-ex2"]') === sibling,
+      draftKept: otherFill.isConnected && otherFill.value === "draft",
+      stillOpen: card.open,
+      ex1Bad: ex1.classList.contains("done-bad"),
+      ex3Ok: ex3.classList.contains("done-ok"),
+      added,
+      totalNodes: root.querySelectorAll("*").length,
+      choiceMs,
+      mistakes: items.map((it) => ({ id: it.itemId || it.id, panel: it.panel, kind: it.prompt && it.prompt.kind })),
+      progress,
+    };
+  })()`);
+  t.diagnostic(`nodes added for two answers: ${result.added} of ${result.totalNodes}; choice click ${result.choiceMs.toFixed(1)} ms`);
+  assert.equal(result.sameSearch, true, "search box kept");
+  assert.equal(result.sameOther, true, "other cards kept");
+  assert.equal(result.sameSibling, true, "unanswered sibling exercise kept");
+  assert.equal(result.draftKept, true, "typed text in another exercise kept");
+  assert.equal(result.stillOpen, true);
+  assert.equal(result.ex1Bad, true);
+  assert.equal(result.ex3Ok, true);
+  assert.ok(result.added < 40, `only the two exercises are redrawn (added ${result.added})`);
+  assert.equal(result.mistakes.length, 1, "one 错题 entry for the wrong choice");
+  assert.match(JSON.stringify(result.mistakes[0]), /gp01\/gp01-ex1/);
+  assert.equal(result.mistakes[0].kind, "mcq");
+});

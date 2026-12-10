@@ -231,6 +231,56 @@
       + body + status + "</div>";
   }
 
+  /** Re-draw only the answered exercise: the rest of the panel (open cards, other inputs, scroll) stays as it is. */
+  function refreshExercise(root, data, point, ex) {
+    const holder = root.querySelector(".grammar-point-card[data-point-id=\"" + cssEsc(point.id) + "\"] .grammar-exercise[data-ex-id=\"" + cssEsc(ex.id) + "\"]");
+    if (!holder) { paint(root, data); return; }
+    const tmp = document.createElement("div");
+    tmp.innerHTML = renderExercise(point, ex, readProgress());
+    const next = tmp.firstElementChild;
+    if (!next) { paint(root, data); return; }
+    holder.replaceWith(next);
+    bindExercises(next, root, data);
+  }
+
+  function cssEsc(v) {
+    return String(v).replace(/["\\]/g, "\\$&");
+  }
+
+  function bindExercises(scope, root, data) {
+    scope.querySelectorAll(".grammar-ex-choice").forEach(function (btn) {
+      btn.onclick = function () {
+        const pid = btn.getAttribute("data-pid");
+        const eid = btn.getAttribute("data-eid");
+        const idx = parseInt(btn.getAttribute("data-idx"), 10);
+        const point = data.points.find(function (p) { return p.id === pid; });
+        const ex = point && (point.exercises || []).find(function (e) { return e.id === eid; });
+        if (!ex || ex.type !== "choice") return;
+        const ok = idx === ex.answerIndex;
+        recordAnswer(pid, eid, ok);
+        notifyAnswer(point, ex, ok, ex.options && ex.options[idx]);
+        ui.toast(ok ? ui.t("grammarExCorrect") : ui.t("grammarExWrong"));
+        refreshExercise(root, data, point, ex);
+      };
+    });
+    scope.querySelectorAll(".grammar-ex-check").forEach(function (btn) {
+      btn.onclick = function () {
+        const pid = btn.getAttribute("data-pid");
+        const eid = btn.getAttribute("data-eid");
+        const point = data.points.find(function (p) { return p.id === pid; });
+        const ex = point && (point.exercises || []).find(function (e) { return e.id === eid; });
+        const input = root.querySelector(".grammar-ex-fill[data-pid=\"" + cssEsc(pid) + "\"][data-eid=\"" + cssEsc(eid) + "\"]");
+        if (!ex || ex.type !== "fill" || !input) return;
+        const val = String(input.value || "").trim();
+        const ok = fillMatches(ex, val);
+        recordAnswer(pid, eid, ok);
+        notifyAnswer(point, ex, ok, val);
+        ui.toast(ok ? ui.t("grammarExCorrect") : ui.t("grammarExWrong"));
+        refreshExercise(root, data, point, ex);
+      };
+    });
+  }
+
   function bindInteractions(root, data) {
     root.querySelectorAll("details.grammar-point-card").forEach(function (det) {
       det.addEventListener("toggle", function () {
@@ -248,37 +298,7 @@
         paint(root, data);
       };
     }
-    root.querySelectorAll(".grammar-ex-choice").forEach(function (btn) {
-      btn.onclick = function () {
-        const pid = btn.getAttribute("data-pid");
-        const eid = btn.getAttribute("data-eid");
-        const idx = parseInt(btn.getAttribute("data-idx"), 10);
-        const point = data.points.find(function (p) { return p.id === pid; });
-        const ex = point && (point.exercises || []).find(function (e) { return e.id === eid; });
-        if (!ex || ex.type !== "choice") return;
-        const ok = idx === ex.answerIndex;
-        recordAnswer(pid, eid, ok);
-        notifyAnswer(point, ex, ok, ex.options && ex.options[idx]);
-        ui.toast(ok ? ui.t("grammarExCorrect") : ui.t("grammarExWrong"));
-        paint(root, data);
-      };
-    });
-    root.querySelectorAll(".grammar-ex-check").forEach(function (btn) {
-      btn.onclick = function () {
-        const pid = btn.getAttribute("data-pid");
-        const eid = btn.getAttribute("data-eid");
-        const point = data.points.find(function (p) { return p.id === pid; });
-        const ex = point && (point.exercises || []).find(function (e) { return e.id === eid; });
-        const input = root.querySelector(".grammar-ex-fill[data-pid=\"" + pid + "\"][data-eid=\"" + eid + "\"]");
-        if (!ex || ex.type !== "fill" || !input) return;
-        const val = String(input.value || "").trim();
-        const ok = fillMatches(ex, val);
-        recordAnswer(pid, eid, ok);
-        notifyAnswer(point, ex, ok, val);
-        ui.toast(ok ? ui.t("grammarExCorrect") : ui.t("grammarExWrong"));
-        paint(root, data);
-      };
-    });
+    bindExercises(root, root, data);
     const becauseBtn = root.querySelector("#open-because");
     if (becauseBtn) becauseBtn.onclick = function () { openUnit(root, data); };
     const practiceBtn = root.querySelector("#goto-grammar-ex");
