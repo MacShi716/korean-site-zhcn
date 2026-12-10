@@ -125,7 +125,12 @@ async function withChrome(t) {
   const { server, origin } = await startSite();
   t.after(() => new Promise((resolve) => server.close(resolve)));
   const chrome = await launchChrome();
-  t.after(() => { chrome.browser.close(); chrome.chrome.kill("SIGKILL"); rmSync(chrome.dir, { recursive: true, force: true }); });
+  t.after(async () => {
+    chrome.browser.close();
+    chrome.chrome.kill("SIGKILL");
+    await sleep(300); // Chrome 还在写 profile 时直接删目录会 ENOTEMPTY
+    try { rmSync(chrome.dir, { recursive: true, force: true, maxRetries: 8, retryDelay: 150 }); } catch { /* 临时目录，下次清 */ }
+  });
   return { chrome, origin };
 }
 
