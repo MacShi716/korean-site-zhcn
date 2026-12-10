@@ -9,10 +9,11 @@ import { spawn } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, extname } from "node:path";
 import test from "node:test";
+import { readHomeSource, readHomeScript } from "./home-source.mjs";
 
 const ROOT = new URL("..", import.meta.url);
 const PACK = JSON.parse(readFileSync(new URL("../data/grammar/because-11.json", import.meta.url), "utf8"));
-const INDEX = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const INDEX = readHomeSource();
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",

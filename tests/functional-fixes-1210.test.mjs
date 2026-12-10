@@ -105,6 +105,7 @@ async function setViewport(chrome, width, height, mobile) {
 
 import { readdirSync, readFileSync as readText, existsSync } from "node:fs";
 import { createRequire } from "node:module";
+import { readHomeSource, readHomeScript } from "./home-source.mjs";
 
 const require = createRequire(import.meta.url);
 const repo = (rel) => join(ROOT.pathname, rel);
@@ -151,7 +152,7 @@ test("reading explanations are Chinese for every one of the 55 items", () => {
 });
 
 test("no internal draft or placeholder wording on public pages", () => {
-  const files = ["index.html", "translate.html", "nebula.html", "translate.js", "nebula.js", "auth/preview.html", "auth/forgot.html", "auth/recovery.html", "auth/ui-availability.js", "auth/messages.js", "auth/preview.js", "404.html"];
+  const files = ["index.html", "app.js", "i18n-en.js", "i18n-ko.js", "panels/settings-panel.js", "panels/ai-panel.js", "translate.html", "nebula.html", "translate.js", "nebula.js", "auth/preview.html", "auth/forgot.html", "auth/recovery.html", "auth/ui-availability.js", "auth/messages.js", "auth/preview.js", "404.html"];
   const banned = [/国内版初稿/, /example\.cn/, /占位/, /等以后拍板/, /\[域名前缀\]/, /public-config\.js/, /SMTP 未配置/, /自定义 SMTP/, /国내판 초고/, /CN draft/];
   for (const file of files) {
     const text = read(file);
@@ -177,7 +178,7 @@ test("sidebar comes from one shared site-nav.js used by home, translate and nebu
     for (const item of nav.items.filter((i) => !i.spacer)) assert.ok(nav.labels[lang][item.key], `${lang} ${item.key}`);
   }
   for (const page of ["index.html", "translate.html", "nebula.html"]) assert.match(read(page), /<script src="site-nav\.js/, page);
-  assert.match(read("index.html"), /window\.SITE_NAV/);
+  assert.match(readHomeSource(), /window\.SITE_NAV/);
   assert.equal(/id: 'topik-mock'|id:'topik-mock', icon/.test(read("translate.js")), false, "translate.js has no private copy of the menu");
   assert.equal(/\{ id: "grammar", href/.test(read("nebula.js")), false, "nebula.js has no private copy of the menu");
   assert.equal(nav.hrefFor(nav.items.find((i) => i.id === "topik-mock")), "index.html?panel=topik-mock");

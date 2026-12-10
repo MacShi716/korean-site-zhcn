@@ -12,6 +12,7 @@ import {
   readLearningRecord,
   LEARNING_STORAGE_KEY,
 } from "../nebula/assemble.js";
+import { readHomeSource, readHomeScript } from "./home-source.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 
@@ -176,7 +177,7 @@ test("the builtin catalog keeps known teaching items and the page does not uploa
   assert.equal(g01.ko, "-는 중");
   const page = read("nebula.js");
   const html = read("nebula.html");
-  const home = read("index.html");
+  const home = readHomeSource();
   const translate = read("translate.js");
   assert.equal(page.includes("setItem"), false);
   assert.equal(page.includes("supabase"), false);

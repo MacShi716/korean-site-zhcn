@@ -96,6 +96,11 @@ for (const line of listing.split("\n")) {
 
 const required = [
   "assets/public/index.html",
+  "assets/public/app.js",
+  "assets/public/i18n-en.js",
+  "assets/public/i18n-ko.js",
+  "assets/public/panels/settings-panel.js",
+  "assets/public/panels/ai-panel.js",
   "assets/public/theme.css",
   "assets/public/golden-ratio.css",
   "assets/public/theme.js",

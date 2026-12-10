@@ -344,7 +344,7 @@ test('chat api: the tutor prompt does not leak into client files', () => {
     'Give one short correction at a time',
     'short enough to fit one chat bubble',
   ];
-  for (const file of ['index.html', 'translate.js', 'theme.js']) {
+  for (const file of ['index.html', 'app.js', 'i18n-en.js', 'i18n-ko.js', 'panels/ai-panel.js', 'panels/settings-panel.js', 'translate.js', 'theme.js']) {
     const source = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
     for (const phrase of forbidden) {
       assert.equal(source.includes(phrase), false, file + ' contains server prompt text: ' + phrase);

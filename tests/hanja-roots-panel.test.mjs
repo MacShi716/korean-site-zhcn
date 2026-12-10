@@ -9,6 +9,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, extname } from "node:path";
 import test from "node:test";
+import { readHomeSource, readHomeScript } from "./home-source.mjs";
 
 const ROOT = new URL("..", import.meta.url);
 const TYPES = {
@@ -123,7 +124,7 @@ async function launchChrome() {
 }
 
 test("index.html does not reference removed bindGlossSpeak", () => {
-  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const html = readHomeSource();
   assert.doesNotMatch(html, /bindGlossSpeak\s*\(/);
 });
 
