@@ -785,7 +785,7 @@ test("source files ship no usable secret and keep the demo out of the home page"
   assert.equal(preview.includes("未接通"), false);
   assert.equal(previewHtml.includes("未接入"), false);
   assert.equal(previewHtml.includes("000000"), false);
-  const home = readFileSync(join(dirname(authDir), "index.html"), "utf8");
+  const home = ["index.html", "app.js", "i18n-en.js", "i18n-ko.js", "panels/settings-panel.js", "panels/ai-panel.js"].map((f) => readFileSync(join(dirname(authDir), f), "utf8")).join("\n");
   assert.match(home, /function bootEntry\(\) \{\n  authOpen = false;/);
   assert.equal(home.includes("supabase.co"), false);
   assert.equal(home.includes("sb_publishable_"), false);

@@ -14,6 +14,7 @@ import {
   sortWordsForBrowseSearch,
   wordsToMap,
 } from "../scripts/hanja-roots-lib.mjs";
+import { readHomeSource, readHomeScript } from "./home-source.mjs";
 
 const MANIFEST = JSON.parse(readFileSync(new URL("../data/hanja-roots/manifest.json", import.meta.url), "utf8"));
 const PRACTICE = JSON.parse(readFileSync(new URL("../data/hanja-roots/hanja-roots-practice.json", import.meta.url), "utf8"));
@@ -128,7 +129,7 @@ test("dictZhForChar uses krdict when a single-character headword exists", () => 
 });
 
 test("hanja browse word markup includes gloss-speak controls", () => {
-  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const html = readHomeSource();
   assert.match(html, /glossSpeakBtnHTML\(w\.ko\)/);
   assert.match(html, /koBigHTML\(q\.word \? q\.word\.ko/);
   assert.match(html, /glossSpeakBtnHTML\(label\)/);

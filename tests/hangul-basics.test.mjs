@@ -23,11 +23,12 @@ import {
   HANGUL_ROMA_STORAGE_KEY,
   HANGUL_PROGRESS_STORAGE_KEY,
 } from "../hangul-basics-core.mjs";
+import { readHomeSource, readHomeScript } from "./home-source.mjs";
 
 const ROOT = new URL("..", import.meta.url);
 const DATA_PATH = new URL("../data/hangul-basics/hangul-basics-data.json", import.meta.url);
 const DATA = JSON.parse(readFileSync(DATA_PATH, "utf8"));
-const INDEX_HTML = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const INDEX_HTML = readHomeSource();
 const ATTRIBUTION = readFileSync(new URL("../data/hangul-basics/ATTRIBUTION.json", import.meta.url), "utf8");
 
 const HANGUL_I18N_KEYS = [
@@ -136,7 +137,8 @@ test("index.html wires panel, deep link, and hanja-roots coexistence", () => {
 
 test("hangul i18n keys exist in zh, en, and ko packs", () => {
   for (const lang of ["zh", "en", "ko"]) {
-    const blockRe = new RegExp(`\\b${lang}:\\s*\\{[\\s\\S]*?\\n\\s*\\},`, "m");
+    // 英文/韩文文案拆到了 i18n-en.js / i18n-ko.js（window.__I18N_EN = {...}），按需加载
+    const blockRe = lang !== "zh" ? new RegExp(`window\\.__I18N_${lang.toUpperCase()} = \\{[\\s\\S]*?\\n\\};`) : new RegExp(`\\b${lang}:\\s*\\{[\\s\\S]*?\\n\\s*\\},`, "m");
     const block = INDEX_HTML.match(blockRe);
     assert.ok(block, "I18N block for " + lang);
     for (const key of HANGUL_I18N_KEYS) {

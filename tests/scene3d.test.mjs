@@ -22,6 +22,7 @@ import {
   readScene3dProgress,
   writeScene3dProgress,
 } from "../scene3d/scene3d-panel.mjs";
+import { readHomeSource, readHomeScript } from "./home-source.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 
@@ -53,24 +54,24 @@ test("scene3d JSON packs validate", () => {
 });
 
 test("deep link panel=3d is registered in KNOWN_ENTRY_PANELS", () => {
-  const html = read("index.html");
+  const html = readHomeSource();
   assert.match(html, /KNOWN_ENTRY_PANELS[\s\S]*'3d':1/);
   assert.match(html, /\?panel=3d|"3d"/);
 });
 
 test("scene3d UI i18n keys exist in zh, ko, and en tables", () => {
-  const html = read("index.html");
+  const html = readHomeSource();
   for (const key of SCENE3D_I18N_KEYS) {
     assert.match(html, new RegExp(`${key}:\\s*"`));
   }
 });
 
 test("index.html panel renderers reference defined functions", () => {
-  const html = read("index.html");
+  const html = readHomeSource();
   const block = html.match(/const renderers = \{([\s\S]*?)\};/);
   assert.ok(block, "renderers map missing");
   const names = [...block[1].matchAll(/:\s*([a-zA-Z_$][\w$]*)/g)].map((m) => m[1]);
-  const script = html.match(/<script>\s*([\s\S]*)<\/script>\s*<script type="module"/);
+  const script = [null, readHomeScript()];
   assert.ok(script, "main script missing");
   for (const name of names) {
     assert.match(script[1], new RegExp(`function ${name}\\s*\\(`), `${name} is not defined`);
