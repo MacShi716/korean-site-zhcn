@@ -76,14 +76,14 @@ test("committed public config is the existing project and stays private-key free
   const verdict = assessPublicConfig(publicConfig);
   assert.equal(publicConfig.supabaseUrl, "https://fehowefhgzjmdlpaoqig.supabase.co");
   assert.equal(publicConfig.supabasePublishableKey.startsWith("sb_publishable_"), true);
-  assert.equal(publicConfig.customSmtpConfigured, false);
+  assert.equal(publicConfig.customSmtpConfigured, true);
   assert.equal(publicConfig.smsProviderConfigured, false);
   assert.equal(publicConfig.social.wechat.configured, false);
   assert.equal(publicConfig.social.qq.configured, false);
   assert.equal(publicConfig.social.kakao.configured, false);
   assert.equal(publicConfig.cloudSyncConsent, false);
   assert.equal(verdict.ok, true);
-  assert.equal(verdict.emailDeliveryReady, false);
+  assert.equal(verdict.emailDeliveryReady, true);
   assert.equal(verdict.smsReady, false);
   assert.equal(verdict.kakaoReady, false);
   assert.equal(verdict.cloudSync.enabled, false);

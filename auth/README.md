@@ -4,31 +4,24 @@
 
 现在邮箱和密码可以真正注册、登录：Supabase Auth 邮箱提供方已开启，项目 `韩语学习网站`（ref `fehowefhgzjmdlpaoqig`）的公开 URL 和 publishable key 已写在 `auth/public-config.js`。
 
-## 为什么注册不需要确认邮件
+## 注册确认邮件与找回密码（2026-12-11 起）
 
-线上项目的自定义 SMTP 还没有配置，`customSmtpConfigured` 仍是 `false`。Dashboard 的 Confirm email 开关也还是开着（公开 Auth settings 返回 `mailer_autoconfirm: false`），而这次 Management API 不可用，无法改这个开关。
+自定义 SMTP 已配置（Gmail `smtp.gmail.com:465`，应用专用密码只存在 Supabase Auth 设置里），`customSmtpConfigured` 已改为 `true`。Confirm email 已打开（公开 Auth settings 返回 `mailer_autoconfirm: false`），Site URL 为 `https://korean-site-zhcn.vercel.app`。
 
-因此线上走的是数据库触发器，不是邮件确认：
+之前没有 SMTP 时用来直接确认邮箱的数据库触发器（`internal_auth.autoconfirm_email_user`，见 `api/sql/auth-autoconfirm-email.sql`）已用 `api/sql/remove-autoconfirm-when-smtp-ready.sql` 删除，核对结果 `user_triggers=0`、`internal_auth_schema=0`。现在注册要点确认信，找回密码会真实发信，链接回到 `auth/recovery.html`。
 
-- schema `internal_auth`（未授权给 anon / authenticated）
-- 函数 `internal_auth.autoconfirm_email_user()`，`SECURITY DEFINER`，在 `BEFORE INSERT` 时把有邮箱且 `email_confirmed_at` 为空的 `NEW.email_confirmed_at` 设为当前时间
-- 触发器 `autoconfirm_email_user`，挂在 `auth.users`
-- 完整 SQL 见 `api/sql/auth-autoconfirm-email.sql`
-
-已用线上 Auth API 验证：`signUp` 会直接返回 session。页面接着用 `scope: 'local'` 退出这次注册会话，再停在登录页。`signInWithPassword` 仍可登录新用户。测试用户已删除。
-
-配置好自定义 SMTP，并把 Confirm email 重新打开后，**要删除这个触发器**（SQL 文件末尾有删除语句）。在那之前，不要把它当成正式的邮箱确认流程。
+另外，Supabase Auth 已开启 Cloudflare Turnstile 强制验证（`captcha.enforced: true`），注册、登录、找回密码都要先通过人机验证。
 
 ## 现在真实可用 / 仍不可用
 
 | 动作 | 现在 |
 | --- | --- |
 | 游客继续练习 | 可用。不登录、不弹窗、不读取或上传学习记录 |
-| 邮箱密码注册 | 可用。触发器直接确认邮箱。注册成功后退出本机会话，并打开登录页（`?registered=1`）。邮箱留在本页输入框，不放进网址，密码不预填 |
+| 邮箱密码注册 | 可用。需通过人机验证，并点邮箱里的确认信完成验证 |
 | 邮箱密码登录 | 可用。会话保存在 `korean-site-auth-session` |
 | 刷新后恢复会话 | 首页和登录页都读同一个 `korean-site-auth-session`；登录页用 `getUser()` 核对 |
 | 退出 | 登录页用 `scope: 'local'` 退出，只清这个浏览器。学习记录不删 |
-| 找回密码 | **还不可用。** 没有自定义 SMTP，重置邮件送不到普通访客邮箱。页面会如实说明，不假装邮件会到 |
+| 找回密码 | 可用。登录页显示「忘记密码？」，`auth/forgot.html` 发送重置邮件，链接回到 `auth/recovery.html` 设置新密码 |
 | 手机短信 | 没有短信服务商，页面不显示入口。`000000` 不是验证码，任何路径都不接受 |
 | 微信 / QQ / Kakao | 没有应用凭据，页面不显示这些按钮 |
 | 云同步 | 没有实现。会话不等于云同步，学习记录仍只在本机 |
@@ -43,7 +36,7 @@
 
 - `supabaseUrl`: `https://fehowefhgzjmdlpaoqig.supabase.co`
 - `supabasePublishableKey`: 只有 publishable key
-- `customSmtpConfigured`: `false`
+- `customSmtpConfigured`: `true`（Gmail SMTP，2026-12-11）
 - `smsProviderConfigured`: `false`
 - `social.wechat/qq/kakao.configured`: `false`
 - `cloudSyncConsent`: `false`
@@ -61,8 +54,8 @@
      - `https://macshi716.github.io/korean-site-zhcn/auth/recovery.html`
      - 本地预览再加 `http://127.0.0.1:8765/auth/preview.html`、`/auth/forgot.html`、`/auth/recovery.html`
    - 两个生产域名只有一个 Site URL。漏掉白名单时，Supabase 会静默回到 Site URL。
-2. 找回密码：自备发信域名和自定义 SMTP，再把 `customSmtpConfigured` 改成 `true`。在那之前不要期待任意邮箱能收到重置信。默认 SMTP 大约每小时 2 封，且只发给组织成员，错误码是 `email_address_not_authorized`。
-3. 配好自定义 SMTP 后：打开 Confirm email 的正式流程，删除 `autoconfirm_email_user` 触发器，再按真实邮件确认路径联调。
+2. ~~找回密码：配置自定义 SMTP 并把 `customSmtpConfigured` 改成 `true`~~（2026-12-11 完成，Gmail SMTP）。
+3. ~~打开 Confirm email、删除 `autoconfirm_email_user` 触发器~~（2026-12-11 完成）。
 4. 手机：在 Twilio、MessageBird、Vonage 或 TextLocal 开通并写入 Dashboard 之后，才把 `smsProviderConfigured` 改成 `true`。官方测试号码是另一套 Dashboard 配置，不能用 `000000` 代替。
 5. Kakao / 短信 / 微信 / QQ / SMTP 的逐步说明见仓库根目录 [`docs/auth-setup.md`](../docs/auth-setup.md)。微信与 QQ 使用 Supabase Edge Function 中转，不是内置提供方。
 
@@ -118,7 +111,7 @@ node --test --test-concurrency=1 tests/*.mjs auth/tests/*.js
 
 ## 仍然存在的限制
 
-1. 没有自定义 SMTP，所以找回密码邮件不能送到普通访客邮箱。
+1. 发信用的是个人 Gmail，每天约 500 封上限；量大时要换专业发信服务商。
 2. 没有短信商。手机登录不可用，`000000` 永远不接受。
 3. 没有 Kakao 应用。微信和 QQ 不是内置提供方，也没有凭据。
 4. 大陆网络能否访问 `*.supabase.co` 这次没有测。

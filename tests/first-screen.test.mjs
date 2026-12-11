@@ -530,7 +530,9 @@ test("cold open shows a real question, reading works, video fits, and login copy
     assert.equal(view.count, 2);
     assert.match(view.text, /账号登录/);
     assert.match(view.text, /邮箱和密码可以注册、登录/);
-    assert.match(view.text, /不要求确认邮件/);
+    assert.match(view.text, /确认信和找回密码邮件可以发到你的邮箱/);
+    assert.equal(view.text.includes("不要求确认邮件"), false);
+    assert.match(view.text, /忘记密码？/);
     assert.match(view.text, /找回密码/);
     assert.equal(view.text.includes("SMTP"), false);
     assert.equal(view.text.includes("public-config"), false);

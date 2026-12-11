@@ -25,22 +25,24 @@
 
 ## 2. 邮箱与找回密码（自定义 SMTP）
 
-### 现状
+### 现状（2026-12-11 已完成）
 
-- 邮箱密码注册/登录可用。
-- 生产库有 `internal_auth.autoconfirm_email_user` 触发器（见 `api/sql/auth-autoconfirm-email.sql`），在 **未配自定义 SMTP** 时让注册直接确认邮箱。
-- `customSmtpConfigured: false` 时，站点 **不显示**「发送重置邮件」按钮，只显示说明。
+- 邮箱密码注册/登录可用；Supabase Auth 已开启 Cloudflare Turnstile 强制验证，前端 `captcha.enforced: true`。
+- 自定义 SMTP 已启用：Gmail `smtp.gmail.com:465`，密码为 Google 应用专用密码，只保存在 Supabase Auth 设置里，不进仓库。
+- Confirm email 已打开（公开 Auth settings 返回 `mailer_autoconfirm: false`），注册要点确认信完成验证。
+- Site URL 为 `https://korean-site-zhcn.vercel.app`；已实测发出重置邮件，跳转链接指向 `https://korean-site-zhcn.vercel.app/auth/recovery.html`。
+- `api/sql/remove-autoconfirm-when-smtp-ready.sql` 已执行，`internal_auth.autoconfirm_email_user` 触发器与 `internal_auth` schema 均已删除（核对结果 `user_triggers=0`、`internal_auth_schema=0`）。
+- `auth/public-config.js` 已改为 `customSmtpConfigured: true`：登录页显示「忘记密码？」，`auth/forgot.html` 显示发送重置邮件的表单。
 
-### Malcoam 要做的
+### 已完成的步骤（换 SMTP 服务商时照此重做）
 
-1. 准备发信域名（建议独立子域，例如 `mail.yourdomain.com`）。
-2. 在 [Resend](https://resend.com)（或其它 SMTP）创建发信域名并拿到 SMTP 主机、端口、用户名、密码。
-3. Supabase Dashboard → **Project Settings** → **Authentication** → **SMTP Settings**：
-   - 启用 **Custom SMTP**
-   - 填入服务商给的 Host / Port / User / Password / Sender email
-4. 在 Dashboard **打开 Confirm email**（此时 `mailer_autoconfirm` 为 **false**：用户要靠确认信完成验证）。若关闭 Confirm email，则 `mailer_autoconfirm` 为 true，注册无需点信。
-5. 仓库中把 `auth/public-config.js` 的 `customSmtpConfigured` 改为 `true` 并部署静态站。
-6. SMTP 与确认策略都就绪后，在 SQL Editor **手动执行** `api/sql/remove-autoconfirm-when-smtp-ready.sql`，删除自动确认触发器（故意不在 `supabase/migrations/`，避免 `supabase db push` 误执行）。
+1. ~~准备发信账号~~：当前用 Gmail 应用专用密码；以后可换成自有域名 + Resend 等服务商。
+2. ~~Supabase Dashboard → **Authentication** → **SMTP Settings** 启用 Custom SMTP 并填写 Host / Port / User / Password / Sender email~~（2026-12-11 通过 Management API 完成）。
+3. ~~打开 **Confirm email**（`mailer_autoconfirm` 为 **false**）~~。
+4. ~~仓库中把 `auth/public-config.js` 的 `customSmtpConfigured` 改为 `true` 并部署静态站~~。
+5. ~~在 SQL Editor 手动执行 `api/sql/remove-autoconfirm-when-smtp-ready.sql`，删除自动确认触发器~~（故意不在 `supabase/migrations/`，避免 `supabase db push` 误执行）。
+
+注意：Gmail 个人账号每天约 500 封的发信上限；量大时改用专业发信服务商。
 
 ### 用户流程
 
@@ -173,17 +175,17 @@ supabase functions deploy oauth-qq --no-verify-jwt
 ## 9. 部署 Edge Functions 前检查
 
 - [ ] Redirect URLs 已含两个站点的 preview / forgot / recovery，且与 `?auth_nonce=` 回跳规则一致（必要时用 `*` 通配）
-- [ ] SMTP 测通后再改 `customSmtpConfigured` 并删 autoconfirm 触发器
+- [x] SMTP 测通后再改 `customSmtpConfigured` 并删 autoconfirm 触发器（2026-12-11 完成）
 - [ ] Kakao / 短信 / 微信 / QQ 的凭据只在 Dashboard 或 Function Secrets
 - [ ] 已执行 `api/sql/oauth-provider-identity.sql` 与 `api/sql/reject-oauth-synthetic-email.sql`
 - [ ] 已设置 `OAUTH_STATE_HMAC_KEY`
 - [ ] 微信/QQ 回调域与互联平台登记一致
 - [ ] 集成时核对微信/QQ token 交换：部分文档写成 GET，本仓库 Edge Function 对 token 端点使用 **POST form**；以 `supabase/functions/oauth-wechat` / `oauth-qq` 源码为准联调
-- [ ] CAPTCHA：先填 `captcha.siteKey` 并部署、真实页面测通，**最后**才在 Dashboard 开 CAPTCHA 并填 Secret Key
+- [x] CAPTCHA：先填 `captcha.siteKey` 并部署、真实页面测通，**最后**才在 Dashboard 开 CAPTCHA 并填 Secret Key（2026-12-11 已开启强制验证；无 token / 假 token 请求已确认被拒，真人通过验证仍待在正式站实测）
 
 ## 已知限制
 
-- 默认 Supabase 邮件在未配 SMTP 时仅限组织成员，不适合公网找回密码。
+- 已改用 Gmail SMTP 发信；Gmail 个人账号有每日发信上限（约 500 封），量大时需换专业发信服务商。
 - 微信网站应用需开放平台审核；QQ 互联需应用审核。
 - **备案**：微信开放平台与 QQ 互联通常要求网站域名与 OAuth 回调域已完成 **ICP 备案**。当前回调落在 `*.supabase.co`，不一定能通过审核；若被拒，可考虑为 Edge Functions 配置 **自定义域名**（或在 Supabase 项目上使用自定义 Auth/API 域名），并把备案过的域名登记为回调域。
 - OAuth 中转用户邮箱为合成地址（`wechat+…@users.oauth.korean-site.local`），用户平时用第三方按钮登录，不依赖该邮箱收信；外部 id 与 `auth.users` 的对应关系保存在 `oauth_provider_identity` 表。

@@ -19,18 +19,30 @@ function cfg(overrides = {}) {
   };
 }
 
-test("committed public config hides optional auth entry points", () => {
+test("committed public config shows password reset but hides other optional entry points", () => {
   const model = buildAuthUiModel(publicConfig, { flow: "signup", mailerAutoconfirm: false });
-  assert.equal(model.showForgotLink, false);
+  assert.equal(model.passwordResetReady, true);
+  assert.equal(model.showForgotLink, true);
   assert.equal(model.showForgotForm, false);
   assert.equal(model.showSmsBlock, false);
   assert.equal(model.showSocialBlock, false);
   assert.equal(model.showKakaoButton, false);
   assert.equal(model.showWechatButton, false);
   assert.equal(model.showQqButton, false);
-  assert.match(model.forgotBlockedMessage, /暂时不能通过邮件找回密码/);
+  assert.equal(model.forgotBlockedMessage, "");
+  assert.ok(model.availabilityBullets.includes("确认信和找回密码邮件可以发到你的邮箱。"));
   assert.equal(/SMTP|public-config|customSmtpConfigured/.test(JSON.stringify(model)), false);
   assert.deepEqual(model.footerNotes, []);
+  const forgot = buildAuthUiModel(publicConfig, { flow: "forgot", mailerAutoconfirm: false });
+  assert.equal(forgot.showForgotForm, true);
+  assert.equal(forgot.showForgotUnavailable, false);
+});
+
+test("SMTP flag off still hides password reset with the honest message", () => {
+  const model = buildAuthUiModel(cfg(), { flow: "signup", mailerAutoconfirm: false });
+  assert.equal(model.showForgotLink, false);
+  assert.equal(model.showForgotForm, false);
+  assert.match(model.forgotBlockedMessage, /暂时不能通过邮件找回密码/);
 });
 
 test("flags on expose matching blocks on login page", () => {

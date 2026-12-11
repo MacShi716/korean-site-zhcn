@@ -5,7 +5,9 @@
 export const publicConfig = {
   supabaseUrl: "https://fehowefhgzjmdlpaoqig.supabase.co",
   supabasePublishableKey: "sb_publishable_EB24M3cyE7V1bd3R9BSLEg_ONASeRiT",
-  customSmtpConfigured: false,
+  // customSmtpConfigured:true since 2026-12-11: Gmail SMTP is set in Supabase Auth,
+  // Confirm email is on (mailer_autoconfirm:false) and the autoconfirm trigger is removed.
+  customSmtpConfigured: true,
   smsProviderConfigured: false,
   social: {
     wechat: { configured: false },
