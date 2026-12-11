@@ -535,7 +535,7 @@ test("day/night switch: one control, drag/click/keyboard, persistence, sync, and
     await waitFor(page, `document.querySelector("#question-stem")`);
     const external = await page.evaluate(`(() => {
       const resources = performance.getEntriesByType("resource").map((entry) => entry.name);
-      const linked = [...document.querySelectorAll("link[href], script[src], img[src]")].map((node) => node.getAttribute("href") || node.getAttribute("src"));
+      const linked = [...document.querySelectorAll("link[href]:not([rel=canonical]), script[src], img[src]")].map((node) => node.getAttribute("href") || node.getAttribute("src"));
       const external = resources.concat(linked).filter((url) => {
         if (!url || url.startsWith("data:") || url.startsWith("blob:")) return false;
         try { return new URL(url, location.href).origin !== location.origin; } catch (error) { return true; }

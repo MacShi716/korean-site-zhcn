@@ -341,7 +341,7 @@ const recoveryMissing = h("div", { id: "auth-recovery-missing", className: "card
   h("h2", { text: "重置链接无效或已过期" }),
   h("p", { className: "muted", text: "请从重置邮件里的链接打开这一页。链接只能用一次，过期后需要重新申请。" }),
   h("p", {}, [h("a", { id: "auth-recovery-retry", href: authPageUrl(window.location, "forgot"), text: "重新发送重置邮件" })]),
-  h("p", {}, [h("a", { href: authPageUrl(window.location, "preview"), text: "返回登录" })]),
+  h("p", {}, [h("a", { href: authPageUrl(window.location, "preview"), text: "返回登录页" })]),
 ]);
 const smsCard = h("div", { id: "auth-sms-card", className: "card", hidden: "hidden" }, [
   h("h2", { text: "短信验证码登录" }),
@@ -546,7 +546,7 @@ root.append(
   credentialsForm,
   forgotForm,
   recoveryForm,
-  recoveryMissing,
+  ...(flow === "recovery" ? [recoveryMissing] : []),
   bottomActions,
   harnessBox,
   h("div", { className: "note" }, [
