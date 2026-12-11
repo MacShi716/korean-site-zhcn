@@ -134,7 +134,10 @@ function paintAvailability() {
   }
   credentialsForm.hidden = model.showCredentials ? null : "hidden";
   forgotForm.hidden = model.showForgotForm ? null : "hidden";
-  recoveryForm.hidden = model.showRecoveryPassword ? null : "hidden";
+  // 没有有效的重置会话时不显示「保存新密码」，只给提示和重新申请入口
+  const recoveryOpen = model.showRecoveryPassword && recoveryReadyUi;
+  recoveryForm.hidden = recoveryOpen ? null : "hidden";
+  recoveryMissing.hidden = model.showRecoveryPassword && !recoveryOpen && !paramsNeedAttention() ? null : "hidden";
   mountOptionalBlock(smsCard, model.showSmsBlock);
   mountOptionalBlock(socialCard, model.showSocialBlock);
   resetButton.hidden = model.showForgotForm || harnessOn ? null : "hidden";
@@ -196,6 +199,8 @@ function applyAuthView(view) {
 }
 
 function show(result) {
+  if (result?.status === "recovery_ready") recoveryReadyUi = true;
+  if (result?.status === "password_updated" || result?.status === "signed_out") recoveryReadyUi = false;
   let text = result?.message || "没有完成。";
   if (harnessOn && result?.status === "confirmation_required") {
     text = "本地模拟记下了注册。没有发送邮件。确认前还没有登录。";
@@ -331,6 +336,13 @@ const recoveryForm = h("form", { id: "auth-recovery-form", className: "card", on
   newPassword,
   h("div", { className: "actions" }, [setPasswordButton]),
 ]);
+let recoveryReadyUi = false;
+const recoveryMissing = h("div", { id: "auth-recovery-missing", className: "card", hidden: "hidden" }, [
+  h("h2", { text: "重置链接无效或已过期" }),
+  h("p", { className: "muted", text: "请从重置邮件里的链接打开这一页。链接只能用一次，过期后需要重新申请。" }),
+  h("p", {}, [h("a", { id: "auth-recovery-retry", href: authPageUrl(window.location, "forgot"), text: "重新发送重置邮件" })]),
+  h("p", {}, [h("a", { href: authPageUrl(window.location, "preview"), text: "返回登录" })]),
+]);
 const smsCard = h("div", { id: "auth-sms-card", className: "card", hidden: "hidden" }, [
   h("h2", { text: "短信验证码登录" }),
   h("p", { className: "muted", text: "验证码会以短信发到你的手机。" }),
@@ -362,10 +374,23 @@ async function finishSignOut() {
   return result;
 }
 
-registerButton.addEventListener("click", () => run(registerButton, () => service.registerWithEmail({
+// 密码长度先在本页检查：不够 8 位直接提示，不用先等人机验证
+const MIN_PASSWORD_LENGTH = 8;
+function passwordTooShort(input) {
+  const value = String(input.value || "");
+  if (value.length >= MIN_PASSWORD_LENGTH) return false;
+  status.textContent = userMessage("password_too_short");
+  try { input.focus(); } catch { /* ignore */ }
+  return true;
+}
+
+registerButton.addEventListener("click", () => {
+  if (passwordTooShort(password)) return;
+  run(registerButton, () => service.registerWithEmail({
   email: email.value,
   password: password.value,
-})));
+}));
+});
 loginButton.addEventListener("click", () => run(loginButton, () => service.signInWithEmail({
   email: email.value,
   password: password.value,
@@ -386,9 +411,12 @@ registerAnother.addEventListener("click", () => {
 resetButton.addEventListener("click", () => run(resetButton, () => service.requestPasswordReset({
   email: resetEmail.value || email.value,
 })));
-setPasswordButton.addEventListener("click", () => run(setPasswordButton, () => service.completePasswordReset({
-  password: newPassword.value,
-})));
+setPasswordButton.addEventListener("click", () => {
+  if (passwordTooShort(newPassword)) return;
+  run(setPasswordButton, () => service.completePasswordReset({
+    password: newPassword.value,
+  }));
+});
 smsRequestButton.addEventListener("click", () => {
   const waitMs = smsCooldownUntil - Date.now();
   if (waitMs > 0) {
@@ -412,7 +440,13 @@ smsLoginButton.addEventListener("click", () => run(smsLoginButton, () => service
 kakaoButton.addEventListener("click", () => run(kakaoButton, () => service.signInWithSocial("kakao")));
 wechatButton.addEventListener("click", () => run(wechatButton, () => service.signInWithSocial("wechat")));
 qqButton.addEventListener("click", () => run(qqButton, () => service.signInWithSocial("qq")));
-guest.addEventListener("click", () => run(guest, () => Promise.resolve(service.continueAsGuest())));
+// 「先不登录，继续练习」：记成游客后直接回学习首页
+guest.addEventListener("click", () => {
+  guest.disabled = true;
+  const result = service.continueAsGuest();
+  status.textContent = result?.message || "正在回到学习首页。";
+  window.location.assign(homePagePath(window.location));
+});
 logout.addEventListener("click", () => run(logout, () => finishSignOut()));
 logoutThenLogin.addEventListener("click", () => run(logoutThenLogin, () => finishSignOut()));
 callbackButton.addEventListener("click", () => run(callbackButton, async () => {
@@ -437,7 +471,11 @@ if (harnessOn) {
   });
   recoveryButton.addEventListener("click", () => {
     const ok = memory.openRecovery((resetEmail.value || email.value).trim().toLowerCase());
-    if (ok) service.markRecoveryForLocalHarness();
+    if (ok) {
+      service.markRecoveryForLocalHarness();
+      recoveryReadyUi = true;
+      paintAvailability();
+    }
     status.textContent = ok
       ? "本地模拟已建立重置会话。没有发送邮件。现在可以保存新密码。"
       : "本地模拟里还没有这个邮箱。没有发送邮件。";
@@ -462,8 +500,10 @@ banner.append(
   h("p", { text: harnessOn
     ? "这是内存里的合成账号。没有网络请求，没有真实邮件或短信，不能当成端到端通过。"
     : (flow === "forgot"
-      ? "输入邮箱以接收密码重置链接。"
-      : "这是线上账号登录页。游客可以随时返回继续学习。这里不会读取或上传本机练习记录。") }),
+      ? "填写注册时用的邮箱，我们会发一封密码重置邮件。"
+      : (flow === "recovery"
+        ? "从重置邮件打开这一页后，在这里设置新密码。"
+        : "这是线上账号登录页。游客可以随时返回继续学习。这里不会读取或上传本机练习记录。")) }),
 );
 
 const captchaBox = h("div", { id: "auth-captcha", className: "card", hidden: "hidden" }, []);
@@ -495,10 +535,10 @@ function mountCaptcha() {
 root.append(
   banner,
   status,
-  h("div", { className: "card" }, [
+  ...(flow === "signup" ? [h("div", { className: "card" }, [
     h("h2", { text: "当前可用性" }),
     blockers,
-  ]),
+  ])] : []),
   forgotNote,
   callbackBox,
   signedCard,
@@ -506,10 +546,13 @@ root.append(
   credentialsForm,
   forgotForm,
   recoveryForm,
+  recoveryMissing,
   bottomActions,
   harnessBox,
   h("div", { className: "note" }, [
-    h("p", { id: "auth-privacy", text: "学习记录只留在本机。这个登录页不会读取或上传，云同步暂未启用。" }),
+    h("p", { id: "auth-privacy", text: flow === "signup"
+      ? "学习记录只留在本机。这个登录页不会读取或上传，云同步暂未启用。"
+      : "学习记录只留在本机。这一页不会读取或上传，云同步暂未启用。" }),
     footerExtra,
     h("p", {}, [h("a", { href: homePagePath(window.location), text: "返回学习首页（游客可继续练习）" })]),
   ]),

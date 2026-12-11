@@ -5,11 +5,18 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { assertMcQuestionShape } from "../topik-mock-scoring.mjs";
+import { TOPIK_MOCK_EXPLANATIONS } from "./topik-mock-explanations.mjs";
+import { extraItems } from "./topik-mock-extra-1212.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "data", "topik-mock");
 mkdirSync(root, { recursive: true });
 
 function mc(id, section, exam, stemKo, choices, correctIndex, explanationZh, extra = {}) {
+  const shared = TOPIK_MOCK_EXPLANATIONS[id] || [];
+  const explanationEn = extra.explanationEn || shared[0];
+  const explanationKo = extra.explanationKo || shared[1];
+  if (!explanationEn || !explanationKo) throw new Error(`question ${id}: missing English or Korean explanation`);
+  if (explanationEn === explanationZh || explanationKo === explanationZh) throw new Error(`question ${id}: explanations must not copy the Chinese text`);
   const q = {
     id,
     section,
@@ -23,9 +30,9 @@ function mc(id, section, exam, stemKo, choices, correctIndex, explanationZh, ext
     choices,
     correctIndex,
     explanationZh,
-    explanationEn: extra.explanationEn || explanationZh,
-    explanationKo: extra.explanationKo || explanationZh,
     ...extra,
+    explanationEn,
+    explanationKo,
   };
   assertMcQuestionShape(q);
   return q;
@@ -125,6 +132,13 @@ const t2rFixed = [
   mc("t2-r-19", "reading", "topik2", "해양 연구소는 플라스틱 미세 입자 조사 선박을 운항한다. 표본은 매년 같은 구역에서 채취한다. 조사의 특징은?", ["매년 동일 구역 채취", "단 한 번만", "육지만", "관광만"], 0, "每年同区域采样。", { passageKo: "해양 연구소는 플라스틱 미세 입자 조사 선박을 운항한다. 표본은 매년 같은 구역에서 채취한다." }),
   mc("t2-r-20", "reading", "topik2", "시는 밤샘 도서관을 시험 기간에 한해 운영한다. 신분증을 제시하면 입장한다. 운영 기간은?", ["항상", "시험 기간 한정", "여름만", "겨울만"], 1, "仅在考试期间。", { passageKo: "시는 밤샘 도서관을 시험 기간에 한해 운영한다. 신분증을 제시하면 입장한다." }),
 ];
+
+// 2026-12-12: +10 original items per section
+const extra1212 = extraItems(mc);
+t1l.push(...extra1212.t1l);
+t1r.push(...extra1212.t1r);
+t2l.push(...extra1212.t2l);
+t2rFixed.push(...extra1212.t2r);
 
 const writing = {
   q51: [{

@@ -19,9 +19,9 @@
       ],
       "correctIndex": 2,
       "explanationZh": "截止周五。",
-      "explanationEn": "截止周五。",
-      "explanationKo": "截止周五。",
-      "listenScript": "남자: 프로젝트 보고서를 금요일까지 내야 한다고요? 여자: 네, 그런데 목요일 오후에 검토 회의가 있어요."
+      "listenScript": "남자: 프로젝트 보고서를 금요일까지 내야 한다고요? 여자: 네, 그런데 목요일 오후에 검토 회의가 있어요.",
+      "explanationEn": "The report is due by Friday; Thursday is only the review meeting.",
+      "explanationKo": "보고서는 금요일까지 내야 합니다. 목요일은 검토 회의입니다."
     },
     {
       "id": "t2-l-02",
@@ -41,9 +41,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "视频会议进行。",
-      "explanationEn": "视频会议进行。",
-      "explanationKo": "视频会议进行。",
-      "listenScript": "여자: 이번 달에 교육을 받는다고 들었어요. 남자: 네, 화상 회의로 진행됩니다."
+      "listenScript": "여자: 이번 달에 교육을 받는다고 들었어요. 남자: 네, 화상 회의로 진행됩니다.",
+      "explanationEn": "The training is held by video conference (화상 회의).",
+      "explanationKo": "교육은 화상 회의로 진행됩니다."
     },
     {
       "id": "t2-l-03",
@@ -63,9 +63,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "提议用保温杯。",
-      "explanationEn": "提议用保温杯。",
-      "explanationKo": "提议用保温杯。",
-      "listenScript": "남자: 환경을 위해 텀블러를 쓰자고 제안했어요. 여자: 좋아요, 카페에서도 할인해 준대요."
+      "listenScript": "남자: 환경을 위해 텀블러를 쓰자고 제안했어요. 여자: 좋아요, 카페에서도 할인해 준대요.",
+      "explanationEn": "The man suggested using a tumbler to protect the environment.",
+      "explanationKo": "남자는 환경을 위해 텀블러를 쓰자고 제안했습니다."
     },
     {
       "id": "t2-l-04",
@@ -85,9 +85,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "写预计问题并练习。",
-      "explanationEn": "写预计问题并练习。",
-      "explanationKo": "写预计问题并练习。",
-      "listenScript": "여자: 면접 준비는 어떻게 하세요? 남자: 예상 질문을 쓰고 친구와 연습해요."
+      "listenScript": "여자: 면접 준비는 어떻게 하세요? 남자: 예상 질문을 쓰고 친구와 연습해요.",
+      "explanationEn": "He writes expected questions and practices with a friend.",
+      "explanationKo": "남자는 예상 질문을 쓰고 친구와 연습합니다."
     },
     {
       "id": "t2-l-05",
@@ -107,9 +107,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "只读了一半。",
-      "explanationEn": "只读了一半。",
-      "explanationKo": "只读了一半。",
-      "listenScript": "남자: 소설을 다 읽었어요? 여자: 아니요, 바빠서 절반만 읽었어요."
+      "listenScript": "남자: 소설을 다 읽었어요? 여자: 아니요, 바빠서 절반만 읽었어요.",
+      "explanationEn": "She was busy, so she read only half of the novel.",
+      "explanationKo": "여자는 바빠서 소설을 절반만 읽었습니다."
     },
     {
       "id": "t2-l-06",
@@ -129,9 +129,9 @@
       ],
       "correctIndex": 2,
       "explanationZh": "为了减少碳排放。",
-      "explanationEn": "为了减少碳排放。",
-      "explanationKo": "为了减少碳排放。",
-      "listenScript": "여자: 출장 때 비행기 대신 기차를 택했대요. 남자: 탄소 배출을 줄이려고요."
+      "listenScript": "여자: 출장 때 비행기 대신 기차를 택했대요. 남자: 탄소 배출을 줄이려고요.",
+      "explanationEn": "He chose the train to reduce carbon emissions.",
+      "explanationKo": "탄소 배출을 줄이려고 비행기 대신 기차를 탔습니다."
     },
     {
       "id": "t2-l-07",
@@ -151,9 +151,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "用备份恢复。",
-      "explanationEn": "用备份恢复。",
-      "explanationKo": "用备份恢复。",
-      "listenScript": "남자: 데이터가 손실됐어요. 여자: 백업 파일이 있으니 복구할 수 있어요."
+      "listenScript": "남자: 데이터가 손실됐어요. 여자: 백업 파일이 있으니 복구할 수 있어요.",
+      "explanationEn": "There is a backup file, so the data can be restored.",
+      "explanationKo": "백업 파일이 있어서 데이터를 복구할 수 있습니다."
     },
     {
       "id": "t2-l-08",
@@ -173,9 +173,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "增加了音乐演出。",
-      "explanationEn": "增加了音乐演出。",
-      "explanationKo": "增加了音乐演出。",
-      "listenScript": "여자: 이 지역 축제는 매년 가을에 열립니다. 남자: 올해는 음악 공연도 추가됐대요."
+      "listenScript": "여자: 이 지역 축제는 매년 가을에 열립니다. 남자: 올해는 음악 공연도 추가됐대요.",
+      "explanationEn": "This year a music performance has been added to the festival.",
+      "explanationKo": "올해 축제에는 음악 공연이 추가되었습니다."
     },
     {
       "id": "t2-l-09",
@@ -195,9 +195,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "文档共享增多了。",
-      "explanationEn": "文档共享增多了。",
-      "explanationKo": "文档共享增多了。",
-      "listenScript": "남자: 재택근무 이후 회의가 줄었어요. 여자: 대신 문서 공유가 늘었죠."
+      "listenScript": "남자: 재택근무 이후 회의가 줄었어요. 여자: 대신 문서 공유가 늘었죠.",
+      "explanationEn": "Meetings decreased, but document sharing increased.",
+      "explanationKo": "회의는 줄었고 대신 문서 공유가 늘었습니다."
     },
     {
       "id": "t2-l-10",
@@ -217,9 +217,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "先读摘要。",
-      "explanationEn": "先读摘要。",
-      "explanationKo": "先读摘要。",
-      "listenScript": "여자: 논문 초록을 먼저 읽으라고 하셨어요. 남자: 네, 전체를 다 읽기 전에요."
+      "listenScript": "여자: 논문 초록을 먼저 읽으라고 하셨어요. 남자: 네, 전체를 다 읽기 전에요.",
+      "explanationEn": "They were told to read the abstract (초록) first.",
+      "explanationKo": "논문 전체를 읽기 전에 초록을 먼저 읽으라고 했습니다."
     },
     {
       "id": "t2-l-11",
@@ -239,9 +239,9 @@
       ],
       "correctIndex": 0,
       "explanationZh": "满意度和应答率都提高。",
-      "explanationEn": "满意度和应答率都提高。",
-      "explanationKo": "满意度和应答率都提高。",
-      "listenScript": "남자: 고객 설문 결과 만족도가 올랐어요. 여자: 응답률도 높아져서 믿을 만해요."
+      "listenScript": "남자: 고객 설문 결과 만족도가 올랐어요. 여자: 응답률도 높아져서 믿을 만해요.",
+      "explanationEn": "Both satisfaction and the response rate went up.",
+      "explanationKo": "만족도가 오르고 응답률도 높아졌습니다."
     },
     {
       "id": "t2-l-12",
@@ -261,9 +261,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "降低贷款利率支持小商户。",
-      "explanationEn": "降低贷款利率支持小商户。",
-      "explanationKo": "降低贷款利率支持小商户。",
-      "listenScript": "여자: 이번 정책은 소상공인을 지원합니다. 남자: 대출 금리를 낮춘다고 합니다."
+      "listenScript": "여자: 이번 정책은 소상공인을 지원합니다. 남자: 대출 금리를 낮춘다고 합니다.",
+      "explanationEn": "The policy supports small businesses by lowering loan interest rates.",
+      "explanationKo": "이 정책은 대출 금리를 낮춰 소상공인을 지원합니다."
     },
     {
       "id": "t2-l-13",
@@ -283,9 +283,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "改用三楼小房间。",
-      "explanationEn": "改用三楼小房间。",
-      "explanationKo": "改用三楼小房间。",
-      "listenScript": "남자: 회의실 예약이 겹쳤어요. 여자: 그럼 3층 작은 방을 쓰죠."
+      "listenScript": "남자: 회의실 예약이 겹쳤어요. 여자: 그럼 3층 작은 방을 쓰죠.",
+      "explanationEn": "The booking overlapped, so they will use the small room on the 3rd floor.",
+      "explanationKo": "예약이 겹쳐서 3층 작은 방을 쓰기로 했습니다."
     },
     {
       "id": "t2-l-14",
@@ -305,9 +305,9 @@
       ],
       "correctIndex": 0,
       "explanationZh": "包含听众发言时间。",
-      "explanationEn": "包含听众发言时间。",
-      "explanationKo": "包含听众发言时间。",
-      "listenScript": "여자: 강연은 참석자 발언 시간도 있대요. 남자: 일방적 강의가 아니네요."
+      "listenScript": "여자: 강연은 참석자 발언 시간도 있대요. 남자: 일방적 강의가 아니네요.",
+      "explanationEn": "The lecture includes time for participants to speak.",
+      "explanationKo": "강연에 참석자 발언 시간이 포함되어 있습니다."
     },
     {
       "id": "t2-l-15",
@@ -327,9 +327,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "错误减少、评分上升。",
-      "explanationEn": "错误减少、评分上升。",
-      "explanationKo": "错误减少、评分上升。",
-      "listenScript": "남자: 앱 업데이트 후 오류가 줄었어요. 여자: 리뷰 점수도 올랐대요."
+      "listenScript": "남자: 앱 업데이트 후 오류가 줄었어요. 여자: 리뷰 점수도 올랐대요.",
+      "explanationEn": "After the update, errors decreased and review scores rose.",
+      "explanationKo": "업데이트 후 오류가 줄고 리뷰 점수가 올랐습니다."
     },
     {
       "id": "t2-l-16",
@@ -349,9 +349,9 @@
       ],
       "correctIndex": 0,
       "explanationZh": "需预约。",
-      "explanationEn": "需预约。",
-      "explanationKo": "需预约。",
-      "listenScript": "여자: 전시는 사전 예약제입니다. 남자: 현장 발권은 주말에만 가능해요."
+      "listenScript": "여자: 전시는 사전 예약제입니다. 남자: 현장 발권은 주말에만 가능해요.",
+      "explanationEn": "On-site tickets are weekend-only, so a weekday visit needs a reservation.",
+      "explanationKo": "현장 발권은 주말에만 되므로 평일에는 예약이 필요합니다."
     },
     {
       "id": "t2-l-17",
@@ -371,9 +371,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "分工赶截止。",
-      "explanationEn": "分工赶截止。",
-      "explanationKo": "分工赶截止。",
-      "listenScript": "남자: 팀원이 아픈데 일정이 촉박해요. 여자: 업무를 나눠서 마감을 맞추죠."
+      "listenScript": "남자: 팀원이 아픈데 일정이 촉박해요. 여자: 업무를 나눠서 마감을 맞추죠.",
+      "explanationEn": "They will split the work to meet the deadline.",
+      "explanationKo": "업무를 나눠서 마감을 맞추기로 했습니다."
     },
     {
       "id": "t2-l-18",
@@ -393,9 +393,9 @@
       ],
       "correctIndex": 0,
       "explanationZh": "因考试周。",
-      "explanationEn": "因考试周。",
-      "explanationKo": "因考试周。",
-      "listenScript": "여자: 도서관이 자정까지 연장됐대요. 남자: 시험 기간이라 그렇대요."
+      "listenScript": "여자: 도서관이 자정까지 연장됐대요. 남자: 시험 기간이라 그렇대요.",
+      "explanationEn": "The library hours were extended because it is exam period.",
+      "explanationKo": "시험 기간이라서 도서관 시간이 연장되었습니다."
     },
     {
       "id": "t2-l-19",
@@ -415,9 +415,9 @@
       ],
       "correctIndex": 0,
       "explanationZh": "回收包装与环保标识。",
-      "explanationEn": "回收包装与环保标识。",
-      "explanationKo": "回收包装与环保标识。",
-      "listenScript": "남자: 이 제품은 재활용 포장을 씁니다. 여자: 환경 표지도 받았어요."
+      "listenScript": "남자: 이 제품은 재활용 포장을 씁니다. 여자: 환경 표지도 받았어요.",
+      "explanationEn": "The product uses recyclable packaging and received an eco-label.",
+      "explanationKo": "제품은 재활용 포장을 쓰고 환경 표지를 받았습니다."
     },
     {
       "id": "t2-l-20",
@@ -437,9 +437,229 @@
       ],
       "correctIndex": 1,
       "explanationZh": "集中改善质量。",
-      "explanationEn": "集中改善质量。",
-      "explanationKo": "集中改善质量。",
-      "listenScript": "여자: 설문에서 ‘가격’보다 ‘품질’을 더 중요하게 답했대요. 남자: 그래서 품질 개선에 집중하래요."
+      "listenScript": "여자: 설문에서 ‘가격’보다 ‘품질’을 더 중요하게 답했대요. 남자: 그래서 품질 개선에 집중하래요.",
+      "explanationEn": "Customers rated quality above price, so the company will focus on improving quality.",
+      "explanationKo": "고객이 가격보다 품질을 중요하게 여겨서 회사는 품질 개선에 집중합니다."
+    },
+    {
+      "id": "t2-l-21",
+      "section": "listening",
+      "exam": "topik2",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "남자：요즘 회사 일이 많아서 운동할 시간이 없어요. 여자：그럼 출퇴근할 때 한 정거장 먼저 내려서 걸어 보는 건 어때요? 여자의 제안은 무엇입니까?",
+      "choices": [
+        "회사를 그만두기",
+        "한 정거장 먼저 내려서 걷기",
+        "주말에만 운동하기",
+        "헬스장에 등록하기"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "-는 건 어때요? 表建议：通勤时提前一站下车走路。",
+      "explanationEn": "-는 건 어때요? makes a suggestion: get off one stop early and walk.",
+      "explanationKo": "'-는 건 어때요?'는 제안입니다. 출퇴근할 때 한 정거장 먼저 내려서 걸어 보라고 했습니다.",
+      "listenScript": "남자: 요즘 회사 일이 많아서 운동할 시간이 없어요. 여자: 그럼 출퇴근할 때 한 정거장 먼저 내려서 걸어 보는 건 어때요?"
+    },
+    {
+      "id": "t2-l-22",
+      "section": "listening",
+      "exam": "topik2",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "여자：어제 발표는 잘했어요? 남자：갑자기 컴퓨터가 꺼지는 바람에 시간이 부족했어요. 발표에 문제가 생긴 이유는 무엇입니까?",
+      "choices": [
+        "준비를 안 해서",
+        "컴퓨터가 꺼져서",
+        "늦게 도착해서",
+        "목이 아파서"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "-는 바람에 表示意外原因导致坏结果：电脑突然关机。",
+      "explanationEn": "-는 바람에 gives an unexpected cause of a bad result: the computer suddenly shut down.",
+      "explanationKo": "'-는 바람에'는 예상하지 못한 원인을 나타냅니다. 컴퓨터가 갑자기 꺼져서 시간이 부족했습니다.",
+      "listenScript": "여자: 어제 발표는 잘했어요? 남자: 갑자기 컴퓨터가 꺼지는 바람에 시간이 부족했어요."
+    },
+    {
+      "id": "t2-l-23",
+      "section": "listening",
+      "exam": "topik2",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "남자：이번 봉사 활동은 지원자가 많아서 일찍 마감됐대요. 여자：그럼 다음 달 모집 공고를 기다려야겠네요. 여자는 앞으로 어떻게 하겠습니까?",
+      "choices": [
+        "지금 신청한다",
+        "다음 달 공고를 기다린다",
+        "봉사를 포기한다",
+        "다른 사람에게 부탁한다"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "报名已截止，女子说要等下个月的招募公告。",
+      "explanationEn": "Applications are closed, so she will wait for next month's notice.",
+      "explanationKo": "모집이 일찍 마감되어 여자는 다음 달 모집 공고를 기다리겠다고 했습니다.",
+      "listenScript": "남자: 이번 봉사 활동은 지원자가 많아서 일찍 마감됐대요. 여자: 그럼 다음 달 모집 공고를 기다려야겠네요."
+    },
+    {
+      "id": "t2-l-24",
+      "section": "listening",
+      "exam": "topik2",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "여자：새로 산 노트북이 화면이 커서 좋긴 한데 너무 무거워요. 남자：그래서 저는 가벼운 걸로 샀어요. 여자는 노트북에 대해 어떻게 생각합니까?",
+      "choices": [
+        "화면이 작아서 불편하다",
+        "화면은 좋지만 무겁다",
+        "가볍고 좋다",
+        "가격이 비싸다"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "-긴 한데 表示先承认优点再说缺点：屏幕大但太重。",
+      "explanationEn": "-긴 한데 concedes a good point before a complaint: the big screen is nice, but it is too heavy.",
+      "explanationKo": "'-긴 한데'는 장점을 인정한 뒤 단점을 말할 때 씁니다. 화면은 좋지만 너무 무겁다고 했습니다.",
+      "listenScript": "여자: 새로 산 노트북이 화면이 커서 좋긴 한데 너무 무거워요. 남자: 그래서 저는 가벼운 걸로 샀어요."
+    },
+    {
+      "id": "t2-l-25",
+      "section": "listening",
+      "exam": "topik2",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "남자：구립 도서관에서 외국인을 위한 한국어 교실을 무료로 연대요. 여자：수업은 주말 오전에만 있대요. 한국어 교실에 대한 내용으로 맞는 것은?",
+      "choices": [
+        "수업료를 낸다",
+        "주말 오전에 한다",
+        "평일 저녁에 한다",
+        "한국인만 들을 수 있다"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "-대요 是转述：免费，而且只在周末上午上课。",
+      "explanationEn": "-대요 reports hearsay: the class is free and held only on weekend mornings.",
+      "explanationKo": "'-대요'는 들은 말을 전합니다. 한국어 교실은 무료이고 주말 오전에만 있습니다.",
+      "listenScript": "남자: 구립 도서관에서 외국인을 위한 한국어 교실을 무료로 연대요. 여자: 수업은 주말 오전에만 있대요."
+    },
+    {
+      "id": "t2-l-26",
+      "section": "listening",
+      "exam": "topik2",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "여자：주문한 택배가 아직 안 왔어요. 남자：폭설 때문에 배송이 하루 늦어진다는 문자가 왔어요. 택배가 늦는 이유는 무엇입니까?",
+      "choices": [
+        "주소가 틀려서",
+        "폭설 때문에",
+        "휴일이라서",
+        "주문이 취소돼서"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "因为暴雪，配送晚一天。",
+      "explanationEn": "Delivery is a day late because of heavy snow.",
+      "explanationKo": "폭설 때문에 배송이 하루 늦어집니다.",
+      "listenScript": "여자: 주문한 택배가 아직 안 왔어요. 남자: 폭설 때문에 배송이 하루 늦어진다는 문자가 왔어요."
+    },
+    {
+      "id": "t2-l-27",
+      "section": "listening",
+      "exam": "topik2",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "남자：회의 자료를 미리 보내 주시면 검토해 두겠습니다. 여자：네, 오늘 퇴근 전까지 메일로 보내 드릴게요. 여자는 무엇을 하겠습니까?",
+      "choices": [
+        "회의를 취소한다",
+        "자료를 메일로 보낸다",
+        "자료를 출력한다",
+        "남자에게 전화한다"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "-아/어 드릴게요 表示为对方做事的承诺：下班前用邮件发资料。",
+      "explanationEn": "-아/어 드릴게요 is a polite promise: she will email the materials before leaving work.",
+      "explanationKo": "'-아/어 드릴게요'는 상대를 위해 하겠다는 약속입니다. 여자는 퇴근 전까지 자료를 메일로 보냅니다.",
+      "listenScript": "남자: 회의 자료를 미리 보내 주시면 검토해 두겠습니다. 여자: 네, 오늘 퇴근 전까지 메일로 보내 드릴게요."
+    },
+    {
+      "id": "t2-l-28",
+      "section": "listening",
+      "exam": "topik2",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "여자：이 식당은 예약을 안 받는대요. 남자：그럼 사람이 많아지기 전에 일찍 가는 게 좋겠어요. 남자는 어떻게 하자고 합니까?",
+      "choices": [
+        "예약하기",
+        "일찍 가기",
+        "다른 식당에 가기",
+        "배달시키기"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "不接受预约，所以男子建议趁人多之前早点去。",
+      "explanationEn": "The restaurant takes no reservations, so he suggests going early before it gets crowded.",
+      "explanationKo": "예약을 받지 않아서 남자는 사람이 많아지기 전에 일찍 가자고 했습니다.",
+      "listenScript": "여자: 이 식당은 예약을 안 받는대요. 남자: 그럼 사람이 많아지기 전에 일찍 가는 게 좋겠어요."
+    },
+    {
+      "id": "t2-l-29",
+      "section": "listening",
+      "exam": "topik2",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "남자：에너지를 아끼려고 사무실 온도를 1도 낮추기로 했습니다. 여자：대신 직원들에게 무릎 담요를 나눠 준대요. 회사가 결정한 것은 무엇입니까?",
+      "choices": [
+        "온도를 1도 낮춘다",
+        "난방을 끈다",
+        "재택근무를 한다",
+        "출근 시간을 바꾼다"
+      ],
+      "correctIndex": 0,
+      "explanationZh": "-(으)려고 表目的、-기로 하다 表决定：为了节能把室温调低一度。",
+      "explanationEn": "-(으)려고 shows purpose and -기로 하다 a decision: lower the office temperature by one degree to save energy.",
+      "explanationKo": "에너지를 아끼려고 사무실 온도를 1도 낮추기로 했습니다.",
+      "listenScript": "남자: 에너지를 아끼려고 사무실 온도를 1도 낮추기로 했습니다. 여자: 대신 직원들에게 무릎 담요를 나눠 준대요."
+    },
+    {
+      "id": "t2-l-30",
+      "section": "listening",
+      "exam": "topik2",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "여자：이 강의는 녹화본을 일주일 동안 다시 볼 수 있습니다. 남자：그럼 수업을 놓쳐도 복습할 수 있겠네요. 이 강의의 특징은 무엇입니까?",
+      "choices": [
+        "녹화본을 일주일간 다시 볼 수 있다",
+        "녹화가 금지된다",
+        "생방송으로만 들을 수 있다",
+        "한 달 동안 볼 수 있다"
+      ],
+      "correctIndex": 0,
+      "explanationZh": "录像可以在一周内回看，所以错过也能复习。",
+      "explanationEn": "The recording can be replayed for one week, so missed classes can be reviewed.",
+      "explanationKo": "녹화본을 일주일 동안 다시 볼 수 있어서 수업을 놓쳐도 복습할 수 있습니다.",
+      "listenScript": "여자: 이 강의는 녹화본을 일주일 동안 다시 볼 수 있습니다. 남자: 그럼 수업을 놓쳐도 복습할 수 있겠네요."
     }
   ]
 }

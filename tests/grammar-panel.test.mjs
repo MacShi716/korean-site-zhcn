@@ -124,7 +124,7 @@ async function launchChrome() {
 test("manifest matches grammar pack", () => {
   assert.equal(PACK.schemaVersion, "1.0");
   assert.equal(PACK.points.length, MANIFEST.pointCount);
-  assert.ok(PACK.points.length >= 40 && PACK.points.length <= 60);
+  assert.ok(PACK.points.length >= 60 && PACK.points.length <= 80);
   assert.ok(PACK.categories && PACK.categories.length >= 5);
 });
 

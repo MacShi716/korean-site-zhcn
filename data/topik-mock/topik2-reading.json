@@ -19,9 +19,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "通勤时间减少是调查结果。",
-      "explanationEn": "通勤时间减少是调查结果。",
-      "explanationKo": "通勤时间减少是调查结果。",
-      "passageKo": "원격 근무가 늘면서 출퇴근 시간은 줄었지만, 팀원과의 즉흥적인 대화는 감소했다는 조사 결과가 있다."
+      "passageKo": "원격 근무가 늘면서 출퇴근 시간은 줄었지만, 팀원과의 즉흥적인 대화는 감소했다는 조사 결과가 있다.",
+      "explanationEn": "The survey found that commuting time decreased.",
+      "explanationKo": "조사 결과 출퇴근 시간이 줄었다고 했습니다."
     },
     {
       "id": "t2-r-02",
@@ -41,9 +41,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "说明交通规则。",
-      "explanationEn": "说明交通规则。",
-      "explanationKo": "说明交通规则。",
-      "passageKo": "도시는 보행자 안전을 위해 스쿨존 속도 제한을 강화했다. 위반 시 과태료가 부과된다."
+      "passageKo": "도시는 보행자 안전을 위해 스쿨존 속도 제한을 강화했다. 위반 시 과태료가 부과된다.",
+      "explanationEn": "The text explains a traffic rule: stricter school-zone speed limits and fines.",
+      "explanationKo": "스쿨존 속도 제한과 과태료를 알리는 교통 규칙 안내입니다."
     },
     {
       "id": "t2-r-03",
@@ -63,9 +63,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "停用一次性吸管。",
-      "explanationEn": "停用一次性吸管。",
-      "explanationKo": "停用一次性吸管。",
-      "passageKo": "플라스틱 사용을 줄이기 위해 매장은 일회용 빨대 제공을 중단했다."
+      "passageKo": "플라스틱 사용을 줄이기 위해 매장은 일회용 빨대 제공을 중단했다.",
+      "explanationEn": "The store stopped giving out disposable straws.",
+      "explanationKo": "매장은 일회용 빨대 제공을 중단했습니다."
     },
     {
       "id": "t2-r-04",
@@ -85,9 +85,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "鼓励提问而非演讲。",
-      "explanationEn": "鼓励提问而非演讲。",
-      "explanationKo": "鼓励提问而非演讲。",
-      "passageKo": "독서 토론 모임은 매주 같은 책의 한 장을 읽고 의견을 나눈다. 참가자는 발표보다 질문을 장려한다."
+      "passageKo": "독서 토론 모임은 매주 같은 책의 한 장을 읽고 의견을 나눈다. 참가자는 발표보다 질문을 장려한다.",
+      "explanationEn": "The reading club encourages questions rather than presentations.",
+      "explanationKo": "이 모임은 발표보다 질문을 장려합니다."
     },
     {
       "id": "t2-r-05",
@@ -107,9 +107,9 @@
       ],
       "correctIndex": 0,
       "explanationZh": "初期快速改进产品。",
-      "explanationEn": "初期快速改进产品。",
-      "explanationKo": "初期快速改进产品。",
-      "passageKo": "스타트업은 초기에는 적은 인원으로 빠르게 제품을 개선한다."
+      "passageKo": "스타트업은 초기에는 적은 인원으로 빠르게 제품을 개선한다.",
+      "explanationEn": "In the early stage, startups focus on improving the product quickly.",
+      "explanationKo": "스타트업은 초기에 빠르게 제품을 개선하는 데 집중합니다."
     },
     {
       "id": "t2-r-06",
@@ -129,9 +129,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "禁止闪光并增加讲解。",
-      "explanationEn": "禁止闪光并增加讲解。",
-      "explanationKo": "禁止闪光并增加讲解。",
-      "passageKo": "박물관은 유물 보존을 위해 플래시 촬영을 금지한다. 대신 안내원이 설명하는 시간을 늘렸다."
+      "passageKo": "박물관은 유물 보존을 위해 플래시 촬영을 금지한다. 대신 안내원이 설명하는 시간을 늘렸다.",
+      "explanationEn": "Flash photography was banned and guided explanation time was increased.",
+      "explanationKo": "플래시 촬영을 금지하고 안내원의 설명 시간을 늘렸습니다."
     },
     {
       "id": "t2-r-07",
@@ -151,9 +151,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "征得同意并公开隐私政策。",
-      "explanationEn": "征得同意并公开隐私政策。",
-      "explanationKo": "征得同意并公开隐私政策。",
-      "passageKo": "건강 앱은 사용자의 동의 없이 위치를 수집하지 않는다. 개인정보 처리 방침을 첫 실행 시 보여 준다."
+      "passageKo": "건강 앱은 사용자의 동의 없이 위치를 수집하지 않는다. 개인정보 처리 방침을 첫 실행 시 보여 준다.",
+      "explanationEn": "The app collects location only with consent and shows its privacy policy at first launch.",
+      "explanationKo": "앱은 동의 없이 위치를 수집하지 않고 첫 실행 때 개인정보 처리 방침을 보여 줍니다."
     },
     {
       "id": "t2-r-08",
@@ -173,9 +173,9 @@
       ],
       "correctIndex": 0,
       "explanationZh": "应对酷暑。",
-      "explanationEn": "应对酷暑。",
-      "explanationKo": "应对酷暑。",
-      "passageKo": "지자체는 폭염 대비 무료 그늘막과 생수대를 설치했다."
+      "passageKo": "지자체는 폭염 대비 무료 그늘막과 생수대를 설치했다.",
+      "explanationEn": "The shades and water stations were installed to prepare for a heat wave.",
+      "explanationKo": "그늘막과 생수대는 폭염에 대비해 설치했습니다."
     },
     {
       "id": "t2-r-09",
@@ -195,9 +195,9 @@
       ],
       "correctIndex": 0,
       "explanationZh": "加强勿传播未经核实谣言。",
-      "explanationEn": "加强勿传播未经核实谣言。",
-      "explanationKo": "加强勿传播未经核实谣言。",
-      "passageKo": "언론은 사실 확인 전 루머를 확산하지 않도록 내부 규정을 강화했다."
+      "passageKo": "언론은 사실 확인 전 루머를 확산하지 않도록 내부 규정을 강화했다.",
+      "explanationEn": "The media tightened rules against spreading unverified rumors.",
+      "explanationKo": "언론은 사실 확인 전 루머 확산을 막는 규정을 강화했습니다."
     },
     {
       "id": "t2-r-10",
@@ -217,9 +217,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "融合学科含团队项目。",
-      "explanationEn": "融合学科含团队项目。",
-      "explanationKo": "融合学科含团队项目。",
-      "passageKo": "대학은 융합 전공을 신설해 인문과 데이터 과학을 함께 배우게 한다."
+      "passageKo": "대학은 융합 전공을 신설해 인문과 데이터 과학을 함께 배우게 한다.",
+      "explanationEn": "The new major combines humanities and data science and requires a team project.",
+      "explanationKo": "새 전공은 인문학과 데이터 과학을 융합하고 팀 프로젝트가 졸업 요건입니다."
     },
     {
       "id": "t2-r-11",
@@ -239,9 +239,9 @@
       ],
       "correctIndex": 0,
       "explanationZh": "引入预约制村落公交。",
-      "explanationEn": "引入预约制村落公交。",
-      "explanationKo": "引入预约制村落公交。",
-      "passageKo": "농촌 지역은 인구 감소로 버스 배차 간격이 길어졌다. 마을버스 예약제가 도입되었다."
+      "passageKo": "농촌 지역은 인구 감소로 버스 배차 간격이 길어졌다. 마을버스 예약제가 도입되었다.",
+      "explanationEn": "A reservation-based village bus was introduced.",
+      "explanationKo": "예약제 마을버스가 도입되었습니다."
     },
     {
       "id": "t2-r-12",
@@ -261,9 +261,9 @@
       ],
       "correctIndex": 0,
       "explanationZh": "为员工健康。",
-      "explanationEn": "为员工健康。",
-      "explanationKo": "为员工健康。",
-      "passageKo": "기업은 직원 건강을 위해 사무실에 스탠딩 데스크를 일부 도입했다."
+      "passageKo": "기업은 직원 건강을 위해 사무실에 스탠딩 데스크를 일부 도입했다.",
+      "explanationEn": "Standing desks were introduced for employees' health.",
+      "explanationKo": "직원 건강을 위해 스탠딩 데스크를 도입했습니다."
     },
     {
       "id": "t2-r-13",
@@ -283,9 +283,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "提供多种形式。",
-      "explanationEn": "提供多种形式。",
-      "explanationKo": "提供多种形式。",
-      "passageKo": "출판사는 전자책과 종이책을 동시에 내며 독자가 선택하게 한다."
+      "passageKo": "출판사는 전자책과 종이책을 동시에 내며 독자가 선택하게 한다.",
+      "explanationEn": "The publisher offers e-books, print books and audiobooks — several formats.",
+      "explanationKo": "출판사는 전자책, 종이책, 오디오북 등 다양한 형식을 제공합니다."
     },
     {
       "id": "t2-r-14",
@@ -305,9 +305,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "公开数据与代码。",
-      "explanationEn": "公开数据与代码。",
-      "explanationKo": "公开数据与代码。",
-      "passageKo": "연구팀은 실험 결과를 재현 가능하도록 데이터와 코드를 공개했다."
+      "passageKo": "연구팀은 실험 결과를 재현 가능하도록 데이터와 코드를 공개했다.",
+      "explanationEn": "The team released its data and code so the results can be reproduced.",
+      "explanationKo": "연구팀은 결과를 재현할 수 있도록 데이터와 코드를 공개했습니다."
     },
     {
       "id": "t2-r-15",
@@ -327,9 +327,9 @@
       ],
       "correctIndex": 2,
       "explanationZh": "文中未声称单独清除微尘。",
-      "explanationEn": "文中未声称单独清除微尘。",
-      "explanationKo": "文中未声称单独清除微尘。",
-      "passageKo": "도시농업 프로젝트는 텃밭을 통해 이웃이 교류한다. 수확물은 지역 식당에도 공급한다."
+      "passageKo": "도시농업 프로젝트는 텃밭을 통해 이웃이 교류한다. 수확물은 지역 식당에도 공급한다.",
+      "explanationEn": "The text never claims the project removes fine dust; that option is not mentioned.",
+      "explanationKo": "글에는 미세먼지를 없앤다는 내용이 없습니다."
     },
     {
       "id": "t2-r-16",
@@ -349,9 +349,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "租借字幕眼镜。",
-      "explanationEn": "租借字幕眼镜。",
-      "explanationKo": "租借字幕眼镜。",
-      "passageKo": "공연장은 청각 장애인을 위해 자막 안경을 대여한다."
+      "passageKo": "공연장은 청각 장애인을 위해 자막 안경을 대여한다.",
+      "explanationEn": "The venue lends caption glasses to people with hearing impairments.",
+      "explanationKo": "공연장은 청각 장애인에게 자막 안경을 빌려줍니다."
     },
     {
       "id": "t2-r-17",
@@ -371,9 +371,9 @@
       ],
       "correctIndex": 0,
       "explanationZh": "创业辅导加种子资金。",
-      "explanationEn": "创业辅导加种子资金。",
-      "explanationKo": "创业辅导加种子资金。",
-      "passageKo": "정부는 청년 창업을 위해 멘토링과 시드 자금을 연계 지원한다."
+      "passageKo": "정부는 청년 창업을 위해 멘토링과 시드 자금을 연계 지원한다.",
+      "explanationEn": "The support links mentoring with seed money.",
+      "explanationKo": "정부는 멘토링과 시드 자금을 함께 지원합니다."
     },
     {
       "id": "t2-r-18",
@@ -393,9 +393,9 @@
       ],
       "correctIndex": 0,
       "explanationZh": "请乘客配合缓解拥挤。",
-      "explanationEn": "请乘客配合缓解拥挤。",
-      "explanationKo": "请乘客配合缓解拥挤。",
-      "passageKo": "지하철은 혼잡 시간대에 안쪽으로 이동해 달라고 안내 방송을 늘렸다."
+      "passageKo": "지하철은 혼잡 시간대에 안쪽으로 이동해 달라고 안내 방송을 늘렸다.",
+      "explanationEn": "The announcements ask passengers to cooperate to ease rush-hour crowding.",
+      "explanationKo": "안내 방송은 혼잡을 줄이기 위해 승객의 협조를 구합니다."
     },
     {
       "id": "t2-r-19",
@@ -415,9 +415,9 @@
       ],
       "correctIndex": 0,
       "explanationZh": "每年同区域采样。",
-      "explanationEn": "每年同区域采样。",
-      "explanationKo": "每年同区域采样。",
-      "passageKo": "해양 연구소는 플라스틱 미세 입자 조사 선박을 운항한다. 표본은 매년 같은 구역에서 채취한다."
+      "passageKo": "해양 연구소는 플라스틱 미세 입자 조사 선박을 운항한다. 표본은 매년 같은 구역에서 채취한다.",
+      "explanationEn": "Samples are taken from the same area every year.",
+      "explanationKo": "표본은 매년 같은 구역에서 채취합니다."
     },
     {
       "id": "t2-r-20",
@@ -437,9 +437,229 @@
       ],
       "correctIndex": 1,
       "explanationZh": "仅在考试期间。",
-      "explanationEn": "仅在考试期间。",
-      "explanationKo": "仅在考试期间。",
-      "passageKo": "시는 밤샘 도서관을 시험 기간에 한해 운영한다. 신분증을 제시하면 입장한다."
+      "passageKo": "시는 밤샘 도서관을 시험 기간에 한해 운영한다. 신분증을 제시하면 입장한다.",
+      "explanationEn": "The all-night library runs only during exam periods.",
+      "explanationKo": "밤샘 도서관은 시험 기간에만 운영합니다."
+    },
+    {
+      "id": "t2-r-21",
+      "section": "reading",
+      "exam": "topik2",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "1인 가구가 늘면서 소포장 식품의 판매가 크게 증가했다. 반면 대용량 제품의 판매는 조금씩 줄고 있다. 글의 내용과 같은 것은?",
+      "choices": [
+        "대용량 제품 판매가 늘었다",
+        "소포장 식품 판매가 증가했다",
+        "1인 가구가 줄었다",
+        "식품 판매가 모두 줄었다"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "随着单人家庭增加，小包装食品销量大增。",
+      "explanationEn": "As single-person households grow, sales of small-package food have risen sharply.",
+      "explanationKo": "1인 가구가 늘면서 소포장 식품 판매가 크게 증가했습니다.",
+      "passageKo": "1인 가구가 늘면서 소포장 식품의 판매가 크게 증가했다. 반면 대용량 제품의 판매는 조금씩 줄고 있다."
+    },
+    {
+      "id": "t2-r-22",
+      "section": "reading",
+      "exam": "topik2",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "이 박물관은 매달 마지막 수요일에 입장료를 받지 않는다. 다만 특별 전시는 별도 요금이 있다. 글의 내용과 같은 것은?",
+      "choices": [
+        "매주 수요일에 입장료가 없다",
+        "매달 마지막 수요일에는 입장료가 없다",
+        "특별 전시도 항상 무료다",
+        "특별 전시는 운영하지 않는다"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "每月最后一个周三免门票；特展另收费。",
+      "explanationEn": "Admission is free on the last Wednesday of every month; special exhibitions cost extra.",
+      "explanationKo": "매달 마지막 수요일에는 입장료가 없지만 특별 전시는 따로 요금을 냅니다.",
+      "passageKo": "이 박물관은 매달 마지막 수요일에 입장료를 받지 않는다. 다만 특별 전시는 별도 요금이 있다."
+    },
+    {
+      "id": "t2-r-23",
+      "section": "reading",
+      "exam": "topik2",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "충분한 수면은 기억력 향상에 도움이 된다. 잠을 자는 동안 뇌가 낮에 배운 내용을 정리하기 때문이다. 이 글의 중심 내용은?",
+      "choices": [
+        "낮잠은 건강에 해롭다",
+        "충분한 수면은 기억력에 도움이 된다",
+        "공부는 밤에만 해야 한다",
+        "뇌는 잠잘 때 아무 일도 하지 않는다"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "中心意思：充足睡眠有助于记忆。-는 동안 表示「在…期间」大脑整理白天所学。",
+      "explanationEn": "Main idea: enough sleep helps memory, because the brain organizes what was learned while (-는 동안) we sleep.",
+      "explanationKo": "중심 내용은 충분한 수면이 기억력에 도움이 된다는 것입니다. 자는 동안 뇌가 배운 내용을 정리합니다.",
+      "passageKo": "충분한 수면은 기억력 향상에 도움이 된다. 잠을 자는 동안 뇌가 낮에 배운 내용을 정리하기 때문이다."
+    },
+    {
+      "id": "t2-r-24",
+      "section": "reading",
+      "exam": "topik2",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "회사는 직원들이 퇴근 후에 업무 연락을 받지 않도록 오후 7시 이후 메신저 알림을 차단하기로 했다. 회사가 이 결정을 한 목적은?",
+      "choices": [
+        "업무 시간을 늘리려고",
+        "퇴근 후 휴식을 보장하려고",
+        "메신저를 없애려고",
+        "야근을 늘리려고"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "-도록 表示目的：让员工下班后不接工作联系，保障休息。",
+      "explanationEn": "-도록 expresses purpose: so employees do not get work messages after hours and can rest.",
+      "explanationKo": "'-도록'은 목적을 나타냅니다. 직원들이 퇴근 후 업무 연락을 받지 않고 쉴 수 있게 하려는 것입니다.",
+      "passageKo": "회사는 직원들이 퇴근 후에 업무 연락을 받지 않도록 오후 7시 이후 메신저 알림을 차단하기로 했다."
+    },
+    {
+      "id": "t2-r-25",
+      "section": "reading",
+      "exam": "topik2",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "전통 시장은 대형 마트에 비해 가격을 흥정할 수 있고 상인과 이야기하는 즐거움이 있다. 최근에는 카드 결제와 배달 서비스도 도입했다. 전통 시장의 변화로 맞는 것은?",
+      "choices": [
+        "흥정이 금지되었다",
+        "카드 결제와 배달을 도입했다",
+        "대형 마트로 바뀌었다",
+        "문을 닫았다"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "最近的变化是引入了刷卡和配送服务。",
+      "explanationEn": "The recent change is that card payment and delivery service were introduced.",
+      "explanationKo": "최근 전통 시장은 카드 결제와 배달 서비스를 도입했습니다.",
+      "passageKo": "전통 시장은 대형 마트에 비해 가격을 흥정할 수 있고 상인과 이야기하는 즐거움이 있다. 최근에는 카드 결제와 배달 서비스도 도입했다."
+    },
+    {
+      "id": "t2-r-26",
+      "section": "reading",
+      "exam": "topik2",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "외국어를 배울 때는 완벽하게 말하려고 하기보다 실수를 두려워하지 않고 자주 말해 보는 것이 중요하다. 필자의 생각으로 맞는 것은?",
+      "choices": [
+        "문법을 완벽히 익힌 후에 말해야 한다",
+        "실수를 두려워하지 말고 자주 말해야 한다",
+        "말하기보다 쓰기가 더 중요하다",
+        "실수하면 바로 그만둬야 한다"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "作者认为与其追求完美，不如不怕犯错、多开口。",
+      "explanationEn": "The writer thinks speaking often without fear of mistakes matters more than speaking perfectly.",
+      "explanationKo": "필자는 완벽하게 말하기보다 실수를 두려워하지 않고 자주 말하는 것이 중요하다고 봅니다.",
+      "passageKo": "외국어를 배울 때는 완벽하게 말하려고 하기보다 실수를 두려워하지 않고 자주 말해 보는 것이 중요하다."
+    },
+    {
+      "id": "t2-r-27",
+      "section": "reading",
+      "exam": "topik2",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "중고 거래 앱의 이용자가 늘었다. 물건을 싸게 살 수 있을 뿐만 아니라 버려지는 물건을 줄여 환경에도 도움이 되기 때문이다. 이용자가 늘어난 이유가 아닌 것은?",
+      "choices": [
+        "물건을 싸게 살 수 있어서",
+        "환경에 도움이 되어서",
+        "새 제품만 팔아서",
+        "버려지는 물건이 줄어서"
+      ],
+      "correctIndex": 2,
+      "explanationZh": "-(으)ㄹ 뿐만 아니라 列出两个原因：便宜、环保；没说只卖新品。",
+      "explanationEn": "-(으)ㄹ 뿐만 아니라 lists two reasons, low prices and less waste; selling only new items is not mentioned.",
+      "explanationKo": "'-(으)ㄹ 뿐만 아니라'로 싸게 살 수 있고 환경에도 좋다는 두 이유를 말했습니다. 새 제품만 판다는 내용은 없습니다.",
+      "passageKo": "중고 거래 앱의 이용자가 늘었다. 물건을 싸게 살 수 있을 뿐만 아니라 버려지는 물건을 줄여 환경에도 도움이 되기 때문이다."
+    },
+    {
+      "id": "t2-r-28",
+      "section": "reading",
+      "exam": "topik2",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "시는 자전거 도로를 늘리고 지하철역 근처에 공공 자전거 대여소를 추가했다. 그 결과 출퇴근 시간의 자전거 이용이 30% 증가했다. 이 정책의 결과는?",
+      "choices": [
+        "자동차 이용이 늘었다",
+        "출퇴근 시간 자전거 이용이 30% 늘었다",
+        "지하철역이 문을 닫았다",
+        "대여소가 줄었다"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "结果是上下班时段自行车使用量增加了30%。",
+      "explanationEn": "As a result, bicycle use during commuting hours rose by 30%.",
+      "explanationKo": "그 결과 출퇴근 시간의 자전거 이용이 30% 증가했습니다.",
+      "passageKo": "시는 자전거 도로를 늘리고 지하철역 근처에 공공 자전거 대여소를 추가했다. 그 결과 출퇴근 시간의 자전거 이용이 30% 증가했다."
+    },
+    {
+      "id": "t2-r-29",
+      "section": "reading",
+      "exam": "topik2",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "스마트폰 사용 시간이 길어지면서 목과 어깨 통증을 호소하는 청소년이 많아졌다. 전문가들은 50분 사용 후 10분 정도 스트레칭을 하라고 권한다. 전문가의 조언은?",
+      "choices": [
+        "스마트폰을 쓰지 말라",
+        "50분 사용 후 10분 정도 스트레칭하라",
+        "하루에 10분만 사용하라",
+        "밤에만 사용하라"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "-(으)라고 권하다 是间接引语：专家建议用50分钟后拉伸10分钟左右。",
+      "explanationEn": "-(으)라고 권하다 reports advice: stretch for about 10 minutes after 50 minutes of use.",
+      "explanationKo": "'-(으)라고 권하다'는 권유를 전합니다. 50분 사용 후 10분 정도 스트레칭하라고 했습니다.",
+      "passageKo": "스마트폰 사용 시간이 길어지면서 목과 어깨 통증을 호소하는 청소년이 많아졌다. 전문가들은 50분 사용 후 10분 정도 스트레칭을 하라고 권한다."
+    },
+    {
+      "id": "t2-r-30",
+      "section": "reading",
+      "exam": "topik2",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "지역 축제가 관광객을 모으는 데 성공했지만 쓰레기와 소음 때문에 주민들의 불만도 커졌다. 축제 측은 다회용 컵을 쓰고 행사를 밤 10시까지만 하기로 했다. 축제 측의 대책이 아닌 것은?",
+      "choices": [
+        "다회용 컵 사용",
+        "행사 시간 단축",
+        "관광객 입장 금지",
+        "밤 10시까지만 운영"
+      ],
+      "correctIndex": 2,
+      "explanationZh": "对策是用可重复使用的杯子、活动只办到晚上十点；没有禁止游客入场。",
+      "explanationEn": "The measures are reusable cups and ending at 10 p.m.; banning tourists is not one of them.",
+      "explanationKo": "대책은 다회용 컵 사용과 밤 10시까지만 운영하는 것입니다. 관광객 입장 금지는 없습니다.",
+      "passageKo": "지역 축제가 관광객을 모으는 데 성공했지만 쓰레기와 소음 때문에 주민들의 불만도 커졌다. 축제 측은 다회용 컵을 쓰고 행사를 밤 10시까지만 하기로 했다."
     }
   ]
 }
