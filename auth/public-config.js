@@ -18,6 +18,6 @@ export const publicConfig = {
   // provider: "turnstile" (recommended) or "hcaptcha".
   // Turnstile widget "korean-site-zhcn login" (Cloudflare free plan) for
   // korean-site-zhcn.vercel.app and macshi716.github.io. Public site key only.
-  // enforced:false until the secret is saved in Supabase Auth → Attack Protection.
-  captcha: { provider: "turnstile", siteKey: "0x4AAAAAAGo9RVZ4mqmAnemp", enforced: false },
+  // enforced:true since 2026-12-11: the secret is saved in Supabase Auth (CAPTCHA on, provider turnstile).
+  captcha: { provider: "turnstile", siteKey: "0x4AAAAAAGo9RVZ4mqmAnemp", enforced: true },
 };

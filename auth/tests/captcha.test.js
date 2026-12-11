@@ -68,10 +68,10 @@ function tokenOf(call) {
   return args[0]?.options?.captchaToken;
 }
 
-test("committed config has the public Turnstile site key (not enforced yet); example config keeps CAPTCHA off", () => {
+test("committed config has the public Turnstile site key (enforced); example config keeps CAPTCHA off", () => {
   assert.equal(publicConfig.captcha.provider, "turnstile");
   assert.match(publicConfig.captcha.siteKey, /^0x4[A-Za-z0-9_-]{10,}$/, "Turnstile site keys start with 0x4");
-  assert.equal(publicConfig.captcha.enforced, false);
+  assert.equal(publicConfig.captcha.enforced, true);
   assert.equal(Object.keys(publicConfig.captcha).some((k) => /secret/i.test(k)), false, "no secret in public config");
   assert.deepEqual(exampleConfig.captcha, { provider: "", siteKey: "" });
   assert.equal(captchaEnabled(publicConfig), true);
