@@ -100,6 +100,7 @@ const I18N = {
     nav_sentence_lab: "造句听写",
     reviewSentenceGo: "去「造句听写」重练这句",
     nav_dialogues: "情景对话",
+    nav_survival_cards: "生存速查",
     reviewDialogueGo: "去「情景对话」重练这题",
     nav_nebula: "学习星云",
     nav_practice: "练习",
@@ -2217,7 +2218,7 @@ function bindPanelJumps(root) {
 const RESUME_KEY = 'korean_site_resume_v1';
 const RESUMABLE_PANELS = {
   grammar:1, 'hangul-basics':1, 'hanja-roots':1, browse:1, 'review-hub':1, review:1, daily:1, video:1, '3d':1,
-  'topik-mock':1, favorites:1, materials:1, 'sentence-lab':1, dialogues:1
+  'topik-mock':1, favorites:1, materials:1, 'sentence-lab':1, dialogues:1, 'survival-cards':1
 };
 let resumeBooting = true;
 let resumeDismissed = false;
@@ -2304,6 +2305,7 @@ function goResume() {
 }
 function showPanel(id) {
   if (currentPanel === '3d' && id !== '3d') disposeScene3d();
+  if (currentPanel === 'survival-cards' && id !== 'survival-cards' && survivalApi && typeof survivalApi.stop === 'function') { try { survivalApi.stop(); } catch (e) { /* ignore */ } }
   if (id === 'translate') { location.replace('translate.html'); return; }
   if (id === 'dictation') { quiz = null; practiceMode = 'dictation'; id = 'practice'; }
   else if (id === 'compose') { quiz = null; practiceMode = 'tiles'; tileFocusCompose = true; id = 'practice'; }
@@ -2347,6 +2349,7 @@ function showPanel(id) {
     'topik-mock': renderTopikMock,
     'sentence-lab': renderSentenceLab,
     dialogues: renderDialogues,
+    'survival-cards': renderSurvivalCards,
   };
   (renderers[id]||function(){})();
 }
@@ -5528,7 +5531,7 @@ function renderAll() {
 const KNOWN_ENTRY_PANELS = {
   about:1, features:1, 'login-help':1, 'ai-help':1, 'site-status':1,
   browse:1, 'hanja-roots':1, 'hangul-basics':1, practice:1, dictation:1, grammar:1, compose:1, mistakes:1,
-  'grammar-ex':1, review:1, daily:1, 'review-hub':1, translate:1, favorites:1, materials:1, settings:1, ai:1, video:1, '3d':1, 'topik-mock':1, 'sentence-lab':1, dialogues:1,
+  'grammar-ex':1, review:1, daily:1, 'review-hub':1, translate:1, favorites:1, materials:1, settings:1, ai:1, video:1, '3d':1, 'topik-mock':1, 'sentence-lab':1, dialogues:1, 'survival-cards':1,
 };
 const KNOWN_ENTRY_MODES = { tiles:1, match:1, dictation:1, grammar:1, quiz:1, choice:1, reading:1, 'hanja-pick-word':1, 'hanja-pick-root':1 };
 function bootEntry() {
@@ -7564,6 +7567,40 @@ function renderDialogues() {
     window.__dialogues = dialoguesApi;
   }).catch(function (e) {
     console.warn('dialogues load failed', e);
+    el.innerHTML = '<div class="card"><p class="result-bad" role="status" aria-live="polite">'+esc(t('loadFailed') !== 'loadFailed' ? t('loadFailed') : '加载失败，请刷新重试。')+'</p></div>';
+  });
+}
+/* 在韩生存速查卡包：模块脚本、样式和卡包都在第一次打开这个面板时才加载（首页冷启动不请求）。 */
+let survivalApi = null;
+let survivalLoading = null;
+function ensureSurvivalCss() {
+  if (document.getElementById('survival-cards-css')) return;
+  const link = document.createElement('link');
+  link.id = 'survival-cards-css';
+  link.rel = 'stylesheet';
+  link.href = siteAsset('survival-cards.css?v=20261212d');
+  document.head.appendChild(link);
+}
+function renderSurvivalCards() {
+  const el = document.getElementById('panel-survival-cards');
+  if (!el) return;
+  ensureSurvivalCss();
+  if (survivalApi && typeof survivalApi.stop === 'function') { try { survivalApi.stop(); } catch (e) { /* ignore */ } }
+  const deps = {
+    esc: esc,
+    uiLang: function () { return state.uiLang || 'zh'; },
+    base: siteAsset(''),
+  };
+  if (!survivalLoading) {
+    el.innerHTML = '<div class="card"><p class="muted" role="status" aria-live="polite">…</p></div>';
+    survivalLoading = import(siteAsset('survival-cards.mjs?v=20261212d')).catch(function (e) { survivalLoading = null; throw e; });
+  }
+  survivalLoading.then(function (mod) {
+    if (currentPanel !== 'survival-cards') return;
+    survivalApi = mod.mountSurvivalCards(el, deps);
+    window.__survivalCards = survivalApi;
+  }).catch(function (e) {
+    console.warn('survival cards load failed', e);
     el.innerHTML = '<div class="card"><p class="result-bad" role="status" aria-live="polite">'+esc(t('loadFailed') !== 'loadFailed' ? t('loadFailed') : '加载失败，请刷新重试。')+'</p></div>';
   });
 }

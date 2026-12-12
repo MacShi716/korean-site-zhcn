@@ -1,0 +1,40 @@
+/* 在韩生存速查卡包：只在打开 ?panel=survival-cards 时由 app.js 注入，沿用 theme.css 的设计 token 与亮/暗主题。 */
+.sc-head h2 { margin-top: 0; }
+.sc-status { margin: 6px 0; padding: 8px 12px; border-radius: var(--radius); background: var(--primary-soft); color: var(--ink); font-size: .92rem; }
+.sc-status[data-source="cache"] { border-left: 4px solid var(--primary); }
+.sc-search { display: block; margin: 8px 0; }
+.sc-search input { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 12px; font-size: 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--ink); }
+.sc-chips { flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.sc-chip { min-height: 44px; }
+.sc-chip[aria-pressed="true"] { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.sc-chip-n { font-size: .8em; opacity: .75; margin-left: 2px; }
+.sc-silent-toggle { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.sc-silent-toggle input { width: 20px; height: 20px; }
+.sc-silent-banner { margin: 8px 0; padding: 10px 12px; border-radius: var(--radius); border-left: 4px solid var(--primary); background: var(--primary-soft); color: var(--ink); }
+.sc-count { margin: 4px 0 0; }
+.sc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.sc-item { min-width: 0; display: flex; }
+.sc-card { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; box-sizing: border-box; }
+.sc-card.is-fav { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.sc-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 4px; font-size: .8rem; color: var(--muted); }
+.sc-pinned { padding: 1px 8px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.sc-zh { margin: 2px 0; font-weight: 600; }
+.sc-ko { margin: 4px 0; font-size: 1.15rem; font-weight: 600; line-height: 1.5; word-break: keep-all; }
+.sc-pron, .sc-tip { margin: 4px 0; font-size: .88rem; }
+.sc-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.sc-actions .btn { padding-left: 10px; padding-right: 10px; }
+.sc-btn { min-height: 44px; }
+.sc-fav[aria-pressed="true"] { color: var(--primary); border-color: var(--primary); }
+.sc-empty { padding: 16px; }
+#panel-survival-cards button { min-height: 44px; }
+html.sc-overlay-open, html.sc-overlay-open body { overflow: hidden; }
+.sc-overlay { position: fixed; inset: 0; z-index: 10000; display: flex; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; background: var(--surface); color: var(--ink); }
+.sc-overlay-inner { box-sizing: border-box; width: 100%; max-width: 1100px; margin: auto; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; min-height: 100%; }
+.sc-ov-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--muted); }
+.sc-ov-close { min-height: 48px; min-width: 96px; font-size: 1.05rem; font-weight: 700; }
+.sc-ov-hint { margin: 0; color: var(--muted); font-size: .95rem; }
+.sc-ov-ko { margin: auto 0 0; font-size: clamp(30px, 8.5vw, 76px); line-height: 1.35; font-weight: 800; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+.sc-ov-zh { margin: 0 0 auto; font-size: clamp(15px, 3.6vw, 20px); color: var(--muted); }
+.sc-ov-actions, .sc-ov-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.sc-ov-nav .btn { flex: 1 1 140px; }
+.sc-overlay button { min-height: 44px; }

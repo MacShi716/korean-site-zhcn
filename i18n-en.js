@@ -95,6 +95,7 @@ window.__I18N_EN = {
     nav_sentence_lab: "Sentence lab",
     reviewSentenceGo: "Practice this sentence in Sentence lab",
     nav_dialogues: "Dialogues",
+    nav_survival_cards: "Survival cards",
     reviewDialogueGo: "Practice this reply in Dialogues",
     nav_nebula: "Learning nebula",
     nav_practice: "Practice",
