@@ -567,7 +567,7 @@ body.draft-return-open { padding-bottom: 72px; }
 <link rel="stylesheet" href="today-learning.css?v=20261212a">
 <link rel="stylesheet" href="grammar-panel.css?v=20261209b">
 <link rel="stylesheet" href="topik-mock.css?v=20261209a">
-<script src="site-nav.js?v=20261212c"></script>
+<script src="site-nav.js?v=20261212d"></script>
 <script src="theme.js?v=20261207d" defer></script>
 <script type="module" src="daily-goal-client.mjs?v=20261207d"></script>
 </head>
@@ -640,6 +640,8 @@ body.draft-return-open { padding-bottom: 72px; }
   <section class="panel" id="panel-sentence-lab" data-panel="sentence-lab"></section>
   <!-- DIALOGUES: 情景对话（模块与题库按需加载） -->
   <section class="panel" id="panel-dialogues" data-panel="dialogues"></section>
+  <!-- SURVIVAL CARDS: 在韩生存速查卡包（模块与卡包按需加载） -->
+  <section class="panel" id="panel-survival-cards" data-panel="survival-cards"></section>
 </main>
 <footer class="site-foot" id="site-foot"></footer>
 
@@ -670,7 +672,7 @@ body.draft-return-open { padding-bottom: 72px; }
   } catch (e) { /* private mode: app.js loads it on demand */ }
 })();
 </script>
-<script src="app.js?v=20261212c"></script>
+<script src="app.js?v=20261212d"></script>
 <script type="module">
   import { createHangulBasicsPanel } from "./hangul-basics-core.mjs";
   window.__hangulBasicsInit = function () {

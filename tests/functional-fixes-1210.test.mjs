@@ -173,7 +173,7 @@ test("custom 404 page links home for both GitHub Pages and Vercel", () => {
 test("sidebar comes from one shared site-nav.js used by home, translate and nebula", () => {
   const nav = require(repo("site-nav.js"));
   const ids = nav.items.filter((i) => !i.spacer).map((i) => i.id);
-  assert.deepEqual(ids, ["translate", "practice", "hangul-basics", "sentence-lab", "dialogues", "nebula", "3d", "video", "review-hub", "favorites", "ai", "settings", "grammar", "topik-mock", "browse", "hanja-roots"]);
+  assert.deepEqual(ids, ["translate", "practice", "hangul-basics", "sentence-lab", "dialogues", "survival-cards", "nebula", "3d", "video", "review-hub", "favorites", "ai", "settings", "grammar", "topik-mock", "browse", "hanja-roots"]);
   for (const lang of ["zh", "ko", "en"]) {
     for (const item of nav.items.filter((i) => !i.spacer)) assert.ok(nav.labels[lang][item.key], `${lang} ${item.key}`);
   }
@@ -359,13 +359,13 @@ test("account pages settle on a clear state and keep developer text off the page
   }
 });
 
-test("translate and nebula pages show the same 16 sidebar items as the home page", async (t) => {
+test("translate and nebula pages show the same 17 sidebar items as the home page", async (t) => {
   const { chrome, origin } = await withChrome(t);
   await setViewport(chrome, 1280, 800, false);
   await openFresh(chrome, `${origin}/index.html`);
-  assert.equal(await waitFor(chrome, `document.querySelectorAll('#main-nav [data-panel]').length >= 16`), true);
+  assert.equal(await waitFor(chrome, `document.querySelectorAll('#main-nav [data-panel]').length >= 17`), true);
   const home = await chrome.evaluate(`[...document.querySelectorAll('#main-nav [data-panel]')].map((n) => n.dataset.panel + '|' + n.textContent.trim())`);
-  assert.equal(home.length, 16);
+  assert.equal(home.length, 17);
   for (const page of ["translate.html", "nebula.html"]) {
     await openFresh(chrome, `${origin}/${page}`);
     assert.equal(await waitFor(chrome, `document.querySelectorAll('#main-nav a.nav-link').length >= 14`, 400), true, page);
