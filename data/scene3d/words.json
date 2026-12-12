@@ -75,6 +75,21 @@
       "h": 1.8,
       "d": 1.6,
       "hue": 160
+    },
+    {
+      "id": "hanok",
+      "ko": "한옥",
+      "zh": "韩屋（韩国传统房屋）",
+      "en": "hanok (traditional Korean house)",
+      "exampleKo": "한옥 마을을 구경했어요.",
+      "exampleZh": "参观了韩屋村。",
+      "exampleEn": "I looked around a hanok village.",
+      "x": -4.6,
+      "z": -4.75,
+      "w": 2.5,
+      "h": 1.6,
+      "d": 1.6,
+      "hue": 25
     }
   ]
 }

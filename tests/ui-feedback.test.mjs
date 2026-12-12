@@ -75,7 +75,7 @@ test("wiring: loaded on all pages with a cache version, panels call it, CSS has 
   const index = read("index.html");
   assert.match(index, /ui-feedback\.css\?v=20261212e/);
   assert.match(index, /<script type="module" src="ui-feedback\.mjs\?v=20261212e">/);
-  assert.match(index, /app\.js\?v=20261212e/);
+  assert.match(index, /app\.js\?v=20261212f/);
   assert.match(index, /id="toast" role="status" aria-live="polite"/);
   for (const f of ["translate.html", "nebula.html"]) { assert.match(read(f), /ui-feedback\.mjs\?v=20261212e/, f); assert.match(read(f), /ui-feedback\.css\?v=20261212e/, f); }
   const app = read("app.js");

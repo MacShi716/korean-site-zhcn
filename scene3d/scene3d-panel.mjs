@@ -6,6 +6,32 @@ import {
   composeSyllable,
   jamoChar,
 } from "./hangul-syllable.mjs";
+import { buildSeoulStreet } from "./seoul-street.mjs?v=20261212f";
+import { createSeoulUI } from "./seoul-ui.mjs?v=20261212f";
+import {
+  SEOUL3D_LANDMARKS, SEOUL3D_OVERVIEW, getLandmark, lerpView, rayBoxDistance, readLightMode, writeLightMode,
+} from "./seoul-data.mjs";
+
+export { createSeoulUI } from "./seoul-ui.mjs?v=20261212f";
+export * from "./seoul-data.mjs";
+
+/** 先用一次性画布探测 WebGL，避免 three.js 在不支持的环境里打 console.error。 */
+export function hasWebGLSupport() {
+  try {
+    const c = document.createElement("canvas");
+    const gl = c.getContext("webgl2") || c.getContext("webgl");
+    if (!gl) return false;
+    const lose = gl.getExtension && gl.getExtension("WEBGL_lose_context");
+    if (lose) lose.loseContext();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function prefersReducedMotion() {
+  try { return typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; }
+}
 
 export const SCENE3D_STORAGE_KEY = "korean_site_scene3d_v1";
 
@@ -119,20 +145,22 @@ export function createScene3D(mount, api) {
   const canvas = mount.querySelector("#scene3d-canvas");
   const detail = mount.querySelector("#scene3d-detail");
   if (!stage || !canvas || !detail) {
-    return { dispose() {} };
+    return { dispose() {}, failed: true };
   }
+  if (!hasWebGLSupport()) return { dispose() {}, failed: true };
 
   let disposed = false;
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "low-power" });
   } catch {
-    return { dispose() {} };
+    return { dispose() {}, failed: true };
   }
   if (!renderer.getContext()) {
     renderer.dispose();
-    return { dispose() {} };
+    return { dispose() {}, failed: true };
   }
+  let reduced = prefersReducedMotion();
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 80);
@@ -142,7 +170,15 @@ export function createScene3D(mount, api) {
   let animId = 0;
   let activeScene = "syllable";
 
-  let orbit = { theta: 0.6, phi: 0.35, radius: 8, targetTheta: 0.6, targetPhi: 0.35, targetRadius: 8 };
+  let orbit = { theta: 0.6, phi: 0.35, radius: 8, targetTheta: 0.6, targetPhi: 0.35, targetRadius: 8, tx: 0, ty: 0.6, tz: 0, ttx: 0, tty: 0.6, ttz: 0 };
+  let tween = null;
+  let seoul = null;
+  let seoulUI = null;
+  let lightMode = readLightMode(api.storageGet);
+  let currentView = "overview";
+  let paused = false;
+  const rayOrigin = [0, 0, 0];
+  const rayDir = [0, 0, 0];
   const dragPointers = new Map();
   let dragMesh = null;
   let dragOffset = new THREE.Vector3();
@@ -259,6 +295,7 @@ export function createScene3D(mount, api) {
     orbit.targetRadius = 7.5;
     orbit.targetTheta = 0.4;
     orbit.targetPhi = 0.42;
+    setTargetPoint(0, 0.6, 0);
 
     const pool = [
       { kind: "cho", index: lesson.cho },
@@ -310,7 +347,7 @@ export function createScene3D(mount, api) {
     const start = performance.now();
     function pop(now) {
       if (disposed) return;
-      const u = Math.min(1, (now - start) / 420);
+      const u = reduced ? 1 : Math.min(1, (now - start) / 420);
       const e = 1 - Math.pow(1 - u, 3);
       assembled.scale.setScalar(0.2 + e * 0.8);
       frame();
@@ -359,40 +396,122 @@ export function createScene3D(mount, api) {
     mesh.material.dispose();
   }
 
+  function setTargetPoint(x, y, z) {
+    tween = null;
+    orbit.ttx = x; orbit.tty = y; orbit.ttz = z;
+  }
+
+  function disposeSeoul() {
+    if (seoul) { seoul.dispose(); seoul = null; }
+    scene.fog = null;
+    ambient.color.set(0xffffff); ambient.intensity = 0.65;
+    dir.color.set(0xffffff); dir.intensity = 0.85; dir.position.set(4, 8, 5);
+  }
+
+  /** 平滑飞到某个机位；减少动效时瞬切。 */
+  function flyTo(viewId) {
+    const lm = viewId === "overview" ? null : getLandmark(viewId);
+    const to = lm ? lm.view : SEOUL3D_OVERVIEW;
+    currentView = lm ? lm.id : "overview";
+    stage.dataset.s3dView = currentView;
+    if (seoul) seoul.setSelected(lm ? lm.id : null);
+    const from = { tx: orbit.tx, ty: orbit.ty, tz: orbit.tz, theta: orbit.theta, phi: orbit.phi, radius: orbit.radius };
+    orbit.targetTheta = to.theta; orbit.targetPhi = to.phi; orbit.targetRadius = to.radius;
+    orbit.ttx = to.tx; orbit.tty = to.ty; orbit.ttz = to.tz;
+    if (reduced) {
+      tween = null;
+      Object.assign(orbit, { tx: to.tx, ty: to.ty, tz: to.tz, theta: to.theta, phi: to.phi, radius: to.radius });
+      stage.dataset.s3dFlying = "0";
+    } else {
+      tween = { from, to, start: performance.now(), dur: 950 };
+      stage.dataset.s3dFlying = "1";
+    }
+    frame();
+  }
+
+  function applyLight(mode) {
+    lightMode = writeLightMode(api.storageSet, mode) || lightMode;
+    stage.dataset.s3dLight = lightMode;
+    if (seoul) seoul.setLightMode(lightMode, { sun: dir, ambient });
+    if (seoulUI) seoulUI.setLight(lightMode);
+    frame();
+  }
+
+  function openLandmark(id) {
+    const lm = getLandmark(id);
+    if (!lm) return;
+    const place = places.find((p) => p.id === lm.placeId);
+    if (place) showPlaceDetail(place);
+    flyTo(id);
+    if (seoulUI && !seoulUI.isOpen()) seoulUI.open(id);
+  }
+
   function buildStreetScene() {
     clearGroup(streetGroup);
+    disposeSeoul();
     clearStreetLabels();
-    orbit.targetRadius = 11;
-    orbit.targetTheta = 0.85;
-    orbit.targetPhi = 0.55;
-
-    const road = new THREE.Mesh(
-      new THREE.PlaneGeometry(14, 5),
-      new THREE.MeshStandardMaterial({ color: cssColor("--muted", "#52525b"), roughness: 0.95 }),
-    );
-    road.rotation.x = -Math.PI / 2;
-    road.position.y = 0;
-    streetGroup.add(road);
-
+    seoul = buildSeoulStreet();
+    streetGroup.add(seoul.group);
+    scene.fog = seoul.fog;
+    if (!seoulUI) {
+      seoulUI = createSeoulUI(mount, api, {
+        onLight: (m) => applyLight(m),
+        onView: (id) => { if (id === "overview") flyTo("overview"); else { flyTo(id); const lm = getLandmark(id); const place = lm && places.find((p) => p.id === lm.placeId); if (place) showPlaceDetail(place); } },
+        onZoom: (d) => { tween = null; orbit.targetRadius = Math.min(18, Math.max(4.5, orbit.targetRadius * (d > 0 ? 1.18 : 0.85))); frame(); },
+      });
+    }
+    seoulUI.setVisible(true);
+    applyLight(lightMode);
+    for (const lm of SEOUL3D_LANDMARKS) {
+      const node = document.createElement("span");
+      node.className = "scene3d-label seoul3d-label";
+      node.lang = "ko";
+      node.textContent = lm.icon + " " + lm.ko;
+      labelLayer.appendChild(node);
+      streetLabels.push({ node, x: (lm.box.min[0] + lm.box.max[0]) / 2, y: lm.labelY, z: (lm.box.min[2] + lm.box.max[2]) / 2, w: 0, h: 0 });
+    }
     for (const place of places) {
-      const color = new THREE.Color(`hsl(${place.hue || 200}, 42%, ${document.documentElement.getAttribute("data-theme") === "dark" ? 42 : 52}%)`);
-      const h = place.h || 1.2;
-      const building = new THREE.Mesh(
-        new THREE.BoxGeometry(place.w || 1.2, h, place.d || 1),
-        new THREE.MeshStandardMaterial({ color, roughness: 0.7 }),
-      );
-      building.position.set(place.x || 0, h / 2, place.z || 0);
-      building.userData = { scene: "street", place };
-      streetGroup.add(building);
-
+      const pos = EXTRA_PLACE_POS[place.id];
+      if (!pos) continue;
       const node = document.createElement("span");
       node.className = "scene3d-label";
       node.lang = "ko";
       node.textContent = place.ko;
       labelLayer.appendChild(node);
-      streetLabels.push({ node, x: place.x || 0, y: h + 0.3, z: place.z || 0, w: 0, h: 0 });
+      streetLabels.push({ node, x: pos.x, y: pos.y, z: pos.z, w: 0, h: 0 });
     }
-    detail.innerHTML = `<p class="muted">${api.escape(t("scene3dStreetHint"))}</p>`;
+    Object.assign(orbit, { tx: SEOUL3D_OVERVIEW.tx, ty: SEOUL3D_OVERVIEW.ty, tz: SEOUL3D_OVERVIEW.tz });
+    flyTo("overview");
+    detail.innerHTML = '<p class="muted">' + api.escape(t("scene3dStreetHint")) + "</p>";
+  }
+
+  /** 非地标地点（公交站、学校）的点选盒，沿用 words.json 的地点数据。 */
+  const EXTRA_PLACE_POS = {
+    bus_stop: { x: -3.3, y: 1.55, z: -2.6, box: { min: [-4.2, 0, -3.0], max: [-2.2, 1.8, -1.6] } },
+    school: { x: 4.4, y: 2.4, z: 5.4, box: { min: [2.2, 0, 4.4], max: [6.6, 2.4, 6.3] } },
+  };
+
+  function pickStreet(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    const o = raycaster.ray.origin;
+    const d = raycaster.ray.direction;
+    rayOrigin[0] = o.x; rayOrigin[1] = o.y; rayOrigin[2] = o.z;
+    rayDir[0] = d.x; rayDir[1] = d.y; rayDir[2] = d.z;
+    let best = null;
+    for (const lm of SEOUL3D_LANDMARKS) {
+      const dist = rayBoxDistance(rayOrigin, rayDir, lm.box.min, lm.box.max);
+      if (dist != null && (!best || dist < best.dist)) best = { dist, landmark: lm.id };
+    }
+    for (const place of places) {
+      const pos = EXTRA_PLACE_POS[place.id];
+      if (!pos) continue;
+      const dist = rayBoxDistance(rayOrigin, rayDir, pos.box.min, pos.box.max);
+      if (dist != null && (!best || dist < best.dist)) best = { dist, place };
+    }
+    return best;
   }
 
   function showPlaceDetail(place) {
@@ -415,6 +534,7 @@ export function createScene3D(mount, api) {
     orbit.targetRadius = 10;
     orbit.targetTheta = 0.2;
     orbit.targetPhi = 0.38;
+    setTargetPoint(0, 0.6, 0);
     let pack = null;
     try {
       const res = await fetch(api.siteAsset("data/hanja-roots/hanja-roots-practice.json"));
@@ -517,6 +637,11 @@ export function createScene3D(mount, api) {
     // 「清空卡槽 / 下一个音节」只对音节拼字有用
     const syllableActions = mount.querySelector("#scene3d-syllable-actions");
     if (syllableActions) syllableActions.hidden = id !== "syllable";
+    if (id !== "street") {
+      disposeSeoul();
+      if (seoulUI) seoulUI.setVisible(false);
+      canvas.style.cursor = "";
+    }
     if (id === "syllable") buildSyllableScene();
     else if (id === "street") buildStreetScene();
     else buildHanjaScene();
@@ -530,22 +655,36 @@ export function createScene3D(mount, api) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    orbit.theta += (orbit.targetTheta - orbit.theta) * 0.08;
-    orbit.phi += (orbit.targetPhi - orbit.phi) * 0.08;
-    orbit.radius += (orbit.targetRadius - orbit.radius) * 0.08;
-    const x = orbit.radius * Math.sin(orbit.phi) * Math.sin(orbit.theta);
-    const y = orbit.radius * Math.cos(orbit.phi);
-    const z = orbit.radius * Math.sin(orbit.phi) * Math.cos(orbit.theta);
+    if (tween) {
+      const u = (performance.now() - tween.start) / tween.dur;
+      const v = lerpView(tween.from, tween.to, u);
+      Object.assign(orbit, { tx: v.tx, ty: v.ty, tz: v.tz, theta: v.theta, phi: v.phi, radius: v.radius });
+      if (u >= 1) { tween = null; stage.dataset.s3dFlying = "0"; }
+    } else {
+      const k = reduced ? 1 : 0.08;
+      orbit.theta += (orbit.targetTheta - orbit.theta) * k;
+      orbit.phi += (orbit.targetPhi - orbit.phi) * k;
+      orbit.radius += (orbit.targetRadius - orbit.radius) * k;
+      orbit.tx += (orbit.ttx - orbit.tx) * k;
+      orbit.ty += (orbit.tty - orbit.ty) * k;
+      orbit.tz += (orbit.ttz - orbit.tz) * k;
+    }
+    const x = orbit.tx + orbit.radius * Math.sin(orbit.phi) * Math.sin(orbit.theta);
+    const y = orbit.ty + orbit.radius * Math.cos(orbit.phi);
+    const z = orbit.tz + orbit.radius * Math.sin(orbit.phi) * Math.cos(orbit.theta);
     camera.position.set(x, y, z);
-    camera.lookAt(0, 0.6, 0);
+    camera.lookAt(orbit.tx, orbit.ty, orbit.tz);
     camera.updateProjectionMatrix();
-    renderer.setClearColor(themeBg(), 1);
+    if (activeScene === "street" && seoul) {
+      if (!reduced) seoul.tick(performance.now());
+      renderer.setClearColor(seoul.bg, 1);
+    } else renderer.setClearColor(themeBg(), 1);
     renderer.render(scene, camera);
     placeStreetLabels(w, h);
   }
 
   function loop() {
-    if (disposed) return;
+    if (disposed || paused) return;
     frame();
     animId = requestAnimationFrame(loop);
   }
@@ -575,7 +714,15 @@ export function createScene3D(mount, api) {
 
   function onPointerMove(event) {
     const rec = dragPointers.get(event.pointerId);
-    if (!rec) return;
+    if (!rec) {
+      if (activeScene === "street" && seoul && event.pointerType !== "touch") {
+        const hit = pickStreet(event.clientX, event.clientY);
+        const id = hit && hit.landmark ? hit.landmark : null;
+        canvas.style.cursor = hit ? "pointer" : "grab";
+        if (seoul.setHover(id) && reduced) frame();
+      }
+      return;
+    }
     rec.moved += Math.abs(event.clientX - rec.x) + Math.abs(event.clientY - rec.y);
     rec.x = event.clientX;
     rec.y = event.clientY;
@@ -592,6 +739,7 @@ export function createScene3D(mount, api) {
       return;
     }
     if (dragPointers.size === 1 && activeScene !== "syllable") {
+      if (tween && rec.moved > 8) { tween = null; stage.dataset.s3dFlying = "0"; orbit.targetTheta = orbit.theta; orbit.targetPhi = orbit.phi; orbit.targetRadius = orbit.radius; orbit.ttx = orbit.tx; orbit.tty = orbit.ty; orbit.ttz = orbit.tz; }
       orbit.targetTheta += (event.movementX || 0) * 0.006;
       orbit.targetPhi = Math.max(0.18, Math.min(1.2, orbit.targetPhi + (event.movementY || 0) * 0.005));
     }
@@ -605,6 +753,10 @@ export function createScene3D(mount, api) {
       if (dist < 1.05 || (rec && rec.moved < 8)) snapBlock(dragMesh);
       dragMesh = null;
       frame();
+    } else if (rec && rec.moved < 8 && activeScene === "street") {
+      const hit = pickStreet(event.clientX, event.clientY);
+      if (hit && hit.landmark) openLandmark(hit.landmark);
+      else if (hit && hit.place) showPlaceDetail(hit.place);
     } else if (rec && rec.moved < 8) {
       const hit = pick(event.clientX, event.clientY);
       if (!hit) return;
@@ -622,10 +774,14 @@ export function createScene3D(mount, api) {
 
   function onWheel(event) {
     event.preventDefault();
+    tween = null;
     orbit.targetRadius = Math.min(18, Math.max(4.5, orbit.targetRadius * (event.deltaY > 0 ? 1.07 : 0.93)));
   }
 
   function onKey(event) {
+    if (seoulUI && seoulUI.isOpen()) return;
+    const tag = event.target && event.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
     if (activeScene === "syllable") {
       if (event.key === "n" || event.key === "N") {
         lessonIndex = (lessonIndex + 1) % lessons.length;
@@ -648,6 +804,39 @@ export function createScene3D(mount, api) {
   window.addEventListener("keydown", onKey);
   window.addEventListener("koreansthemechange", frame);
   window.addEventListener("resize", frame);
+  const onVisibility = () => {
+    if (document.hidden) { paused = true; cancelAnimationFrame(animId); }
+    else if (paused && !disposed) { paused = false; loop(); }
+  };
+  const onContextLost = (event) => {
+    event.preventDefault();
+    paused = true;
+    cancelAnimationFrame(animId);
+    if (typeof api.fallback === "function") api.fallback();
+  };
+  let mql = null;
+  const onMotionChange = () => { reduced = prefersReducedMotion(); stage.dataset.reducedMotion = reduced ? "1" : "0"; };
+  try { mql = matchMedia("(prefers-reduced-motion: reduce)"); mql.addEventListener("change", onMotionChange); } catch { mql = null; }
+  stage.dataset.reducedMotion = reduced ? "1" : "0";
+  document.addEventListener("visibilitychange", onVisibility);
+  canvas.addEventListener("webglcontextlost", onContextLost);
+  disposables.push(() => {
+    document.removeEventListener("visibilitychange", onVisibility);
+    canvas.removeEventListener("webglcontextlost", onContextLost);
+    if (mql) mql.removeEventListener("change", onMotionChange);
+  });
+  window.__scene3dDebug = {
+    stats: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, seoul: seoul ? seoul.stats() : null }),
+    view: () => ({ view: currentView, flying: !!tween, light: lightMode, reduced, target: [orbit.tx, orbit.ty, orbit.tz], radius: orbit.radius }),
+    openLandmark,
+    pickAtLandmark(id) {
+      const lm = getLandmark(id);
+      if (!lm) return null;
+      const v = new THREE.Vector3((lm.box.min[0] + lm.box.max[0]) / 2, (lm.box.min[1] + lm.box.max[1]) / 2 + 0.3, (lm.box.min[2] + lm.box.max[2]) / 2).project(camera);
+      const rect = canvas.getBoundingClientRect();
+      return { x: rect.left + (v.x * 0.5 + 0.5) * rect.width, y: rect.top + (-v.y * 0.5 + 0.5) * rect.height };
+    },
+  };
   disposables.push(() => {
     canvas.removeEventListener("pointerdown", onPointerDown);
     canvas.removeEventListener("pointermove", onPointerMove);
@@ -700,10 +889,13 @@ export function createScene3D(mount, api) {
       cancelAnimationFrame(animId);
       disposables.forEach((fn) => fn());
       clearGroup(syllableGroup);
+      disposeSeoul();
+      if (seoulUI) { seoulUI.dispose(); seoulUI = null; }
       clearGroup(streetGroup);
       clearGroup(hanjaGroup);
       clearStreetLabels();
       labelLayer.remove();
+      if (window.__scene3dDebug) delete window.__scene3dDebug;
       renderer.dispose();
     },
   };
@@ -728,4 +920,13 @@ export function buildScene3dFallbackHTML(data, api) {
   }
   html += "</div>";
   return html;
+}
+/** 无 WebGL / 上下文丢失时：在降级卡片区加上 4 个地标按钮与实战韩语卡片。 */
+export function mountSeoulFallback(container, api) {
+  if (!container) return null;
+  const panel = container.closest("#panel-3d") || container.parentNode || container;
+  const old = panel.querySelector("#seoul3d-controls");
+  if (old && !old.classList.contains("is-fallback")) old.remove();
+  if (panel.querySelector("#seoul3d-controls.is-fallback")) return null;
+  return createSeoulUI(panel, api, { fallback: true, host: container });
 }
