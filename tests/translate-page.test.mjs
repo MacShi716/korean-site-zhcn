@@ -239,7 +239,7 @@ test("standalone translate page: chrome, layout, swap, live API, theme, and prac
         langLabels: [...document.querySelectorAll("#ui-lang-seg button")].map((button) => button.textContent.trim())
       };
     })()`);
-    assert.equal(nav.count, 14);
+    assert.equal(nav.count, 15);
     assert.equal(nav.active.length, 1);
     assert.match(nav.active[0].text, /翻译|번역|Translate/);
     assert.match(nav.active[0].href, /(^|\/)translate\.html$/);

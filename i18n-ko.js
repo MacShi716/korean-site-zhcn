@@ -92,6 +92,8 @@ window.__I18N_KO = {
     saveProfile: "프로필 저장",
     nav_browse: "목록",
     nav_hanja_roots: "한자 어근",
+    nav_sentence_lab: "문장·받아쓰기",
+    reviewSentenceGo: "문장·받아쓰기에서 다시 연습",
     nav_nebula: "학습 성운",
     nav_practice: "연습",
     nav_dictation: "받아쓰기",

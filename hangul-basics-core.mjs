@@ -424,7 +424,7 @@ export function createHangulBasicsPanel(deps) {
           .join("") +
         "</div>";
     }
-    h += '<div id="hangul-ex-feedback" style="margin-top:10px"></div>';
+    h += '<div id="hangul-ex-feedback" role="status" aria-live="polite" style="margin-top:10px"></div>';
     h +=
       '<div class="row" style="margin-top:12px"><button type="button" class="btn secondary" id="hangul-ex-next">' +
       deps.esc(deps.t("hangulExNext")) +

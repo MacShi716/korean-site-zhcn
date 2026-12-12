@@ -197,7 +197,7 @@ export function createPronunciationSection(deps) {
       return '<button type="button" class="' + cls + '" data-i="' + i + '"' + (answered ? " disabled" : "") + ">" + deps.esc(o) + "</button>";
     }).join("") + "</div>";
     if (answered) {
-      h += '<div id="pron-feedback" style="margin-top:10px"><p class="' + (answered.ok ? "result-ok" : "result-bad") + '">' + (answered.ok ? "答对了" : "答错了，已加入复习")
+      h += '<div id="pron-feedback" role="status" aria-live="polite" style="margin-top:10px"><p class="' + (answered.ok ? "result-ok" : "result-bad") + '">' + (answered.ok ? "答对了" : "答错了，已加入复习")
         + "</p><p>" + deps.esc(q.explainZh) + (q.word ? deps.glossSpeakBtnHTML(q.word) : "") + "</p></div>";
     }
     h += '<div class="row" style="margin-top:12px"><button type="button" class="btn secondary" id="pron-next">下一题</button></div></div>';

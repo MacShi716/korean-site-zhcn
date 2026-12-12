@@ -1,0 +1,25 @@
+/* 造句听写面板：只在打开 ?panel=sentence-lab 时由 app.js 注入，沿用 theme.css 的设计 token。 */
+.sl-tabs { margin: 8px 0; flex-wrap: wrap; }
+.sl-tab { min-height: 44px; }
+.sl-silent-toggle { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.sl-silent-toggle input { width: 20px; height: 20px; }
+.sl-prompt { font-size: 1.15rem; font-weight: 600; margin: 6px 0 10px; }
+.sl-built { min-height: 52px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px; border: 1px dashed var(--border); border-radius: 12px; margin: 8px 0; }
+.sl-pool { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.sl-chunk, .sl-picked { min-height: 44px; min-width: 44px; font-size: 1.05rem; }
+.sl-input { width: 100%; min-height: 44px; font-size: 1.05rem; box-sizing: border-box; margin: 8px 0; }
+.sl-play .btn, .sl-assist-btns .btn, .sl-body .row .btn { min-height: 44px; }
+.sl-silent-banner { margin: 8px 0; padding: 10px 12px; border-radius: 12px; border-left: 4px solid var(--primary); background: color-mix(in srgb, var(--primary) 10%, transparent); }
+.sl-assist { margin: 6px 0; }
+.sl-chip-hint { display: inline-block; padding: 2px 8px; margin: 2px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--primary) 40%, transparent); }
+.sl-feedback { margin-top: 10px; }
+.sl-diff { line-height: 2; font-size: 1.05rem; }
+.sl-tok { padding: 2px 6px; border-radius: 6px; }
+.sl-tok-match { color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, transparent); }
+.sl-tok-extra, .sl-tok-wrong del { color: var(--danger); }
+.sl-tok-wrong ins { color: var(--ok); text-decoration: none; font-weight: 600; }
+.sl-tok-missing { border: 1px dashed var(--danger); color: var(--danger); }
+.sl-hints { margin: 6px 0; padding-left: 1.2em; }
+.sl-model p { margin: 4px 0; }
+.sl-nav-row { justify-content: space-between; }
+#panel-sentence-lab button { min-height: 44px; }
