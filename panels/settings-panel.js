@@ -78,6 +78,9 @@ window.__lazyPanelReal.renderSettings = function renderSettings() {
     +'<div class="row" style="flex-direction:column;align-items:stretch">'
     +'<button type="button" class="btn secondary" id="s-tr-setup">'+esc(t('trEditSetup'))+'</button>'
     +'<button type="button" class="btn" id="s-export">'+esc(t('exportProgress'))+'</button>'
+    +'<label class="import-mode muted">'+esc(t('importModeLabel'))+uiColon()+'<select id="s-import-mode">'
+    +'<option value="merge" selected>'+esc(t('importModeMerge'))+'</option>'
+    +'<option value="overwrite">'+esc(t('importModeOverwrite'))+'</option></select></label>'
     +'<button type="button" class="btn secondary" id="s-import">'+esc(t('importProgress'))+'</button>'
     +'<input type="file" id="s-file" accept="application/json,.json" style="display:none">'
     +'<button type="button" class="btn secondary" id="s-reset">'+esc(t('resetProgress'))+'</button>'
@@ -175,6 +178,40 @@ window.__lazyPanelReal.importProgressFile = function importProgressFile(e) {
       const data = JSON.parse(reader.result);
       const incoming = data.state || data;
       if (!incoming || typeof incoming !== 'object') throw new Error('bad');
+      const modeSel = document.getElementById('s-import-mode');
+      const mode = modeSel ? modeSel.value : 'merge';
+      const extras = (data && data.extras && typeof data.extras === 'object') ? data.extras : {};
+      const merger = window.__progressMerge;
+      if (mode !== 'overwrite' && merger) {
+        const res = merger.mergeLearningState(state, incoming);
+        state = Object.assign(defaultState(), res.state);
+        let added = res.added;
+        const curExtras = collectProgressExtras();
+        if (extras.review) {
+          const r = merger.mergeReviewStores(curExtras.review, extras.review);
+          writeProgressExtra('review', r.store);
+          added += r.added;
+        }
+        if (extras.dailyGoal) {
+          const g = merger.mergeDailyGoalStores(curExtras.dailyGoal, extras.dailyGoal);
+          if (window.__koreanSiteDailyGoal && window.__koreanSiteDailyGoal.setStore) window.__koreanSiteDailyGoal.setStore(g.store);
+          else writeProgressExtra('dailyGoal', g.store);
+          added += g.added;
+        }
+        if (extras.placement) writeProgressExtra('placement', merger.mergePlacement(curExtras.placement, extras.placement));
+        if (extras.grammarEx) writeProgressExtra('grammarEx', merger.mergeGrammarProgress(curExtras.grammarEx, extras.grammarEx));
+        applyKoVoiceEngine();
+        saveState();
+        toast(tf('importMerged', { n: added, k: res.kept }));
+        renderAll();
+        e.target.value = '';
+        return;
+      }
+      if (mode === 'overwrite' && !confirm(t('importOverwriteConfirm'))) { e.target.value = ''; return; }
+      Object.keys(extras).forEach(function (name) {
+        if (PROGRESS_EXTRA_KEYS[name]) writeProgressExtra(name, extras[name]);
+      });
+      if (extras.dailyGoal && window.__koreanSiteDailyGoal && window.__koreanSiteDailyGoal.setStore) window.__koreanSiteDailyGoal.setStore(extras.dailyGoal);
       const keepAuth = (state && state.auth && state.auth.signedIn) ? state.auth : null;
       state = Object.assign(defaultState(), incoming, {
         revealFields: Object.assign(defaultState().revealFields, incoming.revealFields||{}),

@@ -230,7 +230,8 @@ test("answering a grammar exercise redraws only that exercise and still feeds �
       added,
       totalNodes: root.querySelectorAll("*").length,
       choiceMs,
-      mistakes: items.map((it) => ({ id: it.itemId || it.id, panel: it.panel, kind: it.prompt && it.prompt.kind })),
+      // Since 1212 correct answers also join spaced repetition; only wrong rows count as 错题 here.
+      mistakes: items.filter((it) => it.lastResult !== "ok").map((it) => ({ id: it.itemId || it.id, panel: it.panel, kind: it.prompt && it.prompt.kind })),
       progress,
     };
   })()`);

@@ -1,3 +1,4 @@
+import { createPronunciationSection } from "./pronunciation-rules.mjs";
 /**
  * Hangul basics panel — shared logic (browser + node tests).
  */
@@ -528,14 +529,17 @@ export function createHangulBasicsPanel(deps) {
       btn.onclick = () => deps.speakKo(btn.getAttribute("data-speak-syl") || "");
     });
     if (tab === "practice") bindExercise(root);
+    if (tab === "rules" && pron) pron.bind(root);
   }
 
+  let pron = null;
   function render(el) {
     if (!el) return;
     ensureData()
       .then(() => {
         el.classList.toggle("hangul-roma-off", !romaVisible);
-        const body = tab === "learn" ? learnHTML() : exerciseHTML();
+        if (tab === "rules" && !pron) pron = createPronunciationSection(deps);
+        const body = tab === "learn" ? learnHTML() : tab === "rules" ? pron.html() : exerciseHTML();
         el.innerHTML =
           '<div class="card"><h2>' +
           deps.esc(deps.t("hangulTitle")) +
@@ -550,6 +554,10 @@ export function createHangulBasicsPanel(deps) {
           (tab === "practice" ? " active" : "") +
           '" data-hangul-tab="practice">' +
           deps.esc(deps.t("hangulTabPractice")) +
+          '</button><button type="button" class="chip' +
+          (tab === "rules" ? " active" : "") +
+          '" data-hangul-tab="rules">' +
+          deps.esc(deps.t("hangulTabRules")) +
           '</button><button type="button" id="hangul-roma-toggle" class="chip soft' +
           (romaVisible ? " active" : "") +
           '">' +
@@ -571,7 +579,7 @@ export function createHangulBasicsPanel(deps) {
     getData: () => data,
     getTab: () => tab,
     setTab: (next) => {
-      if (next === "learn" || next === "practice") {
+      if (next === "learn" || next === "practice" || next === "rules") {
         tab = next;
         exercise = null;
       }

@@ -55,9 +55,11 @@ test("interval schedule advances on correct and resets on mistake", () => {
   assert.equal(step3.due, addDays("2026-12-12", REVIEW_INTERVALS_DAYS[3]));
 
   now = new Date("2026-12-26T08:00:00Z");
-  const retired = recordCorrectInStore(store, entry, now);
-  assert.deepEqual(retired, { retired: true });
-  assert.equal(Object.keys(store.items).length, 0);
+  // 6-step ladder (1/3/7/14/30/60): step 4 is 30 days; no item is dropped any more.
+  const step4 = recordCorrectInStore(store, entry, now);
+  assert.equal(step4.step, 4);
+  assert.equal(step4.due, addDays("2026-12-26", 30));
+  assert.equal(Object.keys(store.items).length, 1);
 
   recordMistakeInStore(store, entry, now);
   recordCorrectInStore(store, entry, now);

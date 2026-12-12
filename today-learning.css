@@ -1,0 +1,29 @@
+/* 今日学习卡片 + 水平自测弹窗：沿用站点 token，不新造配色 */
+.today-learning { padding: 12px 14px; }
+.today-learning[hidden] { display: none; }
+.today-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.today-title { font-size: 1rem; }
+.today-meta { font-size: 0.85rem; flex: 1 1 auto; }
+.today-toggle { padding: 4px 10px; min-height: 0; font-size: 0.85rem; }
+.today-bar { height: 6px; border-radius: 999px; background: var(--primary-soft); overflow: hidden; margin-top: 8px; }
+.today-bar > span { display: block; height: 100%; background: var(--primary); border-radius: inherit; transition: width .3s ease; }
+.today-level { margin: 10px 0 6px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.today-level .btn { padding: 4px 10px; min-height: 0; font-size: 0.85rem; }
+.today-steps { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 8px; }
+.today-step { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.today-step.done { border-color: var(--ok); background: var(--ok-soft); }
+.today-step-no { width: 26px; height: 26px; flex: 0 0 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: 0.85rem; }
+.today-step.done .today-step-no { background: var(--ok); color: var(--btn-primary-ink, #fff); }
+.today-step-text { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+.today-step-text .muted { font-size: 0.82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.today-go { flex: 0 0 auto; }
+.today-goal { margin: 8px 0 0; font-size: 0.85rem; }
+.today-modal { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.45); display: flex; align-items: flex-start; justify-content: center; padding: 24px 12px; overflow-y: auto; }
+.today-modal-card { width: min(640px, 100%); margin: 0; }
+.placement-list { padding-left: 1.2em; display: grid; gap: 10px; }
+.placement-q p { margin: 0 0 6px; }
+.placement-score { font-size: 1.1rem; }
+.import-mode { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-right: 8px; }
+.import-mode select { max-width: 100%; }
+.pron-examples, .pron-pairs { padding-left: 1.2em; display: grid; gap: 6px; }
+.pron-groups { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }

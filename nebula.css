@@ -170,3 +170,18 @@ a { color: var(--primary); }
 }
 .nebula-side button.active { outline: 2px solid var(--primary); }
 .site-foot { max-width: 72rem; margin: 0 auto; padding: 0 14px 24px; color: var(--muted); }
+
+/* 掌握度图例 + 空状态卡片 + 详情按钮（沿用站点 token） */
+.nebula-legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.85rem; }
+.nebula-legend-item { display: inline-flex; align-items: center; gap: 4px; }
+.nebula-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.nebula-empty-card { display: flex; flex-direction: column; gap: 8px; max-width: 420px; text-align: left; }
+.nebula-empty-actions, .nebula-detail-actions { display: inline-flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.nebula-mastery-tag { font-size: 0.82rem; padding: 1px 8px; border-radius: 999px; background: var(--primary-soft); }
+.nebula-mastery-tag[data-mastery="mastered"] { background: var(--ok-soft); }
+.nebula-mastery-tag[data-mastery="learning"] { background: var(--danger-soft); }
+#nebula-groups button[data-mastery="mastered"] { border-left: 3px solid var(--ok); }
+#nebula-groups button[data-mastery="familiar"] { border-left: 3px solid var(--primary); }
+#nebula-groups button[data-mastery="learning"] { border-left: 3px solid var(--danger); }
+.nebula-empty-card a.btn, .nebula-detail-actions a.btn { display: inline-flex; align-items: center; padding: 8px 14px; border-radius: var(--radius); text-decoration: none; }
+.nebula-empty-card a.btn.secondary { border: 1px solid var(--border); }
