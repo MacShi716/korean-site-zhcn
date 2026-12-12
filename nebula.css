@@ -183,3 +183,5 @@ a { color: var(--primary); }
 #nebula-groups button[data-mastery="mastered"] { border-left: 3px solid var(--ok); }
 #nebula-groups button[data-mastery="familiar"] { border-left: 3px solid var(--primary); }
 #nebula-groups button[data-mastery="learning"] { border-left: 3px solid var(--danger); }
+.nebula-empty-card a.btn, .nebula-detail-actions a.btn { display: inline-flex; align-items: center; padding: 8px 14px; border-radius: var(--radius); text-decoration: none; }
+.nebula-empty-card a.btn.secondary { border: 1px solid var(--border); }
