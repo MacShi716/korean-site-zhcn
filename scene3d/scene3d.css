@@ -48,3 +48,46 @@
   box-shadow: var(--shadow);
   will-change: transform;
 }
+
+/* ---------- 第八轮：3D 首尔街景控件与实战韩语卡片 ---------- */
+#panel-3d .seoul3d-controls { margin-top: 10px; display: grid; gap: 8px; }
+#panel-3d .seoul3d-controls[hidden] { display: none; }
+#panel-3d .seoul3d-controls.is-fallback { margin-top: 16px; }
+#panel-3d .seoul3d-hint { margin: 0; }
+#panel-3d .seoul3d-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
+#panel-3d .seoul3d-row-label { font-weight: 600; font-size: 0.875rem; margin-right: 2px; }
+#panel-3d .seoul3d-btn { min-height: 44px; min-width: 44px; padding: 0 12px; touch-action: manipulation; }
+#panel-3d .seoul3d-btn[aria-pressed="true"] { background: var(--accent, #1a415f); color: var(--accent-ink, #fff); border-color: var(--accent, #1a415f); }
+#panel-3d .seoul3d-zoom { font-size: 1.1rem; font-weight: 700; }
+#panel-3d .seoul3d-label { font-weight: 700; }
+#panel-3d .scene3d-stage { cursor: grab; }
+.seoul3d-overlay {
+  position: fixed; inset: 0; z-index: 1200;
+  display: flex; align-items: center; justify-content: center;
+  padding: 12px; background: rgba(9, 9, 11, 0.45);
+}
+.seoul3d-overlay[hidden] { display: none; }
+.seoul3d-card {
+  width: min(560px, 100%); max-height: min(84vh, 680px); overflow-y: auto; overflow-x: hidden;
+  background: var(--surface, #fff); color: var(--ink, #111); border: 1px solid var(--border, #e4e4e7);
+  border-radius: 14px; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28); padding: 14px 16px; box-sizing: border-box;
+  animation: seoul3d-pop 0.22s ease-out;
+}
+.seoul3d-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: sticky; top: -14px; background: var(--surface, #fff); padding-top: 2px; }
+.seoul3d-card-head h3 { margin: 0; font-size: 1.05rem; min-width: 0; overflow-wrap: anywhere; }
+.seoul3d-close { min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid var(--border, #e4e4e7); background: transparent; color: inherit; font-size: 1.1rem; cursor: pointer; flex: none; }
+.seoul3d-favcount { margin: 4px 0 8px; font-size: 0.85rem; }
+.seoul3d-phrases { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.seoul3d-phrase { border: 1px solid var(--border, #e4e4e7); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+.seoul3d-ko { font-size: 1.15rem; font-weight: 700; overflow-wrap: anywhere; }
+.seoul3d-zh { margin-top: 2px; overflow-wrap: anywhere; }
+.seoul3d-pron, .seoul3d-tip { margin-top: 4px; font-size: 0.85rem; color: var(--muted, #52525b); overflow-wrap: anywhere; }
+.seoul3d-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.seoul3d-act { min-height: 44px; min-width: 44px; flex: 1 1 auto; }
+.seoul3d-act[aria-pressed="true"] { border-color: #e0a800; }
+@keyframes seoul3d-pop { from { transform: translateY(8px) scale(0.98); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .seoul3d-card { animation: none; } }
+@media (max-width: 480px) {
+  .seoul3d-overlay { align-items: flex-end; padding: 0; }
+  .seoul3d-card { width: 100%; border-radius: 14px 14px 0 0; max-height: 82vh; }
+}

@@ -7402,7 +7402,7 @@ function videoDataLoadFailedHTML() {
     + ' <a href="https://krdict.korean.go.kr/" target="_blank" rel="noopener noreferrer">국립국어원 《한국어기초사전》</a>'
     + esc(t('dictCreditAfter'))+'</p></div>';
 }
-const SCENE3D_ASSET_V = '20261210s';
+const SCENE3D_ASSET_V = '20261212f';
 let scene3dController = null;
 let scene3dImportPromise = null;
 let scene3dDataPromise = null;
@@ -7433,7 +7433,6 @@ function renderScene3d() {
   const el = document.getElementById('panel-3d');
   if (!el) return;
   disposeScene3d();
-  const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   el.innerHTML = '<div class="card scene3d-shell"><h2>'+esc(t('scene3dTitle'))+'</h2>'
     +'<p class="muted">'+esc(t('scene3dLead'))+'</p>'
     +'<div class="chip-row" role="tablist">'
@@ -7463,20 +7462,19 @@ function renderScene3d() {
       ensureScene3dModule().then(function (mod) {
         if (currentPanel !== '3d') return;
         fb.innerHTML = mod.buildScene3dFallbackHTML(pack, scene3dApi());
+        if (typeof mod.mountSeoulFallback === 'function') mod.mountSeoulFallback(fb, scene3dApi());
         installKoSpeakDelegation();
       });
     });
   }
 
-  if (reduced) {
-    mountScene3dFallback();
-    return;
-  }
-
+  // 减少动效时仍显示 3D（镜头瞬切、无待机动画）；无 WebGL 或上下文丢失时才降级为卡片。
   ensureScene3dModule().then(function (mod) {
     if (currentPanel !== '3d') return;
-    scene3dController = mod.createScene3D(el, scene3dApi());
-    if (!scene3dController || typeof scene3dController.dispose !== 'function') {
+    const api3d = scene3dApi();
+    api3d.fallback = mountScene3dFallback;
+    scene3dController = mod.createScene3D(el, api3d);
+    if (!scene3dController || typeof scene3dController.dispose !== 'function' || scene3dController.failed) {
       mountScene3dFallback();
     }
   }).catch(function () { mountScene3dFallback(); });
