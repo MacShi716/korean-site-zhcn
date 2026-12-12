@@ -1601,3 +1601,64 @@ body :is(.practice-scroll, .practice-row) :is(button, [role="button"]):not(.them
   background: var(--primary-soft);
   box-shadow: inset 2px 0 0 var(--primary);
 }
+
+
+/* ------------------------------------------------------------------ *
+ * 1212 a11y: 跳到正文 / 读屏专用文字 / 统一焦点环 / 移动端触控热区
+ * ------------------------------------------------------------------ */
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -200px;
+  z-index: 10000;
+  padding: 10px 16px;
+  min-height: 44px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: var(--surface, #fff);
+  color: var(--primary);
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .18);
+  text-decoration: none;
+}
+.skip-link:focus,
+.skip-link:focus-visible { top: 8px; outline: 3px solid color-mix(in srgb, var(--focus) 68%, transparent); outline-offset: 2px; }
+#main-content:focus { outline: none; }
+#main-content:focus-visible { outline: 2px dashed color-mix(in srgb, var(--focus) 50%, transparent); outline-offset: 4px; }
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+:is(a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--focus) 68%, transparent);
+  outline-offset: 2px;
+}
+/* 触控热区：不改布局尺寸（不影响首屏和练习头部三行），用透明 ::after 把可点区域纵向扩到至少 44px；
+ * 语言滑块（#ui-lang-seg）有自己的拖动区，不加 ::after，以免影响滑块宽度测量。 */
+@media (max-width: 860px), (pointer: coarse) {
+  .nav-toggle,
+  .auth-top-btn,
+  .back-link,
+  #panel-practice :is(.btn, .chip, .choice-opt, .tile),
+  .panel :is(.speak-btn, .gloss-speak) {
+    position: relative;
+  }
+  .nav-toggle::after,
+  .auth-top-btn::after,
+  .back-link::after,
+  #panel-practice :is(.btn, .chip, .choice-opt, .tile)::after,
+  .panel :is(.speak-btn, .gloss-speak)::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 100%;
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+    background: transparent;
+  }
+  .nav-toggle { min-width: 44px; }
+  #main-nav :is(button, a) { min-height: 44px; }
+}
+

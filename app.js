@@ -97,6 +97,8 @@ const I18N = {
     saveProfile: "保存档案",
     nav_browse: "词库",
     nav_hanja_roots: "汉字词根",
+    nav_sentence_lab: "造句听写",
+    reviewSentenceGo: "去「造句听写」重练这句",
     nav_nebula: "学习星云",
     nav_practice: "练习",
     nav_dictation: "听写",
@@ -2213,7 +2215,7 @@ function bindPanelJumps(root) {
 const RESUME_KEY = 'korean_site_resume_v1';
 const RESUMABLE_PANELS = {
   grammar:1, 'hangul-basics':1, 'hanja-roots':1, browse:1, 'review-hub':1, review:1, daily:1, video:1, '3d':1,
-  'topik-mock':1, favorites:1, materials:1
+  'topik-mock':1, favorites:1, materials:1, 'sentence-lab':1
 };
 let resumeBooting = true;
 let resumeDismissed = false;
@@ -2341,6 +2343,7 @@ function showPanel(id) {
     'hangul-basics': renderHangulBasics,
     '3d': renderScene3d,
     'topik-mock': renderTopikMock,
+    'sentence-lab': renderSentenceLab,
   };
   (renderers[id]||function(){})();
 }
@@ -3198,7 +3201,7 @@ function renderQuizView(el) {
       +'<div class="field"><input id="q-input" class="dict-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="한국어"></div>'
       +'<div class="row"><button type="button" class="btn" id="q-check">'+esc(t('check'))+'</button>'
       +'<button type="button" class="btn secondary" id="q-skip">'+esc(t('skip'))+'</button></div>'
-      +'<div id="q-feedback" style="margin-top:10px"></div>';
+      +'<div id="q-feedback" role="status" aria-live="polite" style="margin-top:10px"></div>';
   }
   // per-item repeat control
   body += '<div class="field" style="margin-top:14px"><label>'+esc(t('repeatThis'))+'</label>'
@@ -3377,7 +3380,7 @@ function renderDictation() {
     +'<input id="d-input" class="dict-input" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(dictDraft)+'"></div>'
     +'<button type="button" class="btn block" id="d-submit"'+(dictDraft.trim() && !(dictAttempt && dictAttempt.id===it.id) ? '' : ' disabled')+'>'+esc(t('check'))+'</button>'
     + (dictAttempt && dictAttempt.id===it.id ? '<button type="button" class="btn" id="d-next-session">'+esc(t('tileNext'))+'</button>' : '')
-    +'<div id="d-feedback" style="margin-top:12px"></div>'
+    +'<div id="d-feedback" role="status" aria-live="polite" style="margin-top:12px"></div>'
     +'</div>';
 
   const play = () => speakKo(it.ko);
@@ -3697,7 +3700,7 @@ function renderReviewHub() {
 let reviewQuiz = null;
 
 function reviewPanelLabel(panel) {
-  const map = { 'hanja-roots': 'nav_hanja_roots', practice: 'nav_practice', grammar: 'nav_grammar', 'hangul-basics': 'nav_hangul_basics', 'topik-mock': 'nav_topik_mock' };
+  const map = { 'hanja-roots': 'nav_hanja_roots', practice: 'nav_practice', grammar: 'nav_grammar', 'hangul-basics': 'nav_hangul_basics', 'topik-mock': 'nav_topik_mock', 'sentence-lab': 'nav_sentence_lab' };
   const key = map[panel];
   return key ? t(key) : panel;
 }
@@ -3762,6 +3765,18 @@ function paintReviewQuestion(mount, stored, round) {
     });
     return;
   }
+  if (stored.panel === 'sentence-lab') {
+    const sid = String(stored.itemId || '');
+    mount.innerHTML = meta + '<div class="card practice-question"><p>'+esc(t('nav_sentence_lab'))+'</p>'
+      + (stored.answer ? '<p>'+koTextHTML(String(stored.answer))+'</p>' : '')
+      + '<div class="row"><button type="button" class="btn" id="review-sentence-go">'+esc(t('reviewSentenceGo'))+'</button>'
+      + '<button type="button" class="btn secondary" id="review-skip">'+esc(t('reviewNext'))+'</button></div></div>';
+    const go = document.getElementById('review-sentence-go');
+    if (go) go.onclick = function () { sentenceLabFocusId = sid; showPanel('sentence-lab'); };
+    const sk = document.getElementById('review-skip');
+    if (sk) sk.onclick = function () { reviewAdvanceQueue(); };
+    return;
+  }
   const gspec = stored.prompt || {};
   if (gspec.kind === 'mcq' || gspec.kind === 'fill') {
     mount.innerHTML = meta + reviewGenericQuestionHTML(stored, round);
@@ -3803,7 +3818,7 @@ function reviewHanjaQuestionHTML(q, mode, round) {
   }
   body += '<div class="row" style="margin-top:10px"><button type="button" class="btn" id="review-check"'+(round.picked && !round.checked ? '' : ' disabled')+'>'+esc(t('reviewCheck'))+'</button>';
   if (round.checked) body += '<button type="button" class="btn" id="review-next">'+esc(t('reviewNext'))+'</button>';
-  body += '</div><div id="review-result"></div></div>';
+  body += '</div><div id="review-result" role="status" aria-live="polite"></div></div>';
   return body;
 }
 
@@ -3881,7 +3896,7 @@ function reviewCheckRowHTML(round, opts) {
   const canCheck = !round.checked && (spelling ? true : !!round.picked);
   let h = '<div class="row" style="margin-top:10px"><button type="button" class="btn" id="review-check"'+(canCheck ? '' : ' disabled')+'>'+esc(t('reviewCheck'))+'</button>';
   if (round.checked) h += '<button type="button" class="btn" id="review-next">'+esc(t('reviewNext'))+'</button>';
-  h += '</div><div id="review-result"></div>';
+  h += '</div><div id="review-result" role="status" aria-live="polite"></div>';
   return h;
 }
 
@@ -5496,7 +5511,7 @@ function renderAll() {
 const KNOWN_ENTRY_PANELS = {
   about:1, features:1, 'login-help':1, 'ai-help':1, 'site-status':1,
   browse:1, 'hanja-roots':1, 'hangul-basics':1, practice:1, dictation:1, grammar:1, compose:1, mistakes:1,
-  'grammar-ex':1, review:1, daily:1, 'review-hub':1, translate:1, favorites:1, materials:1, settings:1, ai:1, video:1, '3d':1, 'topik-mock':1,
+  'grammar-ex':1, review:1, daily:1, 'review-hub':1, translate:1, favorites:1, materials:1, settings:1, ai:1, video:1, '3d':1, 'topik-mock':1, 'sentence-lab':1,
 };
 const KNOWN_ENTRY_MODES = { tiles:1, match:1, dictation:1, grammar:1, quiz:1, choice:1, reading:1, 'hanja-pick-word':1, 'hanja-pick-root':1 };
 function bootEntry() {
@@ -6311,7 +6326,7 @@ function renderHanjaExercise() {
   html += '</div><div class="row" style="margin-top:10px">'
     +'<button type="button" class="btn" id="hanja-check"'+(hanjaRound.picked && !hanjaRound.checked ? '' : ' disabled')+'>'+esc(t('check'))+'</button>'
     +(hanjaRound.checked ? '<button type="button" class="btn" id="hanja-next">'+esc(t('tileNext'))+'</button>' : '')
-    +'</div><div id="hanja-result"></div></div>';
+    +'</div><div id="hanja-result" role="status" aria-live="polite"></div></div>';
   body.innerHTML = html;
   body.querySelectorAll('.hanja-opt, .choice-opt').forEach(function (btn) {
     btn.onclick = function () {
@@ -6663,7 +6678,7 @@ function renderGradedChoice() {
     + '</div><div class="row" style="margin-top:10px">'
     + '<button type="button" class="btn" id="choice-check"'+(choiceRound.picked && !choiceRound.checked ? '' : ' disabled')+'>'+esc(t('check'))+'</button>'
     + (choiceRound.checked ? '<button type="button" class="btn" id="choice-next">'+esc(t('tileNext'))+'</button>' : '')
-    + '</div><div id="choice-result"></div></div>';
+    + '</div><div id="choice-result" role="status" aria-live="polite"></div></div>';
   body.querySelectorAll('.choice-opt').forEach(function (btn) {
     btn.onclick = function () {
       if (choiceRound.checked) return;
@@ -6716,7 +6731,7 @@ function renderReading() {
     + '</div><div class="row" style="margin-top:10px">'
     + '<button type="button" class="btn" id="choice-check"'+(readingRound.picked && !readingRound.checked ? '' : ' disabled')+'>'+esc(t('check'))+'</button>'
     + (readingRound.checked ? '<button type="button" class="btn" id="choice-next">'+esc(t('tileNext'))+'</button>' : '')
-    + '</div><div id="choice-result"></div></div>';
+    + '</div><div id="choice-result" role="status" aria-live="polite"></div></div>';
   body.querySelectorAll('.choice-opt').forEach(function (btn) {
     btn.onclick = function () {
       if (readingRound.checked) return;
@@ -6768,7 +6783,7 @@ function renderGradedTile() {
     + '<div class="row" style="margin-top:10px">'
     + '<button type="button" class="btn" id="tile-check"'+(gradedTileRound.picked.length && !gradedTileRound.checked ? '' : ' disabled')+'>'+esc(t('check'))+'</button>'
     + (gradedTileRound.checked ? '<button type="button" class="btn" id="tile-next">'+esc(t('tileNext'))+'</button>' : '')
-    + '</div><div id="tile-result"></div></div>';
+    + '</div><div id="tile-result" role="status" aria-live="polite"></div></div>';
   body.querySelectorAll('[data-tile]').forEach(function (btn) {
     btn.onclick = function () {
       if (gradedTileRound.checked) return;
@@ -6877,7 +6892,7 @@ function renderGradedMatch() {
     + '<div class="row" style="margin-top:10px">'
     + '<button type="button" class="btn" id="match-check"'+(ready ? '' : ' disabled')+'>'+esc(t('check'))+'</button>'
     + (gradedMatchRound.checked ? '<button type="button" class="btn" id="match-next">'+esc(t('tileNext'))+'</button>' : '')
-    + '</div><div id="match-result"></div></div>';
+    + '</div><div id="match-result" role="status" aria-live="polite"></div></div>';
   startGradedMatchTimer(item);
   document.getElementById('match-timed-toggle').onclick = function () {
     matchTimed = !gradedMatchRound.timed;
@@ -6934,7 +6949,7 @@ function renderGradedDictation() {
     + '<input id="d-input" class="dict-input" autocomplete="off" value="'+esc(dictDraft)+'"></div>'
     + '<button type="button" class="btn block" id="d-submit"'+(dictDraft.trim() && !answered ? '' : ' disabled')+'>'+esc(t('check'))+'</button>'
     + (answered ? '<button type="button" class="btn" id="d-next-session">'+esc(t('tileNext'))+'</button>' : '')
-    + '<div id="d-feedback"></div></div>';
+    + '<div id="d-feedback" role="status" aria-live="polite"></div></div>';
   const play = function () { speakKo(item.speechTextKo); };
   document.getElementById('d-play').onclick = play;
   const input = document.getElementById('d-input');
@@ -7005,7 +7020,7 @@ function renderPicWord() {
     + '<div class="row" style="margin-top:10px">'
     + '<button type="button" class="btn" id="pic-check"'+(picRound.picked && !picRound.checked ? '' : ' disabled')+'>'+esc(t('check'))+'</button>'
     + (picRound.checked ? '<button type="button" class="btn" id="pic-next">'+esc(t('tileNext'))+'</button>' : '')
-    + '</div><div id="pic-result"></div></div>';
+    + '</div><div id="pic-result" role="status" aria-live="polite"></div></div>';
   document.getElementById('pic-play').onclick = function () { speakKo(item.pronunciationKo || item.headwordKo); };
   body.querySelectorAll('.pic-opt').forEach(function (btn) {
     btn.onclick = function () {
@@ -7053,7 +7068,7 @@ function renderPicWordReverse() {
     + '<div class="row" style="margin-top:10px">'
     + '<button type="button" class="btn" id="picrev-check"'+(picReverseRound.picked && !picReverseRound.checked ? '' : ' disabled')+'>'+esc(t('check'))+'</button>'
     + (picReverseRound.checked ? '<button type="button" class="btn" id="picrev-next">'+esc(t('tileNext'))+'</button>' : '')
-    + '</div><div id="picrev-result"></div></div>';
+    + '</div><div id="picrev-result" role="status" aria-live="polite"></div></div>';
   body.querySelectorAll('.word-opt').forEach(function (btn) {
     btn.onclick = function () {
       if (picReverseRound.checked) return;
@@ -7100,7 +7115,7 @@ function renderListenMeaning() {
     + '<div class="row" style="margin-top:10px">'
     + '<button type="button" class="btn" id="listen-check"'+(listenRound.picked && !listenRound.checked ? '' : ' disabled')+'>'+esc(t('check'))+'</button>'
     + (listenRound.checked ? '<button type="button" class="btn" id="listen-next">'+esc(t('tileNext'))+'</button>' : '')
-    + '</div><div id="listen-result"></div></div>';
+    + '</div><div id="listen-result" role="status" aria-live="polite"></div></div>';
   document.getElementById('listen-play').onclick = function () { speakKo(item.pronunciationKo || item.headwordKo); };
   body.querySelectorAll('.gloss-opt').forEach(function (btn) {
     btn.onclick = function () {
@@ -7184,7 +7199,7 @@ function renderSpelling() {
     + '<div class="row" style="margin-top:10px">'
     + '<button type="button" class="btn" id="spell-check"'+(!spellRound.checked && ready ? '' : ' disabled')+'>'+esc(t('check'))+'</button>'
     + (spellRound.checked ? '<button type="button" class="btn" id="spell-next">'+esc(t('tileNext'))+'</button>' : '')
-    + '</div><div id="spell-result"></div></div>';
+    + '</div><div id="spell-result" role="status" aria-live="polite"></div></div>';
   document.getElementById('spell-play').onclick = function () { speakKo(item.pronunciationKo || item.headwordKo); };
   const input = document.getElementById('spell-input');
   if (input) {
@@ -7271,7 +7286,7 @@ function renderFlashcard() {
     + (!flashRound.checked ? '<button type="button" class="btn secondary" id="flash-known">'+esc(t('flashKnown'))+'</button>'
       + '<button type="button" class="btn ghost" id="flash-unknown">'+esc(t('flashUnknown'))+'</button>' : '')
     + (flashRound.checked ? '<button type="button" class="btn" id="flash-next">'+esc(t('tileNext'))+'</button>' : '')
-    + '</div><div id="flash-result"></div></div>';
+    + '</div><div id="flash-result" role="status" aria-live="polite"></div></div>';
   const input = document.getElementById('flash-input');
   if (input) {
     input.oninput = function () {
@@ -7457,6 +7472,44 @@ function renderTopikMock() {
     else setTimeout(tick, 50);
   };
   setTimeout(tick, 50);
+}
+/* 造句听写：模块脚本、样式和题库都在第一次打开这个面板时才加载（首页冷启动不请求）。 */
+let sentenceLabApi = null;
+let sentenceLabLoading = null;
+let sentenceLabFocusId = '';
+function ensureSentenceLabCss() {
+  if (document.getElementById('sentence-lab-css')) return;
+  const link = document.createElement('link');
+  link.id = 'sentence-lab-css';
+  link.rel = 'stylesheet';
+  link.href = siteAsset('sentence-lab.css?v=20261212b');
+  document.head.appendChild(link);
+}
+function renderSentenceLab() {
+  const el = document.getElementById('panel-sentence-lab');
+  if (!el) return;
+  ensureSentenceLabCss();
+  const focusId = sentenceLabFocusId;
+  sentenceLabFocusId = '';
+  const deps = {
+    esc: esc,
+    uiLang: function () { return state.uiLang || 'zh'; },
+    onAnswer: function (ev) { recordPanelAnswer(ev); },
+    base: siteAsset(''),
+    focusItemId: focusId,
+  };
+  if (!sentenceLabLoading) {
+    el.innerHTML = '<div class="card"><p class="muted" role="status" aria-live="polite">…</p></div>';
+    sentenceLabLoading = import(siteAsset('sentence-lab.mjs?v=20261212b')).catch(function (e) { sentenceLabLoading = null; throw e; });
+  }
+  sentenceLabLoading.then(function (mod) {
+    if (currentPanel !== 'sentence-lab') return;
+    sentenceLabApi = mod.mountSentenceLab(el, deps);
+    window.__sentenceLab = sentenceLabApi;
+  }).catch(function (e) {
+    console.warn('sentence lab load failed', e);
+    el.innerHTML = '<div class="card"><p class="result-bad" role="status" aria-live="polite">'+esc(t('loadFailed') !== 'loadFailed' ? t('loadFailed') : '加载失败，请刷新重试。')+'</p></div>';
+  });
 }
 function renderVideo() {
   const el = document.getElementById('panel-video');
@@ -8202,7 +8255,7 @@ function renderTileMode() {
     + '<button type="button" class="btn ghost" id="tile-reset"'+(tileRound.checked ? ' disabled' : '')+'>'+esc(t('tileReset'))+'</button>'
     + (tileRound.checked ? '<button type="button" class="btn" id="tile-next">'+esc(t('tileNext'))+'</button>' : '')
     + '</div>'
-    + '<div id="tile-result"></div>'
+    + '<div id="tile-result" role="status" aria-live="polite"></div>'
     + '</div>'
     + (session ? '' : '<div class="card" id="free-write"><h3>'+esc(t('freeWriteTitle'))+'</h3>'
     + '<p class="muted">'+esc(t('freeWriteNote'))+'</p>'
@@ -8383,7 +8436,7 @@ function renderMatchMode() {
     + '<button type="button" class="btn ghost" id="match-reset"'+(matchRound.checked ? ' disabled' : '')+'>'+esc(t('tileReset'))+'</button>'
     + (matchRound.checked ? '<button type="button" class="btn" id="match-next">'+esc(t('tileNext'))+'</button>' : '')
     + '</div>'
-    + '<div id="match-result"></div></div>';
+    + '<div id="match-result" role="status" aria-live="polite"></div></div>';
   body.querySelectorAll('.match-item').forEach(function (btn) {
     btn.onclick = function () {
       if (matchRound.checked) return;
@@ -8510,7 +8563,7 @@ function renderGrammarExercise() {
     + '<div class="row" style="margin-top:8px">'
     + '<button type="button" class="btn" id="gex-check"'+((gex.pending || gex.checked) && !gex.checked ? '' : ' disabled')+'>'+esc(t('check'))+'</button>'
     + (gex.checked ? '<button type="button" class="btn" id="gex-next">'+esc(t('tileNext'))+'</button>' : '')
-    + '</div><div id="gex-result"></div>'
+    + '</div><div id="gex-result" role="status" aria-live="polite"></div>'
     + '</div>';
   if (!gex.checked) {
     body.querySelectorAll('.choice').forEach(function (btn) {

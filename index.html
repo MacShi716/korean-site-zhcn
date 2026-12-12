@@ -560,18 +560,19 @@ body.draft-return-open { padding-bottom: 72px; }
 .hangul-example { margin-top: 6px; font-size: 0.9rem; }
 
 </style>
-<link rel="stylesheet" href="theme.css?v=20261210s">
+<link rel="stylesheet" href="theme.css?v=20261212b">
 <link rel="stylesheet" href="golden-ratio.css?v=20261209a">
 <link rel="stylesheet" href="scene3d/scene3d.css?v=20261210s">
 <link rel="stylesheet" href="daily-goal.css?v=20261207d">
 <link rel="stylesheet" href="today-learning.css?v=20261212a">
 <link rel="stylesheet" href="grammar-panel.css?v=20261209b">
 <link rel="stylesheet" href="topik-mock.css?v=20261209a">
-<script src="site-nav.js?v=20261212a"></script>
+<script src="site-nav.js?v=20261212b"></script>
 <script src="theme.js?v=20261207d" defer></script>
 <script type="module" src="daily-goal-client.mjs?v=20261207d"></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">跳到正文</a>
 <h1 class="seo-h1" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">동행 · Together 中文韩语学习站</h1>
 <div class="app-header">
   <div class="header-row">
@@ -587,7 +588,7 @@ body.draft-return-open { padding-bottom: 72px; }
   </div>
 </div>
 
-<main class="main">
+<main class="main" id="main-content" tabindex="-1">
   <div class="meaning-toolbar"><div class="chip-row" id="meaning-toggles"></div></div>
   <!-- ABOUT (short intro) -->
   <section class="panel" id="panel-about" data-panel="about"></section>
@@ -635,10 +636,12 @@ body.draft-return-open { padding-bottom: 72px; }
   <!-- 3D INTERACTIVE -->
   <section class="panel" id="panel-3d" data-panel="3d"></section>
   <section class="panel" id="panel-topik-mock" data-panel="topik-mock"></section>
+  <!-- SENTENCE LAB: 造句听写（模块与题库按需加载） -->
+  <section class="panel" id="panel-sentence-lab" data-panel="sentence-lab"></section>
 </main>
 <footer class="site-foot" id="site-foot"></footer>
 
-<nav class="nav" id="main-nav"></nav>
+<nav class="nav" id="main-nav" aria-label="主导航"></nav>
 <div class="nav-backdrop" id="nav-backdrop"></div>
 <div class="toast" id="toast"></div>
 <div class="auth-gate" id="auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden></div>
@@ -665,7 +668,7 @@ body.draft-return-open { padding-bottom: 72px; }
   } catch (e) { /* private mode: app.js loads it on demand */ }
 })();
 </script>
-<script src="app.js?v=20261212a"></script>
+<script src="app.js?v=20261212b"></script>
 <script type="module">
   import { createHangulBasicsPanel } from "./hangul-basics-core.mjs";
   window.__hangulBasicsInit = function () {

@@ -92,6 +92,8 @@ window.__I18N_EN = {
     saveProfile: "Save profile",
     nav_browse: "Browse",
     nav_hanja_roots: "Hanja roots",
+    nav_sentence_lab: "Sentence lab",
+    reviewSentenceGo: "Practice this sentence in Sentence lab",
     nav_nebula: "Learning nebula",
     nav_practice: "Practice",
     nav_dictation: "Dictation",
