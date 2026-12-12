@@ -1634,11 +1634,11 @@ body :is(.practice-scroll, .practice-row) :is(button, [role="button"]):not(.them
   outline: 3px solid color-mix(in srgb, var(--focus) 68%, transparent);
   outline-offset: 2px;
 }
-/* 触控热区：不改布局尺寸（不影响首屏和练习头部三行），用透明 ::after 把可点区域扩到至少 44×44。 */
+/* 触控热区：不改布局尺寸（不影响首屏和练习头部三行），用透明 ::after 把可点区域纵向扩到至少 44px；
+ * 语言滑块（#ui-lang-seg）有自己的拖动区，不加 ::after，以免影响滑块宽度测量。 */
 @media (max-width: 860px), (pointer: coarse) {
   .nav-toggle,
   .auth-top-btn,
-  #ui-lang-seg button,
   .back-link,
   #panel-practice :is(.btn, .chip, .choice-opt, .tile),
   .panel :is(.speak-btn, .gloss-speak) {
@@ -1646,7 +1646,6 @@ body :is(.practice-scroll, .practice-row) :is(button, [role="button"]):not(.them
   }
   .nav-toggle::after,
   .auth-top-btn::after,
-  #ui-lang-seg button::after,
   .back-link::after,
   #panel-practice :is(.btn, .chip, .choice-opt, .tile)::after,
   .panel :is(.speak-btn, .gloss-speak)::after {
@@ -1654,7 +1653,7 @@ body :is(.practice-scroll, .practice-row) :is(button, [role="button"]):not(.them
     position: absolute;
     left: 50%;
     top: 50%;
-    width: max(100%, 44px);
+    width: 100%;
     height: max(100%, 44px);
     transform: translate(-50%, -50%);
     background: transparent;
