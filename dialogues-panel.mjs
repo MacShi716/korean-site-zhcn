@@ -262,11 +262,15 @@ export function mountDialogues(el, deps = {}) {
     if (!st.recorded) {
       st.recorded = true;
       if (typeof deps.onAnswer === "function") {
-        try { deps.onAnswer({ panel: "dialogues", itemId: "dialogue:" + q.id, ok, prompt: { kind: "dialogue", scene: s.id, id: q.id, q: q.promptKo }, answer: q.options[q.answer] }); } catch (e) { console.warn(e); }
+        try { deps.onAnswer({ fxDone: true, panel: "dialogues", itemId: "dialogue:" + q.id, ok, prompt: { kind: "dialogue", scene: s.id, id: q.id, q: q.promptKo }, answer: q.options[q.answer] }); } catch (e) { console.warn(e); }
       }
     }
     paint();
     const fb = el.querySelector("#dlg-feedback");
+    const fx = (win || globalThis).koreanSiteFeedback;
+    if (fx && typeof fx.answer === "function") {
+      try { fx.answer(ok, { target: () => Array.from(el.querySelectorAll(".is-correct, .is-wrong, .dlg-verdict")) }); } catch { /* ignore */ }
+    }
     if (fb && fb.scrollIntoView) { try { fb.scrollIntoView({ block: "nearest" }); } catch { /* ignore */ } }
   }
 

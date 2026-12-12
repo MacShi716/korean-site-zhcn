@@ -193,14 +193,20 @@ export function mountSentenceLab(el, deps = {}) {
     if (prefs.mode === "compose" && prefs.input === "tiles") answer = st.picked.map((oi) => st.order[oi].text).join(" ");
     else { const inp = el.querySelector("#sl-input"); answer = inp ? inp.value : st.typed; st.typed = answer; }
     st.result = checkSentence(answer, it);
-    if (st.result.status !== SENTENCE_STATUS.EMPTY && !st.recorded) {
+    const graded = st.result.status !== SENTENCE_STATUS.EMPTY;
+    const firstTry = graded && !st.recorded;
+    if (graded && !st.recorded) {
       st.recorded = true;
       if (typeof deps.onAnswer === "function") {
-        try { deps.onAnswer({ panel: "sentence-lab", itemId: "sentence:" + it.id, ok: st.result.ok, prompt: { kind: "sentence", mode: prefs.mode, id: it.id }, answer: it.ko }); } catch (e) { console.warn(e); }
+        try { deps.onAnswer({ fxDone: true, panel: "sentence-lab", itemId: "sentence:" + it.id, ok: st.result.ok, prompt: { kind: "sentence", mode: prefs.mode, id: it.id }, answer: it.ko }); } catch (e) { console.warn(e); }
       }
     }
     paint();
     const fb = el.querySelector("#sl-feedback");
+    const fx = (win || globalThis).koreanSiteFeedback;
+    if (graded && fx && typeof fx.answer === "function") {
+      try { fx.answer(!!st.result.ok, { combo: firstTry, target: () => el.querySelector("#sl-feedback .result-ok, #sl-feedback .result-bad") || el.querySelector("#sl-feedback") }); } catch { /* ignore */ }
+    }
     if (fb && fb.scrollIntoView) { try { fb.scrollIntoView({ block: "nearest" }); } catch { /* ignore */ } }
   }
 

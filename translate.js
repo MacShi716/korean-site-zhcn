@@ -321,7 +321,9 @@
     }
   }
 
-  function toast(message, ms) {
+  function toast(message, ms, sound) {
+    var fb = window.koreanSiteFeedback;
+    if (fb && typeof fb.toast === 'function') { try { fb.toast(message, { ms: ms, sound: sound || false }); return; } catch (e) { /* fall back */ } }
     var node = $('toast');
     if (!node) return;
     node.textContent = message;
@@ -677,7 +679,7 @@
       } else {
         throw new Error('clipboard unavailable');
       }
-      toast(t('trCopied'));
+      toast(t('trCopied'), 0, 'tap');
     } catch (error) {
       var area = document.createElement('textarea');
       area.value = value;
@@ -687,7 +689,7 @@
       document.body.appendChild(area);
       area.select();
       try {
-        if (document.execCommand('copy')) toast(t('trCopied'));
+        if (document.execCommand('copy')) toast(t('trCopied'), 0, 'tap');
         else toast(t('trCopyFail'));
       } catch (copyError) {
         toast(t('trCopyFail'));
@@ -759,7 +761,7 @@
         honorific: !!(els.honorific && els.honorific.checked),
         at: new Date().toISOString()
       });
-      toast(t('trFavSaved'));
+      toast(t('trFavSaved'), 0, 'tap');
     }
     persist();
     updateFavoriteButton();
@@ -962,7 +964,7 @@
         honorific: card.honorific,
         at: new Date().toISOString()
       });
-      toast(t('trFavSaved'));
+      toast(t('trFavSaved'), 0, 'tap');
     }
     persist();
     renderConversation();
