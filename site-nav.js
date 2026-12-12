@@ -48,6 +48,53 @@
     return pack[key] != null ? pack[key] : (LABELS.zh[key] || key);
   }
 
-  global.SITE_NAV = { items: ITEMS, labels: LABELS, hrefFor: hrefFor, label: label };
+  /* 移动端抽屉：菜单按钮的 aria-label 跟界面语言走，按 Esc 关闭。三个页面共用。 */
+  var DRAWER_LABELS = {
+    zh: { open: '打开菜单', close: '关闭菜单' },
+    ko: { open: '메뉴 열기', close: '메뉴 닫기' },
+    en: { open: 'Open menu', close: 'Close menu' }
+  };
+  function uiLang(doc) {
+    var l = String((doc.documentElement && doc.documentElement.lang) || 'zh').toLowerCase();
+    if (l.indexOf('ko') === 0) return 'ko';
+    if (l.indexOf('en') === 0) return 'en';
+    return 'zh';
+  }
+  function drawerLabel(lang, open) {
+    var pack = DRAWER_LABELS[lang] || DRAWER_LABELS.zh;
+    return open ? pack.close : pack.open;
+  }
+  function wireDrawer(doc) {
+    doc = doc || (typeof document !== 'undefined' ? document : null);
+    if (!doc || !doc.body) return false;
+    var toggle = doc.getElementById('nav-toggle');
+    if (!toggle || toggle.getAttribute('data-drawer-wired') === '1') return false;
+    toggle.setAttribute('data-drawer-wired', '1');
+    if (doc.getElementById('main-nav')) toggle.setAttribute('aria-controls', 'main-nav');
+    function paint() {
+      var open = doc.body.classList.contains('nav-open');
+      toggle.setAttribute('aria-label', drawerLabel(uiLang(doc), open));
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    paint();
+    if (typeof MutationObserver !== 'undefined') {
+      new MutationObserver(paint).observe(doc.body, { attributes: true, attributeFilter: ['class'] });
+      new MutationObserver(paint).observe(doc.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    }
+    doc.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' && event.key !== 'Esc') return;
+      if (!doc.body.classList.contains('nav-open')) return;
+      doc.body.classList.remove('nav-open');
+      paint();
+      try { toggle.focus(); } catch (e) { /* ignore */ }
+    });
+    return true;
+  }
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { wireDrawer(document); });
+    else wireDrawer(document);
+  }
+
+  global.SITE_NAV = { items: ITEMS, labels: LABELS, hrefFor: hrefFor, label: label, drawerLabels: DRAWER_LABELS, drawerLabel: drawerLabel, wireDrawer: wireDrawer };
   if (typeof module !== 'undefined' && module.exports) module.exports = global.SITE_NAV;
 })(typeof window !== 'undefined' ? window : globalThis);

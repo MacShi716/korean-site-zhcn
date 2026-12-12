@@ -19,9 +19,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "女子说会议从两点开始。",
-      "explanationEn": "女子说会议从两点开始。",
-      "explanationKo": "女子说会议从两点开始。",
-      "listenScript": "남자: 오늘 회의가 몇 시예요? 여자: 두 시부터예요."
+      "listenScript": "남자: 오늘 회의가 몇 시예요? 여자: 두 시부터예요.",
+      "explanationEn": "The woman says the meeting starts at two o'clock (두 시부터예요).",
+      "explanationKo": "여자가 회의는 두 시부터라고 했습니다."
     },
     {
       "id": "t1-l-02",
@@ -41,9 +41,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "男子说在市政厅前停靠。",
-      "explanationEn": "男子说在市政厅前停靠。",
-      "explanationKo": "男子说在市政厅前停靠。",
-      "listenScript": "여자: 이 버스는 시청에 가요? 남자: 네, 시청 앞에 멈춰요."
+      "listenScript": "여자: 이 버스는 시청에 가요? 남자: 네, 시청 앞에 멈춰요.",
+      "explanationEn": "The man says the bus stops in front of City Hall (시청 앞에 멈춰요).",
+      "explanationKo": "남자가 버스가 시청 앞에 멈춘다고 했습니다."
     },
     {
       "id": "t1-l-03",
@@ -63,9 +63,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "因为下雨女方提议吃面条。",
-      "explanationEn": "因为下雨女方提议吃面条。",
-      "explanationKo": "因为下雨女方提议吃面条。",
-      "listenScript": "남자: 점심 뭐 먹을까요? 여자: 비가 와서 국수 어때요?"
+      "listenScript": "남자: 점심 뭐 먹을까요? 여자: 비가 와서 국수 어때요?",
+      "explanationEn": "Because it is raining, the woman suggests noodles (국수).",
+      "explanationKo": "비가 와서 여자가 국수를 먹자고 제안했습니다."
     },
     {
       "id": "t1-l-04",
@@ -85,9 +85,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "男子建议去警察局。",
-      "explanationEn": "男子建议去警察局。",
-      "explanationKo": "男子建议去警察局。",
-      "listenScript": "여자: 지갑을 잃어버렸어요. 남자: 경찰서에 가 보세요."
+      "listenScript": "여자: 지갑을 잃어버렸어요. 남자: 경찰서에 가 보세요.",
+      "explanationEn": "The man tells her to go to the police station (경찰서에 가 보세요).",
+      "explanationKo": "남자가 경찰서에 가 보라고 했습니다."
     },
     {
       "id": "t1-l-05",
@@ -107,9 +107,9 @@
       ],
       "correctIndex": 2,
       "explanationZh": "女方因腿疼要在家休息。",
-      "explanationEn": "女方因腿疼要在家休息。",
-      "explanationKo": "女方因腿疼要在家休息。",
-      "listenScript": "남자: 주말에 등산 갈래요? 여자: 다리가 아파서 집에 있을게요."
+      "listenScript": "남자: 주말에 등산 갈래요? 여자: 다리가 아파서 집에 있을게요.",
+      "explanationEn": "Her legs hurt, so she will stay home and rest instead of hiking.",
+      "explanationKo": "여자는 다리가 아파서 등산 대신 집에 있겠다고 했습니다."
     },
     {
       "id": "t1-l-06",
@@ -129,9 +129,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "男子建议换大一号的衣服。",
-      "explanationEn": "男子建议换大一号的衣服。",
-      "explanationKo": "男子建议换大一号的衣服。",
-      "listenScript": "여자: 이 옷이 너무 작아요. 남자: 한 치수 큰 걸로 갈아입으세요."
+      "listenScript": "여자: 이 옷이 너무 작아요. 남자: 한 치수 큰 걸로 갈아입으세요.",
+      "explanationEn": "The clothes are too small, so the man says to change into one size bigger.",
+      "explanationKo": "옷이 작아서 남자가 한 치수 큰 옷으로 갈아입으라고 했습니다."
     },
     {
       "id": "t1-l-07",
@@ -151,9 +151,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "女方还没在网上买票。",
-      "explanationEn": "女方还没在网上买票。",
-      "explanationKo": "女方还没在网上买票。",
-      "listenScript": "남자: 영화 표는 샀어요? 여자: 아니요, 인터넷에서 아직 안 샀어요."
+      "listenScript": "남자: 영화 표는 샀어요? 여자: 아니요, 인터넷에서 아직 안 샀어요.",
+      "explanationEn": "She says 아직 안 샀어요 — she has not bought the ticket online yet.",
+      "explanationKo": "여자는 인터넷에서 아직 표를 안 샀다고 했습니다."
     },
     {
       "id": "t1-l-08",
@@ -173,9 +173,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "女方祝生日快乐。",
-      "explanationEn": "女方祝生日快乐。",
-      "explanationKo": "女方祝生日快乐。",
-      "listenScript": "여자: 오늘 생일이에요? 축하해요! 남자: 고마워요."
+      "listenScript": "여자: 오늘 생일이에요? 축하해요! 남자: 고마워요.",
+      "explanationEn": "The woman congratulates him on his birthday, so today is his birthday.",
+      "explanationKo": "여자가 생일을 축하했으므로 오늘은 남자의 생일입니다."
     },
     {
       "id": "t1-l-09",
@@ -195,9 +195,9 @@
       ],
       "correctIndex": 2,
       "explanationZh": "因为近所以走路去。",
-      "explanationEn": "因为近所以走路去。",
-      "explanationKo": "因为近所以走路去。",
-      "listenScript": "남자: 택시를 탈까요? 여자: 가까우니까 걸어가요."
+      "listenScript": "남자: 택시를 탈까요? 여자: 가까우니까 걸어가요.",
+      "explanationEn": "It is close, so they will walk (가까우니까 걸어가요).",
+      "explanationKo": "가까우니까 걸어가자고 했습니다."
     },
     {
       "id": "t1-l-10",
@@ -217,9 +217,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "韩语作业还没做。",
-      "explanationEn": "韩语作业还没做。",
-      "explanationKo": "韩语作业还没做。",
-      "listenScript": "여자: 숙제 다 했어요? 남자: 수학은 했는데 한국어는 아직이에요."
+      "listenScript": "여자: 숙제 다 했어요? 남자: 수학은 했는데 한국어는 아직이에요.",
+      "explanationEn": "He finished math, but the Korean homework is not done yet.",
+      "explanationKo": "수학 숙제는 했지만 한국어 숙제는 아직 안 했습니다."
     },
     {
       "id": "t1-l-11",
@@ -239,9 +239,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "晚上喝咖啡会失眠所以喝茶。",
-      "explanationEn": "晚上喝咖啡会失眠所以喝茶。",
-      "explanationKo": "晚上喝咖啡会失眠所以喝茶。",
-      "listenScript": "남자: 커피 드실래요? 여자: 저녁에 잠이 안 와서 차 마실게요."
+      "listenScript": "남자: 커피 드실래요? 여자: 저녁에 잠이 안 와서 차 마실게요.",
+      "explanationEn": "Coffee in the evening keeps her awake, so she will drink tea.",
+      "explanationKo": "저녁에 커피를 마시면 잠이 안 와서 여자는 차를 마십니다."
     },
     {
       "id": "t1-l-12",
@@ -261,9 +261,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "只开窗不开空调。",
-      "explanationEn": "只开窗不开空调。",
-      "explanationKo": "只开窗不开空调。",
-      "listenScript": "여자: 에어컨 켤까요? 남자: 아직 안 더우니까 창문만 열어요."
+      "listenScript": "여자: 에어컨 켤까요? 남자: 아직 안 더우니까 창문만 열어요.",
+      "explanationEn": "It is not hot yet, so they will only open the window, not turn on the AC.",
+      "explanationKo": "아직 덥지 않아서 에어컨 대신 창문만 엽니다."
     },
     {
       "id": "t1-l-13",
@@ -283,9 +283,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "公交车来晚了。",
-      "explanationEn": "公交车来晚了。",
-      "explanationKo": "公交车来晚了。",
-      "listenScript": "남자: 약속 시간에 늦었네요. 여자: 버스가 늦게 와서요."
+      "listenScript": "남자: 약속 시간에 늦었네요. 여자: 버스가 늦게 와서요.",
+      "explanationEn": "She was late because the bus came late.",
+      "explanationKo": "버스가 늦게 와서 약속에 늦었습니다."
     },
     {
       "id": "t1-l-14",
@@ -305,9 +305,9 @@
       ],
       "correctIndex": 0,
       "explanationZh": "女方提议帮忙拍照。",
-      "explanationEn": "女方提议帮忙拍照。",
-      "explanationKo": "女方提议帮忙拍照。",
-      "listenScript": "여자: 사진 찍어 줄까요? 남자: 네, 여기 서 주세요."
+      "listenScript": "여자: 사진 찍어 줄까요? 남자: 네, 여기 서 주세요.",
+      "explanationEn": "The woman offers to take a photo for him (사진 찍어 줄까요?).",
+      "explanationKo": "여자가 사진을 찍어 주겠다고 했습니다."
     },
     {
       "id": "t1-l-15",
@@ -327,9 +327,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "今天去图书馆学习。",
-      "explanationEn": "今天去图书馆学习。",
-      "explanationKo": "今天去图书馆学习。",
-      "listenScript": "남자: 내일 시험이에요. 여자: 그럼 오늘 도서관에서 공부해요."
+      "listenScript": "남자: 내일 시험이에요. 여자: 그럼 오늘 도서관에서 공부해요.",
+      "explanationEn": "The exam is tomorrow, so they will study at the library today.",
+      "explanationKo": "내일 시험이라서 오늘 도서관에서 공부합니다."
     },
     {
       "id": "t1-l-16",
@@ -349,9 +349,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "有点重。",
-      "explanationEn": "有点重。",
-      "explanationKo": "有点重。",
-      "listenScript": "여자: 이 신발이 편해요? 남자: 조금 무거워요."
+      "listenScript": "여자: 이 신발이 편해요? 남자: 조금 무거워요.",
+      "explanationEn": "The man says the shoes are a little heavy (조금 무거워요).",
+      "explanationKo": "남자는 신발이 조금 무겁다고 했습니다."
     },
     {
       "id": "t1-l-17",
@@ -371,9 +371,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "天空很晴朗。",
-      "explanationEn": "天空很晴朗。",
-      "explanationKo": "天空很晴朗。",
-      "listenScript": "남자: 우산 가져갔어요? 여자: 아니요, 하늘이 맑아요."
+      "listenScript": "남자: 우산 가져갔어요? 여자: 아니요, 하늘이 맑아요.",
+      "explanationEn": "She did not take an umbrella because the sky is clear (맑아요).",
+      "explanationKo": "하늘이 맑아서 우산을 안 가져갔습니다."
     },
     {
       "id": "t1-l-18",
@@ -393,9 +393,9 @@
       ],
       "correctIndex": 1,
       "explanationZh": "在左边尽头。",
-      "explanationEn": "在左边尽头。",
-      "explanationKo": "在左边尽头。",
-      "listenScript": "여자: 엘리베이터가 어디 있어요? 남자: 왼쪽 끝에 있어요."
+      "listenScript": "여자: 엘리베이터가 어디 있어요? 남자: 왼쪽 끝에 있어요.",
+      "explanationEn": "The elevator is at the far left end (왼쪽 끝).",
+      "explanationKo": "엘리베이터는 왼쪽 끝에 있습니다."
     },
     {
       "id": "t1-l-19",
@@ -415,9 +415,9 @@
       ],
       "correctIndex": 2,
       "explanationZh": "周六有空，周五忙。",
-      "explanationEn": "周六有空，周五忙。",
-      "explanationKo": "周六有空，周五忙。",
-      "listenScript": "남자: 이번 주 금요일에 시간 있어요? 여자: 토요일은 되는데 금요일은 바빠요."
+      "listenScript": "남자: 이번 주 금요일에 시간 있어요? 여자: 토요일은 되는데 금요일은 바빠요.",
+      "explanationEn": "She is busy on Friday but free on Saturday.",
+      "explanationKo": "여자는 금요일은 바쁘고 토요일에 시간이 있습니다."
     },
     {
       "id": "t1-l-20",
@@ -437,9 +437,229 @@
       ],
       "correctIndex": 2,
       "explanationZh": "学了三个月。",
-      "explanationEn": "学了三个月。",
-      "explanationKo": "学了三个月。",
-      "listenScript": "여자: 한국어를 배운 지 얼마나 됐어요? 남자: 세 달 됐어요."
+      "listenScript": "여자: 한국어를 배운 지 얼마나 됐어요? 남자: 세 달 됐어요.",
+      "explanationEn": "He has been learning Korean for three months (세 달).",
+      "explanationKo": "남자는 한국어를 배운 지 세 달 됐습니다."
+    },
+    {
+      "id": "t1-l-21",
+      "section": "listening",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "남자：어디 가요? 여자：책을 빌리러 도서관에 가요. 여자는 왜 도서관에 갑니까?",
+      "choices": [
+        "책을 빌리려고",
+        "친구를 만나려고",
+        "밥을 먹으려고",
+        "운동하려고"
+      ],
+      "correctIndex": 0,
+      "explanationZh": "-(으)러 가다 表示目的：她去图书馆是为了借书。",
+      "explanationEn": "-(으)러 가다 marks purpose: she is going to the library to borrow books.",
+      "explanationKo": "'-(으)러 가다'는 목적을 나타냅니다. 여자는 책을 빌리러 도서관에 갑니다.",
+      "listenScript": "남자: 어디 가요? 여자: 책을 빌리러 도서관에 가요."
+    },
+    {
+      "id": "t1-l-22",
+      "section": "listening",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "여자：주말에 뭐 할 거예요? 남자：친구하고 바다에 가기로 했어요. 남자는 주말에 무엇을 합니까?",
+      "choices": [
+        "산에 감",
+        "바다에 감",
+        "집에서 쉼",
+        "회사에 감"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "-기로 하다 表示已经决定：周末和朋友去海边。",
+      "explanationEn": "-기로 하다 means a decision has been made: he will go to the sea with a friend.",
+      "explanationKo": "'-기로 하다'는 결정을 나타냅니다. 남자는 주말에 친구와 바다에 갑니다.",
+      "listenScript": "여자: 주말에 뭐 할 거예요? 남자: 친구하고 바다에 가기로 했어요."
+    },
+    {
+      "id": "t1-l-23",
+      "section": "listening",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "남자：김치를 만들어 본 적이 있어요? 여자：아니요, 한 번도 없어요. 여자는 김치를 만들어 봤습니까?",
+      "choices": [
+        "자주 만듦",
+        "한 번 만듦",
+        "만든 적이 없음",
+        "지금 만들고 있음"
+      ],
+      "correctIndex": 2,
+      "explanationZh": "-(으)ㄴ 적이 없다 表示没有过这种经历：她一次也没做过泡菜。",
+      "explanationEn": "-(으)ㄴ 적이 없다 means 'have never': she has never made kimchi.",
+      "explanationKo": "'-(으)ㄴ 적이 없다'는 경험이 없음을 나타냅니다. 여자는 김치를 한 번도 만든 적이 없습니다.",
+      "listenScript": "남자: 김치를 만들어 본 적이 있어요? 여자: 아니요, 한 번도 없어요."
+    },
+    {
+      "id": "t1-l-24",
+      "section": "listening",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "여자：여기에서 사진을 찍어도 돼요? 남자：아니요, 여기에서는 안 돼요. 여기에서 사진을 찍을 수 있습니까?",
+      "choices": [
+        "찍어도 됨",
+        "찍으면 안 됨",
+        "한 장만 됨",
+        "밤에만 됨"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "问 -아/어도 돼요?（可以吗），男子回答「안 돼요」，所以不能拍照。",
+      "explanationEn": "She asks for permission with -아/어도 돼요?, and he answers 안 돼요, so photos are not allowed.",
+      "explanationKo": "'-아/어도 돼요?'로 허락을 구했는데 남자가 '안 돼요'라고 했으므로 사진을 찍으면 안 됩니다.",
+      "listenScript": "여자: 여기에서 사진을 찍어도 돼요? 남자: 아니요, 여기에서는 안 돼요."
+    },
+    {
+      "id": "t1-l-25",
+      "section": "listening",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "남자：감기에 걸렸어요. 여자：그럼 따뜻한 물을 많이 마시고 일찍 자세요. 여자는 남자에게 무엇을 하라고 합니까?",
+      "choices": [
+        "운동하기",
+        "따뜻한 물을 마시고 일찍 자기",
+        "커피를 마시기",
+        "학교에 가기"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "女子用 -(으)세요 建议他多喝热水、早点睡。",
+      "explanationEn": "Using -(으)세요, she advises him to drink lots of warm water and go to bed early.",
+      "explanationKo": "여자는 '-(으)세요'로 따뜻한 물을 많이 마시고 일찍 자라고 권했습니다.",
+      "listenScript": "남자: 감기에 걸렸어요. 여자: 그럼 따뜻한 물을 많이 마시고 일찍 자세요."
+    },
+    {
+      "id": "t1-l-26",
+      "section": "listening",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "여자：이 사과 얼마예요? 남자：한 개에 천 원이에요. 세 개 사면 이천오백 원이에요. 사과 세 개는 얼마입니까?",
+      "choices": [
+        "천 원",
+        "이천 원",
+        "이천오백 원",
+        "삼천 원"
+      ],
+      "correctIndex": 2,
+      "explanationZh": "一个一千韩元，但买三个是两千五百韩元（有优惠）。",
+      "explanationEn": "One apple is 1,000 won, but three cost 2,500 won as a set price.",
+      "explanationKo": "한 개에 천 원이지만 세 개를 사면 이천오백 원입니다.",
+      "listenScript": "여자: 이 사과 얼마예요? 남자: 한 개에 천 원이에요. 세 개 사면 이천오백 원이에요."
+    },
+    {
+      "id": "t1-l-27",
+      "section": "listening",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "남자：내일 몇 시에 만날까요? 여자：수업이 끝나고 다섯 시에 만나요. 두 사람은 언제 만납니까?",
+      "choices": [
+        "세 시",
+        "네 시",
+        "다섯 시",
+        "여섯 시"
+      ],
+      "correctIndex": 2,
+      "explanationZh": "女子说下课后五点见。",
+      "explanationEn": "She says they will meet at five, after class.",
+      "explanationKo": "여자가 수업이 끝나고 다섯 시에 만나자고 했습니다.",
+      "listenScript": "남자: 내일 몇 시에 만날까요? 여자: 수업이 끝나고 다섯 시에 만나요."
+    },
+    {
+      "id": "t1-l-28",
+      "section": "listening",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "여자：제가 창문을 닫을게요. 남자：고마워요. 좀 추웠어요. 여자는 무엇을 하겠다고 합니까?",
+      "choices": [
+        "문을 엶",
+        "창문을 닫음",
+        "에어컨을 켬",
+        "옷을 입음"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "-(으)ㄹ게요 表示说话人的承诺：她来关窗。",
+      "explanationEn": "-(으)ㄹ게요 is the speaker's promise: she will close the window.",
+      "explanationKo": "'-(으)ㄹ게요'는 말하는 사람의 약속입니다. 여자가 창문을 닫겠다고 했습니다.",
+      "listenScript": "여자: 제가 창문을 닫을게요. 남자: 고마워요. 좀 추웠어요."
+    },
+    {
+      "id": "t1-l-29",
+      "section": "listening",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "남자：우체국이 어디에 있어요? 여자：은행 옆에 있어요. 우체국은 어디에 있습니까?",
+      "choices": [
+        "은행 옆",
+        "학교 앞",
+        "병원 뒤",
+        "시장 안"
+      ],
+      "correctIndex": 0,
+      "explanationZh": "邮局在银行旁边（은행 옆）。",
+      "explanationEn": "The post office is next to the bank (은행 옆).",
+      "explanationKo": "우체국은 은행 옆에 있습니다.",
+      "listenScript": "남자: 우체국이 어디에 있어요? 여자: 은행 옆에 있어요."
+    },
+    {
+      "id": "t1-l-30",
+      "section": "listening",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "여자：한국어 수업이 어때요? 남자：조금 어렵지만 재미있어요. 남자는 수업에 대해 어떻게 생각합니까?",
+      "choices": [
+        "쉽고 지루함",
+        "어렵지만 재미있음",
+        "너무 어려워서 싫음",
+        "재미없음"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "-지만 表转折：有点难，但很有意思。",
+      "explanationEn": "-지만 shows contrast: the class is a little hard but fun.",
+      "explanationKo": "'-지만'은 대조를 나타냅니다. 수업이 조금 어렵지만 재미있다고 했습니다.",
+      "listenScript": "여자: 한국어 수업이 어때요? 남자: 조금 어렵지만 재미있어요."
     }
   ]
 }

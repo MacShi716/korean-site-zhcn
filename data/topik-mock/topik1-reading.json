@@ -19,8 +19,8 @@
       ],
       "correctIndex": 1,
       "explanationZh": "早起、运动、吃早饭。",
-      "explanationEn": "早起、运动、吃早饭。",
-      "explanationKo": "早起、运动、吃早饭。"
+      "explanationEn": "The writer gets up early, exercises, then eats a simple breakfast.",
+      "explanationKo": "'저'는 일찍 일어나서 운동을 하고 아침을 먹습니다."
     },
     {
       "id": "t1-r-02",
@@ -40,8 +40,8 @@
       ],
       "correctIndex": 1,
       "explanationZh": "周六关门。",
-      "explanationEn": "周六关门。",
-      "explanationKo": "周六关门。"
+      "explanationEn": "The text says the shop closes on Saturdays.",
+      "explanationKo": "이 가게는 토요일에 문을 닫는다고 했습니다."
     },
     {
       "id": "t1-r-03",
@@ -61,8 +61,8 @@
       ],
       "correctIndex": 1,
       "explanationZh": "因为更快。",
-      "explanationEn": "因为更快。",
-      "explanationKo": "因为更快。"
+      "explanationEn": "Minsu takes the subway because it is faster.",
+      "explanationKo": "지하철이 더 빠르기 때문에 민수 씨는 지하철을 탑니다."
     },
     {
       "id": "t1-r-04",
@@ -82,8 +82,8 @@
       ],
       "correctIndex": 2,
       "explanationZh": "风很大。",
-      "explanationEn": "风很大。",
-      "explanationKo": "风很大。"
+      "explanationEn": "The window was closed because the wind was strong.",
+      "explanationKo": "바람이 많이 불어서 창문을 닫았습니다."
     },
     {
       "id": "t1-r-05",
@@ -103,8 +103,8 @@
       ],
       "correctIndex": 1,
       "explanationZh": "电影有趣。",
-      "explanationEn": "电影有趣。",
-      "explanationKo": "电影有趣。"
+      "explanationEn": "Two hours passed quickly because the movie was fun.",
+      "explanationKo": "영화가 재미있어서 두 시간이 금방 지나갔습니다."
     },
     {
       "id": "t1-r-06",
@@ -124,8 +124,8 @@
       ],
       "correctIndex": 2,
       "explanationZh": "打折后两千韩元。",
-      "explanationEn": "打折后两千韩元。",
-      "explanationKo": "打折后两千韩元。"
+      "explanationEn": "The book is normally 3,000 won but costs 2,000 won today with the discount.",
+      "explanationKo": "원래 3천 원이지만 오늘은 할인해서 2천 원입니다."
     },
     {
       "id": "t1-r-07",
@@ -145,8 +145,8 @@
       ],
       "correctIndex": 1,
       "explanationZh": "是猫的名字。",
-      "explanationEn": "是猫的名字。",
-      "explanationKo": "是猫的名字。"
+      "explanationEn": "나비 is the name of the writer's cat.",
+      "explanationKo": "'나비'는 고양이의 이름입니다."
     },
     {
       "id": "t1-r-08",
@@ -166,8 +166,8 @@
       ],
       "correctIndex": 1,
       "explanationZh": "不能拍照。",
-      "explanationEn": "不能拍照。",
-      "explanationKo": "不能拍照。"
+      "explanationEn": "Photography is not allowed in the museum.",
+      "explanationKo": "박물관에서는 사진 촬영을 할 수 없습니다."
     },
     {
       "id": "t1-r-09",
@@ -187,8 +187,8 @@
       ],
       "correctIndex": 1,
       "explanationZh": "在自动售票机买票。",
-      "explanationEn": "在自动售票机买票。",
-      "explanationKo": "在自动售票机买票。"
+      "explanationEn": "Tickets are bought from the vending machine.",
+      "explanationKo": "표는 자동판매기에서 삽니다."
     },
     {
       "id": "t1-r-10",
@@ -208,8 +208,8 @@
       ],
       "correctIndex": 2,
       "explanationZh": "改到下周一。",
-      "explanationEn": "改到下周一。",
-      "explanationKo": "改到下周一。"
+      "explanationEn": "Today's meeting was cancelled and will be held next Monday.",
+      "explanationKo": "회의가 취소되어 다음 주 월요일에 다시 합니다."
     },
     {
       "id": "t1-r-11",
@@ -229,8 +229,8 @@
       ],
       "correctIndex": 1,
       "explanationZh": "父母寄的。",
-      "explanationEn": "父母寄的。",
-      "explanationKo": "父母寄的。"
+      "explanationEn": "The letter was sent by the writer's parents.",
+      "explanationKo": "편지는 부모님이 보내셨습니다."
     },
     {
       "id": "t1-r-12",
@@ -250,8 +250,8 @@
       ],
       "correctIndex": 1,
       "explanationZh": "特别喜欢泡菜汤。",
-      "explanationEn": "特别喜欢泡菜汤。",
-      "explanationKo": "特别喜欢泡菜汤。"
+      "explanationEn": "Sujin especially likes kimchi stew and eats it often.",
+      "explanationKo": "수진 씨는 특히 김치찌개를 자주 먹습니다."
     },
     {
       "id": "t1-r-13",
@@ -271,8 +271,8 @@
       ],
       "correctIndex": 1,
       "explanationZh": "为了保持地面干净。",
-      "explanationEn": "为了保持地面干净。",
-      "explanationKo": "为了保持地面干净。"
+      "explanationEn": "Shoes are taken off to keep the floor clean.",
+      "explanationKo": "바닥을 깨끗하게 하기 위해 신발을 벗습니다."
     },
     {
       "id": "t1-r-14",
@@ -292,8 +292,8 @@
       ],
       "correctIndex": 1,
       "explanationZh": "要带运动服。",
-      "explanationEn": "要带运动服。",
-      "explanationKo": "要带运动服。"
+      "explanationEn": "There is a PE class, so students must bring sportswear.",
+      "explanationKo": "체육 수업이 있어서 운동복을 가져와야 합니다."
     },
     {
       "id": "t1-r-15",
@@ -313,8 +313,8 @@
       ],
       "correctIndex": 1,
       "explanationZh": "免费。",
-      "explanationEn": "免费。",
-      "explanationKo": "免费。"
+      "explanationEn": "The map is free and available at the information center.",
+      "explanationKo": "지도는 무료이고 정보 센터에서 받을 수 있습니다."
     },
     {
       "id": "t1-r-16",
@@ -334,8 +334,8 @@
       ],
       "correctIndex": 1,
       "explanationZh": "周末读书。",
-      "explanationEn": "周末读书。",
-      "explanationKo": "周末读书。"
+      "explanationEn": "On weekends the writer mainly reads books, and sometimes goes to the park.",
+      "explanationKo": "'저'는 주말에 주로 책을 읽습니다."
     },
     {
       "id": "t1-r-17",
@@ -355,8 +355,8 @@
       ],
       "correctIndex": 1,
       "explanationZh": "因为下雨。",
-      "explanationEn": "因为下雨。",
-      "explanationKo": "因为下雨。"
+      "explanationEn": "Few people are at the market because it is raining.",
+      "explanationKo": "비가 와서 시장에 사람이 적습니다."
     },
     {
       "id": "t1-r-18",
@@ -376,8 +376,8 @@
       ],
       "correctIndex": 1,
       "explanationZh": "儿童半价，成人一万，儿童五千。",
-      "explanationEn": "儿童半价，成人一万，儿童五千。",
-      "explanationKo": "儿童半价，成人一万，儿童五千。"
+      "explanationEn": "Children pay half of the 10,000-won adult price, so 5,000 won.",
+      "explanationKo": "어른이 만 원이고 어린이는 반값이므로 오천 원입니다."
     },
     {
       "id": "t1-r-19",
@@ -397,8 +397,8 @@
       ],
       "correctIndex": 1,
       "explanationZh": "在邮局买邮票。",
-      "explanationEn": "在邮局买邮票。",
-      "explanationKo": "在邮局买邮票。"
+      "explanationEn": "Stamps are sold at the post office.",
+      "explanationKo": "우표는 우체국에서 삽니다."
     },
     {
       "id": "t1-r-20",
@@ -418,8 +418,218 @@
       ],
       "correctIndex": 1,
       "explanationZh": "做了小蛋糕。",
-      "explanationEn": "做了小蛋糕。",
-      "explanationKo": "做了小蛋糕。"
+      "explanationEn": "The writer made a small cake for a friend's birthday.",
+      "explanationKo": "친구 생일이라서 작은 케이크를 만들었습니다."
+    },
+    {
+      "id": "t1-r-21",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "저는 내일 친구를 만나러 명동에 갑니다. 같이 옷을 사고 점심을 먹을 겁니다. 내일 ‘저’가 하지 않는 것은?",
+      "choices": [
+        "친구를 만남",
+        "옷을 삼",
+        "점심을 먹음",
+        "영화를 봄"
+      ],
+      "correctIndex": 3,
+      "explanationZh": "文中提到见朋友、买衣服、吃午饭，没有提到看电影。",
+      "explanationEn": "The text mentions meeting a friend, buying clothes and having lunch, but not watching a movie.",
+      "explanationKo": "친구를 만나고 옷을 사고 점심을 먹는다고 했지만 영화를 본다는 내용은 없습니다."
+    },
+    {
+      "id": "t1-r-22",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "도서관 이용 안내: 월요일부터 금요일까지는 오전 9시부터 오후 9시까지 엽니다. 주말에는 오후 6시까지 엽니다. 토요일에 도서관은 몇 시에 닫습니까?",
+      "choices": [
+        "오후 6시",
+        "오후 9시",
+        "오전 9시",
+        "닫지 않음"
+      ],
+      "correctIndex": 0,
+      "explanationZh": "周末开到下午六点，周六属于周末。",
+      "explanationEn": "On weekends it is open until 6 p.m., and Saturday is a weekend day.",
+      "explanationKo": "주말에는 오후 6시까지 열고 토요일은 주말입니다."
+    },
+    {
+      "id": "t1-r-23",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "저는 작년에 제주도에 가 본 적이 있습니다. 바다가 아주 아름다웠습니다. 그래서 올해 또 가려고 합니다. 글의 내용과 같은 것은?",
+      "choices": [
+        "제주도에 처음 갑니다",
+        "작년에 제주도에 갔습니다",
+        "바다가 안 예뻤습니다",
+        "올해는 안 갑니다"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "-아/어 본 적이 있다 表示有过经历：去年去过济州岛。",
+      "explanationEn": "-아/어 본 적이 있다 shows past experience: the writer went to Jeju last year.",
+      "explanationKo": "'-아/어 본 적이 있다'는 경험을 나타냅니다. '저'는 작년에 제주도에 갔습니다."
+    },
+    {
+      "id": "t1-r-24",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "교실에서는 음식을 먹으면 안 됩니다. 물은 마셔도 됩니다. 교실에서 할 수 있는 것은?",
+      "choices": [
+        "빵 먹기",
+        "물 마시기",
+        "라면 먹기",
+        "과자 먹기"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "-(으)면 안 되다 是禁止，-아/어도 되다 是允许：只能喝水。",
+      "explanationEn": "-(으)면 안 되다 forbids food, while -아/어도 되다 allows water, so drinking water is fine.",
+      "explanationKo": "음식은 먹으면 안 되지만 물은 마셔도 됩니다."
+    },
+    {
+      "id": "t1-r-25",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "민지 씨는 감기 때문에 오늘 학교에 못 갔습니다. 집에서 약을 먹고 쉬었습니다. 민지 씨가 학교에 못 간 이유는?",
+      "choices": [
+        "늦잠을 자서",
+        "감기 때문에",
+        "비가 와서",
+        "여행을 가서"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "名词 + 때문에 表原因：因为感冒没能去学校。",
+      "explanationEn": "Noun + 때문에 gives the reason: she could not go to school because of a cold.",
+      "explanationKo": "'명사 + 때문에'는 이유를 나타냅니다. 민지 씨는 감기 때문에 학교에 못 갔습니다."
+    },
+    {
+      "id": "t1-r-26",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "[알림] 3층 화장실은 지금 청소 중입니다. 2층 화장실을 이용해 주십시오. 지금 어느 층 화장실을 쓸 수 있습니까?",
+      "choices": [
+        "1층",
+        "2층",
+        "3층",
+        "4층"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "三楼在打扫，请用二楼的洗手间。",
+      "explanationEn": "The 3rd-floor restroom is being cleaned, so use the one on the 2nd floor.",
+      "explanationKo": "3층 화장실은 청소 중이므로 2층 화장실을 이용해야 합니다."
+    },
+    {
+      "id": "t1-r-27",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "저는 아침에 빵과 우유를 먹습니다. 점심에는 회사 식당에서 밥을 먹습니다. ‘저’는 점심을 어디에서 먹습니까?",
+      "choices": [
+        "집",
+        "빵집",
+        "회사 식당",
+        "카페"
+      ],
+      "correctIndex": 2,
+      "explanationZh": "午饭在公司食堂吃。",
+      "explanationEn": "The writer eats lunch at the company cafeteria.",
+      "explanationKo": "'저'는 점심에 회사 식당에서 밥을 먹습니다."
+    },
+    {
+      "id": "t1-r-28",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "이번 주 토요일에 반 친구들과 등산을 가기로 했습니다. 아침 8시에 학교 앞에서 만납니다. 친구들은 어디에서 만납니까?",
+      "choices": [
+        "산 아래",
+        "학교 앞",
+        "지하철역",
+        "공원"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "早上八点在学校门口见面。",
+      "explanationEn": "They meet in front of the school at 8 a.m.",
+      "explanationKo": "친구들은 아침 8시에 학교 앞에서 만납니다."
+    },
+    {
+      "id": "t1-r-29",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "제 동생은 키가 큽니다. 그런데 저보다 두 살 어립니다. 글의 내용과 같은 것은?",
+      "choices": [
+        "동생이 저보다 나이가 많습니다",
+        "동생이 저보다 두 살 어립니다",
+        "동생은 키가 작습니다",
+        "저는 동생보다 어립니다"
+      ],
+      "correctIndex": 1,
+      "explanationZh": "보다 表比较：弟弟/妹妹比我小两岁。",
+      "explanationEn": "보다 marks comparison: the younger sibling is two years younger than the writer.",
+      "explanationKo": "'보다'는 비교를 나타냅니다. 동생은 '저'보다 두 살 어립니다."
+    },
+    {
+      "id": "t1-r-30",
+      "section": "reading",
+      "exam": "topik1",
+      "format": "pbt",
+      "delivery": "pbt",
+      "ibtScale": null,
+      "schemaVersion": 1,
+      "exampleSource": "site",
+      "stemKo": "새 집은 학교에서 가깝습니다. 걸어서 십 분쯤 걸립니다. 그래서 이제 버스를 타지 않습니다. 이제 학교에 어떻게 갑니까?",
+      "choices": [
+        "버스",
+        "지하철",
+        "걸어서",
+        "택시"
+      ],
+      "correctIndex": 2,
+      "explanationZh": "新家离学校近，走路十分钟，所以不再坐公交。",
+      "explanationEn": "The new home is a ten-minute walk away, so the writer no longer takes the bus.",
+      "explanationKo": "새 집에서 학교까지 걸어서 십 분쯤 걸려서 이제 버스를 타지 않습니다."
     }
   ]
 }

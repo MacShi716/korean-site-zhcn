@@ -7,6 +7,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { patchGrammarPoints } from "./grammar-content-patches.mjs";
 import { applyFillRegistry } from "./grammar-fill-registry.mjs";
+import { EXTRA_GRAMMAR_POINTS_1212 } from "./grammar-points-extra-1212.mjs";
 
 const OUT_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "data", "grammar");
 
@@ -864,7 +865,8 @@ function pt(id, pattern, category, topikBand, sort, title, explanationZh, conjug
 const pack = {
   schemaVersion: "1.0",
   id: "grammar-short-topik-20261207",
-  generatedAt: new Date().toISOString(),
+  // Fixed so re-running the seed gives byte-identical output.
+  generatedAt: "2026-12-12T00:00:00.000Z",
   attribution: {
     krdict: {
       name: "National Institute of Korean Language Basic Korean Dictionary (한국어기초사전)",
@@ -887,6 +889,7 @@ const pack = {
 };
 
 applyFillRegistry(pack);
+pack.points.push(...structuredClone(EXTRA_GRAMMAR_POINTS_1212));
 finalizeExercises(pack);
 
 mkdirSync(OUT_DIR, { recursive: true });

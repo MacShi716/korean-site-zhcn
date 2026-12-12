@@ -10,10 +10,10 @@
     "topik2-writing": "data/topik-mock/topik2-writing.json"
   },
   "counts": {
-    "topik1Listening": 20,
-    "topik1Reading": 20,
-    "topik2Listening": 20,
-    "topik2Reading": 20,
+    "topik1Listening": 30,
+    "topik1Reading": 30,
+    "topik2Listening": 30,
+    "topik2Reading": 30,
     "writingSets": 1
   }
 }

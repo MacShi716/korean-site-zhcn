@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /auth/
+
+Sitemap: https://korean-site-zhcn.vercel.app/sitemap.xml
