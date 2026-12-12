@@ -44,7 +44,7 @@
 </script>
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="golden-ratio.css">
-<link rel="stylesheet" href="nebula.css">
+<link rel="stylesheet" href="nebula.css?v=20261212a">
 <script src="site-nav.js"></script>
 <script src="theme.js" defer></script>
 </head>
@@ -74,10 +74,11 @@
     <div class="nebula-layout">
       <div class="nebula-stage" id="nebula-stage">
         <canvas id="nebula-canvas" aria-label="学习星云"></canvas>
-        <p class="nebula-empty" id="nebula-empty" hidden></p>
+        <div class="nebula-empty" id="nebula-empty" hidden></div>
       </div>
       <aside class="nebula-side" id="nebula-side">
         <p id="nebula-summary"></p>
+        <p class="nebula-legend" id="nebula-legend" hidden></p>
         <p class="muted" id="nebula-privacy">只读取本机学习记录。不会上传练习、对话或健康相关数据。</p>
         <p id="nebula-detail"></p>
         <div id="nebula-groups"></div>
@@ -93,6 +94,6 @@
 <nav class="nav" id="main-nav" aria-label="主导航"></nav>
 <div class="nav-backdrop" id="nav-backdrop"></div>
 <noscript><p>需要浏览器脚本才能显示星云。学习记录不会上传。</p></noscript>
-<script type="module" src="nebula.js"></script>
+<script type="module" src="nebula.js?v=20261212a"></script>
 </body>
 </html>

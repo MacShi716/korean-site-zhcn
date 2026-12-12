@@ -219,7 +219,8 @@ test("hangul drill wrong answer is recorded with audio, correct answer auto-adva
   })()`);
   const stored = await chrome.evaluate(`JSON.parse(localStorage.getItem(${JSON.stringify(REVIEW_STORAGE_KEY)}) || '{"items":{}}').items`);
   if (first) {
-    assert.equal(Object.keys(stored).length, 0, "correct answers do not create review rows");
+    // 1212: correct answers join spaced repetition as a "seen" row (lastResult ok), not as a mistake.
+    assert.equal(Object.values(stored).every((r) => r.lastResult === "ok"), true, "correct answers only create seen rows");
     assert.equal(await waitFor(chrome, `!document.querySelector('.hangul-ex-opt[disabled]')`, 120), true, "auto-advanced to a fresh question");
   } else {
     const row = Object.values(stored)[0];

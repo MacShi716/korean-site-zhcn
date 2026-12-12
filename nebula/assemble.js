@@ -238,7 +238,8 @@ function positiveDictation(record) {
 }
 
 export function assembleNebula(record, options = {}) {
-  const source = record && typeof record === "object" && !Array.isArray(record) ? record : null;
+  const hasReview = !!(options.review && options.review.items && Object.keys(options.review.items).length);
+  const source = record && typeof record === "object" && !Array.isArray(record) ? record : (hasReview ? {} : null);
   const dictationIndex = positiveDictation(source);
   if (!source) return emptyModel(dictationIndex, "empty");
   const catalog = indexCatalog(options.catalog);
@@ -285,6 +286,14 @@ export function assembleNebula(record, options = {}) {
     for (const id of ids) {
       if (typeof id === "string" && id) add(id, { source: "practice.seen" });
     }
+  }
+
+  // Spaced-repetition rows (korean_site_review_v1): every practised word, right or wrong.
+  const reviewItems = options.review && typeof options.review === "object" && options.review.items ? options.review.items : {};
+  for (const row of Object.values(reviewItems)) {
+    if (!row || typeof row.itemId !== "string" || !row.itemId) continue;
+    if (row.panel && row.panel !== "practice") continue;
+    add(row.itemId, { source: "srs" });
   }
 
   const grammar = source.grammarExamples && typeof source.grammarExamples === "object" ? source.grammarExamples : {};
@@ -363,6 +372,8 @@ export function assembleNebula(record, options = {}) {
       : labelFrom(entry, draft.kind === "grammar" && entry ? entry.ko : lookupKey || draft.id);
     const item = {
       id: draft.id,
+      lookupId: lookupKey || "",
+      speakKo: entry && entry.ko ? entry.ko : "",
       label,
       sources: draft.sources,
       category: category || "",

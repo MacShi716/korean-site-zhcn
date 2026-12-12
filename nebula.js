@@ -7,6 +7,20 @@ import {
   readLearningRecord,
   uiLangOf,
 } from "./nebula/assemble.js";
+import { REVIEW_STORAGE_KEY, createReviewApi, loadStore as loadReviewStore, masteryMap } from "./mistake-review.mjs";
+
+const MASTERY_ORDER = ["new", "learning", "familiar", "mastered"];
+const MASTERY_ZH = { new: "未掌握", learning: "学习中", familiar: "熟悉", mastered: "已掌握" };
+const MASTERY_KO = { new: "미학습", learning: "학습 중", familiar: "익숙함", mastered: "완전 습득" };
+const MASTERY_EN = { new: "Not yet", learning: "Learning", familiar: "Familiar", mastered: "Mastered" };
+function masteryLabel(lang, level) {
+  const table = lang === "ko" ? MASTERY_KO : lang === "en" ? MASTERY_EN : MASTERY_ZH;
+  return table[level] || table.new;
+}
+function readReview() {
+  return loadReviewStore(() => storageGet(REVIEW_STORAGE_KEY));
+}
+let MASTERY = {};
 
 const HANGUL_RE = /[\uAC00-\uD7A3]/;
 
@@ -77,6 +91,16 @@ const I18N = {
     source_composedSentences: "选词造句",
     source_translateFavorites: "翻译收藏",
     source_aiFavorites: "AI 收藏",
+    source_srs: "间隔复习",
+    mastery: "掌握度",
+    legend: "颜色 = 掌握度",
+    reviewThis: "去复习这个词",
+    practiceThis: "去练习",
+    listen: "听发音",
+    emptyTitle: "星云还是空的",
+    emptyBody: "做几道题，学过的词就会变成星星，颜色越亮代表掌握得越好。学习记录只存本机。",
+    emptyToday: "去今日学习",
+    emptyPlacement: "先测一下水平",
   },
   ko: {
     title: "학습 성운",
@@ -110,6 +134,16 @@ const I18N = {
     source_composedSentences: "문장 만들기",
     source_translateFavorites: "번역 즐겨찾기",
     source_aiFavorites: "AI 즐겨찾기",
+    source_srs: "간격 복습",
+    mastery: "숙련도",
+    legend: "색 = 숙련도",
+    reviewThis: "이 단어 복습하기",
+    practiceThis: "연습하러 가기",
+    listen: "발음 듣기",
+    emptyTitle: "아직 성운이 비어 있습니다",
+    emptyBody: "문제를 풀면 배운 단어가 별이 되고, 밝을수록 잘 익힌 단어입니다. 기록은 이 기기에만 저장됩니다.",
+    emptyToday: "오늘의 학습",
+    emptyPlacement: "레벨 테스트",
   },
   en: {
     title: "Learning nebula",
@@ -143,6 +177,16 @@ const I18N = {
     source_composedSentences: "Made sentences",
     source_translateFavorites: "Translation favorites",
     source_aiFavorites: "AI favorites",
+    source_srs: "Spaced review",
+    mastery: "Mastery",
+    legend: "Colour = mastery",
+    reviewThis: "Review this word",
+    practiceThis: "Go practise",
+    listen: "Listen",
+    emptyTitle: "Your nebula is empty",
+    emptyBody: "Answer a few questions and the words become stars; brighter means better learned. Records stay on this device.",
+    emptyToday: "Today's plan",
+    emptyPlacement: "Check my level",
   },
 };
 
@@ -239,6 +283,22 @@ function cssColor(name, fallback) {
   return fallback;
 }
 
+function masteryPalette() {
+  const mode = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  const fb = mode === "dark"
+    ? { new: "#71717a", learning: "#f0a8a8", familiar: "#9ec0dc", mastered: "#8dceb0" }
+    : { new: "#a1a1aa", learning: "#9f2d32", familiar: "#1a415f", mastered: "#1d6b45" };
+  return {
+    new: cssColor("--muted", fb.new),
+    learning: cssColor("--danger", fb.learning),
+    familiar: cssColor("--primary", fb.familiar),
+    mastered: cssColor("--ok", fb.mastered),
+  };
+}
+function masteryOfId(id) {
+  return MASTERY[id] || "new";
+}
+
 function palette() {
   const mode = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
   const fallbacks = mode === "dark"
@@ -265,14 +325,30 @@ function renderModel(model, lang, onPick) {
   if (!model || model.empty) {
     if (empty) {
       empty.hidden = false;
-      empty.textContent = model && model.note === "broken"
+      const note = model && model.note === "broken"
         ? text(lang, "broken")
-        : (model && model.dictationIndex
-          ? text(lang, "dictationOnly", { n: model.dictationIndex }) + " " + text(lang, "empty")
-          : text(lang, "empty"));
+        : (model && model.dictationIndex ? text(lang, "dictationOnly", { n: model.dictationIndex }) : "");
+      empty.innerHTML = '<span class="card nebula-empty-card" id="nebula-empty-card">'
+        + "<strong>" + escHtml(text(lang, "emptyTitle")) + "</strong>"
+        + "<span>" + escHtml(text(lang, "emptyBody")) + "</span>"
+        + (note ? '<span class="muted">' + escHtml(note) + "</span>" : "")
+        + '<span class="nebula-empty-actions">'
+        + '<a class="btn" id="nebula-go-today" href="index.html?panel=practice&amp;today=1">' + escHtml(text(lang, "emptyToday")) + "</a>"
+        + '<a class="btn secondary" id="nebula-go-placement" href="index.html?panel=practice&amp;placement=1">' + escHtml(text(lang, "emptyPlacement")) + "</a>"
+        + "</span></span>";
     }
     if (summary) summary.textContent = "";
     return;
+  }
+  const legend = document.getElementById("nebula-legend");
+  if (legend) {
+    const pal = masteryPalette();
+    const counts = { new: 0, learning: 0, familiar: 0, mastered: 0 };
+    for (const g of model.groups) for (const it of g.items) counts[masteryOfId(it.id)] += 1;
+    legend.hidden = false;
+    legend.innerHTML = "<strong>" + escHtml(text(lang, "legend")) + "</strong> " + MASTERY_ORDER.map((lv) =>
+      '<span class="nebula-legend-item" data-mastery="' + lv + '"><span class="nebula-dot" style="background:' + pal[lv] + '"></span>'
+      + escHtml(masteryLabel(lang, lv)) + " " + counts[lv] + "</span>").join(" ");
   }
   if (empty) empty.hidden = true;
   if (summary) {
@@ -291,6 +367,7 @@ function renderModel(model, lang, onPick) {
       const button = document.createElement("button");
       button.type = "button";
       button.dataset.star = item.id;
+      button.dataset.mastery = masteryOfId(item.id);
       button.textContent = item.label;
       button.addEventListener("click", () => onPick(item.id));
       row.append(button);
@@ -322,11 +399,19 @@ function describeDetailHTML(model, id, lang) {
     const item = group.items.find((row) => row.id === id);
     if (!item) continue;
     const sources = item.sources.map((source) => text(lang, "source_" + source)).join(", ");
-    const labelHtml = HANGUL_RE.test(item.label)
-      ? escHtml(item.label) + glossSpeakBtnHTML(item.label)
-      : escHtml(item.label);
-    return escHtml(group.label[lang] || group.label.zh) + " · " + labelHtml + " · "
-      + escHtml(text(lang, "sources") + ": " + sources);
+    const level = masteryOfId(item.id);
+    const say = item.speakKo || (HANGUL_RE.test(item.label) ? item.label : "");
+    const reviewable = Object.prototype.hasOwnProperty.call(MASTERY, item.id);
+    return '<span class="nebula-detail-card" data-detail="' + escHtml(item.id) + '">'
+      + '<strong class="nebula-detail-label">' + escHtml(item.label) + "</strong> "
+      + '<span class="nebula-mastery-tag" data-mastery="' + level + '">' + escHtml(text(lang, "mastery") + ": " + masteryLabel(lang, level)) + "</span><br>"
+      + '<span class="muted">' + escHtml(group.label[lang] || group.label.zh) + " · " + escHtml(text(lang, "sources") + ": " + sources) + "</span><br>"
+      + '<span class="nebula-detail-actions">'
+      + (reviewable
+        ? '<a class="btn" id="nebula-review-this" data-review-id="' + escHtml(item.id) + '" href="index.html?panel=review-hub&amp;tab=mistakes">' + escHtml(text(lang, "reviewThis")) + "</a>"
+        : '<a class="btn" id="nebula-practice-this" href="index.html?panel=practice">' + escHtml(text(lang, "practiceThis")) + "</a>")
+      + (say ? ' <button type="button" class="btn secondary gloss-speak" id="nebula-listen" data-ko="' + escHtml(say) + '">🔊 ' + escHtml(text(lang, "listen")) + "</button>" : "")
+      + "</span></span>";
   }
   return "";
 }
@@ -348,8 +433,7 @@ function mountScene(layout, model, lang) {
   let distance = 9;
   const cloud = new THREE.Group();
   const colors = palette();
-  const groupColor = new Map();
-  model.groups.forEach((group, index) => groupColor.set(group.id, colors[index % colors.length]));
+  const mcolors = masteryPalette();
   const positions = new Float32Array(layout.points.length * 3);
   const colorAttr = new Float32Array(layout.points.length * 3);
   const baseColors = [];
@@ -357,7 +441,9 @@ function mountScene(layout, model, lang) {
     positions[index * 3] = point.x;
     positions[index * 3 + 1] = point.y;
     positions[index * 3 + 2] = point.z;
-    const color = new THREE.Color(groupColor.get(point.groupId) || colors[0]);
+    const level = masteryOfId(point.id);
+    const color = new THREE.Color(mcolors[level] || colors[0]);
+    if (level === "new") color.multiplyScalar(0.8);
     baseColors.push(color.clone());
     colorAttr[index * 3] = color.r;
     colorAttr[index * 3 + 1] = color.g;
@@ -496,9 +582,17 @@ async function boot() {
   const lang = uiLangOf(loaded.record);
   renderChrome(lang);
   const catalog = await loadCatalog();
+  const review = readReview();
+  MASTERY = masteryMap(review);
   const model = loaded.broken
     ? { empty: true, total: 0, groups: [], dictationIndex: 0, note: "broken" }
-    : assembleNebula(loaded.record, { catalog });
+    : assembleNebula(loaded.record, { catalog, review });
+  document.addEventListener("click", (ev) => {
+    const link = ev.target?.closest?.("#nebula-review-this");
+    if (!link) return;
+    // Local only: the review module moves this word's due date to today, nothing is uploaded.
+    try { createReviewApi(localStorage).markDueNow(link.getAttribute("data-review-id")); } catch { /* still navigate */ }
+  });
   const layout = layoutNebula(model);
   let selectStar = (id) => {
     const detail = document.getElementById("nebula-detail");
