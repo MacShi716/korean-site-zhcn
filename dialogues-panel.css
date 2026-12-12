@@ -1,0 +1,38 @@
+/* 情景对话面板：只在打开 ?panel=dialogues 时由 app.js 注入，沿用 theme.css 的设计 token 与亮/暗主题。 */
+.dlg-scenes { margin: 8px 0; flex-wrap: wrap; }
+.dlg-scene-tab { min-height: 44px; }
+.dlg-done { font-size: .8em; opacity: .75; margin-left: 4px; }
+.dlg-toggles { flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.dlg-btn { min-height: 44px; }
+.dlg-btn[aria-pressed="true"] { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.dlg-silent-toggle { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.dlg-silent-toggle input { width: 20px; height: 20px; }
+.dlg-silent-banner { margin: 8px 0; padding: 10px 12px; border-radius: var(--radius); border-left: 4px solid var(--primary); background: var(--primary-soft); color: var(--ink); }
+.dlg-tip { margin: 6px 0 0; }
+.dlg-lines { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.dlg-line { display: flex; min-width: 0; }
+.dlg-line.dlg-left { justify-content: flex-start; }
+.dlg-line.dlg-right { justify-content: flex-end; }
+.dlg-bubble { max-width: min(560px, 92%); min-width: 0; padding: 10px 12px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); overflow-wrap: anywhere; box-sizing: border-box; }
+.dlg-left .dlg-bubble { border-top-left-radius: 4px; }
+.dlg-right .dlg-bubble { border-top-right-radius: 4px; background: var(--primary-soft); }
+.dlg-line.is-speaking .dlg-bubble { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary); }
+.dlg-speaker { margin: 0 0 4px; font-size: .8rem; color: var(--muted); font-weight: 600; }
+.dlg-ko { margin: 2px 0; font-size: 1.08rem; font-weight: 600; }
+.dlg-zh { margin: 2px 0; color: var(--muted); }
+.dlg-pron { margin: 4px 0; font-size: .88rem; }
+.dlg-peek { display: block; min-height: 44px; margin: 2px 0; padding: 0 10px; border: 1px dashed var(--border); border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; text-align: left; }
+.dlg-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.dlg-actions .btn { padding-left: 10px; padding-right: 10px; }
+.dlg-gp { margin-top: 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); }
+.dlg-gp-item p { margin: 2px 0; }
+.dlg-gp-item + .dlg-gp-item { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); }
+.dlg-prompt { padding: 8px 12px; border-left: 4px solid var(--primary); border-radius: 8px; background: var(--primary-soft); margin: 8px 0; }
+.dlg-prompt p { margin: 4px 0; }
+.dlg-options { display: grid; gap: 8px; margin: 8px 0; }
+.dlg-opt { min-height: 44px; text-align: left; justify-content: flex-start; white-space: normal; overflow-wrap: anywhere; }
+.dlg-opt.is-correct { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); opacity: 1; }
+.dlg-opt.is-wrong { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); opacity: 1; }
+.dlg-feedback { margin-top: 8px; }
+.dlg-expl { margin: 4px 0; }
+#panel-dialogues button { min-height: 44px; }

@@ -94,6 +94,8 @@ window.__I18N_EN = {
     nav_hanja_roots: "Hanja roots",
     nav_sentence_lab: "Sentence lab",
     reviewSentenceGo: "Practice this sentence in Sentence lab",
+    nav_dialogues: "Dialogues",
+    reviewDialogueGo: "Practice this reply in Dialogues",
     nav_nebula: "Learning nebula",
     nav_practice: "Practice",
     nav_dictation: "Dictation",

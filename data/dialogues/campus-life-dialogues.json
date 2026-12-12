@@ -1,0 +1,1344 @@
+{
+ "version": 1,
+ "license": "100% 原创（korean-site-zhcn 自编），所有对话、语法拆解与选答题均未引用任何教材、竞品或 TOPIK 真题原文。",
+ "scenes": [
+  {
+   "id": "cafe",
+   "titleZh": "咖啡馆点单",
+   "titleKo": "카페에서 주문하기",
+   "level": "TOPIK I",
+   "summaryZh": "在学校附近的咖啡店点一杯冰美式：选杯型、少放冰、外带、刷卡要小票。",
+   "tipZh": "韩国咖啡店常用「진동벨」（震动取餐器），响了自己去取餐台拿；冰饮默认冰很多，想少冰就说「얼음 조금만」；韩国没有给小费的习惯。",
+   "lines": [
+    {
+     "id": "cafe-01",
+     "speaker": "店员",
+     "side": "left",
+     "ko": "어서 오세요. 주문하시겠어요?",
+     "zh": "欢迎光临，您要点单吗？",
+     "grammarPoints": [
+      {
+       "expr": "-(으)시겠어요?",
+       "meaningZh": "您要……吗",
+       "noteZh": "尊敬词尾 -시- 加 -겠-，比「주문할래요?」更客气，服务行业的标准问法。"
+      }
+     ],
+     "pronunciationNote": "주문하시겠어요 → [주문하시게써요]"
+    },
+    {
+     "id": "cafe-02",
+     "speaker": "留学生",
+     "side": "right",
+     "ko": "아이스 아메리카노 한 잔 주세요.",
+     "zh": "请给我一杯冰美式。",
+     "grammarPoints": [
+      {
+       "expr": "한 잔",
+       "meaningZh": "一杯",
+       "noteZh": "数杯子用量词「잔」，前面用固有数词：한 잔、두 잔、세 잔。"
+      },
+      {
+       "expr": "-아/어 주세요",
+       "meaningZh": "请给我……",
+       "noteZh": "点单最常用的请求句型，名词后直接加「주세요」即可。"
+      }
+     ]
+    },
+    {
+     "id": "cafe-03",
+     "speaker": "店员",
+     "side": "left",
+     "ko": "사이즈는 어떻게 해 드릴까요?",
+     "zh": "杯型给您做多大的？",
+     "grammarPoints": [
+      {
+       "expr": "-아/어 드릴까요?",
+       "meaningZh": "要我为您……吗",
+       "noteZh": "「드리다」是「주다」的谦让语，店员替客人做事时常用。"
+      }
+     ]
+    },
+    {
+     "id": "cafe-04",
+     "speaker": "留学生",
+     "side": "right",
+     "ko": "톨 사이즈로 주시고, 얼음은 조금만 넣어 주세요.",
+     "zh": "要中杯，冰少放一点。",
+     "grammarPoints": [
+      {
+       "expr": "N(으)로",
+       "meaningZh": "选……（表示选择）",
+       "noteZh": "在几个选项里选定一个时用「-로/으로 주세요」。"
+      },
+      {
+       "expr": "조금만",
+       "meaningZh": "只要一点",
+       "noteZh": "「만」表示「只」，「조금만」= 只要一点点，点餐调整时很好用。"
+      }
+     ]
+    },
+    {
+     "id": "cafe-05",
+     "speaker": "店员",
+     "side": "left",
+     "ko": "드시고 가세요, 아니면 가져가세요?",
+     "zh": "在这儿喝还是带走？",
+     "grammarPoints": [
+      {
+       "expr": "드시다",
+       "meaningZh": "吃、喝（敬语）",
+       "noteZh": "「먹다/마시다」的尊敬说法，只能用在对方身上，自己不用。"
+      },
+      {
+       "expr": "아니면",
+       "meaningZh": "还是、要不然",
+       "noteZh": "连接两个选项的疑问。"
+      }
+     ]
+    },
+    {
+     "id": "cafe-06",
+     "speaker": "留学生",
+     "side": "right",
+     "ko": "가져갈게요. 혹시 컵 홀더도 끼워 주실 수 있어요?",
+     "zh": "带走。能顺便帮我套个杯套吗？",
+     "grammarPoints": [
+      {
+       "expr": "-(으)ㄹ게요",
+       "meaningZh": "我会……（说话人的决定）",
+       "noteZh": "回答自己的选择时用，比「가져가요」更自然。"
+      },
+      {
+       "expr": "-아/어 주실 수 있어요?",
+       "meaningZh": "能帮我……吗？",
+       "noteZh": "比「-아/어 주세요」更委婉的请求。"
+      }
+     ],
+     "pronunciationNote": "가져갈게요 → [가저갈께요]"
+    },
+    {
+     "id": "cafe-07",
+     "speaker": "店员",
+     "side": "left",
+     "ko": "네, 그럼요. 총 사천오백 원입니다. 결제는 어떻게 하시겠어요?",
+     "zh": "好的，当然。一共四千五百韩元，您怎么付款？",
+     "grammarPoints": [
+      {
+       "expr": "총",
+       "meaningZh": "一共",
+       "noteZh": "说总金额时放在数字前。"
+      },
+      {
+       "expr": "결제",
+       "meaningZh": "付款、结账",
+       "noteZh": "「결제하다」= 付款，咖啡店、网购都常见。"
+      }
+     ]
+    },
+    {
+     "id": "cafe-08",
+     "speaker": "留学生",
+     "side": "right",
+     "ko": "카드로 할게요. 영수증도 주세요.",
+     "zh": "刷卡。小票也给我一下。",
+     "grammarPoints": [
+      {
+       "expr": "N(으)로 하다",
+       "meaningZh": "用……（方式）",
+       "noteZh": "「카드로 할게요」「현금으로 할게요」表示付款方式。"
+      },
+      {
+       "expr": "영수증",
+       "meaningZh": "收据、小票",
+       "noteZh": "不需要时可以说「영수증은 괜찮아요」。"
+      }
+     ],
+     "pronunciationNote": "영수증 → [영수쯩]"
+    },
+    {
+     "id": "cafe-09",
+     "speaker": "店员",
+     "side": "left",
+     "ko": "진동벨이 울리면 픽업대에서 받아 가세요.",
+     "zh": "震动铃响了，请到取餐台取。",
+     "grammarPoints": [
+      {
+       "expr": "-(으)면",
+       "meaningZh": "如果……就、一……就",
+       "noteZh": "条件或时间先后。"
+      },
+      {
+       "expr": "N에서",
+       "meaningZh": "在……（动作场所）",
+       "noteZh": "「픽업대에서 받다」= 在取餐台领取。"
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "id": "cafe-q1",
+     "promptSpeaker": "店员",
+     "promptKo": "드시고 가세요, 아니면 가져가세요?",
+     "promptZh": "在这儿喝还是带走？",
+     "contextZh": "你想把饮料带走。",
+     "options": [
+      "드시고 갈게요.",
+      "가져갈게요.",
+      "가져가세요.",
+      "네, 맛있어요."
+     ],
+     "answer": 1,
+     "explanationZh": "「가져갈게요」用 -(으)ㄹ게요 表达自己的决定，最自然。「드시고 갈게요」把敬语「드시다」用在自己身上，不对；「가져가세요」是让对方拿走，主语反了。"
+    },
+    {
+     "id": "cafe-q2",
+     "promptSpeaker": "店员",
+     "promptKo": "결제는 어떻게 하시겠어요?",
+     "promptZh": "您怎么付款？",
+     "contextZh": "你想刷卡。",
+     "options": [
+      "카드를 주세요.",
+      "카드로 하세요.",
+      "카드로 할게요.",
+      "현금이 없으세요?"
+     ],
+     "answer": 2,
+     "explanationZh": "付款方式用「N(으)로 할게요」。「카드를 주세요」变成让店员给你卡；「카드로 하세요」是命令对方用卡付。"
+    },
+    {
+     "id": "cafe-q3",
+     "promptSpeaker": "店员",
+     "promptKo": "사이즈는 어떻게 해 드릴까요?",
+     "promptZh": "杯型要多大的？",
+     "contextZh": "你想要大杯。",
+     "options": [
+      "큰 사이즈로 주세요.",
+      "큰 사이즈가 드릴게요.",
+      "크게 드세요.",
+      "사이즈가 어때요?"
+     ],
+     "answer": 0,
+     "explanationZh": "选定选项用「N(으)로 주세요」。「드릴게요」是店员给客人东西时说的；「크게 드세요」意思变成「请您大口喝」。"
+    }
+   ]
+  },
+  {
+   "id": "campus",
+   "titleZh": "校园问答",
+   "titleKo": "캠퍼스에서 묻고 답하기",
+   "level": "TOPIK II",
+   "summaryZh": "找教室、向教授问答疑时间、和组员商量小组作业分工。",
+   "tipZh": "称呼教授一律用「교수님」，进办公室前先敲门；给教授发邮件开头先写「○○학과 ○○○입니다」；小组作业多在 KakaoTalk 群（단톡방）里沟通，回复要及时。",
+   "lines": [
+    {
+     "id": "campus-01",
+     "speaker": "留学生",
+     "side": "right",
+     "ko": "실례지만, 공학관 305호가 어디에 있는지 아세요?",
+     "zh": "不好意思，请问您知道工学馆 305 室在哪儿吗？",
+     "grammarPoints": [
+      {
+       "expr": "실례지만",
+       "meaningZh": "不好意思、打扰一下",
+       "noteZh": "向陌生人搭话的礼貌开头。"
+      },
+      {
+       "expr": "-는지 알다",
+       "meaningZh": "知道是否/在哪……",
+       "noteZh": "间接疑问：「어디에 있는지 아세요?」比直接问「어디예요?」更客气。"
+      }
+     ],
+     "pronunciationNote": "공학관 → [공학꽌]，305호 → 삼백오 호"
+    },
+    {
+     "id": "campus-02",
+     "speaker": "韩国同学",
+     "side": "left",
+     "ko": "아, 이 건물 3층이에요. 엘리베이터 타고 올라가서 오른쪽으로 가면 돼요.",
+     "zh": "啊，就在这栋楼 3 楼。坐电梯上去往右走就行。",
+     "grammarPoints": [
+      {
+       "expr": "-아/어서",
+       "meaningZh": "……之后再……",
+       "noteZh": "表示动作先后：올라가서 → 上去以后。"
+      },
+      {
+       "expr": "-(으)면 되다",
+       "meaningZh": "……就行",
+       "noteZh": "指路、说明方法时非常常用。"
+      }
+     ],
+     "pronunciationNote": "3층 → 삼 층"
+    },
+    {
+     "id": "campus-03",
+     "speaker": "留学生",
+     "side": "right",
+     "ko": "교수님, 안녕하세요. 이번 주 상담 시간이 언제인지 여쭤봐도 될까요?",
+     "zh": "教授好。请问这周的答疑时间是什么时候？",
+     "grammarPoints": [
+      {
+       "expr": "여쭤보다",
+       "meaningZh": "请教、询问（谦让）",
+       "noteZh": "「물어보다」的谦让语，对教授、长辈用。"
+      },
+      {
+       "expr": "-아/어도 될까요?",
+       "meaningZh": "可以……吗？",
+       "noteZh": "征求许可的客气说法。"
+      }
+     ]
+    },
+    {
+     "id": "campus-04",
+     "speaker": "教授",
+     "side": "left",
+     "ko": "화요일하고 목요일 오후 두 시부터 네 시까지예요. 미리 메일 주면 좋아요.",
+     "zh": "周二和周四下午两点到四点。最好提前发邮件。",
+     "grammarPoints": [
+      {
+       "expr": "N부터 N까지",
+       "meaningZh": "从……到……",
+       "noteZh": "时间、地点范围。"
+      },
+      {
+       "expr": "-(으)면 좋다",
+       "meaningZh": "最好……",
+       "noteZh": "委婉的建议。"
+      }
+     ]
+    },
+    {
+     "id": "campus-05",
+     "speaker": "留学生",
+     "side": "right",
+     "ko": "네, 알겠습니다. 오늘 수업 내용 중에 이해가 안 되는 부분이 있어서요.",
+     "zh": "好的，我知道了。今天上课的内容里有一部分我没理解。",
+     "grammarPoints": [
+      {
+       "expr": "이해가 안 되다",
+       "meaningZh": "理解不了",
+       "noteZh": "比「이해 못 해요」更柔和，常用于向老师说明。"
+      },
+      {
+       "expr": "-아/어서요",
+       "meaningZh": "因为……（句末说明理由）",
+       "noteZh": "把理由放在句末，语气委婉，口语常见。"
+      }
+     ]
+    },
+    {
+     "id": "campus-06",
+     "speaker": "教授",
+     "side": "left",
+     "ko": "그럼 목요일에 와요. 질문할 내용을 정리해서 오세요.",
+     "zh": "那周四来吧。把要问的内容整理好再来。",
+     "grammarPoints": [
+      {
+       "expr": "-(으)ㄹ N",
+       "meaningZh": "将要……的N",
+       "noteZh": "定语将来时：질문할 내용 = 要问的内容。"
+      }
+     ]
+    },
+    {
+     "id": "campus-07",
+     "speaker": "组员",
+     "side": "left",
+     "ko": "린 씨, 조별 과제 발표 자료는 언제까지 만들까요?",
+     "zh": "小林，小组作业的发表资料做到什么时候？",
+     "grammarPoints": [
+      {
+       "expr": "조별 과제",
+       "meaningZh": "小组作业",
+       "noteZh": "韩国大学课程很常见。"
+      },
+      {
+       "expr": "언제까지",
+       "meaningZh": "到什么时候（截止）",
+       "noteZh": "问截止时间。"
+      }
+     ]
+    },
+    {
+     "id": "campus-08",
+     "speaker": "留学生",
+     "side": "right",
+     "ko": "다음 주 월요일까지 각자 맡은 부분을 단톡방에 올리는 게 어때요?",
+     "zh": "下周一之前各自把负责的部分发到群里，怎么样？",
+     "grammarPoints": [
+      {
+       "expr": "-는 게 어때요?",
+       "meaningZh": "……怎么样？（提议）",
+       "noteZh": "向同辈提出建议的常用句型。"
+      },
+      {
+       "expr": "단톡방",
+       "meaningZh": "群聊",
+       "noteZh": "「단체 카톡방」的缩略。"
+      }
+     ],
+     "pronunciationNote": "맡은 → [마튼]"
+    },
+    {
+     "id": "campus-09",
+     "speaker": "组员",
+     "side": "left",
+     "ko": "좋아요. 그럼 제가 마지막에 PPT로 합칠게요.",
+     "zh": "好。那最后由我来合成 PPT。",
+     "grammarPoints": [
+      {
+       "expr": "합치다",
+       "meaningZh": "合并",
+       "noteZh": "把各自的部分合在一起。"
+      },
+      {
+       "expr": "-(으)ㄹ게요",
+       "meaningZh": "我来……",
+       "noteZh": "主动承担任务。"
+      }
+     ],
+     "pronunciationNote": "합칠게요 → [합칠께요]"
+    }
+   ],
+   "quiz": [
+    {
+     "id": "campus-q1",
+     "promptSpeaker": "教授",
+     "promptKo": "무슨 일로 왔어요?",
+     "promptZh": "有什么事吗？",
+     "contextZh": "你来问作业的问题。",
+     "options": [
+      "과제를 물어봐 줘.",
+      "과제에 대해 여쭤보고 싶어서 왔습니다.",
+      "과제에 대해 여쭤보세요.",
+      "교수님이 왔어요."
+     ],
+     "answer": 1,
+     "explanationZh": "对教授要用谦让语「여쭤보다」和格式体「-습니다」。「물어봐 줘」是半语，很失礼；「여쭤보세요」是让教授去问。"
+    },
+    {
+     "id": "campus-q2",
+     "promptSpeaker": "韩国同学",
+     "promptKo": "공학관이요? 저 건물이에요.",
+     "promptZh": "工学馆吗？就是那栋楼。",
+     "contextZh": "对方帮你指了路，你要道谢。",
+     "options": [
+      "천만에요.",
+      "별말씀을요.",
+      "아, 정말 감사합니다!",
+      "저도 잘 몰라요."
+     ],
+     "answer": 2,
+     "explanationZh": "道谢说「감사합니다」。「천만에요」「별말씀을요」是别人谢你时的回答（不客气），用反了。"
+    },
+    {
+     "id": "campus-q3",
+     "promptSpeaker": "组员",
+     "promptKo": "자료 조사는 누가 할까요?",
+     "promptZh": "资料调查谁来做？",
+     "contextZh": "你想主动承担。",
+     "options": [
+      "그건 제가 하세요.",
+      "그건 누가 할게요.",
+      "자료 조사를 해 주세요?",
+      "그건 제가 할게요."
+     ],
+     "answer": 3,
+     "explanationZh": "主动承担用「제가 할게요」。「제가 하세요」把命令形用在自己身上；「누가 할게요」主语不明确，-(으)ㄹ게요 只用于说话人自己。"
+    }
+   ]
+  },
+  {
+   "id": "restaurant",
+   "titleZh": "餐厅点餐与结账",
+   "titleKo": "식당에서 주문하고 계산하기",
+   "level": "TOPIK I",
+   "summaryZh": "两个人去吃饭：要靠窗座位、请店员推荐、少放辣、续小菜、分开结账。",
+   "tipZh": "韩国餐厅小菜（반찬）一般免费、可以续，很多店有自助区；水常常是自助；叫店员说「저기요」或「여기요」；结账多在门口收银台，分开付说「따로 계산」，一起付说「같이 계산」。",
+   "lines": [
+    {
+     "id": "restaurant-01",
+     "speaker": "店员",
+     "side": "left",
+     "ko": "어서 오세요. 몇 분이세요?",
+     "zh": "欢迎光临，几位？",
+     "grammarPoints": [
+      {
+       "expr": "분",
+       "meaningZh": "位（사람的敬语）",
+       "noteZh": "店员问客人人数时用「몇 분」，回答自己时用「명」。"
+      }
+     ]
+    },
+    {
+     "id": "restaurant-02",
+     "speaker": "留学生",
+     "side": "right",
+     "ko": "두 명이요. 창가 자리 있어요?",
+     "zh": "两位。有靠窗的位子吗？",
+     "grammarPoints": [
+      {
+       "expr": "N이요",
+       "meaningZh": "（简短回答）",
+       "noteZh": "口语里回答时在名词后加「-요/-이요」。"
+      },
+      {
+       "expr": "창가 자리",
+       "meaningZh": "靠窗座位",
+       "noteZh": "「창가」窗边 +「자리」座位。"
+      }
+     ],
+     "pronunciationNote": "창가 → [창까]"
+    },
+    {
+     "id": "restaurant-03",
+     "speaker": "店员",
+     "side": "left",
+     "ko": "네, 이쪽으로 앉으세요. 주문은 테이블에 있는 태블릿으로 하시면 돼요.",
+     "zh": "好的，这边请坐。点单用桌上的平板就可以。",
+     "grammarPoints": [
+      {
+       "expr": "이쪽으로",
+       "meaningZh": "往这边",
+       "noteZh": "引导方向。"
+      },
+      {
+       "expr": "-(으)시면 돼요",
+       "meaningZh": "您……就可以",
+       "noteZh": "尊敬 + 方法说明。"
+      }
+     ],
+     "pronunciationNote": "앉으세요 → [안즈세요]"
+    },
+    {
+     "id": "restaurant-04",
+     "speaker": "留学生",
+     "side": "right",
+     "ko": "여기 뭐가 제일 맛있어요? 추천해 주세요.",
+     "zh": "这里什么最好吃？请推荐一下。",
+     "grammarPoints": [
+      {
+       "expr": "제일",
+       "meaningZh": "最",
+       "noteZh": "= 가장，口语更常用「제일」。"
+      },
+      {
+       "expr": "추천하다",
+       "meaningZh": "推荐",
+       "noteZh": "「추천해 주세요」请推荐。"
+      }
+     ],
+     "pronunciationNote": "맛있어요 → [마시써요]"
+    },
+    {
+     "id": "restaurant-05",
+     "speaker": "店员",
+     "side": "left",
+     "ko": "김치찌개하고 제육볶음이 제일 잘 나가요.",
+     "zh": "泡菜汤和辣炒猪肉卖得最好。",
+     "grammarPoints": [
+      {
+       "expr": "잘 나가다",
+       "meaningZh": "卖得好",
+       "noteZh": "口语说法，字面是「出得快」。"
+      },
+      {
+       "expr": "N하고",
+       "meaningZh": "和",
+       "noteZh": "口语中连接名词。"
+      }
+     ],
+     "pronunciationNote": "제육볶음 → [제육뽀끔]"
+    },
+    {
+     "id": "restaurant-06",
+     "speaker": "留学生",
+     "side": "right",
+     "ko": "그럼 김치찌개 하나랑 제육볶음 하나 주세요. 제육볶음은 덜 맵게 해 주실 수 있어요?",
+     "zh": "那来一个泡菜汤、一个辣炒猪肉。辣炒猪肉能做得不那么辣吗？",
+     "grammarPoints": [
+      {
+       "expr": "덜 + 形容词",
+       "meaningZh": "不那么……、少……",
+       "noteZh": "「덜 맵게」= 少辣，比「안 맵게」更现实。"
+      },
+      {
+       "expr": "-게 해 주다",
+       "meaningZh": "让它变得……",
+       "noteZh": "请求调整口味。"
+      }
+     ]
+    },
+    {
+     "id": "restaurant-07",
+     "speaker": "店员",
+     "side": "left",
+     "ko": "네, 덜 맵게 해 드릴게요. 반찬은 셀프 코너에서 더 가져다 드시면 돼요.",
+     "zh": "好的，给您做少辣。小菜可以去自助区再拿。",
+     "grammarPoints": [
+      {
+       "expr": "반찬",
+       "meaningZh": "小菜",
+       "noteZh": "韩餐配的免费小菜。"
+      },
+      {
+       "expr": "가져다 드시다",
+       "meaningZh": "拿来吃（敬语）",
+       "noteZh": "「가져다 먹다」的尊敬说法。"
+      }
+     ]
+    },
+    {
+     "id": "restaurant-08",
+     "speaker": "留学生",
+     "side": "right",
+     "ko": "계산할게요. 따로 계산해도 돼요?",
+     "zh": "我要结账。可以分开付吗？",
+     "grammarPoints": [
+      {
+       "expr": "따로",
+       "meaningZh": "分开",
+       "noteZh": "↔ 같이 一起。"
+      },
+      {
+       "expr": "-아/어도 돼요?",
+       "meaningZh": "可以……吗？",
+       "noteZh": "征求许可。"
+      }
+     ]
+    },
+    {
+     "id": "restaurant-09",
+     "speaker": "店员",
+     "side": "left",
+     "ko": "그럼요. 한 분씩 카드 꽂아 주세요.",
+     "zh": "当然。请一位一位插卡。",
+     "grammarPoints": [
+      {
+       "expr": "-씩",
+       "meaningZh": "每、各",
+       "noteZh": "「한 분씩」一位一位地。"
+      },
+      {
+       "expr": "꽂다",
+       "meaningZh": "插",
+       "noteZh": "韩国刷卡多是把芯片卡插进机器。"
+      }
+     ],
+     "pronunciationNote": "꽂아 → [꼬자]"
+    }
+   ],
+   "quiz": [
+    {
+     "id": "restaurant-q1",
+     "promptSpeaker": "店员",
+     "promptKo": "몇 분이세요?",
+     "promptZh": "几位？",
+     "contextZh": "你们一共三个人。",
+     "options": [
+      "세 분이에요.",
+      "세 명이에요.",
+      "삼 명이에요.",
+      "세 시예요."
+     ],
+     "answer": 1,
+     "explanationZh": "说自己一方人数用「명」，不能用敬语「분」；数人数用固有数词「세」，不用汉字词「삼」。"
+    },
+    {
+     "id": "restaurant-q2",
+     "promptSpeaker": "店员",
+     "promptKo": "계산은 같이 해 드릴까요?",
+     "promptZh": "给你们一起结吗？",
+     "contextZh": "你们想分开付。",
+     "options": [
+      "네, 따로 할게요.",
+      "아니요, 같이 해 주세요.",
+      "아니요, 따로 해 주세요.",
+      "따로 드세요."
+     ],
+     "answer": 2,
+     "explanationZh": "对方问「一起吗」，想分开就先说「아니요」再说「따로 해 주세요」。「네, 따로」前后矛盾；「따로 드세요」是「请分开吃」。"
+    },
+    {
+     "id": "restaurant-q3",
+     "promptSpeaker": "店员",
+     "promptKo": "음식 괜찮으세요?",
+     "promptZh": "饭菜还合口味吗？",
+     "contextZh": "很好吃，还想再要点小菜。",
+     "options": [
+      "네, 괜찮으세요.",
+      "네, 맛있어요. 반찬 좀 더 주실 수 있어요?",
+      "아니요, 맛있어요.",
+      "반찬 더 주세요? 맛없어요."
+     ],
+     "answer": 1,
+     "explanationZh": "先肯定再委婉请求最自然。「괜찮으세요」把尊敬语用在自己身上；「아니요, 맛있어요」前后矛盾。"
+    }
+   ]
+  },
+  {
+   "id": "taxi",
+   "titleZh": "打车与问路",
+   "titleKo": "택시 타기와 길 묻기",
+   "level": "TOPIK I",
+   "summaryZh": "打车报目的地、请司机走快一点的路、在便利店前停车，再向路人问地铁换乘。",
+   "tipZh": "韩国打车一般坐后座并系安全带，常用 Kakao T 叫车；称呼司机为「기사님」；多数出租车可以刷交通卡；地铁换乘跟着「갈아타는 곳」的标识走。",
+   "lines": [
+    {
+     "id": "taxi-01",
+     "speaker": "司机",
+     "side": "left",
+     "ko": "안녕하세요. 어디로 모실까요?",
+     "zh": "您好，您去哪儿？",
+     "grammarPoints": [
+      {
+       "expr": "모시다",
+       "meaningZh": "陪同、送（敬语）",
+       "noteZh": "「데려가다」的敬语，司机对乘客的客气说法。"
+      }
+     ]
+    },
+    {
+     "id": "taxi-02",
+     "speaker": "留学生",
+     "side": "right",
+     "ko": "한국대학교 정문 앞으로 가 주세요.",
+     "zh": "请到韩国大学正门前。",
+     "grammarPoints": [
+      {
+       "expr": "N(으)로",
+       "meaningZh": "往、到（方向）",
+       "noteZh": "打车报目的地：「○○(으)로 가 주세요」。"
+      }
+     ]
+    },
+    {
+     "id": "taxi-03",
+     "speaker": "司机",
+     "side": "left",
+     "ko": "네. 지금 길이 좀 막히는데 괜찮으세요?",
+     "zh": "好的。现在路有点堵，没关系吗？",
+     "grammarPoints": [
+      {
+       "expr": "-는데",
+       "meaningZh": "（铺垫背景）",
+       "noteZh": "先说情况，再问对方意见。"
+      },
+      {
+       "expr": "길이 막히다",
+       "meaningZh": "堵车",
+       "noteZh": "↔ 길이 뚫리다 路通畅。"
+      }
+     ],
+     "pronunciationNote": "막히는데 → [마키는데]"
+    },
+    {
+     "id": "taxi-04",
+     "speaker": "留学生",
+     "side": "right",
+     "ko": "네, 괜찮아요. 혹시 빠른 길로 가 주실 수 있어요? 수업이 있어서요.",
+     "zh": "没关系。能走快一点的路吗？我有课。",
+     "grammarPoints": [
+      {
+       "expr": "빠른 길",
+       "meaningZh": "快的路、近路",
+       "noteZh": "也可以说「가까운 길」。"
+      },
+      {
+       "expr": "-아/어서요",
+       "meaningZh": "因为……",
+       "noteZh": "句末补充理由。"
+      }
+     ],
+     "pronunciationNote": "괜찮아요 → [괜차나요]"
+    },
+    {
+     "id": "taxi-05",
+     "speaker": "司机",
+     "side": "left",
+     "ko": "그럼 터널 쪽으로 갈게요. 이제 거의 다 왔어요.",
+     "zh": "那我从隧道那边走。现在快到了。",
+     "grammarPoints": [
+      {
+       "expr": "거의 다 왔다",
+       "meaningZh": "快到了",
+       "noteZh": "过去时表示「几乎已到达」的状态。"
+      },
+      {
+       "expr": "N 쪽으로",
+       "meaningZh": "往……那边",
+       "noteZh": "方向。"
+      }
+     ]
+    },
+    {
+     "id": "taxi-06",
+     "speaker": "留学生",
+     "side": "right",
+     "ko": "저기 편의점 앞에서 세워 주세요.",
+     "zh": "请在那边便利店前停车。",
+     "grammarPoints": [
+      {
+       "expr": "세우다",
+       "meaningZh": "停（车）",
+       "noteZh": "下车最常用：「여기서 세워 주세요」。"
+      },
+      {
+       "expr": "N 앞에서",
+       "meaningZh": "在……前面",
+       "noteZh": "场所。"
+      }
+     ]
+    },
+    {
+     "id": "taxi-07",
+     "speaker": "司机",
+     "side": "left",
+     "ko": "여기요? 요금은 팔천삼백 원입니다.",
+     "zh": "这儿吗？车费八千三百韩元。",
+     "grammarPoints": [
+      {
+       "expr": "요금",
+       "meaningZh": "费用",
+       "noteZh": "车费、电费都可以用。"
+      }
+     ]
+    },
+    {
+     "id": "taxi-08",
+     "speaker": "留学生",
+     "side": "right",
+     "ko": "실례합니다. 여기서 지하철역까지 어떻게 가요? 2호선으로 갈아타야 하거든요.",
+     "zh": "打扰一下，从这儿到地铁站怎么走？我得换乘 2 号线。",
+     "grammarPoints": [
+      {
+       "expr": "-아/어야 하다",
+       "meaningZh": "必须……",
+       "noteZh": "表示义务。"
+      },
+      {
+       "expr": "-거든요",
+       "meaningZh": "因为……嘛（补充说明）",
+       "noteZh": "向对方解释原因，口语常用。"
+      }
+     ],
+     "pronunciationNote": "갈아타야 → [가라타야]"
+    },
+    {
+     "id": "taxi-09",
+     "speaker": "路人",
+     "side": "left",
+     "ko": "저 사거리에서 왼쪽으로 쭉 가면 바로 보여요. 걸어서 5분쯤 걸려요.",
+     "zh": "在那个十字路口往左一直走就能看到。走路大概 5 分钟。",
+     "grammarPoints": [
+      {
+       "expr": "쭉",
+       "meaningZh": "一直",
+       "noteZh": "指路常用。"
+      },
+      {
+       "expr": "N쯤 걸리다",
+       "meaningZh": "大约花……时间",
+       "noteZh": "「쯤」左右，「걸리다」耗时。"
+      }
+     ],
+     "pronunciationNote": "5분 → 오 분"
+    }
+   ],
+   "quiz": [
+    {
+     "id": "taxi-q1",
+     "promptSpeaker": "司机",
+     "promptKo": "어디로 가세요?",
+     "promptZh": "您去哪儿？",
+     "contextZh": "你要去首尔站。",
+     "options": [
+      "서울역에 가세요.",
+      "서울역이 어디예요?",
+      "서울역으로 가 주세요.",
+      "서울역에서 가 주세요."
+     ],
+     "answer": 2,
+     "explanationZh": "报目的地用「N(으)로 가 주세요」。「가세요」是让司机自己去；「에서」表示出发点，意思反了。"
+    },
+    {
+     "id": "taxi-q2",
+     "promptSpeaker": "司机",
+     "promptKo": "여기서 세워 드릴까요?",
+     "promptZh": "在这儿给您停吗？",
+     "contextZh": "你想再往前开一点。",
+     "options": [
+      "조금만 더 가서 세워 주세요.",
+      "네, 더 세워 주세요.",
+      "아니요, 세워 드릴게요.",
+      "조금만 더 가세요? 감사합니다."
+     ],
+     "answer": 0,
+     "explanationZh": "「조금만 더 가서 세워 주세요」= 再往前一点停。「세워 드릴게요」是司机的说法；「네, 더」前后矛盾。"
+    },
+    {
+     "id": "taxi-q3",
+     "promptSpeaker": "路人",
+     "promptKo": "뭐 찾으세요?",
+     "promptZh": "您找什么？",
+     "contextZh": "你在找地铁站。",
+     "options": [
+      "지하철역을 찾으세요.",
+      "지하철역이 어디에 있는지 알려 주실 수 있어요?",
+      "지하철역에 있어요.",
+      "지하철역이 찾아요."
+     ],
+     "answer": 1,
+     "explanationZh": "间接疑问「-는지 알려 주실 수 있어요?」礼貌又自然。「찾으세요」是尊敬对方的动作；「지하철역이 찾아요」助词错了，应是「을」。"
+    }
+   ]
+  },
+  {
+   "id": "hospital",
+   "titleZh": "医院挂号与看病",
+   "titleKo": "병원 접수와 진료",
+   "level": "TOPIK II",
+   "summaryZh": "第一次去诊所：出示外国人登录证挂号、向医生说症状、拿处方去药店取药。",
+   "tipZh": "感冒等小病先去附近的「의원」或「이비인후과」，大医院一般要转诊单；挂号带外国人登录证，加入健康保险后自付较少；医生开「처방전」后去旁边的药店（약국）取药，药袋上常写「식후 30분」。",
+   "lines": [
+    {
+     "id": "hospital-01",
+     "speaker": "留学生",
+     "side": "right",
+     "ko": "안녕하세요. 처음 왔는데요, 진료 접수하려고요.",
+     "zh": "您好。我第一次来，想挂号看病。",
+     "grammarPoints": [
+      {
+       "expr": "-는데요",
+       "meaningZh": "（铺垫）",
+       "noteZh": "先交代情况，后面接要求。"
+      },
+      {
+       "expr": "-(으)려고요",
+       "meaningZh": "打算……",
+       "noteZh": "说明来意，句末省略了「왔어요」。"
+      }
+     ],
+     "pronunciationNote": "접수 → [접쑤]"
+    },
+    {
+     "id": "hospital-02",
+     "speaker": "前台",
+     "side": "left",
+     "ko": "신분증 있으세요? 외국인이시면 외국인등록증 보여 주세요.",
+     "zh": "有证件吗？外国人的话请出示外国人登录证。",
+     "grammarPoints": [
+      {
+       "expr": "-(으)시면",
+       "meaningZh": "您如果……",
+       "noteZh": "尊敬 + 条件。"
+      },
+      {
+       "expr": "보여 주다",
+       "meaningZh": "给……看、出示",
+       "noteZh": "「보다」的使动形 + 주다。"
+      }
+     ],
+     "pronunciationNote": "외국인등록증 → [외구긴등녹쯩]"
+    },
+    {
+     "id": "hospital-03",
+     "speaker": "留学生",
+     "side": "right",
+     "ko": "여기 있어요. 건강보험도 가입되어 있어요.",
+     "zh": "在这儿。我也加入了健康保险。",
+     "grammarPoints": [
+      {
+       "expr": "-아/어 있다",
+       "meaningZh": "处于……状态",
+       "noteZh": "「가입되어 있다」已加入的状态。"
+      }
+     ],
+     "pronunciationNote": "가입되어 → [가입뙤어]"
+    },
+    {
+     "id": "hospital-04",
+     "speaker": "前台",
+     "side": "left",
+     "ko": "네, 접수됐습니다. 이름 부르면 2번 진료실로 들어가세요.",
+     "zh": "好，挂上号了。叫到名字请进 2 号诊室。",
+     "grammarPoints": [
+      {
+       "expr": "접수되다",
+       "meaningZh": "被受理、挂上号",
+       "noteZh": "被动表达。"
+      },
+      {
+       "expr": "-(으)면",
+       "meaningZh": "……的话、……时",
+       "noteZh": "时间条件。"
+      }
+     ]
+    },
+    {
+     "id": "hospital-05",
+     "speaker": "医生",
+     "side": "left",
+     "ko": "어디가 불편해서 오셨어요?",
+     "zh": "哪里不舒服来的？",
+     "grammarPoints": [
+      {
+       "expr": "불편하다",
+       "meaningZh": "不舒服、不方便",
+       "noteZh": "医生问诊的常用词。"
+      }
+     ]
+    },
+    {
+     "id": "hospital-06",
+     "speaker": "留学生",
+     "side": "right",
+     "ko": "어제부터 목이 아프고 열이 나요. 기침도 조금 해요.",
+     "zh": "从昨天开始嗓子疼、发烧，还有点咳嗽。",
+     "grammarPoints": [
+      {
+       "expr": "열이 나다",
+       "meaningZh": "发烧",
+       "noteZh": "「열이 있다」也可以。"
+      },
+      {
+       "expr": "목이 아프다",
+       "meaningZh": "嗓子疼",
+       "noteZh": "「목」既是脖子也是嗓子。"
+      }
+     ],
+     "pronunciationNote": "목이 → [모기]，열이 → [여리]"
+    },
+    {
+     "id": "hospital-07",
+     "speaker": "医生",
+     "side": "left",
+     "ko": "감기 기운이 있네요. 약 처방해 드릴 테니까 하루 세 번 식후에 드세요.",
+     "zh": "有点感冒。我给您开药，一天三次饭后吃。",
+     "grammarPoints": [
+      {
+       "expr": "-(으)ㄹ 테니까",
+       "meaningZh": "我会……所以（你）……",
+       "noteZh": "前句是说话人的意图，后句是对听者的要求。"
+      },
+      {
+       "expr": "식후",
+       "meaningZh": "饭后",
+       "noteZh": "↔ 식전 饭前。"
+      }
+     ],
+     "pronunciationNote": "식후 → [시쿠]"
+    },
+    {
+     "id": "hospital-08",
+     "speaker": "留学生",
+     "side": "right",
+     "ko": "이 처방전으로 약 받으러 왔어요.",
+     "zh": "我拿这张处方来取药。",
+     "grammarPoints": [
+      {
+       "expr": "-(으)러 오다",
+       "meaningZh": "来做……",
+       "noteZh": "表示来的目的。"
+      }
+     ],
+     "pronunciationNote": "받으러 → [바드러]"
+    },
+    {
+     "id": "hospital-09",
+     "speaker": "药师",
+     "side": "left",
+     "ko": "졸릴 수 있으니까 운전은 피하시고, 물을 많이 드세요.",
+     "zh": "可能会犯困，请避免开车，多喝水。",
+     "grammarPoints": [
+      {
+       "expr": "-(으)ㄹ 수 있다",
+       "meaningZh": "可能会……",
+       "noteZh": "表示可能性。"
+      },
+      {
+       "expr": "-(으)니까",
+       "meaningZh": "因为……所以",
+       "noteZh": "后面常接请求、建议。"
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "id": "hospital-q1",
+     "promptSpeaker": "前台",
+     "promptKo": "어떻게 오셨어요?",
+     "promptZh": "您有什么事？（字面：您怎么来的？）",
+     "contextZh": "你第一次来看病。",
+     "options": [
+      "버스 타고 왔어요.",
+      "처음 왔는데 진료 받으려고요.",
+      "어떻게 오셨어요?",
+      "진료 받으세요."
+     ],
+     "answer": 1,
+     "explanationZh": "在医院、办公室前台「어떻게 오셨어요?」是问来意，不是问交通方式，这是留学生常见误区。回答来意即可。"
+    },
+    {
+     "id": "hospital-q2",
+     "promptSpeaker": "医生",
+     "promptKo": "언제부터 아프셨어요?",
+     "promptZh": "从什么时候开始疼的？",
+     "contextZh": "你从前天开始不舒服。",
+     "options": [
+      "그저께부터 아프셨어요.",
+      "내일부터 아플 거예요.",
+      "그저께까지 아프세요.",
+      "그저께부터 아팠어요."
+     ],
+     "answer": 3,
+     "explanationZh": "说自己不能用尊敬语「-시-」，所以「아프셨어요」不对；「까지」是到……为止，意思反了。"
+    },
+    {
+     "id": "hospital-q3",
+     "promptSpeaker": "药师",
+     "promptKo": "이 약은 식후 30분에 드세요.",
+     "promptZh": "这个药饭后 30 分钟吃。",
+     "contextZh": "你想确认一天吃几次。",
+     "options": [
+      "하루에 몇 번 먹어야 돼요?",
+      "하루에 몇 번 드세요?",
+      "약을 드릴게요.",
+      "식후 30분이 뭐예요? 안 먹어요."
+     ],
+     "answer": 0,
+     "explanationZh": "问自己该怎么做用「-아/어야 돼요?」。「몇 번 드세요?」变成问药师自己吃几次；「드릴게요」是给对方东西。"
+    }
+   ]
+  },
+  {
+   "id": "convenience",
+   "titleZh": "便利店与宿舍生活",
+   "titleKo": "편의점과 기숙사 생활",
+   "level": "TOPIK I",
+   "summaryZh": "在便利店热便当、充交通卡；回宿舍问快递在哪、给坏掉的空调报修。",
+   "tipZh": "韩国便利店可以热便当、充 T-money、寄快递，交通卡充值多数只收现金；宿舍快递一般放快递柜或管理室；报修填「수리 신청서」或在宿舍网站申请，也要留意门禁时间。",
+   "lines": [
+    {
+     "id": "convenience-01",
+     "speaker": "留学生",
+     "side": "right",
+     "ko": "이 도시락 좀 데워 주실 수 있어요?",
+     "zh": "能帮我热一下这个便当吗？",
+     "grammarPoints": [
+      {
+       "expr": "데우다",
+       "meaningZh": "加热",
+       "noteZh": "热饭、热牛奶都用。"
+      },
+      {
+       "expr": "좀",
+       "meaningZh": "（缓和语气）",
+       "noteZh": "请求时加「좀」更柔和。"
+      }
+     ]
+    },
+    {
+     "id": "convenience-02",
+     "speaker": "店员",
+     "side": "left",
+     "ko": "전자레인지는 저쪽에 있어요. 직접 1분 정도 돌리시면 돼요.",
+     "zh": "微波炉在那边，您自己转一分钟左右就行。",
+     "grammarPoints": [
+      {
+       "expr": "직접",
+       "meaningZh": "亲自",
+       "noteZh": "自己动手。"
+      },
+      {
+       "expr": "돌리다",
+       "meaningZh": "（用微波炉）加热",
+       "noteZh": "字面是「转」，口语常说「전자레인지에 돌리다」。"
+      }
+     ],
+     "pronunciationNote": "1분 → 일 분"
+    },
+    {
+     "id": "convenience-03",
+     "speaker": "留学生",
+     "side": "right",
+     "ko": "아, 네. 그리고 교통카드도 충전해 주세요. 만 원이요.",
+     "zh": "啊好。另外请帮我充交通卡，一万韩元。",
+     "grammarPoints": [
+      {
+       "expr": "충전하다",
+       "meaningZh": "充值、充电",
+       "noteZh": "交通卡、手机都用。"
+      },
+      {
+       "expr": "N이요",
+       "meaningZh": "（简短补充）",
+       "noteZh": "金额后直接加「-이요」。"
+      }
+     ]
+    },
+    {
+     "id": "convenience-04",
+     "speaker": "店员",
+     "side": "left",
+     "ko": "충전은 현금으로만 돼요. 카드는 여기 올려 주세요.",
+     "zh": "充值只能用现金。请把卡放在这里。",
+     "grammarPoints": [
+      {
+       "expr": "N(으)로만",
+       "meaningZh": "只用……",
+       "noteZh": "「만」限定方式。"
+      },
+      {
+       "expr": "올리다",
+       "meaningZh": "放上去",
+       "noteZh": "把卡放到读卡器上。"
+      }
+     ]
+    },
+    {
+     "id": "convenience-05",
+     "speaker": "店员",
+     "side": "left",
+     "ko": "충전 완료됐습니다. 잔액은 만 이천 원이에요.",
+     "zh": "充值完成了。余额是一万二千韩元。",
+     "grammarPoints": [
+      {
+       "expr": "잔액",
+       "meaningZh": "余额",
+       "noteZh": "交通卡、银行卡都用。"
+      }
+     ],
+     "pronunciationNote": "완료 → [왈료]"
+    },
+    {
+     "id": "convenience-06",
+     "speaker": "留学生",
+     "side": "right",
+     "ko": "안녕하세요. 택배가 왔다는 문자를 받았는데, 어디서 찾아요?",
+     "zh": "您好。我收到短信说快递到了，在哪儿取？",
+     "grammarPoints": [
+      {
+       "expr": "-다는 N",
+       "meaningZh": "说是……的N",
+       "noteZh": "间接引语作定语：왔다는 문자 = 说已经到了的短信。"
+      },
+      {
+       "expr": "찾다",
+       "meaningZh": "取、领",
+       "noteZh": "取快递、取钱都用「찾다」。"
+      }
+     ],
+     "pronunciationNote": "택배 → [택빼]"
+    },
+    {
+     "id": "convenience-07",
+     "speaker": "宿舍管理员",
+     "side": "left",
+     "ko": "1층 택배 보관함에 있어요. 문자에 있는 비밀번호를 누르면 열려요.",
+     "zh": "在一楼快递柜里。按短信里的密码就能打开。",
+     "grammarPoints": [
+      {
+       "expr": "누르다",
+       "meaningZh": "按",
+       "noteZh": "按密码、按按钮。"
+      },
+      {
+       "expr": "열리다",
+       "meaningZh": "（被）打开",
+       "noteZh": "「열다」的被动形。"
+      }
+     ]
+    },
+    {
+     "id": "convenience-08",
+     "speaker": "留学生",
+     "side": "right",
+     "ko": "감사합니다. 그리고 제 방 에어컨이 고장 난 것 같아요. 수리 신청은 어떻게 해요?",
+     "zh": "谢谢。还有，我房间的空调好像坏了，怎么申请维修？",
+     "grammarPoints": [
+      {
+       "expr": "-(으)ㄴ 것 같다",
+       "meaningZh": "好像……了",
+       "noteZh": "委婉推测。"
+      },
+      {
+       "expr": "고장 나다",
+       "meaningZh": "坏了、出故障",
+       "noteZh": "机器坏了用「고장 나다」。"
+      }
+     ]
+    },
+    {
+     "id": "convenience-09",
+     "speaker": "宿舍管理员",
+     "side": "left",
+     "ko": "이 신청서에 호실하고 증상을 적어 주세요. 내일 오전에 기사님이 방문하실 거예요.",
+     "zh": "在这张申请表上写下房号和故障情况。明天上午师傅会上门。",
+     "grammarPoints": [
+      {
+       "expr": "-(으)ㄹ 거예요",
+       "meaningZh": "会……（推测、预定）",
+       "noteZh": "说明之后的安排。"
+      },
+      {
+       "expr": "호실",
+       "meaningZh": "房号",
+       "noteZh": "宿舍、医院病房常用。"
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "id": "convenience-q1",
+     "promptSpeaker": "店员",
+     "promptKo": "봉투 필요하세요?",
+     "promptZh": "需要袋子吗？",
+     "contextZh": "你不需要袋子。",
+     "options": [
+      "네, 괜찮아요.",
+      "아니요, 괜찮아요.",
+      "봉투가 필요하세요.",
+      "아니요, 봉투 주세요."
+     ],
+     "answer": 1,
+     "explanationZh": "拒绝用「아니요, 괜찮아요」最清楚。「네, 괜찮아요」容易让店员误会你要；「아니요, 봉투 주세요」前后矛盾。"
+    },
+    {
+     "id": "convenience-q2",
+     "promptSpeaker": "店员",
+     "promptKo": "얼마 충전해 드릴까요?",
+     "promptZh": "给您充多少？",
+     "contextZh": "你要充两万韩元。",
+     "options": [
+      "이만 원 충전해 드릴게요.",
+      "이십 원이요.",
+      "두만 원 해 주세요.",
+      "이만 원 충전해 주세요."
+     ],
+     "answer": 3,
+     "explanationZh": "金额用汉字词数词：이만 원。「두만」是固有数词误用；「드릴게요」是店员的说法。"
+    },
+    {
+     "id": "convenience-q3",
+     "promptSpeaker": "宿舍管理员",
+     "promptKo": "무슨 일 있으세요?",
+     "promptZh": "有什么事吗？",
+     "contextZh": "你房间的灯坏了。",
+     "options": [
+      "전등을 고치세요.",
+      "방 전등이 고장 난 것 같아서 수리를 신청하고 싶어요.",
+      "방에 무슨 일이 있으세요?",
+      "전등이 고장 나요?"
+     ],
+     "answer": 1,
+     "explanationZh": "说明情况 + 想申请维修最得体。「고치세요」是命令管理员；「있으세요」重复对方的话，对自己用了尊敬语。"
+    }
+   ]
+  }
+ ]
+}

@@ -99,6 +99,8 @@ const I18N = {
     nav_hanja_roots: "汉字词根",
     nav_sentence_lab: "造句听写",
     reviewSentenceGo: "去「造句听写」重练这句",
+    nav_dialogues: "情景对话",
+    reviewDialogueGo: "去「情景对话」重练这题",
     nav_nebula: "学习星云",
     nav_practice: "练习",
     nav_dictation: "听写",
@@ -2215,7 +2217,7 @@ function bindPanelJumps(root) {
 const RESUME_KEY = 'korean_site_resume_v1';
 const RESUMABLE_PANELS = {
   grammar:1, 'hangul-basics':1, 'hanja-roots':1, browse:1, 'review-hub':1, review:1, daily:1, video:1, '3d':1,
-  'topik-mock':1, favorites:1, materials:1, 'sentence-lab':1
+  'topik-mock':1, favorites:1, materials:1, 'sentence-lab':1, dialogues:1
 };
 let resumeBooting = true;
 let resumeDismissed = false;
@@ -2344,6 +2346,7 @@ function showPanel(id) {
     '3d': renderScene3d,
     'topik-mock': renderTopikMock,
     'sentence-lab': renderSentenceLab,
+    dialogues: renderDialogues,
   };
   (renderers[id]||function(){})();
 }
@@ -3700,7 +3703,7 @@ function renderReviewHub() {
 let reviewQuiz = null;
 
 function reviewPanelLabel(panel) {
-  const map = { 'hanja-roots': 'nav_hanja_roots', practice: 'nav_practice', grammar: 'nav_grammar', 'hangul-basics': 'nav_hangul_basics', 'topik-mock': 'nav_topik_mock', 'sentence-lab': 'nav_sentence_lab' };
+  const map = { 'hanja-roots': 'nav_hanja_roots', practice: 'nav_practice', grammar: 'nav_grammar', 'hangul-basics': 'nav_hangul_basics', 'topik-mock': 'nav_topik_mock', 'sentence-lab': 'nav_sentence_lab', dialogues: 'nav_dialogues' };
   const key = map[panel];
   return key ? t(key) : panel;
 }
@@ -3773,6 +3776,20 @@ function paintReviewQuestion(mount, stored, round) {
       + '<button type="button" class="btn secondary" id="review-skip">'+esc(t('reviewNext'))+'</button></div></div>';
     const go = document.getElementById('review-sentence-go');
     if (go) go.onclick = function () { sentenceLabFocusId = sid; showPanel('sentence-lab'); };
+    const sk = document.getElementById('review-skip');
+    if (sk) sk.onclick = function () { reviewAdvanceQueue(); };
+    return;
+  }
+  if (stored.panel === 'dialogues') {
+    const did = String(stored.itemId || '');
+    const dp = stored.prompt || {};
+    mount.innerHTML = meta + '<div class="card practice-question"><p>'+esc(t('nav_dialogues'))+'</p>'
+      + (dp.q ? '<p>'+koTextHTML(String(dp.q))+'</p>' : '')
+      + (stored.answer ? '<p class="muted">→ '+koTextHTML(String(stored.answer))+'</p>' : '')
+      + '<div class="row"><button type="button" class="btn" id="review-dialogue-go">'+esc(t('reviewDialogueGo'))+'</button>'
+      + '<button type="button" class="btn secondary" id="review-skip">'+esc(t('reviewNext'))+'</button></div></div>';
+    const go = document.getElementById('review-dialogue-go');
+    if (go) go.onclick = function () { dialoguesFocusId = did; showPanel('dialogues'); };
     const sk = document.getElementById('review-skip');
     if (sk) sk.onclick = function () { reviewAdvanceQueue(); };
     return;
@@ -5511,7 +5528,7 @@ function renderAll() {
 const KNOWN_ENTRY_PANELS = {
   about:1, features:1, 'login-help':1, 'ai-help':1, 'site-status':1,
   browse:1, 'hanja-roots':1, 'hangul-basics':1, practice:1, dictation:1, grammar:1, compose:1, mistakes:1,
-  'grammar-ex':1, review:1, daily:1, 'review-hub':1, translate:1, favorites:1, materials:1, settings:1, ai:1, video:1, '3d':1, 'topik-mock':1, 'sentence-lab':1,
+  'grammar-ex':1, review:1, daily:1, 'review-hub':1, translate:1, favorites:1, materials:1, settings:1, ai:1, video:1, '3d':1, 'topik-mock':1, 'sentence-lab':1, dialogues:1,
 };
 const KNOWN_ENTRY_MODES = { tiles:1, match:1, dictation:1, grammar:1, quiz:1, choice:1, reading:1, 'hanja-pick-word':1, 'hanja-pick-root':1 };
 function bootEntry() {
@@ -7508,6 +7525,45 @@ function renderSentenceLab() {
     window.__sentenceLab = sentenceLabApi;
   }).catch(function (e) {
     console.warn('sentence lab load failed', e);
+    el.innerHTML = '<div class="card"><p class="result-bad" role="status" aria-live="polite">'+esc(t('loadFailed') !== 'loadFailed' ? t('loadFailed') : '加载失败，请刷新重试。')+'</p></div>';
+  });
+}
+/* 情景对话：模块脚本、样式和题库都在第一次打开这个面板时才加载（首页冷启动不请求）。 */
+let dialoguesApi = null;
+let dialoguesLoading = null;
+let dialoguesFocusId = '';
+function ensureDialoguesCss() {
+  if (document.getElementById('dialogues-panel-css')) return;
+  const link = document.createElement('link');
+  link.id = 'dialogues-panel-css';
+  link.rel = 'stylesheet';
+  link.href = siteAsset('dialogues-panel.css?v=20261212c');
+  document.head.appendChild(link);
+}
+function renderDialogues() {
+  const el = document.getElementById('panel-dialogues');
+  if (!el) return;
+  ensureDialoguesCss();
+  if (dialoguesApi && typeof dialoguesApi.stop === 'function') { try { dialoguesApi.stop(false); } catch (e) { /* ignore */ } }
+  const focusId = dialoguesFocusId;
+  dialoguesFocusId = '';
+  const deps = {
+    esc: esc,
+    uiLang: function () { return state.uiLang || 'zh'; },
+    onAnswer: function (ev) { recordPanelAnswer(ev); },
+    base: siteAsset(''),
+    focusItemId: focusId,
+  };
+  if (!dialoguesLoading) {
+    el.innerHTML = '<div class="card"><p class="muted" role="status" aria-live="polite">…</p></div>';
+    dialoguesLoading = import(siteAsset('dialogues-panel.mjs?v=20261212c')).catch(function (e) { dialoguesLoading = null; throw e; });
+  }
+  dialoguesLoading.then(function (mod) {
+    if (currentPanel !== 'dialogues') return;
+    dialoguesApi = mod.mountDialogues(el, deps);
+    window.__dialogues = dialoguesApi;
+  }).catch(function (e) {
+    console.warn('dialogues load failed', e);
     el.innerHTML = '<div class="card"><p class="result-bad" role="status" aria-live="polite">'+esc(t('loadFailed') !== 'loadFailed' ? t('loadFailed') : '加载失败，请刷新重试。')+'</p></div>';
   });
 }
