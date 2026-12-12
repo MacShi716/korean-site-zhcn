@@ -69,8 +69,18 @@ function applyPracticeAnswer(detail) {
     }
   }
   lastActivityAt = now;
+  const dayKey = localDateKey(new Date(now));
+  const before = (store.days && store.days[dayKey]) || null;
+  const firstToday = !before || !(before.questions > 0);
+  const doneBefore = !!(before && before.completed);
   recordQuestionAnswered(store, { now: new Date(now) });
   saveStore();
+  const after = (store.days && store.days[dayKey]) || null;
+  const fx = window.koreanSiteFeedback;
+  if (fx && typeof fx.checkin === "function") {
+    const kind = !doneBefore && after && after.completed ? "goal" : firstToday ? "checkin" : "";
+    if (kind) setTimeout(() => { try { fx.checkin(kind); } catch { /* ignore */ } }, 450);
+  }
   refreshAllMounts();
 }
 

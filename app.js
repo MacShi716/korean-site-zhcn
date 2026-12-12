@@ -1699,12 +1699,25 @@ function installKoSpeakDelegation() {
 /********************
  * UI helpers
  ********************/
-function toast(msg, ms) {
+function toast(msg, ms, sound) {
+  const fb = window.koreanSiteFeedback;
+  if (fb && typeof fb.toast === 'function') { try { fb.toast(msg, { ms: ms, sound: sound || false }); return; } catch (e) { /* fall back */ } }
   const el = document.getElementById('toast');
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(toast._t);
   toast._t = setTimeout(() => el.classList.remove('show'), ms || 2200);
+}
+/** 第七轮：答题对错微动效 + 音效 + 连击（ui-feedback.mjs，未加载时静默跳过）。 */
+function kbFx(ok, combo, target) {
+  const fb = window.koreanSiteFeedback;
+  if (!fb || typeof fb.answer !== 'function') return;
+  try { fb.answer(!!ok, { combo: combo !== false && combo !== 0 && combo !== null, target: target }); } catch (e) { /* ignore */ }
+}
+function kbCheckin(kind, vars) {
+  const fb = window.koreanSiteFeedback;
+  if (!fb || typeof fb.checkin !== 'function') return;
+  try { fb.checkin(kind, vars); } catch (e) { /* ignore */ }
 }
 function esc(s) {
   return String(s==null?'':s)
@@ -3300,6 +3313,7 @@ function onChooseMeaning(i, btn) {
     });
     toast(t('incorrect'));
   }
+  kbFx(ok, true);
   emitPracticeAnswer({ source: 'quiz', mode: quiz.mode });
   showQuizResult(ok, it);
 }
@@ -3323,6 +3337,7 @@ function onSpellingCheck(val) {
     });
     toast(t('incorrect'));
   }
+  kbFx(ok, true);
   emitPracticeAnswer({ source: 'quiz', mode: quiz.mode });
   const fb = document.getElementById('q-feedback');
   if (fb) fb.innerHTML = '';
@@ -3434,6 +3449,7 @@ function renderDictation() {
     if (ok && (first || !session)) srsRecordSeen({ panel: 'practice', itemId: it.id, prompt: { kind: 'dictation', id: it.id }, answer: it.ko });
     if (typeof restoreDictAttempt === 'function') restoreDictAttempt();
     else fb.innerHTML = '<span class="'+(ok?'result-ok':'result-bad')+'">'+esc(ok?t('correct'):t('incorrect'))+'</span>';
+    kbFx(ok, first || !session);
     toast(ok ? t('correct') : t('incorrect'));
     const submit = document.getElementById('d-submit');
     if (submit) submit.disabled = true;
@@ -3965,6 +3981,7 @@ function bindReviewPracticeHandlers(mount, stored, round) {
 /** Answers from grammar / hangul / TOPIK mock: feed mistake review + daily goal (local only). */
 function recordPanelAnswer(ev) {
   if (!ev || !ev.panel || !ev.itemId) return;
+  if (!ev.fxDone) kbFx(!!ev.ok, true);
   const api = window.__mistakeReview;
   try {
     if (api && ev.ok && typeof api.recordSeen === 'function') {
@@ -4050,6 +4067,7 @@ function bindReviewGenericHandlers(mount, stored, round) {
 
 function reviewGradeStored(stored, ok) {
   if (!window.__mistakeReview) return;
+  kbFx(ok, true);
   if (ok && typeof window.__mistakeReview.recordCorrect === 'function') {
     window.__mistakeReview.recordCorrect({ panel: stored.panel, itemId: stored.itemId });
     toast(t('correct'));
@@ -4163,7 +4181,7 @@ function paintMistakesPanel(el) {
     if (confirm(t('confirmClear'))) { state.mistakes = {}; saveState(); renderMistakes(); }
   };
   el.querySelectorAll('.fix-part').forEach(b => {
-    b.onclick = () => { setMistakePart(b.dataset.id, b.dataset.p); renderMistakes(); toast(t('saved')); };
+    b.onclick = () => { setMistakePart(b.dataset.id, b.dataset.p); renderMistakes(); toast(t('saved'), 0, 'tap'); };
   });
 }
 
@@ -4299,7 +4317,12 @@ function bindTodayLearning(box, plan) {
 }
 function runTodayStep(step) {
   const api = todayApi();
+  const planBefore = buildTodayPlanNow();
   if (api) api.markTodayStep(localStorage, todayStr(), step.id);
+  const planAfter = buildTodayPlanNow();
+  if (planBefore && planAfter && planAfter.doneCount > planBefore.doneCount) {
+    kbCheckin(planAfter.doneCount >= planAfter.steps.length ? 'allDone' : 'step', { d: planAfter.doneCount, t: planAfter.steps.length });
+  }
   todayExpanded = null;
   if (step.id === 'review') { showPanel(reviewDueCount() ? 'review' : 'daily'); return; }
   if (step.id === 'words') {
@@ -4401,6 +4424,8 @@ function paintPlacement() {
     placementState.result = api.scorePlacement(placementState.answers);
     api.savePlacement(localStorage, placementState.result);
     paintPlacement();
+    kbCheckin('done');
+    kbFx(true, false, function () { return document.querySelector('#placement-modal .placement-score'); });
     renderTodayLearning();
   };
   const go = wrap.querySelector('#placement-go');
@@ -4435,7 +4460,7 @@ function exportProgress() {
   a.download = 'korean-site-progress-'+todayStr()+'.json';
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  toast(t('saved'));
+  toast(t('saved'), 0, 'tap');
 }
 
 function importProgressFile() { return callLazyPanel('importProgressFile', this, arguments); }
@@ -4671,13 +4696,13 @@ function toggleHonorific(sideKey, uid) {
 function copyText(text) {
   const s = String(text || '');
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(s).then(() => toast(t('trCopied'))).catch(() => fallbackCopy(s));
+    navigator.clipboard.writeText(s).then(() => toast(t('trCopied'), 0, 'tap')).catch(() => fallbackCopy(s));
   } else fallbackCopy(s);
 }
 function fallbackCopy(s) {
   const ta = document.createElement('textarea');
   ta.value = s; document.body.appendChild(ta); ta.select();
-  try { document.execCommand('copy'); toast(t('trCopied')); } catch (e) {}
+  try { document.execCommand('copy'); toast(t('trCopied'), 0, 'tap'); } catch (e) {}
   document.body.removeChild(ta);
 }
 
@@ -4704,7 +4729,7 @@ function toggleFavorite(sideKey, uid) {
       honorific: u.honorific,
       at: new Date().toISOString(),
     });
-    toast(t('trFavSaved'));
+    toast(t('trFavSaved'), 0, 'tap');
   }
   saveState();
   renderTranslate();
@@ -4776,7 +4801,7 @@ function renderTranslateSetup(el) {
       state.translateSides.a.other = state.translateSetup.nativeLang;
     }
     saveState();
-    toast(t('saved'));
+    toast(t('saved'), 0, 'tap');
     renderTranslate();
   };
 }
@@ -5209,7 +5234,7 @@ function saveAiConversation(fmt) {
     const plain = aiConversationPlainText(msgs);
     downloadBlob('ai-chat-' + stamp + '.txt', new Blob([plain || ''], { type: 'text/plain;charset=utf-8' }));
   }
-  toast(t('saved'));
+  toast(t('saved'), 0, 'tap');
 }
 
 function renderAiFilterChip(section, value, label, allClass) {
@@ -5415,7 +5440,7 @@ function toggleAiFavorite(msgId) {
       at: new Date().toISOString(),
       model: msg.model || '',
     });
-    toast(t('trFavSaved'));
+    toast(t('trFavSaved'), 0, 'tap');
   }
   saveState();
   renderAI();
@@ -6712,7 +6737,7 @@ function renderGradedChoice() {
     choiceRound.checked = true;
     choiceRound.ok = choiceRound.picked === item.answerOptionId;
     const first = sessionRecord();
-    if (first) practiceAnswer(choiceRound.ok, 'choice:' + item.id, 'recognition', null, choiceRound.picked, '', {
+    kbFx(choiceRound.ok, first); if (first) practiceAnswer(choiceRound.ok, 'choice:' + item.id, 'recognition', null, choiceRound.picked, '', {
       panel: 'practice', itemId: 'choice:' + item.id, prompt: { kind: 'choice', id: item.id }, answer: item.answerOptionId
     });
     renderPractice();
@@ -6765,7 +6790,7 @@ function renderReading() {
     readingRound.checked = true;
     readingRound.ok = readingRound.picked === item.answerOptionId;
     const first = sessionRecord();
-    if (first) practiceAnswer(readingRound.ok, 'reading:' + item.id, 'recognition', null, readingRound.picked, '', {
+    kbFx(readingRound.ok, first); if (first) practiceAnswer(readingRound.ok, 'reading:' + item.id, 'recognition', null, readingRound.picked, '', {
       panel: 'practice', itemId: 'reading:' + item.id, prompt: { kind: 'reading', id: item.id }, answer: item.answerOptionId
     });
     renderPractice();
@@ -6824,7 +6849,7 @@ function renderGradedTile() {
     gradedTileRound.checked = true;
     gradedTileRound.ok = gradedTileRound.picked.join(',') === item.answerTokenIds.join(',');
     const first = sessionRecord();
-    if (first) practiceAnswer(gradedTileRound.ok, 'tile:' + item.id, 'spelling', null, gradedTileRound.picked.join(' '), '', {
+    kbFx(gradedTileRound.ok, first); if (first) practiceAnswer(gradedTileRound.ok, 'tile:' + item.id, 'spelling', null, gradedTileRound.picked.join(' '), '', {
       panel: 'practice', itemId: 'tile:' + item.id, prompt: { kind: 'tile', id: item.id }, answer: item.targetKo || ''
     });
     renderPractice();
@@ -6945,7 +6970,7 @@ function renderGradedMatch() {
     gradedMatchRound.ok = gradedMatchRound.links.every(function (pair) { return expected[pair.l] === pair.r; });
     stopMatchTimer();
     const first = sessionRecord();
-    if (first) practiceAnswer(gradedMatchRound.ok, 'match:' + item.id, 'recognition', null, '', '', {
+    kbFx(gradedMatchRound.ok, first); if (first) practiceAnswer(gradedMatchRound.ok, 'match:' + item.id, 'recognition', null, '', '', {
       panel: 'practice', itemId: 'match:' + item.id, prompt: { kind: 'match', id: item.id }, answer: item.id
     });
     renderPractice();
@@ -6985,7 +7010,7 @@ function renderGradedDictation() {
     const ok = (item.acceptedAnswersKo || []).some(function (answer) { return normalizeAnswer(answer) === normalizeAnswer(val); });
     const first = sessionRecord();
     dictAttempt = { id: item.id, ok: ok };
-    if (first) practiceAnswer(ok, 'dict:' + item.id, 'listening', null, val, '', {
+    kbFx(ok, first); if (first) practiceAnswer(ok, 'dict:' + item.id, 'listening', null, val, '', {
       panel: 'practice', itemId: 'dict:' + item.id, prompt: { kind: 'dict', id: item.id }, answer: item.ko || ''
     });
     renderPractice();
@@ -7054,7 +7079,7 @@ function renderPicWord() {
     picRound.checked = true;
     picRound.ok = picRound.picked === item.id;
     const first = sessionRecord();
-    if (first) practiceAnswer(picRound.ok, newModeMistakeId('pic-word', item.id), 'recognition', null, picRound.picked, item.id, {
+    kbFx(picRound.ok, first); if (first) practiceAnswer(picRound.ok, newModeMistakeId('pic-word', item.id), 'recognition', null, picRound.picked, item.id, {
       panel: 'practice', itemId: newModeMistakeId('pic-word', item.id), prompt: { kind: 'pic-word', id: item.id }, answer: item.id
     });
     renderPractice();
@@ -7101,7 +7126,7 @@ function renderPicWordReverse() {
     picReverseRound.checked = true;
     picReverseRound.ok = picReverseRound.picked === item.id;
     const first = sessionRecord();
-    if (first) practiceAnswer(picReverseRound.ok, newModeMistakeId('pic-word-reverse', item.id), 'recognition', null, picReverseRound.picked, item.id, {
+    kbFx(picReverseRound.ok, first); if (first) practiceAnswer(picReverseRound.ok, newModeMistakeId('pic-word-reverse', item.id), 'recognition', null, picReverseRound.picked, item.id, {
       panel: 'practice', itemId: newModeMistakeId('pic-word-reverse', item.id), prompt: { kind: 'pic-word-reverse', id: item.id }, answer: item.id
     });
     renderPractice();
@@ -7149,7 +7174,7 @@ function renderListenMeaning() {
     listenRound.checked = true;
     listenRound.ok = listenRound.picked === item.id;
     const first = sessionRecord();
-    if (first) practiceAnswer(listenRound.ok, newModeMistakeId('listen-meaning', item.id), 'listening', null, listenRound.picked, item.id, {
+    kbFx(listenRound.ok, first); if (first) practiceAnswer(listenRound.ok, newModeMistakeId('listen-meaning', item.id), 'listening', null, listenRound.picked, item.id, {
       panel: 'practice', itemId: newModeMistakeId('listen-meaning', item.id), prompt: { kind: 'listen-meaning', id: item.id }, answer: item.id
     });
     renderPractice();
@@ -7268,7 +7293,7 @@ function renderSpelling() {
     spellRound.ok = ok;
     spellRound.typed = typed;
     const first = sessionRecord();
-    if (first) practiceAnswer(ok, newModeMistakeId('spelling', spellRound.token), 'spelling', null, typed, item.headwordKo, {
+    kbFx(ok, first); if (first) practiceAnswer(ok, newModeMistakeId('spelling', spellRound.token), 'spelling', null, typed, item.headwordKo, {
       panel: 'practice', itemId: newModeMistakeId('spelling', spellRound.token), prompt: { kind: 'spelling-vocab', token: spellRound.token, id: item.id }, answer: item.headwordKo
     });
     renderPractice();
@@ -7520,7 +7545,7 @@ function renderSentenceLab() {
   };
   if (!sentenceLabLoading) {
     el.innerHTML = '<div class="card"><p class="muted" role="status" aria-live="polite">…</p></div>';
-    sentenceLabLoading = import(siteAsset('sentence-lab.mjs?v=20261212b')).catch(function (e) { sentenceLabLoading = null; throw e; });
+    sentenceLabLoading = import(siteAsset('sentence-lab.mjs?v=20261212e')).catch(function (e) { sentenceLabLoading = null; throw e; });
   }
   sentenceLabLoading.then(function (mod) {
     if (currentPanel !== 'sentence-lab') return;
@@ -7559,7 +7584,7 @@ function renderDialogues() {
   };
   if (!dialoguesLoading) {
     el.innerHTML = '<div class="card"><p class="muted" role="status" aria-live="polite">…</p></div>';
-    dialoguesLoading = import(siteAsset('dialogues-panel.mjs?v=20261212c')).catch(function (e) { dialoguesLoading = null; throw e; });
+    dialoguesLoading = import(siteAsset('dialogues-panel.mjs?v=20261212e')).catch(function (e) { dialoguesLoading = null; throw e; });
   }
   dialoguesLoading.then(function (mod) {
     if (currentPanel !== 'dialogues') return;
@@ -7593,7 +7618,7 @@ function renderSurvivalCards() {
   };
   if (!survivalLoading) {
     el.innerHTML = '<div class="card"><p class="muted" role="status" aria-live="polite">…</p></div>';
-    survivalLoading = import(siteAsset('survival-cards.mjs?v=20261212d')).catch(function (e) { survivalLoading = null; throw e; });
+    survivalLoading = import(siteAsset('survival-cards.mjs?v=20261212e')).catch(function (e) { survivalLoading = null; throw e; });
   }
   survivalLoading.then(function (mod) {
     if (currentPanel !== 'survival-cards') return;
@@ -8401,7 +8426,7 @@ function renderTileMode() {
       }
     }
     const firstRecord = sessionRecord();
-    if (firstRecord) practiceAnswer(tileRound.ok, tileMistakeId(sent), 'spelling', null, got.join(' '), answer.join(' '), {
+    kbFx(tileRound.ok, firstRecord); if (firstRecord) practiceAnswer(tileRound.ok, tileMistakeId(sent), 'spelling', null, got.join(' '), answer.join(' '), {
       panel: 'practice', itemId: tileMistakeId(sent), prompt: { kind: 'legacy-tile', sentenceId: sent && sent.id }, answer: answer.join(' ')
     });
     renderPractice();
@@ -8566,7 +8591,7 @@ function renderMatchMode() {
       matchRound.lastWrongId = bad ? bad.l : null;
     }
     const firstRecord = sessionRecord();
-    if (firstRecord) practiceAnswer(matchRound.ok, matchMistakeId(matchRound.ids), 'recognition', 'other', 'mismatch', matchRound.ids.join(','), {
+    kbFx(matchRound.ok, firstRecord); if (firstRecord) practiceAnswer(matchRound.ok, matchMistakeId(matchRound.ids), 'recognition', 'other', 'mismatch', matchRound.ids.join(','), {
       panel: 'practice', itemId: matchMistakeId(matchRound.ids), prompt: { kind: 'legacy-match', ids: matchRound.ids.slice() }, answer: matchRound.ids.join(',')
     });
     renderPractice();
@@ -8672,7 +8697,7 @@ function renderGrammarExercise() {
       gex.ok = gex.choice === g.id;
       gex.explainOpen = false;
       const firstRecord = sessionRecord();
-      if (firstRecord) practiceAnswer(gex.ok, grammarMistakeId(g), 'usage', 'other', gex.choice, g.id, {
+      kbFx(gex.ok, firstRecord); if (firstRecord) practiceAnswer(gex.ok, grammarMistakeId(g), 'usage', 'other', gex.choice, g.id, {
         panel: 'grammar', itemId: grammarMistakeId(g), prompt: { kind: 'grammar-ex', id: g.id }, answer: g.id
       });
       renderPractice();
@@ -8744,7 +8769,7 @@ function restoreDictAttempt() {
       const chip = ev.target && ev.target.closest ? ev.target.closest('#d-fix .chip') : null;
       if (!chip) return;
       setMistakePart(it.id, chip.getAttribute('data-p'));
-      toast(t('saved'));
+      toast(t('saved'), 0, 'tap');
     });
   }
   if (dictAttempt.explainOpen) {

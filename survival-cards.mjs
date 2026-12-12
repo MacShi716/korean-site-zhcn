@@ -15,7 +15,7 @@ const L = {
   zh: { title: "在韩生存速查", intro: "留学生活办事常用句：点「全屏展示」直接把大字韩文给韩国人看，常用的收藏置顶。",
     all: "全部", favs: "只看收藏", search: "搜索中文、韩文或关键词", searchLabel: "搜索卡片", filters: "分类筛选",
     count: "共 {n} 张", empty: "没有找到匹配的卡片，换个关键词试试。", emptyFavs: "还没有收藏，点卡片上的「☆ 收藏置顶」就会出现在这里。",
-    show: "全屏展示", play: "朗读 (1.0x)", slow: "慢速 (0.75x)", fav: "☆ 收藏置顶", unfav: "★ 已收藏", pinned: "已置顶",
+    show: "全屏展示", play: "朗读 (1.0x)", slow: "慢速 (0.75x)", fav: "☆ 收藏置顶", unfav: "★ 已收藏", pinned: "已置顶", copy: "复制", copyAria: "复制韩语和中文", copied: "已复制韩语和中文", copyFail: "复制失败，请长按文字手动复制", favAdded: "已收藏并置顶", favRemoved: "已取消收藏",
     pron: "读音", tip: "小贴士", prev: "上一张", next: "下一张", close: "关闭", showTo: "请看这句话 · 이 문장을 봐 주세요",
     silent: "我现在不方便开声音（无声模式）", silentOn: "无声模式已开启：不会播放声音，直接把大字韩文给对方看就行。",
     noVoice: "这台设备没有可用的韩语朗读语音，已自动切到无声模式：把大字韩文给对方看就行。",
@@ -24,7 +24,7 @@ const L = {
   ko: { title: "한국 생활 카드", intro: "유학 생활 필수 문장: '크게 보기'로 한국 사람에게 바로 보여 주고, 자주 쓰는 카드는 즐겨찾기로 위에 고정하세요.",
     all: "전체", favs: "즐겨찾기만", search: "중국어, 한국어, 키워드 검색", searchLabel: "카드 검색", filters: "분류",
     count: "{n}장", empty: "맞는 카드가 없어요. 다른 키워드로 찾아보세요.", emptyFavs: "즐겨찾기한 카드가 없어요. 카드의 '☆ 즐겨찾기'를 눌러 보세요.",
-    show: "크게 보기", play: "읽기 (1.0x)", slow: "천천히 (0.75x)", fav: "☆ 즐겨찾기", unfav: "★ 즐겨찾기됨", pinned: "고정됨",
+    show: "크게 보기", play: "읽기 (1.0x)", slow: "천천히 (0.75x)", fav: "☆ 즐겨찾기", unfav: "★ 즐겨찾기됨", pinned: "고정됨", copy: "복사", copyAria: "한국어와 중국어 복사", copied: "한국어와 중국어를 복사했어요", copyFail: "복사하지 못했어요. 길게 눌러 직접 복사해 주세요", favAdded: "즐겨찾기에 고정했어요", favRemoved: "즐겨찾기를 해제했어요",
     pron: "발음", tip: "팁", prev: "이전", next: "다음", close: "닫기", showTo: "이 문장을 봐 주세요",
     silent: "지금 소리를 켤 수 없어요 (무음 모드)", silentOn: "무음 모드: 소리 없이 큰 글씨로 보여 주세요.",
     noVoice: "이 기기에는 한국어 음성이 없어 무음 모드로 바꿨어요. 큰 글씨로 보여 주세요.",
@@ -33,7 +33,7 @@ const L = {
   en: { title: "Survival cards", intro: "Everyday phrases for studying in Korea: tap Full screen to show large Korean text to locals, and pin the ones you use most.",
     all: "All", favs: "Favorites only", search: "Search Chinese, Korean or keywords", searchLabel: "Search cards", filters: "Categories",
     count: "{n} cards", empty: "No matching cards. Try another keyword.", emptyFavs: "No favorites yet. Tap \"☆ Pin\" on a card.",
-    show: "Full screen", play: "Read (1.0x)", slow: "Slow (0.75x)", fav: "☆ Pin", unfav: "★ Pinned", pinned: "Pinned",
+    show: "Full screen", play: "Read (1.0x)", slow: "Slow (0.75x)", fav: "☆ Pin", unfav: "★ Pinned", pinned: "Pinned", copy: "Copy", copyAria: "Copy Korean and Chinese", copied: "Copied Korean and Chinese", copyFail: "Copy failed. Long-press the text to copy it", favAdded: "Pinned to top", favRemoved: "Removed from favorites",
     pron: "Pronunciation", tip: "Tip", prev: "Previous", next: "Next", close: "Close", showTo: "Please read this · 이 문장을 봐 주세요",
     silent: "I can't play sound right now (silent mode)", silentOn: "Silent mode: no audio. Just show the large Korean text.",
     noVoice: "No Korean voice on this device, so silent mode is on. Just show the large Korean text.",
@@ -216,6 +216,7 @@ export function mountSurvivalCards(el, deps = {}) {
       + '<button type="button" class="btn sc-btn" data-sc-show="' + esc(c.id) + '">⛶ ' + esc(tx("show")) + "</button>"
       + '<button type="button" class="btn secondary sc-btn" data-sc-play="' + esc(c.id) + '" data-rate="normal" aria-label="' + esc(tx("play") + " " + c.ko) + '">🔊 ' + esc(tx("play")) + "</button>"
       + '<button type="button" class="btn secondary sc-btn" data-sc-play="' + esc(c.id) + '" data-rate="slow" aria-label="' + esc(tx("slow") + " " + c.ko) + '">🐢 ' + esc(tx("slow")) + "</button>"
+      + '<button type="button" class="btn ghost sc-btn sc-copy" data-sc-copy="' + esc(c.id) + '" aria-label="' + esc(tx("copyAria") + " " + c.ko) + '">📋 ' + esc(tx("copy")) + "</button>"
       + '<button type="button" class="btn ghost sc-btn sc-fav" data-sc-fav="' + esc(c.id) + '" aria-pressed="' + (fav ? "true" : "false") + '">' + esc(fav ? tx("unfav") : tx("fav")) + "</button>"
       + "</div></article></li>";
   }
@@ -253,10 +254,36 @@ export function mountSurvivalCards(el, deps = {}) {
     paintList();
   }
 
+  function fxToast(msg, sound) {
+    const fx = win.koreanSiteFeedback;
+    if (fx && typeof fx.toast === "function") { try { fx.toast(msg, { sound: sound || "tap" }); } catch { /* ignore */ } }
+  }
+  async function copyCard(id, btn) {
+    const c = st.pack && st.pack.cards.find((x) => x.id === id);
+    if (!c) return;
+    const text = c.ko + "\n" + c.zh;
+    let ok = false;
+    try {
+      if (win.navigator && win.navigator.clipboard && win.navigator.clipboard.writeText) { await win.navigator.clipboard.writeText(text); ok = true; }
+    } catch { ok = false; }
+    if (!ok) {
+      try {
+        const doc = win.document;
+        const ta = doc.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.left = "-9999px";
+        doc.body.appendChild(ta); ta.select();
+        ok = !!doc.execCommand("copy");
+        doc.body.removeChild(ta);
+        if (btn) try { btn.focus({ preventScroll: true }); } catch { /* ignore */ }
+      } catch { ok = false; }
+    }
+    fxToast(ok ? tx("copied") : tx("copyFail"), ok ? "tap" : false);
+  }
   function toggleFav(id) {
     const i = st.favs.indexOf(id);
     if (i >= 0) st.favs.splice(i, 1); else st.favs.unshift(id);
     writeFavs(storage, st.favs);
+    fxToast(tx(i >= 0 ? "favRemoved" : "favAdded"));
     paintList();
     const again = el.querySelector('[data-sc-fav="' + CSS.escape(id) + '"]');
     if (again) try { again.focus({ preventScroll: false }); } catch { /* ignore */ }
@@ -265,6 +292,7 @@ export function mountSurvivalCards(el, deps = {}) {
   function bindList() {
     el.querySelectorAll("[data-sc-cat]").forEach((b) => { b.onclick = () => { st.category = b.getAttribute("data-sc-cat"); paintList(); const again = el.querySelector('[data-sc-cat="' + st.category + '"]'); if (again) again.focus(); }; });
     el.querySelectorAll("[data-sc-fav]").forEach((b) => { b.onclick = () => toggleFav(b.getAttribute("data-sc-fav")); });
+    el.querySelectorAll("[data-sc-copy]").forEach((b) => { b.onclick = () => { copyCard(b.getAttribute("data-sc-copy"), b); }; });
     el.querySelectorAll("[data-sc-play]").forEach((b) => {
       b.onclick = () => { const c = st.pack.cards.find((x) => x.id === b.getAttribute("data-sc-play")); if (c) speak(c.ko, b.getAttribute("data-rate") === "slow" ? RATES.slow : RATES.normal); };
     });

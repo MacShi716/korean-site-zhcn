@@ -1,0 +1,50 @@
+/* 第七轮：全站交互反馈（微动效 / 连击打卡弹出 / Toast / 按压态 / 音效开关）。只加功能性样式，不改配色。 */
+@keyframes kb-fx-pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok, #1a9e5b) 55%, transparent); }
+  35% { transform: scale(1.035); }
+  100% { transform: scale(1); box-shadow: 0 0 0 12px color-mix(in srgb, var(--ok, #1a9e5b) 0%, transparent); }
+}
+@keyframes kb-fx-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+@keyframes kb-fx-pop {
+  0% { opacity: 0; transform: translate(-50%, -6px) scale(.92); }
+  15% { opacity: 1; transform: translate(-50%, 0) scale(1.04); }
+  25% { transform: translate(-50%, 0) scale(1); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -4px); }
+}
+.kb-fx-correct { animation: kb-fx-pulse .5s ease-out; border-radius: inherit; }
+.kb-fx-wrong { animation: kb-fx-shake .38s ease-in-out; }
+span.kb-fx-correct, span.kb-fx-wrong { display: inline-block; }
+
+.kb-fx-burst {
+  position: fixed; top: calc(env(safe-area-inset-top, 0px) + 64px); left: 50%; z-index: 120;
+  transform: translate(-50%, 0); opacity: 0; pointer-events: none; visibility: hidden;
+  max-width: calc(100vw - 32px); box-sizing: border-box; white-space: normal; overflow-wrap: anywhere; text-align: center;
+  padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: .95rem;
+  background: color-mix(in srgb, var(--primary, #1a9e5b) 14%, var(--card, #fff));
+  color: var(--ink, #1b1f1d); border: 1px solid color-mix(in srgb, var(--primary, #1a9e5b) 45%, transparent);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .16);
+}
+.kb-fx-burst.show { visibility: visible; animation: kb-fx-pop 1.8s ease forwards; }
+
+.toast.kb-toast { max-width: min(90vw, 520px); box-sizing: border-box; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+
+/* 按压态：只缩放和微调亮度，不改布局与热区。 */
+:is(.btn, .choice, .chip, .chip-row > button, .nav button, .nav a.nav-link, .dlg-opt, .sc-btn, .seg > button):active:not(:disabled) {
+  transform: scale(.98); filter: brightness(.96);
+}
+.nav .kb-sound-toggle { margin-top: 6px; flex-shrink: 0; min-height: 44px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kb-fx-correct, .kb-fx-wrong { animation: none !important; transform: none !important; }
+  .kb-fx-correct { outline: 2px solid var(--ok, #1a9e5b); outline-offset: 2px; }
+  .kb-fx-wrong { outline: 2px solid var(--danger, #c0392b); outline-offset: 2px; }
+  .kb-fx-burst.show { animation: none !important; opacity: 1; transform: translate(-50%, 0); }
+  :is(.btn, .choice, .chip, .chip-row > button, .nav button, .nav a.nav-link, .dlg-opt, .sc-btn, .seg > button):active:not(:disabled) { transform: none; }
+}

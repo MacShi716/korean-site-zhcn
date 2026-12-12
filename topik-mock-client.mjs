@@ -398,6 +398,7 @@ function submitExam(fromTimer) {
   feedMistakeReview(lastResult);
   phase = "review";
   renderReview();
+  try { globalThis.koreanSiteFeedback?.checkin?.("done"); } catch { /* ignore */ }
 }
 
 /** Wrong answered MC items go to the site's local mistake review; correct ones advance it. */

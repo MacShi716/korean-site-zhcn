@@ -567,9 +567,11 @@ body.draft-return-open { padding-bottom: 72px; }
 <link rel="stylesheet" href="today-learning.css?v=20261212a">
 <link rel="stylesheet" href="grammar-panel.css?v=20261209b">
 <link rel="stylesheet" href="topik-mock.css?v=20261209a">
+<link rel="stylesheet" href="ui-feedback.css?v=20261212e">
 <script src="site-nav.js?v=20261212d"></script>
 <script src="theme.js?v=20261207d" defer></script>
-<script type="module" src="daily-goal-client.mjs?v=20261207d"></script>
+<script type="module" src="ui-feedback.mjs?v=20261212e"></script>
+<script type="module" src="daily-goal-client.mjs?v=20261212e"></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">跳到正文</a>
@@ -647,13 +649,13 @@ body.draft-return-open { padding-bottom: 72px; }
 
 <nav class="nav" id="main-nav" aria-label="主导航"></nav>
 <div class="nav-backdrop" id="nav-backdrop"></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <div class="auth-gate" id="auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden></div>
 
 <script type="module" src="hanja-roots-browse-search-loader.mjs?v=20261207d"></script>
 <script type="module" src="mistake-review-loader.mjs?v=20261212a"></script>
 <script type="module" src="today-learning-loader.mjs?v=20261212a"></script>
-<script type="module" src="topik-mock-loader.mjs?v=20261209a"></script>
+<script type="module" src="topik-mock-loader.mjs?v=20261212e"></script>
 <script defer src="hanja-roots-client.js?v=20261207d"></script>
 <script defer src="grammar-client.js?v=20261210e"></script>
 <script>
@@ -672,7 +674,7 @@ body.draft-return-open { padding-bottom: 72px; }
   } catch (e) { /* private mode: app.js loads it on demand */ }
 })();
 </script>
-<script src="app.js?v=20261212d"></script>
+<script src="app.js?v=20261212e"></script>
 <script type="module">
   import { createHangulBasicsPanel } from "./hangul-basics-core.mjs";
   window.__hangulBasicsInit = function () {
