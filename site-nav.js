@@ -6,6 +6,7 @@
     { id: 'practice', icon: '✏️', key: 'nav_practice' },
     { id: 'hangul-basics', icon: '🔤', key: 'nav_hangul_basics' },
     { id: 'sentence-lab', icon: '✍️', key: 'nav_sentence_lab' },
+    { id: 'dialogues', icon: '🗣️', key: 'nav_dialogues' },
     { id: 'nebula', icon: '🌌', key: 'nav_nebula', page: 'nebula.html' },
     { id: '3d', icon: '🧊', key: 'nav_3d' },
     { id: 'video', icon: '🎬', key: 'nav_video' },
@@ -22,17 +23,17 @@
 
   var LABELS = {
     zh: {
-      nav_translate: '翻译', nav_practice: '练习', nav_hangul_basics: '韩文字母', nav_sentence_lab: '造句听写', nav_nebula: '学习星云',
+      nav_translate: '翻译', nav_practice: '练习', nav_hangul_basics: '韩文字母', nav_sentence_lab: '造句听写', nav_dialogues: '情景对话', nav_nebula: '学习星云',
       nav_3d: '3D 互动', nav_video: '视频学习', nav_review_hub: '复习', nav_favorites: '收藏', nav_ai: 'AI 导师',
       nav_settings: '设置', nav_grammar: '语法', nav_topik_mock: 'TOPIK 模考', nav_browse: '词库', nav_hanja_roots: '汉字词根'
     },
     ko: {
-      nav_translate: '번역', nav_practice: '연습', nav_hangul_basics: '한글 기초', nav_sentence_lab: '문장·받아쓰기', nav_nebula: '학습 성운',
+      nav_translate: '번역', nav_practice: '연습', nav_hangul_basics: '한글 기초', nav_sentence_lab: '문장·받아쓰기', nav_dialogues: '상황 회화', nav_nebula: '학습 성운',
       nav_3d: '3D 체험', nav_video: '영상', nav_review_hub: '복습', nav_favorites: '즐겨찾기', nav_ai: 'AI 튜터',
       nav_settings: '설정', nav_grammar: '문법', nav_topik_mock: 'TOPIK 모의고사', nav_browse: '목록', nav_hanja_roots: '한자 어근'
     },
     en: {
-      nav_translate: 'Translate', nav_practice: 'Practice', nav_hangul_basics: 'Hangul basics', nav_sentence_lab: 'Sentence lab', nav_nebula: 'Learning nebula',
+      nav_translate: 'Translate', nav_practice: 'Practice', nav_hangul_basics: 'Hangul basics', nav_sentence_lab: 'Sentence lab', nav_dialogues: 'Dialogues', nav_nebula: 'Learning nebula',
       nav_3d: '3D practice', nav_video: 'Video', nav_review_hub: 'Review', nav_favorites: 'Favorites', nav_ai: 'AI Tutor',
       nav_settings: 'Settings', nav_grammar: 'Grammar', nav_topik_mock: 'TOPIK mock', nav_browse: 'Browse', nav_hanja_roots: 'Hanja roots'
     }

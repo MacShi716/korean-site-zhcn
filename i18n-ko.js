@@ -94,6 +94,8 @@ window.__I18N_KO = {
     nav_hanja_roots: "한자 어근",
     nav_sentence_lab: "문장·받아쓰기",
     reviewSentenceGo: "문장·받아쓰기에서 다시 연습",
+    nav_dialogues: "상황 회화",
+    reviewDialogueGo: "상황 회화에서 다시 연습",
     nav_nebula: "학습 성운",
     nav_practice: "연습",
     nav_dictation: "받아쓰기",
