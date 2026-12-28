@@ -1,0 +1,169 @@
+{
+  "version": "20261228a",
+  "collections": [
+    {
+      "id": "nikl-graded",
+      "titleZh": "国语院分级词库（A/B/C）",
+      "shortZh": "国语院分级",
+      "descZh": "韩国国立国语院《韩国语学习用词汇目录（2003）》按 A/B/C 分级并结合 2002 现代语料词频排序，释义对齐站内《韩国语基础词典》。",
+      "kind": "vocab",
+      "file": "data/open-vocab/nikl-graded.json",
+      "count": 5905,
+      "categories": [
+        {
+          "id": "nikl-a",
+          "titleZh": "国语院初级 A 级",
+          "descZh": "国立国语院学习用基础词汇 A 级，按现代语料词频排序",
+          "count": 972
+        },
+        {
+          "id": "nikl-b",
+          "titleZh": "国语院中级 B 级",
+          "descZh": "国立国语院学习用进阶词汇 B 级，按现代语料词频排序",
+          "count": 2085
+        },
+        {
+          "id": "nikl-c",
+          "titleZh": "国语院高级 C 级",
+          "descZh": "国立国语院学习用高级词汇 C 级，按现代语料词频排序",
+          "count": 2848
+        }
+      ],
+      "license": "공공누리 제1유형 (KOGL Type 1)",
+      "attribution": "국립국어원(2003) 「한국어 학습용 어휘 목록」 및 국립국어원(2002) 「현대 국어 사용 빈도 조사」 (공공누리 제1유형, 출처 표시); 中文释义对齐 국립국어원 한국어기초사전 (CC BY-SA 2.0 KR).",
+      "sourceUrl": "https://www.korean.go.kr/front/etcData/etcDataView.do?etc_seq=71"
+    },
+    {
+      "id": "wikt-ext",
+      "titleZh": "维基词典中文扩展词库",
+      "shortZh": "维基扩展词库",
+      "descZh": "源自中文与韩文维基词典（kaikki.org 导出），仅保留站内词典与主题词库尚未收录的去重新词，已统一转为简体中文并按领域分类。",
+      "kind": "vocab",
+      "file": "data/open-vocab/wikt-ext.json",
+      "count": 4491,
+      "categories": [
+        {
+          "id": "wikt-life",
+          "titleZh": "日常与生活",
+          "descZh": "饮食、身体、动植物、自然、家居与出行扩展词汇",
+          "count": 810
+        },
+        {
+          "id": "wikt-society",
+          "titleZh": "社会文化与制度",
+          "descZh": "历史、经济、法律、教育、艺术、体育与文化词汇",
+          "count": 93
+        },
+        {
+          "id": "wikt-tech",
+          "titleZh": "科技与现代生活",
+          "descZh": "计算机、科学、医学、数学、工程与现代概念",
+          "count": 64
+        },
+        {
+          "id": "wikt-verb",
+          "titleZh": "动词与动作",
+          "descZh": "维基词典收录的扩展韩语动词",
+          "count": 399
+        },
+        {
+          "id": "wikt-adj",
+          "titleZh": "形容词与副词",
+          "descZh": "维基词典收录的扩展形容词与副词",
+          "count": 41
+        },
+        {
+          "id": "wikt-proper",
+          "titleZh": "专有名词与地名",
+          "descZh": "国家、城市、地域、语言与专有名称",
+          "count": 623
+        },
+        {
+          "id": "wikt-idiom",
+          "titleZh": "成语与惯用表达",
+          "descZh": "四字成语、俗语、固定短语与惯用表达",
+          "count": 94
+        },
+        {
+          "id": "wikt-general",
+          "titleZh": "其他扩展词汇",
+          "descZh": "其余去重后的实用扩展名词与词条",
+          "count": 2367
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "Wiktionary contributors (zh.wiktionary.org & ko.wiktionary.org) via kaikki.org (CC BY-SA 4.0，署名并以相同方式共享).",
+      "sourceUrl": "https://kaikki.org/zhwiktionary/rawdata.html"
+    },
+    {
+      "id": "tatoeba-ko-zh",
+      "titleZh": "韩中双语例句库（Tatoeba）",
+      "shortZh": "双语例句",
+      "descZh": "Tatoeba 开源社区贡献的韩中双语对照例句，已统一转为简体中文，按句长与场景分类，每条保留原作者署名与原句链接。",
+      "kind": "sentences",
+      "file": "data/open-vocab/tatoeba-ko-zh.json",
+      "count": 2616,
+      "categories": [
+        {
+          "id": "tato-basic",
+          "titleZh": "简短入门句",
+          "descZh": "简短高频句，适合新手跟读与记忆基础句型",
+          "count": 1191
+        },
+        {
+          "id": "tato-question",
+          "titleZh": "常用疑问与交流",
+          "descZh": "日常提问、确认、请求与对话表达",
+          "count": 411
+        },
+        {
+          "id": "tato-daily",
+          "titleZh": "日常会话与生活",
+          "descZh": "饮食、时间、出行、情感与生活场景例句",
+          "count": 382
+        },
+        {
+          "id": "tato-advanced",
+          "titleZh": "进阶长句与表达",
+          "descZh": "较长复句、书面叙述与进阶句式",
+          "count": 632
+        }
+      ],
+      "license": "CC BY 2.0 FR",
+      "attribution": "Tatoeba.org 及各位例句贡献者 (CC BY 2.0 FR，每条均附原作者署名与 Tatoeba 原句链接).",
+      "sourceUrl": "https://tatoeba.org/en/downloads"
+    },
+    {
+      "id": "hanja-synonyms",
+      "titleZh": "固有词↔汉字词联想",
+      "shortZh": "固有↔汉字词",
+      "descZh": "精选站内词典双端均收录的韩语固有词与同义汉字词对照（不含出版物引用例句），帮助中文母语者通过汉字词快速记忆固有词。",
+      "kind": "vocab",
+      "file": "data/open-vocab/hanja-synonyms.json",
+      "count": 1440,
+      "categories": [
+        {
+          "id": "hsyn-basic",
+          "titleZh": "初级固有词↔汉字词",
+          "descZh": "基础高频固有词对应的汉字词联想",
+          "count": 211
+        },
+        {
+          "id": "hsyn-mid",
+          "titleZh": "中级固有词↔汉字词",
+          "descZh": "中级固有词与同义汉字词对照",
+          "count": 458
+        },
+        {
+          "id": "hsyn-adv",
+          "titleZh": "高级与扩展联想",
+          "descZh": "高级书面语与更多固有词↔汉字词对照",
+          "count": 771
+        }
+      ],
+      "license": "CC BY-SA 4.0",
+      "attribution": "hanjadict-data (ongocompany/hanjadict-data, CC BY-SA 4.0，仅采用词目同义关系，不含版权例句) + 국립국어원 한국어기초사전 (CC BY-SA 2.0 KR).",
+      "sourceUrl": "https://github.com/ongocompany/hanjadict-data"
+    }
+  ]
+}
