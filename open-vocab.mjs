@@ -223,18 +223,25 @@ export function validateOpenVocab(manifest, shardsById) {
   return errs;
 }
 
+const OV_HAY_CACHE = new WeakMap();
+function openVocabHay(it) {
+  let hay = OV_HAY_CACHE.get(it);
+  if (hay === undefined) {
+    hay = [
+      it.ko, it.zh, it.hanja, it.sinoKo, it.pos, it.grade, it.koAuthor, it.zhAuthor, it.exKo, it.exZh
+    ].filter(Boolean).join(" ").toLowerCase();
+    OV_HAY_CACHE.set(it, hay);
+  }
+  return hay;
+}
+
 /** 按类别 + 关键词筛选 */
 export function filterOpenVocabItems(items, catId, query) {
   const list = Array.isArray(items) ? items : [];
   const byCat = !catId || catId === "all" ? list : list.filter((it) => it.cat === catId);
   const q = String(query || "").trim().toLowerCase();
   if (!q) return byCat;
-  return byCat.filter((it) => {
-    const hay = [
-      it.ko, it.zh, it.hanja, it.sinoKo, it.pos, it.grade, it.koAuthor, it.zhAuthor, it.exKo, it.exZh
-    ].filter(Boolean).join(" ").toLowerCase();
-    return hay.includes(q);
-  });
+  return byCat.filter((it) => openVocabHay(it).includes(q));
 }
 
 /** 从词池里生成最多 count 道 4 选 1 测验题 */
@@ -520,7 +527,7 @@ export function mountOpenVocab(host, deps) {
         + (col.kind === "vocab"
           ? '<div class="row"><button type="button" class="btn" id="ov-quiz">' + esc(T("quiz")) + '</button></div>'
           : '')
-        + '<p class="muted">' + esc(T("count", { n: pool.length })) + (pool.length ? "" : " · " + esc(T("empty"))) + '</p>';
+        + '<p class="muted" id="ov-count">' + esc(T("count", { n: pool.length })) + (pool.length ? "" : " · " + esc(T("empty"))) + '</p>';
       cardsHtml = '<div id="ov-cards">' + pager + slice.map((it) => renderCard(it, col)).join("") + pager + '</div>';
     }
 
@@ -565,27 +572,48 @@ export function mountOpenVocab(host, deps) {
         paint();
       };
     });
+    let searchTimer = null;
+    function bindCardsEvents(root) {
+      root.querySelectorAll(".ov-prev").forEach((b) => { b.onclick = () => { ui.page -= 1; paintCardsOnly(); }; });
+      root.querySelectorAll(".ov-next-page").forEach((b) => { b.onclick = () => { ui.page += 1; paintCardsOnly(); }; });
+      root.querySelectorAll(".ov-speak").forEach((b) => {
+        b.onclick = () => deps.speakKo && deps.speakKo(b.dataset.ko);
+      });
+    }
+    function paintCardsOnly() {
+      const c = activeCol();
+      const sh = c ? deps.getShard(c.id) : null;
+      const cardsEl = host.querySelector("#ov-cards");
+      const countEl = host.querySelector("#ov-count");
+      if (!sh || !cardsEl) { paint(); return; }
+      const pool = filterOpenVocabItems(sh.items, ui.catId, ui.q);
+      const pages = Math.max(1, Math.ceil(pool.length / PAGE_SIZE));
+      if (ui.page > pages) ui.page = pages;
+      if (ui.page < 1) ui.page = 1;
+      const slice = pool.slice((ui.page - 1) * PAGE_SIZE, ui.page * PAGE_SIZE);
+      const pager = pool.length > PAGE_SIZE
+        ? '<div class="dict-pager">'
+          + '<button type="button" class="btn ghost ov-prev"' + (ui.page <= 1 ? " disabled" : "") + '>' + esc(T("prev")) + '</button>'
+          + '<span class="muted">' + esc(T("page", { n: ui.page, m: pages })) + '</span>'
+          + '<button type="button" class="btn ghost ov-next-page"' + (ui.page >= pages ? " disabled" : "") + '>' + esc(T("nextPage")) + '</button>'
+          + '</div>'
+        : "";
+      if (countEl) countEl.textContent = T("count", { n: pool.length }) + (pool.length ? "" : " · " + T("empty"));
+      cardsEl.innerHTML = pager + slice.map((it) => renderCard(it, c)).join("") + pager;
+      bindCardsEvents(cardsEl);
+    }
     const s = host.querySelector("#ov-search");
     if (s) {
       s.oninput = () => {
         ui.q = s.value;
         ui.page = 1;
-        const pos = s.selectionStart;
-        paint();
-        const s2 = host.querySelector("#ov-search");
-        if (s2) {
-          s2.focus();
-          try { s2.setSelectionRange(pos, pos); } catch (e) { /* ignore */ }
-        }
+        if (searchTimer) clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => { searchTimer = null; paintCardsOnly(); }, 130);
       };
     }
     const qBtn = host.querySelector("#ov-quiz");
     if (qBtn) qBtn.onclick = startQuiz;
-    host.querySelectorAll(".ov-prev").forEach((b) => { b.onclick = () => { ui.page -= 1; paint(); }; });
-    host.querySelectorAll(".ov-next-page").forEach((b) => { b.onclick = () => { ui.page += 1; paint(); }; });
-    host.querySelectorAll(".ov-speak").forEach((b) => {
-      b.onclick = () => deps.speakKo && deps.speakKo(b.dataset.ko);
-    });
+    bindCardsEvents(host);
   }
 
   ensureActiveShard();

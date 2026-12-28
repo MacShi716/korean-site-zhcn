@@ -346,7 +346,7 @@ export function createScene3D(mount, api) {
 
     const start = performance.now();
     function pop(now) {
-      if (disposed) return;
+      if (disposed || paused || document.hidden) return;
       const u = reduced ? 1 : Math.min(1, (now - start) / 420);
       const e = 1 - Math.pow(1 - u, 3);
       assembled.scale.setScalar(0.2 + e * 0.8);

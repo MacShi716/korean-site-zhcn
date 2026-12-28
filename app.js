@@ -906,13 +906,13 @@ const EXTRA_TOPIC_ITEMS = [
 // Existing PERSON_ITEMS default to topic "person" when topic field is missing
 const ALL_ITEMS = PERSON_ITEMS.concat(EXTRA_TOPIC_ITEMS);
 const TOPICS = ['person','vocab','grammar_endings','particle_topic','speech_level','pronunciation'];
-var VOCAB_PACKS_V = '20261228b';
+var VOCAB_PACKS_V = '20261229b';
 var vocabPackData = null;
 var vocabPackItems = [];
 var vocabPackById = {};
 var vocabPackLoading = null;
 var vocabPackModule = null;
-var OPEN_VOCAB_V = '20261228b';
+var OPEN_VOCAB_V = '20261229b';
 var openVocabManifest = null;
 var openVocabModule = null;
 var openVocabLoading = null;
@@ -2415,12 +2415,23 @@ let currentPanel = 'practice';
 
 document.getElementById('nav-toggle').onclick = () => document.body.classList.toggle('nav-open');
 document.getElementById('nav-backdrop').onclick = () => document.body.classList.remove('nav-open');
+let lastNavRenderKey = '';
 function renderNav() {
   const nav = document.getElementById('main-nav');
+  if (!nav) return;
+  const badgeHtml = navDueBadgeHTML();
+  const navKey = String(state.uiLang || 'zh') + '|' + badgeHtml;
+  if (nav.childElementCount > 0 && lastNavRenderKey === navKey) {
+    nav.querySelectorAll('[data-panel]').forEach(el => {
+      el.classList.toggle('active', el.dataset.panel === currentPanel);
+    });
+    return;
+  }
+  lastNavRenderKey = navKey;
   nav.innerHTML = NAV.map(n => {
     if (n.spacer) return '<div class="nav-spacer"></div>';
     if (n.sep) return '<div class="nav-sep" role="separator"></div>';
-    const badge = n.id === 'review-hub' ? navDueBadgeHTML() : '';
+    const badge = n.id === 'review-hub' ? badgeHtml : '';
     if (n.href) {
       return '<a class="nav-link'+(currentPanel===n.id?' active':'')+'" href="'+esc(n.href)+'" data-panel="'+n.id+'">'
         +badge+'<span class="ico">'+n.icon+'</span><span>'+esc(t(n.key))+'</span></a>';
@@ -2532,7 +2543,28 @@ function goResume() {
     })();
   }
 }
-function showPanel(id) {
+const CACHEABLE_PANELS = {
+  browse: 1, 'hanja-roots': 1, grammar: 1, 'hangul-basics': 1,
+  materials: 1, about: 1, features: 1, 'login-help': 1, 'ai-help': 1,
+  'survival-cards': 1, dialogues: 1, 'sentence-lab': 1, 'topik-mock': 1
+};
+const panelRenderSig = Object.create(null);
+function currentPanelRenderSig() {
+  return String(state.uiLang || 'zh') + '|' + (state.showKO ? 1 : 0) + (state.showEN ? 1 : 0) + (state.showZH ? 1 : 0);
+}
+function markPanelsDirty(ids) {
+  if (!ids) {
+    Object.keys(panelRenderSig).forEach(k => { delete panelRenderSig[k]; });
+    return;
+  }
+  (Array.isArray(ids) ? ids : [ids]).forEach(k => { delete panelRenderSig[k]; });
+}
+function isPanelCached(id) {
+  if (!CACHEABLE_PANELS[id]) return false;
+  const el = document.getElementById('panel-' + id);
+  return !!(el && el.childElementCount > 0 && panelRenderSig[id] === currentPanelRenderSig());
+}
+function showPanel(id, opts) {
   if (currentPanel === '3d' && id !== '3d') disposeScene3d();
   if (currentPanel === 'survival-cards' && id !== 'survival-cards' && survivalApi && typeof survivalApi.stop === 'function') { try { survivalApi.stop(); } catch (e) { /* ignore */ } }
   if (id === 'translate') { location.replace('translate.html'); return; }
@@ -2553,6 +2585,11 @@ function showPanel(id) {
     mainEl.classList.toggle('wide-ai', id === 'ai');
   }
   renderNav();
+  const force = !!(opts && opts.force);
+  if (!force && isPanelCached(id)) {
+    if (id === 'browse' && typeof focusDraftEntry === 'function') focusDraftEntry();
+    return;
+  }
   const renderers = {
     about: renderAbout,
     features: renderFeatures,
@@ -2581,6 +2618,7 @@ function showPanel(id) {
     'survival-cards': renderSurvivalCards,
   };
   (renderers[id]||function(){})();
+  if (CACHEABLE_PANELS[id]) panelRenderSig[id] = currentPanelRenderSig();
 }
 
 
@@ -2683,13 +2721,15 @@ function ensureDictItems(rows) {
   return Promise.all(Object.keys(chos).map(loadDictShard));
 }
 async function applyCoreOverrides() {
-  if (coreOverridesApplied) return;
+  if (coreOverridesApplied) return false;
   const res = await fetch(dictUrl('core-overrides.json'));
-  if (!res.ok) return;
+  if (!res.ok) return false;
   const ov = await res.json();
+  let changed = false;
   ALL_ITEMS.forEach(it => {
     const o = ov[it.id];
     if (!o) return;
+    changed = true;
     if (o.zh) it.zh = o.zh;
     if (o.en) it.en = o.en;
     if (o.hanja) it.hanja = o.hanja;
@@ -2701,6 +2741,7 @@ async function applyCoreOverrides() {
     it.officialId = o.officialId;
   });
   coreOverridesApplied = true;
+  return changed;
 }
 function dictLevelMatch(level, filter) {
   if (!filter || filter==='all') return true;
@@ -2742,9 +2783,11 @@ function dictCreditHTML() {
     + esc(t('dictCreditAfter'));
 }
 function initKrdict() {
-  applyCoreOverrides().then(() => {
+  applyCoreOverrides().then((changed) => {
+    if (!changed) return;
+    markPanelsDirty(['browse']);
     if (currentPanel==='browse' || currentPanel==='compose' || currentPanel==='site-status') {
-      if (currentPanel==='browse') renderBrowse();
+      if (currentPanel==='browse') { renderBrowse(); panelRenderSig.browse = currentPanelRenderSig(); }
       else if (currentPanel==='compose') renderCompose();
       else renderSiteStatus();
     }
@@ -2929,6 +2972,7 @@ function mountOpenVocabSection() {
  * Browse
  ********************/
 let browseFilter = { category:'all', register:'all', difficulty:'all', topic:'all' };
+let browseRenderSeq = 0;
 
 function dictSelectOptions(prefix, values, current, allKey) {
   let h = '<option value="all">'+esc(t(allKey))+'</option>';
@@ -3024,7 +3068,7 @@ function renderBrowse() {
     +'</select>'
     +'</div>'
     +'<div class="muted">'+esc(tf('itemsCount',{n:items.length}))+'</div></div>'
-    + items.map(it => cardHTML(it, true)).join('')
+    +'<div id="browse-core-cards"></div>'
     +'<div class="card"><h2>'+esc(t('krdictTitle'))+'</h2>'
     +'<p class="muted">'+esc(t('krdictHint'))+'</p>'
     +'<p class="dict-credit">'+dictCreditHTML()+'</p>'
@@ -3041,12 +3085,18 @@ function renderBrowse() {
   document.getElementById('f-cat').onchange = e => { browseFilter.category = e.target.value; renderBrowse(); };
   document.getElementById('f-reg').onchange = e => { browseFilter.register = e.target.value; renderBrowse(); };
   document.getElementById('f-diff').onchange = e => { browseFilter.difficulty = e.target.value; renderBrowse(); };
+  const renderSeq = ++browseRenderSeq;
   const ds = document.getElementById('dict-search');
-  ds.oninput = function () { browseDict.q = ds.value; browseDict.page = 1; fillDictBrowse(); };
+  let dictSearchTimer = null;
+  ds.oninput = function () {
+    browseDict.q = ds.value;
+    browseDict.page = 1;
+    if (dictSearchTimer) clearTimeout(dictSearchTimer);
+    dictSearchTimer = setTimeout(function () { dictSearchTimer = null; fillDictBrowse(); }, 140);
+  };
   document.getElementById('d-level').onchange = function (e) { browseDict.level = e.target.value; browseDict.page = 1; fillDictBrowse(); };
   document.getElementById('d-pos').onchange = function (e) { browseDict.pos = e.target.value; browseDict.page = 1; fillDictBrowse(); };
   document.getElementById('d-unit').onchange = function (e) { browseDict.unit = e.target.value; browseDict.page = 1; fillDictBrowse(); };
-  bindReveal(el);
   mountVocabPacksSection();
   mountOpenVocabSection();
   el.querySelectorAll('#browse-cat-nav [data-bnav]').forEach(function (btn) {
@@ -3068,8 +3118,17 @@ function renderBrowse() {
       }
     };
   });
-  fillDictBrowse();
-  if (typeof focusDraftEntry === 'function') focusDraftEntry();
+  // Yield one macrotask so the top browse UI paints immediately without a 300ms long task
+  setTimeout(function () {
+    if (renderSeq !== browseRenderSeq) return;
+    const coreBox = document.getElementById('browse-core-cards');
+    if (coreBox) {
+      coreBox.innerHTML = items.map(it => cardHTML(it, true)).join('');
+      bindReveal(coreBox);
+    }
+    fillDictBrowse();
+    if (typeof focusDraftEntry === 'function') focusDraftEntry();
+  }, 0);
 }
 
 function hanjaRootsHelper() {
@@ -4046,7 +4105,13 @@ function renderCompose() {
 
   const search = document.getElementById('compose-search');
   const ta = document.getElementById('compose-text');
-  search.oninput = function () { composeQuery = search.value; composeDraft = ta.value; renderCompose(); };
+  let composeSearchTimer = null;
+  search.oninput = function () {
+    composeQuery = search.value;
+    composeDraft = ta.value;
+    if (composeSearchTimer) clearTimeout(composeSearchTimer);
+    composeSearchTimer = setTimeout(function () { composeSearchTimer = null; renderCompose(); }, 140);
+  };
   ta.oninput = function () { composeDraft = ta.value; };
   document.getElementById('compose-save').onclick = function () {
     composeDraft = (ta.value || '').trim();
@@ -5977,14 +6042,18 @@ function renderFooter() {
   if (!foot) return;
   foot.innerHTML = '<p class="dict-credit">'+dictCreditHTML()+'</p>';
 }
-function renderAll() {
+function renderChrome() {
   syncHtmlLang();
   renderHeader();
   renderNav();
   renderFooter();
-  showPanel(currentPanel);
   syncAuthGate();
   notifyDailyGoalRender();
+}
+function renderAll() {
+  markPanelsDirty();
+  renderChrome();
+  showPanel(currentPanel, { force: true });
 }
 
 const KNOWN_ENTRY_PANELS = {
@@ -6047,7 +6116,7 @@ function startSite() {
       if (currentPanel === 'hanja-roots' && hanjaBrowseStatus === 'ready') paintHanjaRootList();
     });
     applyKoVoiceEngine();
-    renderAll();
+    renderChrome();
     initKrdict();
     bootEntry();
   } catch (e) {
@@ -9237,7 +9306,7 @@ window.__draft = {
 
 window.__koreanSite = {
   state, PERSON_ITEMS, GRAMMAR, recordMistake, detectWrongPart, saveState, loadState,
-  getState: () => state, setState: (s) => { state = s; }, showPanel, startQuiz, t, tf,
+  getState: () => state, setState: (s) => { state = s; }, showPanel, markPanelsDirty, isPanelCached, startQuiz, t, tf,
   topikLabel, stageLabel, enabledRegisters, enabledTopics, filterByPracticeTypes, buildQuizQueue, STAGES, REGISTERS, TOPICS, ALL_ITEMS,
   romanizeHangul, translate, renderTranslate, addUtterance,
   AI_ENDPOINT, TRANSLATE_ENDPOINT, apiEndpointForHost, EXAMPLE_AI_MODELS, callAI, renderAI, filteredAiModels, getSelectedAiModel,
