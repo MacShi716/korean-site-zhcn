@@ -90,6 +90,15 @@ const I18N = {
     topic_packs: "主题词库",
     vpLoading: "正在载入主题词库…",
     vpLoadFail: "主题词库载入失败，请刷新重试。",
+    ovLoading: "正在载入开源分类词库…",
+    ovLoadFail: "开源词库载入失败，请刷新重试。",
+    browseCatNav: "词库分类导航",
+    browseCatPacks: "主题词库（18 套）",
+    browseCatNikl: "国语院分级（A/B/C）",
+    browseCatWikt: "维基扩展词库（8 类）",
+    browseCatTato: "双语例句（Tatoeba）",
+    browseCatHsyn: "固有词↔汉字词",
+    browseCatDict: "基础词典（7.6 万）",
     noTopicsSelected: "请至少选择一个主题。",
     sortBy: "排序",
     sortCount: "次数",
@@ -897,12 +906,20 @@ const EXTRA_TOPIC_ITEMS = [
 // Existing PERSON_ITEMS default to topic "person" when topic field is missing
 const ALL_ITEMS = PERSON_ITEMS.concat(EXTRA_TOPIC_ITEMS);
 const TOPICS = ['person','vocab','grammar_endings','particle_topic','speech_level','pronunciation'];
-var VOCAB_PACKS_V = '20261214a';
+var VOCAB_PACKS_V = '20261228a';
 var vocabPackData = null;
 var vocabPackItems = [];
 var vocabPackById = {};
 var vocabPackLoading = null;
 var vocabPackModule = null;
+var OPEN_VOCAB_V = '20261228a';
+var openVocabManifest = null;
+var openVocabModule = null;
+var openVocabLoading = null;
+var openVocabShards = {};
+var openVocabShardLoading = {};
+var openVocabById = {};
+var openVocabController = null;
 
 /********************
  * Grammar patterns
@@ -1240,7 +1257,7 @@ function getItem(id) {
   }
   const local = ALL_ITEMS.find(x => x.id === id);
   if (local) return local;
-  return dictItemCache[id] || vocabPackItem(id) || null;
+  return dictItemCache[id] || vocabPackItem(id) || openVocabItem(id) || null;
 }
 function itemTopic(it) { return (it && it.topic) ? it.topic : 'person'; }
 
@@ -2621,6 +2638,104 @@ function mountVocabPacksSection() {
 }
 
 /********************
+ * 开源分类词库与双语例句（data/open-vocab/，按需分片加载）
+ ********************/
+function ensureOpenVocab() {
+  if (openVocabManifest && openVocabModule) return Promise.resolve(true);
+  if (openVocabLoading) return openVocabLoading;
+  openVocabLoading = Promise.all([
+    fetchJsonOk(siteAsset('data/open-vocab/manifest.json?v=' + OPEN_VOCAB_V)),
+    import(siteAsset('open-vocab.mjs?v=' + OPEN_VOCAB_V)).catch(function () { return null; })
+  ]).then(function (pair) {
+    const manifest = pair[0];
+    const mod = pair[1];
+    if (!manifest || !Array.isArray(manifest.collections) || !mod) { openVocabLoading = null; return false; }
+    openVocabManifest = manifest;
+    openVocabModule = mod;
+    return true;
+  }).catch(function () { openVocabLoading = null; return false; });
+  return openVocabLoading;
+}
+function loadOpenVocabShard(col) {
+  if (!col || !col.id || !col.file) return Promise.resolve(false);
+  if (openVocabShards[col.id]) return Promise.resolve(true);
+  if (openVocabShardLoading[col.id]) return openVocabShardLoading[col.id];
+  openVocabShardLoading[col.id] = fetchJsonOk(siteAsset(col.file + '?v=' + OPEN_VOCAB_V)).then(function (shard) {
+    if (!shard || !Array.isArray(shard.items)) { delete openVocabShardLoading[col.id]; return false; }
+    openVocabShards[col.id] = shard;
+    if (openVocabModule && typeof openVocabModule.toReviewItem === 'function') {
+      shard.items.forEach(function (raw) {
+        openVocabById[raw.id] = openVocabModule.toReviewItem(raw, col.id);
+      });
+    }
+    return true;
+  }).catch(function () { delete openVocabShardLoading[col.id]; return false; });
+  return openVocabShardLoading[col.id];
+}
+function openVocabCollectionForId(id) {
+  if (id.indexOf('ov-nikl-') === 0) return 'nikl-graded';
+  if (id.indexOf('ov-wikt-') === 0) return 'wikt-ext';
+  if (id.indexOf('ov-tato-') === 0) return 'tatoeba-ko-zh';
+  if (id.indexOf('ov-hsyn-') === 0) return 'hanja-synonyms';
+  return null;
+}
+/** getItem 补充：复习本/错题本遇到 ov-* 词条时按需拉取对应分片并刷新 */
+function openVocabItem(id) {
+  if (typeof id !== 'string' || id.indexOf('ov-') !== 0) return null;
+  if (openVocabById[id]) return openVocabById[id];
+  const colId = openVocabCollectionForId(id);
+  if (!colId) return null;
+  if (!openVocabShardLoading[colId]) {
+    ensureOpenVocab().then(function (ok) {
+      if (!ok || !openVocabManifest) return;
+      const col = openVocabManifest.collections.find(function (c) { return c.id === colId; });
+      if (!col) return;
+      return loadOpenVocabShard(col).then(function (loaded) {
+        if (!loaded || !openVocabById[id]) return;
+        if (typeof renderAll === 'function') renderAll();
+        if (document.getElementById('mistakes-mount') && typeof renderMistakes === 'function') renderMistakes();
+      });
+    });
+  }
+  return null;
+}
+function mountOpenVocabSection() {
+  const host = document.getElementById('open-vocab-mount');
+  if (!host) return;
+  host.innerHTML = '<div class="card"><p class="muted" role="status" aria-live="polite">'+esc(t('ovLoading'))+'</p></div>';
+  ensureOpenVocab().then(function (ok) {
+    const h = document.getElementById('open-vocab-mount');
+    if (!h || currentPanel !== 'browse') return;
+    if (!ok) {
+      h.innerHTML = '<div class="card"><p class="result-bad" role="status" aria-live="polite">'+esc(t('ovLoadFail'))+'</p></div>';
+      return;
+    }
+    openVocabController = openVocabModule.mountOpenVocab(h, {
+      esc: esc,
+      uiLang: function () { return state.uiLang || 'zh'; },
+      storage: vocabPackStorage(),
+      manifest: openVocabManifest,
+      getShard: function (id) { return openVocabShards[id] || null; },
+      loadShard: loadOpenVocabShard,
+      speakKo: speakKo,
+      toast: toast,
+      onCorrect: function (it, label) {
+        srsRecordSeen({ panel: 'practice', itemId: it.id, prompt: { kind: 'meaning', id: it.id, usage: false }, answer: label });
+        kbFx(true, true);
+        toast(t('correct'));
+        emitPracticeAnswer({ source: 'open-vocab', mode: 'quiz' });
+      },
+      onMistake: function (it, label, correctLabel) {
+        recordMistake(it.id, 'recognition', 'other', label, it.en, { panel: 'practice', itemId: it.id, prompt: { kind: 'meaning', id: it.id, usage: false }, answer: correctLabel });
+        kbFx(false, true);
+        toast(t('incorrect'));
+        emitPracticeAnswer({ source: 'open-vocab', mode: 'quiz' });
+      }
+    });
+  });
+}
+
+/********************
  * Browse
  ********************/
 let browseFilter = { category:'all', register:'all', difficulty:'all', topic:'all' };
@@ -2692,7 +2807,16 @@ function renderBrowse() {
     return true;
   });
   el.innerHTML =
-    '<div id="vocab-packs-mount"></div>'
+    '<div class="card" id="browse-cat-nav"><div class="chip-row" role="navigation" aria-label="'+esc(t('browseCatNav'))+'">'
+    +'<button type="button" class="chip soft active" data-bnav="packs">'+esc(t('browseCatPacks'))+'</button>'
+    +'<button type="button" class="chip soft" data-bnav="nikl-graded">'+esc(t('browseCatNikl'))+'</button>'
+    +'<button type="button" class="chip soft" data-bnav="wikt-ext">'+esc(t('browseCatWikt'))+'</button>'
+    +'<button type="button" class="chip soft" data-bnav="tatoeba-ko-zh">'+esc(t('browseCatTato'))+'</button>'
+    +'<button type="button" class="chip soft" data-bnav="hanja-synonyms">'+esc(t('browseCatHsyn'))+'</button>'
+    +'<button type="button" class="chip soft" data-bnav="dict">'+esc(t('browseCatDict'))+'</button>'
+    +'</div></div>'
+    +'<div id="vocab-packs-mount"></div>'
+    +'<div id="open-vocab-mount"></div>'
     +'<div class="card"><h2>'+esc(t('browseTitle'))+'</h2>'
     +'<p class="muted">'+esc(t('browseHint'))+'</p>'
     +'<div class="filters">'
@@ -2734,6 +2858,26 @@ function renderBrowse() {
   document.getElementById('d-unit').onchange = function (e) { browseDict.unit = e.target.value; browseDict.page = 1; fillDictBrowse(); };
   bindReveal(el);
   mountVocabPacksSection();
+  mountOpenVocabSection();
+  el.querySelectorAll('#browse-cat-nav [data-bnav]').forEach(function (btn) {
+    btn.onclick = function () {
+      el.querySelectorAll('#browse-cat-nav [data-bnav]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      const target = btn.dataset.bnav;
+      if (target === 'packs') {
+        const n = document.getElementById('vocab-packs-mount');
+        if (n && n.scrollIntoView) n.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (target === 'dict') {
+        const n = document.getElementById('dict-search');
+        if (n && n.scrollIntoView) n.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        if (openVocabController && typeof openVocabController.selectCollection === 'function') {
+          openVocabController.selectCollection(target);
+        }
+        const n = document.getElementById('open-vocab-mount');
+        if (n && n.scrollIntoView) n.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+  });
   fillDictBrowse();
   if (typeof focusDraftEntry === 'function') focusDraftEntry();
 }
@@ -3343,7 +3487,13 @@ function renderQuizView(el) {
 }
 
 function buildMeaningChoices(it) {
-  const others = (it.source === 'pack' ? vocabPackItems.filter(x => x.packId === it.packId) : ALL_ITEMS).filter(x => x.id !== it.id && (it.source !== 'pack' || (meaningLabel(x) && meaningLabel(x) !== meaningLabel(it))));
+  let basePool = ALL_ITEMS;
+  if (it.source === 'pack') basePool = vocabPackItems.filter(x => x.packId === it.packId);
+  else if (it.source === 'open-vocab') {
+    const ovList = Object.values(openVocabById).filter(x => x.collectionId === it.collectionId);
+    basePool = ovList.length >= 4 ? ovList : ALL_ITEMS;
+  }
+  const others = basePool.filter(x => x.id !== it.id && ((it.source !== 'pack' && it.source !== 'open-vocab') || (meaningLabel(x) && meaningLabel(x) !== meaningLabel(it))));
   for (let i=others.length-1;i>0;i--) {
     const j = Math.floor(Math.random()*(i+1));
     [others[i],others[j]] = [others[j],others[i]];
@@ -8903,7 +9053,7 @@ window.__koreanSite = {
   AI_ENDPOINT, TRANSLATE_ENDPOINT, apiEndpointForHost, EXAMPLE_AI_MODELS, callAI, renderAI, filteredAiModels, getSelectedAiModel,
   aiConversationPlainText, saveAiConversation, readTutorSession, aiErrorText, startAiMic, stopAiMic, speakTutorText, aiSttLang, TUTOR_AUTH_STORAGE_KEY, renderAbout, renderFeatures, renderLoginHelp, renderAiHelp, renderSiteStatus, renderDaily, renderFavorites, renderMaterials,
   glossKo, meaningLabel, meaningHTML, buildMeaningChoices, startItemQuiz, ensureHanjaPractice, ensureHanjaBrowseIndex,
-  ensureVocabPacks, getVocabPackItems: () => vocabPackItems,
+  ensureVocabPacks, getVocabPackItems: () => vocabPackItems, ensureOpenVocab,
   get hanjaPracticePack() { return hanjaPracticePack; }, get hanjaPracticeStatus() { return hanjaPracticeStatus; },
   get hanjaBrowseStatus() { return hanjaBrowseStatus; },
   STORAGE_KEY, ACCOUNTS_KEY, SITE_AUTH_STORAGE_KEY, isAuthed, loginWithDemoCode, syncAuthGate, setSiteAuthSession, readSiteAuthSessionNow,
