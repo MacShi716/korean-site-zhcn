@@ -85,6 +85,7 @@ function applyPracticeAnswer(detail) {
 }
 
 function tickActiveTime() {
+  if (typeof document !== "undefined" && document.hidden) return;
   const api = window.__koreanSite;
   if (!api || typeof api.isPracticeActiveForDailyGoal !== "function") return;
   if (!api.isPracticeActiveForDailyGoal()) return;

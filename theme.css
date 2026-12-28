@@ -1662,3 +1662,29 @@ body :is(.practice-scroll, .practice-row) :is(button, [role="button"]):not(.them
   #main-nav :is(button, a) { min-height: 44px; }
 }
 
+/* 移动端流畅度与长列表渲染优化（保持视觉一致，减少离屏布局与模糊重绘） */
+button, .btn, .chip, .choice, .choice-opt, .tile, #main-nav :is(button, a) {
+  touch-action: manipulation;
+}
+#browse-core-cards > .card,
+#ov-cards .ov-card,
+#vp-cards > .card,
+#dict-results .card,
+#panel-hanja-roots .card,
+#panel-grammar .card,
+#panel-survival-cards .sc-card,
+#panel-favorites .card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 120px;
+}
+@media (max-width: 768px) {
+  .app-header,
+  .draft-return,
+  .nav-backdrop,
+  .auth-gate,
+  .auth-page .card,
+  .auth-page .note {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

@@ -97,11 +97,21 @@ export function indexPackItems(data) {
   return { byId, list };
 }
 
+const VP_HAY_CACHE = new WeakMap();
+function packItemHay(it) {
+  let hay = VP_HAY_CACHE.get(it);
+  if (hay === undefined) {
+    hay = (it.ko + " " + it.zh + " " + it.en).toLowerCase();
+    VP_HAY_CACHE.set(it, hay);
+  }
+  return hay;
+}
+
 /** 在一个词库里搜索（韩文、中文、英文）。 */
 export function filterPackItems(items, query) {
   const q = String(query || "").trim().toLowerCase();
   if (!q) return items.slice();
-  return items.filter((it) => (it.ko + " " + it.zh + " " + it.en).toLowerCase().includes(q));
+  return items.filter((it) => packItemHay(it).includes(q));
 }
 
 /** 出一道四选一：给韩文选中文释义，干扰项取同一词库里释义不同的词。rand 可注入以便测试。 */
@@ -212,16 +222,39 @@ export function mountVocabPacks(host, deps) {
       + (ui.packId !== "all" ? '<p class="muted">' + esc((data.packs.find((p) => p.id === ui.packId) || {}).descZh || "") + '</p>' : "")
       + '<div class="field"><label for="vp-search">' + esc(T("search")) + '</label><input id="vp-search" type="search" value="' + esc(ui.q) + '" autocomplete="off"></div>'
       + '<div class="row"><button type="button" class="btn" id="vp-quiz">' + esc(T("quiz")) + '</button></div>'
-      + '<p class="muted">' + esc(T("count", { n: pool.length })) + (pool.length ? "" : " · " + esc(T("empty"))) + '</p>'
+      + '<p class="muted" id="vp-count">' + esc(T("count", { n: pool.length })) + (pool.length ? "" : " · " + esc(T("empty"))) + '</p>'
       + '<p class="muted">' + esc(T("licenseNote")) + '</p></div>'
       + '<div id="vp-cards">' + pager + slice.map((it) => deps.cardHTML(it)).join("") + pager + '</div>';
     host.querySelectorAll("#vp-chips .chip").forEach((b) => { b.onclick = () => { ui.packId = b.dataset.pack; ui.page = 1; savePrefs(); paint(); }; });
+    let searchTimer = null;
+    function bindCardsEvents(root) {
+      root.querySelectorAll(".vp-prev").forEach((b) => { b.onclick = () => { ui.page -= 1; paintCardsOnly(); }; });
+      root.querySelectorAll(".vp-next-page").forEach((b) => { b.onclick = () => { ui.page += 1; paintCardsOnly(); }; });
+      deps.bindReveal(root);
+    }
+    function paintCardsOnly() {
+      const cardsEl = host.querySelector("#vp-cards");
+      const countEl = host.querySelector("#vp-count");
+      if (!cardsEl) { paint(); return; }
+      const pool = filterPackItems(itemsOf(ui.packId), ui.q);
+      const pages = Math.max(1, Math.ceil(pool.length / PAGE_SIZE));
+      if (ui.page > pages) ui.page = pages;
+      if (ui.page < 1) ui.page = 1;
+      const slice = pool.slice((ui.page - 1) * PAGE_SIZE, ui.page * PAGE_SIZE);
+      const pager = pool.length > PAGE_SIZE ? '<div class="dict-pager"><button type="button" class="btn ghost vp-prev"' + (ui.page <= 1 ? " disabled" : "") + '>' + esc(T("prev")) + '</button><span class="muted">' + esc(T("page", { n: ui.page, m: pages })) + '</span><button type="button" class="btn ghost vp-next-page"' + (ui.page >= pages ? " disabled" : "") + '>' + esc(T("nextPage")) + '</button></div>' : "";
+      if (countEl) countEl.textContent = T("count", { n: pool.length }) + (pool.length ? "" : " · " + T("empty"));
+      cardsEl.innerHTML = pager + slice.map((it) => deps.cardHTML(it)).join("") + pager;
+      bindCardsEvents(cardsEl);
+    }
     const s = host.querySelector("#vp-search");
-    s.oninput = () => { ui.q = s.value; ui.page = 1; const pos = s.selectionStart; paint(); const s2 = host.querySelector("#vp-search"); if (s2) { s2.focus(); try { s2.setSelectionRange(pos, pos); } catch (e) { /* ignore */ } } };
+    s.oninput = () => {
+      ui.q = s.value;
+      ui.page = 1;
+      if (searchTimer) clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => { searchTimer = null; paintCardsOnly(); }, 130);
+    };
     host.querySelector("#vp-quiz").onclick = startQuiz;
-    host.querySelectorAll(".vp-prev").forEach((b) => { b.onclick = () => { ui.page -= 1; paint(); }; });
-    host.querySelectorAll(".vp-next-page").forEach((b) => { b.onclick = () => { ui.page += 1; paint(); }; });
-    deps.bindReveal(host);
+    bindCardsEvents(host);
   }
   paint();
   return { repaint: paint, stats };
