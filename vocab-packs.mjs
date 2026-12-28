@@ -140,6 +140,49 @@ const L = {
     right: "정답", wrong: "오답. 정답: {a}", loading: "단어장을 불러오는 중…", loadFail: "단어장을 불러오지 못했어요. 새로고침해 주세요.", prev: "이전", nextPage: "다음", page: "{n} / {m} 페이지", packs: "단어장 목록", q: "{i} / {n}번", licenseNote: "뜻풀이와 예문은 직접 쓴 것입니다. 품사와 사전 등급은 국립국어원 한국어기초사전을 따르며 TOPIK 공식 급수가 아닙니다." },
 };
 const fmt = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => (o && o[k] != null ? o[k] : ""));
+const PACK_DESC = {
+  ko: {
+    housing: "집 찾기, 계약, 이사, 수리 등 한국에서 집을 구할 때 만나는 단어.",
+    bank: "계좌 개설, 이체, 송금, 환전, 요금 납부 등 한국에서 돈을 관리할 때 쓰는 단어.",
+    hospital: "진료, 약 사기, 증상 말하기, 신체 부위 등 아플 때 가장 필요한 단어.",
+    transport: "지하철, 버스, 택시, KTX, 길 묻기 등 한국에서 이동할 때 쓰는 단어.",
+    shopping: "마트, 온라인 쇼핑, 입어 보기, 교환·환불, 할인 등 물건을 살 때 쓰는 단어.",
+    school: "수강 신청, 수업, 과제, 시험, 성적 등 대학 캠퍼스에서 매일 쓰는 단어.",
+    parttime: "아르바이트 구하기, 면접, 계약, 동료와의 관계 등 일할 때 쓰는 단어.",
+    phone: "휴대폰 개통, 데이터, Wi-Fi, 문자, 앱 등 일상 통신에 쓰는 단어.",
+    weather: "비, 눈, 바람, 안개, 기온, 사계절과 환절기 등 날씨 이야기에 쓰는 단어.",
+    emotion: "기쁨, 슬픔, 긴장, 부끄러움, 성격 묘사 등 기분과 사람을 표현하는 단어.",
+    food: "주문, 맛, 요리, 한국 가정식 등 식사할 때 쓰는 단어.",
+    daily: "빨래, 청소, 분리수거, 생활 리듬, 개인 위생 등 매일 만나는 단어.",
+    travel: "호텔 예약, 관광지, 사진, 짐 등 한국 여행 때 쓰는 단어.",
+    admin: "외국인 등록, 비자 연장, 증명서 발급, 출입국 사무소에서 쓰는 단어.",
+    culture: "명절, 호칭, 예절, 대중문화, 사교 자리 등 한국 생활을 이해하는 단어.",
+    time: "요일, 월, 시각, 횟수, 수량 단위, 빈도 부사 등 '언제, 얼마나, 얼마나 자주'를 말할 때 쓰는 단어.",
+    verbs: "일상 대화에 자주 나오는 동작 동사. 모두 생활 속 예문이 있습니다.",
+    adjectives: "크기, 좋고 나쁨, 쉽고 어려움, 정도와 상태를 나타내는 고빈도 형용사와 부사.",
+  },
+  en: {
+    housing: "Finding a place, signing, moving and repairs: words for renting in Korea.",
+    bank: "Opening accounts, transfers, remittance, exchange and bills.",
+    hospital: "Seeing a doctor, buying medicine, symptoms and body parts.",
+    transport: "Subway, bus, taxi, KTX and asking directions.",
+    shopping: "Supermarkets, online shopping, trying on, returns and discounts.",
+    school: "Course registration, classes, homework, exams and grades.",
+    parttime: "Finding a part-time job, interviews, contracts and coworkers.",
+    phone: "SIM cards, data, Wi-Fi, texts and apps.",
+    weather: "Rain, snow, wind, fog, temperature and seasons.",
+    emotion: "Happiness, sadness, nerves, shyness and personality.",
+    food: "Ordering, taste, cooking and Korean home dishes.",
+    daily: "Laundry, cleaning, recycling, routines and personal care.",
+    travel: "Booking hotels, sightseeing, photos and luggage.",
+    admin: "Alien registration, visa extension, certificates and immigration.",
+    culture: "Holidays, titles, manners, pop culture and social occasions.",
+    time: "Days, months, clock time, counts, units and frequency adverbs.",
+    verbs: "Frequent action verbs, each with an everyday example.",
+    adjectives: "Frequent adjectives and adverbs for size, quality, difficulty and degree.",
+  },
+};
+const packDesc = (p, lang) => ((PACK_DESC[lang] && PACK_DESC[lang][p.id]) || p.descZh || "");
 const packTitle = (p, lang) => (lang === "ko" ? p.titleKo : lang === "en" ? p.titleEn : p.titleZh);
 
 /**
@@ -219,7 +262,7 @@ export function mountVocabPacks(host, deps) {
     host.innerHTML = '<div class="card vocab-packs" id="vocab-packs-root"><h2>' + esc(T("title")) + '</h2><p class="muted">' + esc(T("intro")) + '</p>'
       + '<p class="vp-summary"><strong>' + esc(T("summary", { p: stats.packCount, w: stats.wordCount })) + '</strong></p>'
       + '<div class="chip-row" id="vp-chips" role="group" aria-label="' + esc(T("packs")) + '">' + chip("all", T("all"), stats.wordCount) + data.packs.map((p) => chip(p.id, packTitle(p, l), p.words.length)).join("") + '</div>'
-      + (ui.packId !== "all" ? '<p class="muted">' + esc((data.packs.find((p) => p.id === ui.packId) || {}).descZh || "") + '</p>' : "")
+      + (ui.packId !== "all" ? '<p class="muted">' + esc((() => { const p = data.packs.find((p) => p.id === ui.packId); return p ? packDesc(p, l) : ""; })()) + '</p>' : "")
       + '<div class="field"><label for="vp-search">' + esc(T("search")) + '</label><input id="vp-search" type="search" value="' + esc(ui.q) + '" autocomplete="off"></div>'
       + '<div class="row"><button type="button" class="btn" id="vp-quiz">' + esc(T("quiz")) + '</button></div>'
       + '<p class="muted" id="vp-count">' + esc(T("count", { n: pool.length })) + (pool.length ? "" : " · " + esc(T("empty"))) + '</p>'

@@ -77,6 +77,13 @@ export function mountSentenceLab(el, deps = {}) {
   const storage = deps.storage || win.localStorage;
   const esc = deps.esc || ((s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"));
   const lang = () => { const l = deps.uiLang ? deps.uiLang() : "zh"; return L[l] ? l : "zh"; };
+  const TOPIC_TR = {
+    ko: { "邀约": "약속·초대", "健康": "건강", "学业": "학업", "天气": "날씨", "后悔": "후회", "比较": "비교", "周末": "주말", "日常": "일상", "感想": "감상", "请求": "부탁", "购物": "쇼핑", "评价": "평가", "观点": "의견", "规则": "규칙", "生活": "생활", "家人": "가족", "留学": "유학", "交通": "교통", "职场": "직장", "环境": "환경", "位置": "위치", "问路": "길 묻기", "计划": "계획", "饮食": "음식", "自我介绍": "자기소개", "约定": "약속" },
+    en: { "邀约": "Invitations", "健康": "Health", "学业": "Study", "天气": "Weather", "后悔": "Regret", "比较": "Comparison", "周末": "Weekend", "日常": "Daily life", "感想": "Impressions", "请求": "Requests", "购物": "Shopping", "评价": "Evaluation", "观点": "Opinions", "规则": "Rules", "生活": "Life", "家人": "Family", "留学": "Studying abroad", "交通": "Transport", "职场": "Work", "环境": "Environment", "位置": "Location", "问路": "Directions", "计划": "Plans", "饮食": "Food", "自我介绍": "Self-introduction", "约定": "Appointments" },
+  };
+  const topicName = (x) => ((TOPIC_TR[lang()] && TOPIC_TR[lang()][x]) || x);
+  const colon = () => (lang() === "zh" ? "：" : ": ");
+  const zhSpan = (x, kind) => (lang() === "zh" ? esc(x) : '<span class="muted sl-zh-label">' + (lang() === "ko" ? (kind === "note" ? "중국어 설명: " : "중국어: ") : (kind === "note" ? "Chinese note: " : "Chinese: ")) + '</span><span lang="zh-CN">' + esc(x) + "</span>");
   const tx = (k, vars) => { let s = (L[lang()] || L.zh)[k] || L.zh[k] || k; for (const v of Object.keys(vars || {})) s = s.split("{" + v + "}").join(String(vars[v])); return s; };
   const prefs = Object.assign({ mode: "compose", input: "tiles", level: "beginner", silent: false, idx: {} }, readPrefs(storage));
   const st = { bank: null, picked: [], order: [], result: null, recorded: false, showChunks: false, showZh: false, voice: koVoiceSupport(win), typed: "" };
@@ -125,8 +132,8 @@ export function mountSentenceLab(el, deps = {}) {
     }
     if (r.hints.length) h += '<ul class="sl-hints">' + r.hints.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>";
     if (r.status !== SENTENCE_STATUS.EMPTY) {
-      h += '<div class="sl-model"><p><strong>' + esc(tx("model")) + "：</strong><span lang=\"ko\">" + esc(it.ko) + '</span> <button type="button" class="btn ghost sl-speak" data-sl-play="model" aria-label="' + esc(tx("listenModel")) + '">' + esc(tx("listenModel")) + "</button></p>"
-        + "<p><strong>" + esc(tx("grammar")) + "：</strong>" + esc(it.grammarTag) + "</p><p><strong>" + esc(tx("why")) + "：</strong>" + esc(it.explanationZh) + "</p></div>";
+      h += '<div class="sl-model"><p><strong>' + esc(tx("model")) + colon() + "</strong><span lang=\"ko\">" + esc(it.ko) + '</span> <button type="button" class="btn ghost sl-speak" data-sl-play="model" aria-label="' + esc(tx("listenModel")) + '">' + esc(tx("listenModel")) + "</button></p>"
+        + "<p><strong>" + esc(tx("grammar")) + colon() + "</strong>" + esc(it.grammarTag) + "</p><p><strong>" + esc(tx("why")) + colon() + "</strong>" + zhSpan(it.explanationZh, "note") + "</p></div>";
       if (st.recorded) h += '<p class="muted sl-saved">' + esc(tx("saved")) + "</p>";
     }
     return h;
@@ -142,8 +149,8 @@ export function mountSentenceLab(el, deps = {}) {
     h += '<div class="row sl-assist-btns">'
       + '<button type="button" class="btn secondary" data-sl-act="show-zh" aria-pressed="' + (showZh ? "true" : "false") + '">' + esc(tx("showZh")) + "</button>"
       + '<button type="button" class="btn secondary" data-sl-act="show-chunks" aria-pressed="' + (st.showChunks ? "true" : "false") + '">' + esc(tx("showChunks")) + "</button></div>";
-    if (showZh) h += '<p class="sl-assist" id="sl-assist-zh"><strong>' + esc(tx("meaning")) + "：</strong>" + esc(a.zh) + "　<strong>" + esc(tx("firstLetters")) + '：</strong><span lang="ko">' + esc(a.firstLetters) + "</span></p>";
-    if (st.showChunks) h += '<p class="sl-assist" id="sl-assist-chunks"><strong>' + esc(tx("chunks")) + "：</strong>" + st.order.map((c) => '<span class="sl-chip-hint" lang="ko">' + esc(c.text) + "</span>").join(" ") + "</p>";
+    if (showZh) h += '<p class="sl-assist" id="sl-assist-zh"><strong>' + esc(tx("meaning")) + colon() + "</strong>" + zhSpan(a.zh) + "　<strong>" + esc(tx("firstLetters")) + colon() + '</strong><span lang="ko">' + esc(a.firstLetters) + "</span></p>";
+    if (st.showChunks) h += '<p class="sl-assist" id="sl-assist-chunks"><strong>' + esc(tx("chunks")) + colon() + "</strong>" + st.order.map((c) => '<span class="sl-chip-hint" lang="ko">' + esc(c.text) + "</span>").join(" ") + "</p>";
     return h;
   }
 
@@ -158,9 +165,9 @@ export function mountSentenceLab(el, deps = {}) {
       + tabs(tx("level"), levelOpts, prefs.level, "sl-body")
       + '<label class="sl-silent-toggle"><input type="checkbox" id="sl-silent"' + (prefs.silent ? " checked" : "") + "> " + esc(tx("silent")) + "</label></div>";
     h += '<div class="card sl-body" id="sl-body" role="tabpanel" aria-labelledby="sl-tab-' + prefs.mode + '" data-mode="' + prefs.mode + '" data-item="' + esc(it.id) + '">'
-      + '<p class="muted sl-progress">' + esc(tx("progress", { n: i + 1, total: list.length })) + " · " + esc(it.topic) + "</p>";
+      + '<p class="muted sl-progress">' + esc(tx("progress", { n: i + 1, total: list.length })) + " · " + esc(topicName(it.topic)) + "</p>";
     if (prefs.mode === "compose") {
-      h += '<p class="sl-prompt">' + esc(it.zh) + "</p>"
+      h += '<p class="sl-prompt">' + zhSpan(it.zh) + "</p>"
         + tabs(tx("tiles") + " / " + tx("free"), [{ id: "tiles", group: "input", label: tx("tiles") }, { id: "free", group: "input", label: tx("free") }], prefs.input, "sl-answer");
       h += '<div id="sl-answer">';
       if (prefs.input === "tiles") {

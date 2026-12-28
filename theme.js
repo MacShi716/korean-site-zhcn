@@ -138,9 +138,26 @@
       + '</svg>';
   }
 
+  function themeLabel() {
+    var l = String(document.documentElement.lang || "zh").toLowerCase();
+    if (l.indexOf("ko") === 0) return "라이트/다크 모드 전환";
+    if (l.indexOf("en") === 0) return "Toggle light/dark mode";
+    return "切换日间/夜间模式";
+  }
+  function syncThemeLabel() {
+    var label = themeLabel();
+    document.querySelectorAll(".theme-switch").forEach(function (sw) {
+      sw.setAttribute("aria-label", label);
+      sw.setAttribute("title", label);
+    });
+  }
+  if (typeof MutationObserver !== "undefined") {
+    new MutationObserver(syncThemeLabel).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  }
+
   function switchMarkup() {
     return '<button type="button" role="switch" class="theme-switch" aria-checked="false"'
-      + ' aria-label="切换日间/夜间模式" title="切换日间/夜间模式">'
+      + ' aria-label="' + themeLabel() + '" title="' + themeLabel() + '">'
       + '<span class="theme-track" aria-hidden="true"><span class="theme-thumb">'
       + moonSvg() + sunSvg()
       + '</span></span></button>';

@@ -80,7 +80,7 @@
       trHonorificOn: '敬语',
       trHonorificOff: '非敬语',
       trEmptyFeed: '还没有句子。',
-      footerNote: '© 2026 동행 · Together · 同行',
+      footerNote: '© 2026 동행 · Together',
       footerHome: '返回首页'
     },
     ko: {
@@ -144,7 +144,7 @@
       trHonorificOn: '존댓말',
       trHonorificOff: '반말',
       trEmptyFeed: '아직 문장이 없습니다.',
-      footerNote: '© 2026 동행 · Together · 同行',
+      footerNote: '© 2026 동행 · Together',
       footerHome: '홈으로'
     },
     en: {
@@ -265,9 +265,16 @@
     }
   }
 
+  function readUrlUiLang() {
+    try {
+      var q = String(new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+      if (q === 'zh-cn' || q === 'zh-hans') q = 'zh';
+      return (q === 'ko' || q === 'en' || q === 'zh') ? q : '';
+    } catch (e) { return ''; }
+  }
   var stored = readStored();
   var state = {
-    uiLang: UI_LANG_ORDER.indexOf(stored.uiLang) >= 0 ? stored.uiLang : 'zh',
+    uiLang: (function () { var u = readUrlUiLang(); if (u) return u; return UI_LANG_ORDER.indexOf(stored.uiLang) >= 0 ? stored.uiLang : 'zh'; })(),
     translateSetup: Object.assign(defaultSetup(), stored.translateSetup && typeof stored.translateSetup === 'object' ? stored.translateSetup : {}),
     translateSides: mergeSides(stored.translateSides),
     translateFavorites: Array.isArray(stored.translateFavorites) ? stored.translateFavorites : []
@@ -397,7 +404,7 @@
       }
       auth.onclick = function () { location.href = 'auth/preview.html'; };
     }
-    document.title = t('trPageTitle') + ' · 동행 · Together · 同行';
+    document.title = t('trPageTitle') + (state.uiLang === 'zh' ? ' · 동행 · Together · 同行' : ' · 동행 · Together');
     syncHtmlLang();
   }
 
@@ -449,7 +456,7 @@
     seg.insertAdjacentHTML('beforeend', UI_LANG_ORDER.map(function (lang) {
       var selected = state.uiLang === lang;
       return '<button type="button" data-lang="' + lang + '" class="' + (selected ? 'active' : '') + '"'
-        + ' aria-pressed="' + (selected ? 'true' : 'false') + '">' + esc(UI_LANG_LABELS[lang] || lang) + '</button>';
+        + ' aria-pressed="' + (selected ? 'true' : 'false') + '">' + esc((state.uiLang === 'ko' && lang === 'zh') ? '중국어' : (state.uiLang === 'en' && lang === 'zh') ? 'Chinese' : (UI_LANG_LABELS[lang] || lang)) + '</button>';
     }).join(''));
     seg.querySelectorAll('button[data-lang]').forEach(function (button) {
       button.addEventListener('click', function () { selectUiLang(button.dataset.lang); });
@@ -485,6 +492,16 @@
       node.setAttribute('aria-label', value);
       node.setAttribute('title', value);
     });
+    var chromeAria = {
+      zh: ['界面语言', '翻译页面视图', '韩语目标时可请求敬语；免费机器翻译可能不改变语气。'],
+      ko: ['인터페이스 언어', '번역 페이지 보기', '목표 언어가 한국어일 때 존댓말을 요청할 수 있어요. 무료 기계 번역은 말투를 바꾸지 않을 수 있어요.'],
+      en: ['UI language', 'Translate page views', 'When the target is Korean, you can ask for honorifics. Free machine translation may not change tone.'],
+    }[state.uiLang] || null;
+    if (chromeAria) {
+      var seg = $('ui-lang-seg'); if (seg) seg.setAttribute('aria-label', chromeAria[0]);
+      var tabs = document.querySelector('.tr-tabs'); if (tabs) tabs.setAttribute('aria-label', chromeAria[1]);
+      var hon = document.querySelector('label.tr-hon'); if (hon) hon.setAttribute('title', chromeAria[2]);
+    }
   }
 
   function renderFooter() {

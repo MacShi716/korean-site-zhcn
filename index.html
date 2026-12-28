@@ -1,5 +1,45 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+<script>
+/* 网址 ?lang=ko / en / zh 优先；否则上次界面是 English / 한국어 时，先同步加载那份文案，首屏不闪中文。 */
+(function () {
+  try {
+    var files = { en: "i18n-en.js", ko: "i18n-ko.js" };
+    var q = "";
+    try { q = String(new URLSearchParams(location.search).get("lang") || "").toLowerCase(); } catch (e0) { q = ""; }
+    if (q === "zh-cn" || q === "zh-hans") q = "zh";
+    var fromUrl = q === "ko" || q === "en" || q === "zh";
+    var lang = fromUrl ? q : "";
+    if (!fromUrl) {
+      for (var i = 0; !lang && i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || k.indexOf("koreanSite_zhcn_draft_v01") !== 0) continue;
+        var m = /"uiLang":"(en|ko)"/.exec(localStorage.getItem(k) || "");
+        if (m) lang = m[1];
+      }
+    }
+    window.__ksUrlUiLang = fromUrl ? q : "";
+    if (lang === "ko" || lang === "en") {
+      document.documentElement.lang = lang;
+      document.write('<script src="' + files[lang] + '?v=20261229c"><\/script>');
+    } else if (fromUrl) {
+      document.documentElement.lang = "zh-CN";
+    }
+    if (lang === "ko" || lang === "en") {
+      var shell = lang === "ko"
+        ? { skip: "본문으로 건너뛰기", menu: "메뉴 열기", login: "로그인 / 가입", nav: "주 메뉴", title: "동행 · Together · 중국어권 학습자를 위한 한국어 학습 사이트" }
+        : { skip: "Skip to main content", menu: "Open menu", login: "Log in / Sign up", nav: "Main navigation", title: "동행 · Together · Korean for Chinese speakers" };
+      document.title = shell.title;
+      window.__ksShellFix = function () {
+        var sk = document.querySelector(".skip-link"); if (sk) sk.textContent = shell.skip;
+        var tg = document.getElementById("nav-toggle"); if (tg) tg.setAttribute("aria-label", shell.menu);
+        var au = document.getElementById("auth-top-btn"); if (au && /[\u4e00-\u9fff]/.test(au.textContent)) au.textContent = shell.login;
+        var nv = document.getElementById("main-nav"); if (nv) nv.setAttribute("aria-label", shell.nav);
+      };
+    }
+  } catch (e) { /* private mode: app.js loads it on demand */ }
+})();
+</script>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -560,7 +600,7 @@ body.draft-return-open { padding-bottom: 72px; }
 .hangul-example { margin-top: 6px; font-size: 0.9rem; }
 
 </style>
-<link rel="stylesheet" href="theme.css?v=20261229b">
+<link rel="stylesheet" href="theme.css?v=20261229c">
 <link rel="stylesheet" href="golden-ratio.css?v=20261209a">
 <link rel="stylesheet" href="scene3d/scene3d.css?v=20261212f">
 <link rel="stylesheet" href="daily-goal.css?v=20261207d">
@@ -569,12 +609,13 @@ body.draft-return-open { padding-bottom: 72px; }
 <link rel="stylesheet" href="topik-mock.css?v=20261209a">
 <link rel="stylesheet" href="ui-feedback.css?v=20261212e">
 <script src="site-nav.js?v=20261212d"></script>
-<script src="theme.js?v=20261207d" defer></script>
+<script src="theme.js?v=20261229c" defer></script>
 <script type="module" src="ui-feedback.mjs?v=20261212e"></script>
-<script type="module" src="daily-goal-client.mjs?v=20261229b"></script>
+<script type="module" src="daily-goal-client.mjs?v=20261229c"></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">跳到正文</a>
+<script>if (window.__ksShellFix) { window.__ksShellFix(); }</script>
 <h1 class="seo-h1" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">동행 · Together 中文韩语学习站</h1>
 <div class="app-header">
   <div class="header-row">
@@ -590,6 +631,7 @@ body.draft-return-open { padding-bottom: 72px; }
   </div>
 </div>
 
+<script>if (window.__ksShellFix) { window.__ksShellFix(); }</script>
 <main class="main" id="main-content" tabindex="-1">
   <div class="meaning-toolbar"><div class="chip-row" id="meaning-toggles"></div></div>
   <!-- ABOUT (short intro) -->
@@ -657,26 +699,10 @@ body.draft-return-open { padding-bottom: 72px; }
 <script type="module" src="today-learning-loader.mjs?v=20261212a"></script>
 <script type="module" src="topik-mock-loader.mjs?v=20261212e"></script>
 <script defer src="hanja-roots-client.js?v=20261207d"></script>
-<script defer src="grammar-client.js?v=20261210e"></script>
-<script>
-/* 上次界面是 English / 한국어 时，先同步加载那份文案，首屏不闪中文。 */
-(function () {
-  try {
-    var files = { en: "i18n-en.js", ko: "i18n-ko.js" };
-    var lang = "";
-    for (var i = 0; !lang && i < localStorage.length; i++) {
-      var k = localStorage.key(i);
-      if (!k || k.indexOf("koreanSite_zhcn_draft_v01") !== 0) continue;
-      var m = /"uiLang":"(en|ko)"/.exec(localStorage.getItem(k) || "");
-      if (m) lang = m[1];
-    }
-    if (lang) document.write('<script src="' + files[lang] + '?v=20261210a"><\/script>');
-  } catch (e) { /* private mode: app.js loads it on demand */ }
-})();
-</script>
-<script src="app.js?v=20261229b"></script>
+<script defer src="grammar-client.js?v=20261229c"></script>
+<script src="app.js?v=20261229c"></script>
 <script type="module">
-  import { createHangulBasicsPanel } from "./hangul-basics-core.mjs";
+  import { createHangulBasicsPanel } from "./hangul-basics-core.mjs?v=20261229c";
   window.__hangulBasicsInit = function () {
     const ks = window.__koreanSite;
     const deps = {

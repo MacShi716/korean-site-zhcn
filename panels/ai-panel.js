@@ -11,7 +11,7 @@ window.__lazyPanelReal.renderAI = function renderAI() {
   const quota = state.aiChat.lastQuotaRemaining;
   const sttLang = aiSttLang();
   const langOptions = [
-    { value: 'zh-CN', label: '中文' },
+    { value: 'zh-CN', label: state.uiLang === 'ko' ? '중국어' : state.uiLang === 'en' ? 'Chinese' : '中文' },
     { value: 'en-US', label: 'English' },
     { value: 'ko-KR', label: '한국어' },
   ];

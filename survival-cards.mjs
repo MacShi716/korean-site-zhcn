@@ -148,6 +148,10 @@ export function mountSurvivalCards(el, deps = {}) {
   const st = { pack: null, source: "", cached: false, cachedAt: 0, category: "all", query: "", favs: readFavs(storage), silent: !!prefs.silent, voice: koVoiceSupport(win), overlay: null, list: [], idx: -1, returnFocus: null };
   const savePrefs = () => { try { storage.setItem(SURVIVAL_PREFS_KEY, JSON.stringify({ silent: st.silent })); } catch { /* ignore */ } };
   const silentActive = () => st.silent || st.voice === "none" || st.voice === "missing";
+  // 卡片上的中文是给中国学习者看的内容：韩语/英语界面标明「중국어」，老师能分清界面和教学内容。
+  const zhTag = (kind) => (lang() === "ko" ? '<span class="muted sc-zh-label">' + (kind === "tip" ? "중국어 설명: " : "중국어: ") + "</span>" : lang() === "en" ? '<span class="muted sc-zh-label">' + (kind === "tip" ? "Chinese note: " : "Chinese: ") + "</span>" : "");
+  const zhAttr = () => (lang() === "zh" ? "" : ' lang="zh-CN"');
+  const colon = () => (lang() === "zh" ? "：" : ": ");
   const catTitle = (id) => { const c = st.pack && st.pack.categories.find((x) => x.id === id); if (!c) return id; return lang() === "ko" ? c.titleKo : lang() === "en" ? c.titleEn : c.titleZh; };
   const catIcon = (id) => { const c = st.pack && st.pack.categories.find((x) => x.id === id); return c ? c.icon || "" : ""; };
 
@@ -208,10 +212,10 @@ export function mountSurvivalCards(el, deps = {}) {
     return '<li class="sc-item"><article class="card sc-card' + (fav ? " is-fav" : "") + '" data-card="' + esc(c.id) + '" data-category="' + esc(c.category) + '" aria-labelledby="sc-ko-' + esc(c.id) + '">'
       + '<p class="sc-meta"><span class="sc-cat">' + esc(catIcon(c.category) + " " + catTitle(c.category)) + "</span>"
       + (fav ? '<span class="sc-pinned">📌 ' + esc(tx("pinned")) + "</span>" : "") + "</p>"
-      + '<p class="sc-zh">' + esc(c.zh) + "</p>"
+      + '<p class="sc-zh">' + zhTag() + '<span' + zhAttr() + '>' + esc(c.zh) + "</span></p>"
       + '<p class="sc-ko" lang="ko" id="sc-ko-' + esc(c.id) + '">' + esc(c.ko) + "</p>"
-      + '<p class="sc-pron muted"><strong>' + esc(tx("pron")) + '：</strong><span lang="ko">' + esc(c.pronunciation) + "</span></p>"
-      + '<p class="sc-tip"><strong>💡 ' + esc(tx("tip")) + "：</strong>" + esc(c.tipZh) + "</p>"
+      + '<p class="sc-pron muted"><strong>' + esc(tx("pron")) + colon() + '</strong><span lang="ko">' + esc(c.pronunciation) + "</span></p>"
+      + '<p class="sc-tip"><strong>💡 ' + esc(tx("tip")) + colon() + "</strong>" + zhTag("tip") + '<span' + zhAttr() + '>' + esc(c.tipZh) + "</span></p>"
       + '<div class="sc-actions">'
       + '<button type="button" class="btn sc-btn" data-sc-show="' + esc(c.id) + '">⛶ ' + esc(tx("show")) + "</button>"
       + '<button type="button" class="btn secondary sc-btn" data-sc-play="' + esc(c.id) + '" data-rate="normal" aria-label="' + esc(tx("play") + " " + c.ko) + '">🔊 ' + esc(tx("play")) + "</button>"
@@ -307,7 +311,7 @@ export function mountSurvivalCards(el, deps = {}) {
       + '<button type="button" class="btn sc-ov-close" id="sc-ov-close">✕ ' + esc(tx("close")) + "</button></div>"
       + '<p class="sc-ov-hint" id="sc-ov-title">' + esc(tx("showTo")) + "</p>"
       + '<p class="sc-ov-ko" lang="ko" data-card="' + esc(c.id) + '">' + esc(c.ko) + "</p>"
-      + '<p class="sc-ov-zh">' + esc(c.zh) + "</p>"
+      + '<p class="sc-ov-zh">' + zhTag() + '<span' + zhAttr() + '>' + esc(c.zh) + "</span></p>"
       + '<div class="sc-banner-slot">' + bannerHTML() + "</div>"
       + '<div class="sc-ov-actions">'
       + '<button type="button" class="btn secondary sc-btn" id="sc-ov-play" data-rate="normal">🔊 ' + esc(tx("play")) + "</button>"

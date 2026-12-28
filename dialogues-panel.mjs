@@ -108,6 +108,13 @@ export function mountDialogues(el, deps = {}) {
   const esc = deps.esc || ((s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"));
   const lang = () => { const l = deps.uiLang ? deps.uiLang() : "zh"; return L[l] ? l : "zh"; };
   const tx = (k, vars) => { let s = (L[lang()] || L.zh)[k] || L.zh[k] || k; for (const v of Object.keys(vars || {})) s = s.split("{" + v + "}").join(String(vars[v])); return s; };
+  const SPEAKER_KO = { "留学生": "유학생", "教授": "교수님", "韩国同学": "한국 친구", "司机": "기사님", "路人": "행인", "药师": "약사", "医生": "의사", "宿舍管理员": "기숙사 사감", "前台": "접수처", "店员": "점원", "组员": "조원" };
+  const SPEAKER_EN = { "留学生": "International student", "教授": "Professor", "韩国同学": "Korean classmate", "司机": "Driver", "路人": "Passerby", "药师": "Pharmacist", "医生": "Doctor", "宿舍管理员": "Dorm manager", "前台": "Reception", "店员": "Staff", "组员": "Team member" };
+  const speakerName = (x) => (lang() === "ko" ? (SPEAKER_KO[x] || x) : lang() === "en" ? (SPEAKER_EN[x] || x) : x);
+  const colon = () => (lang() === "zh" ? "：" : ": ");
+  const zhAttr = () => (lang() === "zh" ? "" : ' lang="zh-CN"');
+  const zhTag = (kind) => (lang() === "ko" ? '<span class="muted dlg-zh-label">' + (kind === "note" ? "중국어 설명: " : "중국어: ") + "</span>" : lang() === "en" ? '<span class="muted dlg-zh-label">' + (kind === "note" ? "Chinese note: " : "Chinese: ") + "</span>" : "");
+  const zhSpan = (x, kind) => zhTag(kind) + "<span" + zhAttr() + ">" + esc(x) + "</span>";
   const prog = Object.assign({ scene: "cafe", showZh: true, showKo: true, silent: false, answered: {}, quizIdx: {} }, readProgress(storage));
   if (!prog.answered || typeof prog.answered !== "object") prog.answered = {};
   if (!prog.quizIdx || typeof prog.quizIdx !== "object") prog.quizIdx = {};
@@ -176,16 +183,16 @@ export function mountDialogues(el, deps = {}) {
     const open = st.open.has(ln.id);
     const speaking = st.playing === i;
     let h = '<li class="dlg-line dlg-' + ln.side + (speaking ? " is-speaking" : "") + '" data-line="' + esc(ln.id) + '"' + (speaking ? ' aria-current="true"' : "") + ">"
-      + '<div class="dlg-bubble"><p class="dlg-speaker">' + esc(ln.speaker) + "</p>";
+      + '<div class="dlg-bubble"><p class="dlg-speaker">' + esc(speakerName(ln.speaker)) + "</p>";
     h += showKo ? '<p class="dlg-ko" lang="ko">' + esc(ln.ko) + "</p>" : '<button type="button" class="dlg-peek" data-dlg-peek="' + esc(ln.id) + ':ko">' + esc(tx("showKo")) + " " + esc(tx("hidden")) + "</button>";
-    h += showZh ? '<p class="dlg-zh">' + esc(ln.zh) + "</p>" : '<button type="button" class="dlg-peek" data-dlg-peek="' + esc(ln.id) + ':zh">' + esc(tx("showZh")) + " " + esc(tx("hidden")) + "</button>";
-    if (ln.pronunciationNote && showKo) h += '<p class="dlg-pron muted"><strong>' + esc(tx("pron")) + '：</strong><span lang="ko">' + esc(ln.pronunciationNote) + "</span></p>";
+    h += showZh ? '<p class="dlg-zh">' + zhSpan(ln.zh) + "</p>" : '<button type="button" class="dlg-peek" data-dlg-peek="' + esc(ln.id) + ':zh">' + esc(tx("showZh")) + " " + esc(tx("hidden")) + "</button>";
+    if (ln.pronunciationNote && showKo) h += '<p class="dlg-pron muted"><strong>' + esc(tx("pron")) + colon() + '</strong><span lang="ko">' + esc(ln.pronunciationNote) + "</span></p>";
     h += '<div class="dlg-actions">'
       + '<button type="button" class="btn secondary dlg-btn" data-dlg-play="' + i + '" data-rate="normal" aria-label="' + esc(tx("play") + " " + ln.ko) + '">🔊 ' + esc(tx("play")) + "</button>"
       + '<button type="button" class="btn secondary dlg-btn" data-dlg-play="' + i + '" data-rate="slow" aria-label="' + esc(tx("slow") + " " + ln.ko) + '">🐢 ' + esc(tx("slow")) + "</button>"
       + '<button type="button" class="btn ghost dlg-btn" data-dlg-gp="' + esc(ln.id) + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="dlg-gp-' + esc(ln.id) + '">' + (open ? "▾ " : "▸ ") + esc(tx("grammar")) + "</button></div>";
     h += '<div class="dlg-gp" id="dlg-gp-' + esc(ln.id) + '"' + (open ? "" : " hidden") + ">" + ln.grammarPoints.map((p) =>
-      '<div class="dlg-gp-item"><p><strong lang="ko">' + esc(p.expr) + "</strong> · " + esc(p.meaningZh) + '</p><p class="muted">' + esc(p.noteZh) + "</p></div>").join("") + "</div>";
+      '<div class="dlg-gp-item"><p><strong lang="ko">' + esc(p.expr) + "</strong> · " + zhSpan(p.meaningZh) + '</p><p class="muted">' + zhSpan(p.noteZh, "note") + "</p></div>" ).join("") + "</div>";
     return h + "</div></li>";
   }
 
@@ -195,9 +202,9 @@ export function mountDialogues(el, deps = {}) {
     const picked = st.pick;
     let h = '<section class="card dlg-quiz" aria-labelledby="dlg-quiz-title" data-quiz="' + esc(q.id) + '"><h3 id="dlg-quiz-title">🎯 ' + esc(tx("quizTitle")) + "</h3>"
       + '<p class="muted dlg-quiz-progress">' + esc(tx("quizProgress", { n: i + 1, total: s.quiz.length })) + " · " + esc(tx("done", { n: sceneDoneCount(s, prog.answered), total: s.quiz.length })) + "</p>"
-      + '<p class="dlg-context"><strong>' + esc(tx("context")) + "：</strong>" + esc(q.contextZh) + "</p>"
-      + '<div class="dlg-prompt"><p><strong>' + esc(q.promptSpeaker) + "：</strong><span lang=\"ko\">" + esc(q.promptKo) + "</span></p>"
-      + (prog.showZh ? '<p class="muted">' + esc(q.promptZh) + "</p>" : "")
+      + '<p class="dlg-context"><strong>' + esc(tx("context")) + colon() + "</strong>" + zhSpan(q.contextZh) + "</p>"
+      + '<div class="dlg-prompt"><p><strong>' + esc(speakerName(q.promptSpeaker)) + colon() + "</strong><span lang=\"ko\">" + esc(q.promptKo) + "</span></p>"
+      + (prog.showZh ? '<p class="muted">' + zhSpan(q.promptZh) + "</p>" : "")
       + '<button type="button" class="btn secondary dlg-btn" data-dlg-say="prompt">🔊 ' + esc(tx("play")) + "</button></div>"
       + '<p class="dlg-pick-hint">' + esc(tx("pick")) + "</p>"
       + '<div class="dlg-options" role="group" aria-label="' + esc(tx("pick")) + '">' + q.options.map((o, k) => {
@@ -209,7 +216,7 @@ export function mountDialogues(el, deps = {}) {
     if (picked != null) {
       const ok = picked === q.answer;
       h += '<p class="' + (ok ? "result-ok" : "result-bad") + ' dlg-verdict" data-ok="' + (ok ? "1" : "0") + '">' + esc(ok ? tx("correct") : tx("wrong")) + (ok ? "" : ' <span lang="ko">' + esc(q.options[q.answer]) + "</span>") + "</p>"
-        + '<p class="dlg-expl">' + esc(q.explanationZh) + "</p>";
+        + '<p class="dlg-expl">' + zhSpan(q.explanationZh, "note") + "</p>";
       if (st.recorded) h += '<p class="muted dlg-saved">' + esc(tx("saved")) + "</p>";
       if (sceneDoneCount(s, prog.answered) >= s.quiz.length && i === s.quiz.length - 1) h += '<p class="muted dlg-all-done">' + esc(tx("allDone")) + "</p>";
     }
@@ -240,8 +247,8 @@ export function mountDialogues(el, deps = {}) {
       + (silentActive() ? '<div class="dlg-silent-banner" role="note" data-reason="' + (prog.silent ? "user" : st.voice) + '">' + esc(prog.silent ? tx("silentOn") : tx("noVoice")) + "</div>" : "")
       + "</div>";
     h += '<div class="dlg-body" id="dlg-body" role="tabpanel" aria-labelledby="dlg-tab-' + s.id + '" data-scene="' + s.id + '">'
-      + '<div class="card dlg-scene-head"><h3>' + esc(s.titleZh) + ' <span lang="ko" class="muted">' + esc(s.titleKo) + '</span></h3><p class="muted">' + esc(tx("level")) + "：" + esc(s.level) + " · " + esc(s.summaryZh) + "</p>"
-      + '<p class="dlg-tip"><strong>💡 ' + esc(tx("tip")) + "：</strong>" + esc(s.tipZh) + "</p></div>"
+      + '<div class="card dlg-scene-head"><h3>' + (lang() === "zh" ? esc(s.titleZh) + ' <span lang="ko" class="muted">' + esc(s.titleKo) + '</span>' : esc(lang() === "ko" ? s.titleKo : s.titleZh)) + '</h3><p class="muted">' + esc(tx("level")) + colon() + esc(s.level) + " · " + zhSpan(s.summaryZh) + "</p>"
+      + '<p class="dlg-tip"><strong>💡 ' + esc(tx("tip")) + colon() + "</strong>" + zhSpan(s.tipZh, "note") + "</p></div>"
       + '<ol class="dlg-lines" aria-label="' + esc(tx("lines")) + '">' + s.lines.map(lineHTML).join("") + "</ol>"
       + quizHTML(s) + "</div>";
     el.innerHTML = h;

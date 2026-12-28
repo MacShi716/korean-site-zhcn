@@ -7,12 +7,12 @@ import {
   jamoChar,
 } from "./hangul-syllable.mjs";
 import { buildSeoulStreet } from "./seoul-street.mjs?v=20261212f";
-import { createSeoulUI } from "./seoul-ui.mjs?v=20261212f";
+import { createSeoulUI } from "./seoul-ui.mjs?v=20261229c";
 import {
   SEOUL3D_LANDMARKS, SEOUL3D_OVERVIEW, getLandmark, lerpView, rayBoxDistance, readLightMode, writeLightMode,
 } from "./seoul-data.mjs";
 
-export { createSeoulUI } from "./seoul-ui.mjs?v=20261212f";
+export { createSeoulUI } from "./seoul-ui.mjs?v=20261229c";
 export * from "./seoul-data.mjs";
 
 /** 先用一次性画布探测 WebGL，避免 three.js 在不支持的环境里打 console.error。 */
@@ -765,7 +765,7 @@ export function createScene3D(mount, api) {
       else if (ud.scene === "hanja" && ud.root) {
         const words = (ud.words || (ud.word ? [ud.word] : [])).map((w) => w.ko).filter(Boolean);
         detail.innerHTML = `<div class="ko-big">${api.escape(ud.root.char)} ${api.escape(ud.root.readingKo || "")}</div>`
-          + `<p>${api.escape(ud.root.zh || "")}</p>`
+          + `<p>${api.getUiLang() === "ko" ? "뜻(중국어): " : api.getUiLang() === "en" ? "Chinese: " : ""}${api.escape(ud.root.zh || "")}</p>`
           + (words.length ? `<p>${words.map((w) => api.escape(w)).join(" · ")}</p>` : "");
       } else if (ud.scene === "syllable") snapBlock(hit.object);
     }
@@ -916,7 +916,7 @@ export function buildScene3dFallbackHTML(data, api) {
   }
   for (const place of places) {
     html += `<article class="card scene3d-card"><div class="ko-big">${api.escape(place.ko)}${api.glossSpeakBtnHTML(place.ko)}</div>`
-      + `<p>${api.escape(lang === "en" ? place.en : place.zh)}</p></article>`;
+      + `<p>${api.escape(lang === "en" || lang === "ko" ? (place.en || place.zh) : place.zh)}</p></article>`;
   }
   html += "</div>";
   return html;

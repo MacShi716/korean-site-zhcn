@@ -43,6 +43,8 @@ async function copyText(text) {
 export function createSeoulUI(mount, api, opts = {}) {
   const lang = () => (api.getUiLang ? api.getUiLang() : "zh") || "zh";
   const L = (k, v) => seoulLabel(lang(), k, v);
+  const zhTag = (kind) => (lang() === "ko" ? '<span class="muted seoul3d-zh-label">' + (kind === "note" ? "중국어 설명: " : "중국어: ") + "</span>" : lang() === "en" ? '<span class="muted seoul3d-zh-label">' + (kind === "note" ? "Chinese note: " : "Chinese: ") + "</span>" : "");
+  const zhAttr = () => (lang() === "zh" ? "" : ' lang="zh-CN"');
   const esc = api.escape || ((s) => String(s));
   const disposers = [];
   const on = (el, ev, fn, o) => { el.addEventListener(ev, fn, o); disposers.push(() => el.removeEventListener(ev, fn, o)); };
@@ -102,9 +104,9 @@ export function createSeoulUI(mount, api, opts = {}) {
       const faved = favs.has(p.id);
       return '<li class="seoul3d-phrase" data-phrase-id="' + p.id + '">'
         + '<div class="seoul3d-ko" lang="ko">' + esc(p.ko) + "</div>"
-        + '<div class="seoul3d-zh">' + esc(p.zh) + "</div>"
-        + '<div class="seoul3d-pron"><b>' + esc(L("pron")) + "</b> " + esc(p.pron) + "</div>"
-        + '<div class="seoul3d-tip"><b>' + esc(L("tip")) + "</b> " + esc(p.tip) + "</div>"
+        + '<div class="seoul3d-zh">' + zhTag() + '<span' + zhAttr() + '>' + esc(p.zh) + "</span></div>"
+        + '<div class="seoul3d-pron"><b>' + esc(L("pron")) + "</b> " + zhTag("note") + '<span' + zhAttr() + '>' + esc(p.pron) + "</span></div>"
+        + '<div class="seoul3d-tip"><b>' + esc(L("tip")) + "</b> " + zhTag("note") + '<span' + zhAttr() + '>' + esc(p.tip) + "</span></div>"
         + '<div class="seoul3d-acts">'
         + '<button type="button" class="btn secondary seoul3d-act" data-seoul-act="speak">' + esc(L("speak")) + "</button>"
         + '<button type="button" class="btn secondary seoul3d-act" data-seoul-act="copy">' + esc(L("copy")) + "</button>"

@@ -35,7 +35,8 @@ function escHtml(s) {
 function glossSpeakBtnHTML(ko) {
   const text = String(ko ?? "").trim();
   if (!text) return "";
-  return ` <button type="button" class="chip gloss-speak" data-ko="${escHtml(text)}" aria-label="朗读">🔊 朗读</button>`;
+  const w = /^ko/.test(document.documentElement.lang) ? "읽기" : /^en/.test(document.documentElement.lang) ? "Listen" : "朗读";
+  return ` <button type="button" class="chip gloss-speak" data-ko="${escHtml(text)}" aria-label="${w}">🔊 ${w}</button>`;
 }
 
 function installKoSpeakDelegation() {
@@ -241,7 +242,7 @@ function readSiteAuthSessionNow() {
 }
 
 function renderChrome(lang) {
-  document.title = text(lang, "title") + " · 동행 · Together · 同行";
+  document.title = text(lang, "title") + (lang === "ko" ? " · 동행 · Together" : lang === "en" ? " · 동행 · Together" : " · 동행 · Together · 同行");
   document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
   const title = document.getElementById("nebula-title");
   const lead = document.getElementById("nebula-lead");
@@ -266,8 +267,13 @@ function renderChrome(lang) {
     }
     auth.onclick = () => { location.href = "auth/preview.html"; };
   }
+  const brand = document.getElementById("brand-name");
+  if (brand) brand.textContent = lang === "ko" ? "당신과 동행" : lang === "en" ? "Together With You" : "与你同行";
+  const canvasEl = document.getElementById("nebula-canvas");
+  if (canvasEl) canvasEl.setAttribute("aria-label", text(lang, "title"));
   const nav = document.getElementById("main-nav");
   if (!nav) return;
+  nav.setAttribute("aria-label", lang === "ko" ? "주 메뉴" : lang === "en" ? "Main navigation" : "主导航");
   nav.innerHTML = NAV.map((item) => {
     if (item.spacer) return '<div class="nav-spacer"></div>';
     const active = item.id === "nebula";
@@ -579,7 +585,12 @@ function showFallback(lang) {
 async function boot() {
   installKoSpeakDelegation();
   const loaded = readLearningRecord(storageGet);
-  const lang = uiLangOf(loaded.record);
+  let urlLang = "";
+  try {
+    urlLang = String(new URLSearchParams(location.search).get("lang") || "").toLowerCase();
+    if (urlLang === "zh-cn" || urlLang === "zh-hans") urlLang = "zh";
+  } catch (e) { urlLang = ""; }
+  const lang = (urlLang === "ko" || urlLang === "en" || urlLang === "zh") ? urlLang : uiLangOf(loaded.record);
   renderChrome(lang);
   const catalog = await loadCatalog();
   const review = readReview();
