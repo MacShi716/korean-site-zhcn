@@ -460,9 +460,9 @@ const I18N = {
     voiceOk: "韩语语音可用",
     voiceCheck: "检查语音",
     koVoiceTitle: "韩语朗读音色",
-    koVoiceHint: "默认使用开源模型 Supertonic。首次会加载模型，可能要等一会儿；加载完成前先用本机朗读，避免没声音。",
-    koVoiceDevice: "本机朗读",
-    koVoiceSupertonic: "Supertonic 3（开源，浏览器内，默认）",
+    koVoiceHint: "默认优先播放内置高质量韩语神经音频（高频核心词与常用句秒播），其余词条由系统优选韩语语音即时朗读；也可按需切换浏览器内 Supertonic 3 离线模型。",
+    koVoiceDevice: "极速智能（内置神经音频 + 本机优选，默认）",
+    koVoiceSupertonic: "Supertonic 3（开源，浏览器内离线模型）",
     koVoiceSpeaker: "说话人",
     koVoiceSpeakerN: "说话人 {n}",
     koVoicePiper: "Piper",
@@ -906,13 +906,13 @@ const EXTRA_TOPIC_ITEMS = [
 // Existing PERSON_ITEMS default to topic "person" when topic field is missing
 const ALL_ITEMS = PERSON_ITEMS.concat(EXTRA_TOPIC_ITEMS);
 const TOPICS = ['person','vocab','grammar_endings','particle_topic','speech_level','pronunciation'];
-var VOCAB_PACKS_V = '20261228a';
+var VOCAB_PACKS_V = '20261228b';
 var vocabPackData = null;
 var vocabPackItems = [];
 var vocabPackById = {};
 var vocabPackLoading = null;
 var vocabPackModule = null;
-var OPEN_VOCAB_V = '20261228a';
+var OPEN_VOCAB_V = '20261228b';
 var openVocabManifest = null;
 var openVocabModule = null;
 var openVocabLoading = null;
@@ -988,17 +988,19 @@ const PARTS = ['syllable','ending','particle','other','unknown'];
  ********************/
 function sanitizeKoVoiceChoice(raw) {
   const c = (raw && typeof raw === 'object') ? raw : {};
-  const engine = c.engine === 'device' ? 'device' : 'supertonic';
+  const engine = c.engine === 'supertonic' ? 'supertonic' : 'device';
   let sid = parseInt(c.sid, 10);
   if (!(sid >= 0 && sid <= 9)) sid = 0;
   return { engine: engine, sid: sid };
 }
 function migrateKoVoiceChoice(parsed) {
   const raw = parsed && parsed.koVoiceChoice;
-  if (parsed && parsed.koVoiceDefaultV === 2) return sanitizeKoVoiceChoice(raw);
-  // v1 默认是本机朗读；把旧默认迁到 Supertonic。已选 Supertonic 的保留说话人。
-  if (raw && raw.engine === 'supertonic') return sanitizeKoVoiceChoice(raw);
-  return sanitizeKoVoiceChoice({ engine: 'supertonic', sid: 0 });
+  if (parsed && parsed.koVoiceDefaultV === 3) return sanitizeKoVoiceChoice(raw);
+  // v2 曾将默认切到 152MB 的 Supertonic，手机端延迟高；v3 起统一迁回极速智能（内置静态神经音频 + 本机优选语音）。
+  if (raw && raw.engine === 'supertonic' && !(parsed && parsed.koVoiceDefaultV === 2)) {
+    return sanitizeKoVoiceChoice(raw);
+  }
+  return sanitizeKoVoiceChoice({ engine: 'device', sid: 0 });
 }
 
 const defaultState = () => ({
@@ -1017,8 +1019,8 @@ const defaultState = () => ({
   grammarExamples: {},    // gid -> [{text, at}]
   composedSentences: [],  // [{id, wordIds, text, at}]
   dictationIndex: 0,
-  koVoiceChoice: { engine:'supertonic', sid:0 }, // 韩语朗读音色，按账号钥匙存本机；默认开源 Supertonic
-  koVoiceDefaultV: 2,
+  koVoiceChoice: { engine:'device', sid:0 }, // 韩语朗读音色，按账号钥匙存本机；默认极速智能（内置神经音频 + 本机优选）
+  koVoiceDefaultV: 3,
   // Translate / Conversation (additive)
   translateSetup: { done:false, nativeLang:'zh', goal:'', level:'beginner', voiceOn:true },
   translateFavorites: [], // [{id, original, translation, roma, from, to, honorific, at}]
@@ -1088,7 +1090,7 @@ function loadState(key) {
       }),
       auth: Object.assign(defaultState().auth, (parsed.auth||{})),
       koVoiceChoice: migrateKoVoiceChoice(parsed),
-      koVoiceDefaultV: 2,
+      koVoiceDefaultV: 3,
     });
   } catch (e) {
     console.warn('loadState failed', e);
@@ -1370,18 +1372,26 @@ function dueToday() {
 /********************
  * TTS
  * 韩语朗读入口：speakKo（词卡/例句/选词造句/听写）、speakText（翻译对话，韩语走 speakKo）。
- * 音色可换，不要锁死某一模型。当前播放顺序：
- *   1) 若 KO_AUDIO_MANIFEST 有该句的静态音频（相对路径 audio/…），先播文件；
- *   2) 若当前选中的引擎 KO_VOICE_ENGINE.play(text) 成功（同步或异步），则由该引擎播放；
- *   3) 否则用本机 speechSynthesis 兜底，语速 KO_TTS_RATE（略慢、更清楚）。
- * 选项在设置页「韩语朗读音色」中切换，按账号写入 localStorage（游客也用自己的钥匙）；默认开源模型 Supertonic，失败回退本机朗读。
- * 开源模型（Supertonic 3）按需从相对路径 voices/supertonic/ 加载，不进首屏、不打进本 HTML。
+ * 低延迟、自然发音播放顺序：
+ *   1) 若 KO_AUDIO_MANIFEST 有该句的预生成神经语音 MP3（audio/ko/…），优先零延迟播放（内存 Blob + Cache API 缓存，支持悬停/触摸预加载）；
+ *   2) 若用户显式切换了浏览器内 Supertonic 3 引擎，则使用该引擎（带内存 PCM 缓存）；
+ *   3) 否则用本机 speechSynthesis 优选高质量韩语语音（Premium/Enhanced/Siri/Neural/Google 优先，自然语速 KO_TTS_RATE=0.94）。
+ * 静态站点（如 github.io）绝不请求 /api/tts，0ms 额外开销。
  ********************/
 let koVoice = null;
 let voicesReady = false;
 let koAudioEl = null;
-const KO_TTS_RATE = 0.72;
+const KO_TTS_RATE = 0.94;
+const KO_AUDIO_V = '20261228b';
+const KO_AUDIO_MANIFEST_URL = 'data/audio-manifest.json?v=' + KO_AUDIO_V;
+const KO_AUDIO_CACHE_NAME = 'korean-site-ko-audio-v1';
 const KO_AUDIO_MANIFEST = {};
+const KO_AUDIO_BLOB_CACHE = new Map();
+const KO_AUDIO_BLOB_MAX = 120;
+const KO_AUDIO_INFLIGHT = new Map();
+let koAudioManifestPromise = null;
+let koAudioManifestLoaded = false;
+
 const KO_VOICE_ENGINE = {
   id: 'device',
   // 换音色时实现 play(text)，成功播放则返回 true（或成功的 Promise）；返回假值或未实现则走下面的兜底。
@@ -1402,7 +1412,23 @@ let supertonicWorker = null;
 let supertonicReady = null;
 let supertonicReadyFlag = false;
 let supertonicGen = null;
+const SUPERTONIC_PCM_CACHE = new Map();
+const SUPERTONIC_PCM_MAX = 64;
 
+function isStaticTtsHost(hostname) {
+  try {
+    const host = String(hostname == null ? (location && location.hostname) : hostname).toLowerCase();
+    if (!host) return true;
+    if (/\.github\.io$/.test(host)) return true;
+    if (host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '[::1]') return true;
+    return false;
+  } catch (e) {
+    return true;
+  }
+}
+function normalizeKoAudioKey(text) {
+  return String(text == null ? '' : text).trim().replace(/\s+/g, ' ');
+}
 function siteAsset(relPath) {
   const rel = String(relPath || '').replace(/^\//, '');
   try {
@@ -1412,6 +1438,94 @@ function siteAsset(relPath) {
     const dir = path.endsWith('/') ? path : path.replace(/[^/]*$/, '') || '/';
     return dir + rel;
   }
+}
+function rememberKoAudioBlob(rel, blobUrl) {
+  if (!rel || !blobUrl) return;
+  if (KO_AUDIO_BLOB_CACHE.has(rel)) {
+    KO_AUDIO_BLOB_CACHE.delete(rel);
+  } else if (KO_AUDIO_BLOB_CACHE.size >= KO_AUDIO_BLOB_MAX) {
+    const oldestKey = KO_AUDIO_BLOB_CACHE.keys().next().value;
+    const oldestUrl = KO_AUDIO_BLOB_CACHE.get(oldestKey);
+    KO_AUDIO_BLOB_CACHE.delete(oldestKey);
+    try { if (oldestUrl) URL.revokeObjectURL(oldestUrl); } catch (e) {}
+  }
+  KO_AUDIO_BLOB_CACHE.set(rel, blobUrl);
+}
+function ensureKoAudioManifest() {
+  if (koAudioManifestLoaded) return Promise.resolve(KO_AUDIO_MANIFEST);
+  if (koAudioManifestPromise) return koAudioManifestPromise;
+  if (typeof fetch !== 'function') {
+    koAudioManifestLoaded = true;
+    return Promise.resolve(KO_AUDIO_MANIFEST);
+  }
+  koAudioManifestPromise = fetch(siteAsset(KO_AUDIO_MANIFEST_URL), { credentials: 'same-origin' })
+    .then(function (res) {
+      if (!res || !res.ok) throw new Error('manifest ' + (res && res.status));
+      return res.json();
+    })
+    .then(function (data) {
+      const items = (data && data.items && typeof data.items === 'object') ? data.items : data;
+      if (items && typeof items === 'object') {
+        Object.keys(items).forEach(function (k) {
+          if (typeof items[k] === 'string') KO_AUDIO_MANIFEST[k] = items[k];
+        });
+      }
+      koAudioManifestLoaded = true;
+      return KO_AUDIO_MANIFEST;
+    })
+    .catch(function () {
+      koAudioManifestLoaded = true;
+      return KO_AUDIO_MANIFEST;
+    });
+  return koAudioManifestPromise;
+}
+function prefetchKoAudioRel(rel) {
+  if (!rel || KO_AUDIO_BLOB_CACHE.has(rel) || KO_AUDIO_INFLIGHT.has(rel) || typeof fetch !== 'function') {
+    return Promise.resolve(KO_AUDIO_BLOB_CACHE.get(rel) || null);
+  }
+  const url = siteAsset(rel);
+  const task = (async function () {
+    let cache = null;
+    try { if (typeof caches !== 'undefined') cache = await caches.open(KO_AUDIO_CACHE_NAME); } catch (e) { cache = null; }
+    let res = null;
+    if (cache) {
+      try { res = await cache.match(url); } catch (e) { res = null; }
+    }
+    let fromCache = !!res;
+    if (!res) {
+      res = await fetch(url, { credentials: 'same-origin' });
+      if (!res || !res.ok) return null;
+    }
+    const buf = await res.arrayBuffer();
+    if (!buf || !buf.byteLength) return null;
+    const blob = new Blob([buf], { type: 'audio/mpeg' });
+    const blobUrl = URL.createObjectURL(blob);
+    rememberKoAudioBlob(rel, blobUrl);
+    if (cache && !fromCache) {
+      try { await cache.put(url, new Response(buf, { headers: { 'Content-Type': 'audio/mpeg' } })); } catch (e) {}
+    }
+    return blobUrl;
+  })().catch(function () { return null; }).finally(function () {
+    KO_AUDIO_INFLIGHT.delete(rel);
+  });
+  KO_AUDIO_INFLIGHT.set(rel, task);
+  return task;
+}
+function prefetchKoAudio(text) {
+  const key = normalizeKoAudioKey(text);
+  if (!key) return;
+  const rel = KO_AUDIO_MANIFEST[key];
+  if (rel) prefetchKoAudioRel(rel);
+}
+function unlockKoAudioContext() {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!koEngineAudioCtx) koEngineAudioCtx = new Ctx();
+    if (koEngineAudioCtx.state === 'suspended' && koEngineAudioCtx.resume) {
+      koEngineAudioCtx.resume().catch(function () {});
+    }
+  } catch (e) {}
 }
 function stopKoEngineAudio() {
   if (koEngineSource) {
@@ -1427,27 +1541,78 @@ function stopKoAudio() {
   }
 }
 function playStaticKo(text, onFail) {
-  const rel = KO_AUDIO_MANIFEST[text];
+  const key = normalizeKoAudioKey(text);
+  const rel = KO_AUDIO_MANIFEST[key];
   if (!rel) { onFail(); return; }
   stopKoAudio();
-  if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) {} }
-  const a = new Audio(siteAsset(rel));
+  if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) {
+    try { speechSynthesis.cancel(); } catch (e) {}
+  }
+  const cachedBlobUrl = KO_AUDIO_BLOB_CACHE.get(rel);
+  const src = cachedBlobUrl || siteAsset(rel);
+  const a = new Audio(src);
+  a.preload = 'auto';
   koAudioEl = a;
-  const fail = function () { if (koAudioEl === a) { stopKoAudio(); onFail(); } };
-  a.addEventListener('error', fail);
+  let failed = false;
+  const fail = function () {
+    if (failed) return;
+    failed = true;
+    if (koAudioEl === a) { stopKoAudio(); onFail(); }
+  };
+  a.addEventListener('error', fail, { once: true });
   const p = a.play();
   if (p && p.catch) p.catch(fail);
+  // Populate in-memory Blob + Cache API in background so next tap is <5ms
+  if (!cachedBlobUrl) prefetchKoAudioRel(rel);
 }
 
+function rankKoVoice(v) {
+  if (!v) return -1000;
+  const lang = String(v.lang || '').toLowerCase();
+  const name = String(v.name || '').toLowerCase();
+  const isKo = /^ko(-|_|$)/.test(lang) || /korean|한국/.test(name);
+  if (!isKo) return -1000;
+  let score = 0;
+  if (lang === 'ko-kr' || lang === 'ko_kr') score += 10;
+  if (/premium|enhanced|neural|natural|wavenet|online/.test(name)) score += 100;
+  if (/sunhi|injoon|ji-?min|bongjin|gookmin|seo-?hyeon|soonbok|yu-?jin|hyunsu/.test(name)) score += 80;
+  if (/siri|yuna|sora/.test(name)) score += 70;
+  if (/google/.test(name)) score += 65;
+  if (/minsu|heami/.test(name)) score += 40;
+  if (/compact|espeak|festival|mbrola|eloquence/.test(name)) score -= 40;
+  if (v.localService === false) score += 15;
+  return score;
+}
+function pickBestKoVoice(voices) {
+  const list = Array.isArray(voices) ? voices : [];
+  let best = null;
+  let bestScore = -999;
+  for (let i = 0; i < list.length; i++) {
+    const s = rankKoVoice(list[i]);
+    if (s > bestScore) {
+      bestScore = s;
+      best = list[i];
+    }
+  }
+  return best;
+}
 function refreshVoices() {
   const voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
-  koVoice = voices.find(v => /^ko(-|_)/i.test(v.lang) || /korean/i.test(v.name)) || null;
+  koVoice = pickBestKoVoice(voices);
   voicesReady = true;
   return koVoice;
 }
 if (typeof speechSynthesis !== 'undefined') {
   refreshVoices();
   speechSynthesis.onvoiceschanged = refreshVoices;
+}
+if (typeof window !== 'undefined') {
+  const kickManifest = function () { ensureKoAudioManifest(); };
+  if (typeof requestIdleCallback === 'function') {
+    requestIdleCallback(kickManifest, { timeout: 600 });
+  } else {
+    setTimeout(kickManifest, 60);
+  }
 }
 
 function speakKoFallback(text) {
@@ -1469,7 +1634,7 @@ function speakKoFallback(text) {
   u.lang = 'ko-KR';
   if (koVoice) u.voice = koVoice;
   u.rate = KO_TTS_RATE;
-  u.pitch = 1;
+  u.pitch = 1.0;
   speechSynthesis.speak(u);
   return true;
 }
@@ -1480,7 +1645,9 @@ function setKoVoiceStatus(msg) {
 function playPcmSamples(samples, sampleRate) {
   return new Promise(function (resolve, reject) {
     stopKoAudio();
-    if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) {} }
+    if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) {
+      try { speechSynthesis.cancel(); } catch (e) {}
+    }
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) { reject(new Error('no AudioContext')); return; }
     if (!koEngineAudioCtx) koEngineAudioCtx = new Ctx();
@@ -1596,6 +1763,10 @@ function ensureSupertonic() {
   return p;
 }
 function generateSupertonic(text, sid) {
+  const cacheKey = String(sid || 0) + '|' + normalizeKoAudioKey(text);
+  if (SUPERTONIC_PCM_CACHE.has(cacheKey)) {
+    return Promise.resolve(SUPERTONIC_PCM_CACHE.get(cacheKey));
+  }
   return ensureSupertonic().then(function (w) {
     return new Promise(function (resolve, reject) {
       if (supertonicGen) {
@@ -1603,18 +1774,30 @@ function generateSupertonic(text, sid) {
         supertonicGen = null;
         try { old.reject(new Error('cancelled')); } catch (e) {}
       }
-      supertonicGen = { resolve: resolve, reject: reject };
+      supertonicGen = {
+        resolve: function (audio) {
+          if (audio && audio.samples && audio.samples.length) {
+            if (SUPERTONIC_PCM_CACHE.size >= SUPERTONIC_PCM_MAX) {
+              SUPERTONIC_PCM_CACHE.delete(SUPERTONIC_PCM_CACHE.keys().next().value);
+            }
+            SUPERTONIC_PCM_CACHE.set(cacheKey, audio);
+          }
+          resolve(audio);
+        },
+        reject: reject
+      };
       w.postMessage({
         type: 'generateWithConfig',
         text: text,
         sid: sid,
         speed: 1.0,
-        genConfig: { sid: sid, speed: 1.0, numSteps: 8, extra: { lang: 'ko' } }
+        genConfig: { sid: sid, speed: 1.0, numSteps: 5, extra: { lang: 'ko' } }
       });
     });
   });
 }
 function playSupertonicKo(text, sid) {
+  unlockKoAudioContext();
   if (!supertonicReadyFlag) {
     ensureSupertonic();
     toast(t('koVoiceLoadingFallback'), 6000);
@@ -1674,13 +1857,13 @@ function speakKoWithEngineOrDevice(text) {
   return speakKoFallback(text);
 }
 function speakKo(text) {
-  text = String(text == null ? '' : text).trim();
-  if (!text) return false;
-  if (KO_AUDIO_MANIFEST[text]) {
-    playStaticKo(text, function () { speakKoWithEngineOrDevice(text); });
+  const key = normalizeKoAudioKey(text);
+  if (!key) return false;
+  if (KO_AUDIO_MANIFEST[key]) {
+    playStaticKo(key, function () { speakKoWithEngineOrDevice(key); });
     return true;
   }
-  return speakKoWithEngineOrDevice(text);
+  return speakKoWithEngineOrDevice(key);
 }
 function hasHangul(text) {
   return /[\uAC00-\uD7A3]/.test(String(text || ''));
@@ -1713,6 +1896,13 @@ function installKoSpeakDelegation() {
     if (!btn) return;
     handleKoSpeakActivation(btn, ev);
   });
+  const prefetchFromEvent = function (ev) {
+    const btn = ev.target && ev.target.closest && ev.target.closest('.gloss-speak[data-ko]');
+    if (!btn || btn.disabled) return;
+    prefetchKoAudio(btn.getAttribute('data-ko') || '');
+  };
+  document.addEventListener('pointerenter', prefetchFromEvent, true);
+  document.addEventListener('touchstart', prefetchFromEvent, { passive: true, capture: true });
   document.addEventListener('keydown', function (ev) {
     if (ev.key !== 'Enter' && ev.key !== ' ') return;
     const btn = ev.target && ev.target.closest && ev.target.closest('.gloss-speak, .tr-speak');
@@ -9059,7 +9249,7 @@ window.__koreanSite = {
   STORAGE_KEY, ACCOUNTS_KEY, SITE_AUTH_STORAGE_KEY, isAuthed, loginWithDemoCode, syncAuthGate, setSiteAuthSession, readSiteAuthSessionNow,
   openAuthPanel, closeAuthPanel, currentAccount, activeStorageKey, getAccounts: () => accounts,
   speakKo, speakKoFallback, speakKoWithEngineOrDevice, speakText, siteAsset, sanitizeKoVoiceChoice, applyKoVoiceEngine,
-  getKoVoiceChoice, setKoVoiceChoice, KO_VOICE_ENGINE, KO_VOICE_ENGINES, KO_VOICE_ASSET_BASE, KO_VOICE_WORKER_REL, KO_TTS_RATE, KO_AUDIO_MANIFEST,
+  getKoVoiceChoice, setKoVoiceChoice, KO_VOICE_ENGINE, KO_VOICE_ENGINES, KO_VOICE_ASSET_BASE, KO_VOICE_WORKER_REL, KO_TTS_RATE, KO_AUDIO_MANIFEST, KO_AUDIO_V, KO_AUDIO_BLOB_CACHE, rankKoVoice, pickBestKoVoice, isStaticTtsHost, ensureKoAudioManifest, prefetchKoAudio, normalizeKoAudioKey,
   glossSpeakBtnHTML, koBigHTML, koTextHTML, hasHangul, handleKoSpeakActivation, installKoSpeakDelegation,
   isPracticeActiveForDailyGoal, emitPracticeAnswer, renderTodayLearning, openPlacement, buildTodayPlanNow, openHangulRules,
   collectProgressExtras, writeProgressExtra, PROGRESS_EXTRA_KEYS,

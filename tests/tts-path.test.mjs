@@ -1,5 +1,5 @@
 /**
- * Korean TTS code path with a mocked speechSynthesis (real audio cannot be heard in CI).
+ * Korean TTS code path with mocked speechSynthesis + real static neural MP3 manifest.
  */
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
@@ -16,6 +16,7 @@ const TYPES = {
   ".mjs": "text/javascript",
   ".json": "application/json",
   ".css": "text/css",
+  ".mp3": "audio/mpeg",
 };
 
 const requested = [];
@@ -102,17 +103,18 @@ async function launchChrome() {
   return { browser, chrome, dir, evaluate, open, sessionId, send };
 }
 
-
 const DRAFT_KEY = "koreanSite_zhcn_draft_v01";
 
-/** Mock speechSynthesis + Worker before the page runs. voices: list of {name, lang}. */
-function mockScript({ voices, engine }) {
+/** Mock speechSynthesis + Worker (+ optional Audio mock) before the page runs. */
+function mockScript({ voices, engine, koVoiceDefaultV, mockAudio = false }) {
+  const saved = { uiLang: "zh", version: 1, koVoiceChoice: { engine, sid: 0 } };
+  if (koVoiceDefaultV != null) saved.koVoiceDefaultV = koVoiceDefaultV;
   return `
     try {
       localStorage.clear();
-      localStorage.setItem(${JSON.stringify(DRAFT_KEY)}, ${JSON.stringify(JSON.stringify({ uiLang: "zh", version: 1, koVoiceChoice: { engine, sid: 0 } }))});
+      localStorage.setItem(${JSON.stringify(DRAFT_KEY)}, ${JSON.stringify(JSON.stringify(saved))});
     } catch (e) {}
-    window.__tts = { calls: [], workers: 0 };
+    window.__tts = { calls: [], workers: 0, audioPlays: [] };
     const voices = ${JSON.stringify(voices)}.map((v) => Object.assign({ default: false, localService: true, voiceURI: v.name }, v));
     class FakeUtterance { constructor(text) { this.text = text; this.lang = ""; this.voice = null; this.rate = 1; this.pitch = 1; } }
     const synth = {
@@ -126,6 +128,16 @@ function mockScript({ voices, engine }) {
     Object.defineProperty(window, "speechSynthesis", { configurable: true, get() { return synth; } });
     window.SpeechSynthesisUtterance = FakeUtterance;
     window.Worker = class { constructor() { window.__tts.workers += 1; } postMessage() {} terminate() {} };
+    ${mockAudio ? `
+    window.Audio = class FakeAudio {
+      constructor(src) { this.src = src || ""; this.preload = ""; this._ev = {}; }
+      addEventListener(ev, fn) { this._ev[ev] = fn; }
+      play() { window.__tts.audioPlays.push(this.src); return Promise.resolve(); }
+      pause() {}
+      removeAttribute() {}
+      load() {}
+    };
+    ` : ""}
   `;
 }
 
@@ -144,6 +156,16 @@ async function boot(chrome, origin, source) {
   assert.equal(ready, true, "browse cards with speak buttons rendered");
 }
 
+function speakPhrase(chrome, phrase) {
+  return chrome.evaluate(`new Promise((resolve) => {
+    window.__koreanSite.speakKo(${JSON.stringify(phrase)});
+    setTimeout(() => {
+      const toast = [...document.querySelectorAll('.toast, #toast, [role=status]')].map((el) => el.textContent).join(' ');
+      resolve({ calls: window.__tts.calls, workers: window.__tts.workers, audioPlays: window.__tts.audioPlays, toast });
+    }, 200);
+  })`);
+}
+
 function clickSpeak(chrome) {
   return chrome.evaluate(`new Promise((resolve) => {
     const btn = document.querySelector('#panel-browse .gloss-speak[data-ko]');
@@ -151,12 +173,12 @@ function clickSpeak(chrome) {
     btn.click();
     setTimeout(() => {
       const toast = [...document.querySelectorAll('.toast, #toast, [role=status]')].map((el) => el.textContent).join(' ');
-      resolve({ ko, calls: window.__tts.calls, workers: window.__tts.workers, disabled: btn.disabled, connected: btn.isConnected, label: btn.getAttribute('aria-label') || btn.textContent, toast });
-    }, 300);
+      resolve({ ko, calls: window.__tts.calls, workers: window.__tts.workers, audioPlays: window.__tts.audioPlays, disabled: btn.disabled, connected: btn.isConnected, label: btn.getAttribute('aria-label') || btn.textContent, toast });
+    }, 250);
   })`);
 }
 
-test("Korean TTS path with a mocked speechSynthesis", async (t) => {
+test("Korean TTS path: static neural MP3, voice ranking, low latency, and fallbacks", async (t) => {
   const site = await startSite();
   const chrome = await launchChrome();
   t.after(() => {
@@ -166,42 +188,100 @@ test("Korean TTS path with a mocked speechSynthesis", async (t) => {
     try { rmSync(chrome.dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* best effort */ }
   });
 
-  await t.test("device voice: cancels, then speaks ko-KR with the Korean voice at the slower rate; button stays usable", async () => {
-    await boot(chrome, site.origin, mockScript({ engine: "device", voices: [{ name: "Samantha", lang: "en-US" }, { name: "Yuna", lang: "ko-KR" }] }));
+  await t.test("static neural audio manifest loads, plays core browse word via MP3 with caching, 0 workers and 0 /api/tts calls", async () => {
+    requested.length = 0;
+    await boot(chrome, site.origin, mockScript({ engine: "device", voices: [{ name: "Yuna", lang: "ko-KR" }], mockAudio: true }));
+    const manifestCount = await chrome.evaluate("window.__koreanSite.ensureKoAudioManifest().then((m) => Object.keys(m).length)");
+    assert.ok(manifestCount >= 2000, `expected >=2000 static audio clips, got ${manifestCount}`);
     const r = await clickSpeak(chrome);
+    assert.equal(r.workers, 0, "default fast mode does not spawn 152MB Supertonic worker");
+    assert.ok(r.audioPlays.length >= 1, `expected static MP3 play, got ${JSON.stringify(r)}`);
+    assert.match(r.audioPlays[0], /audio\/ko\/[a-f0-9]+\.mp3$/);
+    assert.equal(r.disabled, false);
+    assert.equal(r.connected, true);
+    // Wait briefly for background prefetch to populate blob cache, then verify second tap uses blob: URL
+    await new Promise((res) => setTimeout(res, 200));
+    const again = await clickSpeak(chrome);
+    assert.ok(again.audioPlays.length >= 2, "a second tap plays again");
+    assert.match(again.audioPlays[1], /^blob:/, "second tap plays instantaneously from in-memory Blob cache");
+    assert.equal(requested.filter((p) => p.includes("/api/tts")).length, 0, "zero /api/tts requests on static host");
+  });
+
+  await t.test("static host detection and Korean voice ranking pick natural/enhanced voices over compact defaults", async () => {
+    await boot(chrome, site.origin, mockScript({ engine: "device", voices: [] }));
+    const check = await chrome.evaluate(`(() => {
+      const k = window.__koreanSite;
+      const hostChecks = {
+        gh: k.isStaticTtsHost("macshi716.github.io"),
+        local: k.isStaticTtsHost("127.0.0.1"),
+        vercel: k.isStaticTtsHost("korean-site-zhcn.vercel.app"),
+      };
+      const best1 = k.pickBestKoVoice([
+        { name: "Samantha", lang: "en-US", localService: true },
+        { name: "Yuna (Compact)", lang: "ko-KR", localService: true },
+        { name: "Google 한국의", lang: "ko-KR", localService: false },
+        { name: "Microsoft SunHi Online (Natural) - Korean (Korea)", lang: "ko-KR", localService: false },
+      ]);
+      const best2 = k.pickBestKoVoice([
+        { name: "Yuna (Compact)", lang: "ko-KR", localService: true },
+        { name: "Yuna (Enhanced)", lang: "ko-KR", localService: true },
+      ]);
+      return { hostChecks, best1: best1 && best1.name, best2: best2 && best2.name };
+    })()`);
+    assert.equal(check.hostChecks.gh, true);
+    assert.equal(check.hostChecks.local, true);
+    assert.equal(check.hostChecks.vercel, false);
+    assert.equal(check.best1, "Microsoft SunHi Online (Natural) - Korean (Korea)");
+    assert.equal(check.best2, "Yuna (Enhanced)");
+  });
+
+  await t.test("v2 supertonic default migrates to fast device+static mode automatically", async () => {
+    await boot(chrome, site.origin, mockScript({ engine: "supertonic", koVoiceDefaultV: 2, voices: [{ name: "Yuna", lang: "ko-KR" }] }));
+    const choice = await chrome.evaluate("window.__koreanSite.getKoVoiceChoice()");
+    assert.equal(choice.engine, "device");
+  });
+
+  await t.test("device fallback for non-manifest phrase: cancels, speaks ko-KR with best ranked voice at natural 0.94 rate", async () => {
+    await boot(chrome, site.origin, mockScript({
+      engine: "device",
+      voices: [
+        { name: "Samantha", lang: "en-US" },
+        { name: "Yuna (Compact)", lang: "ko-KR" },
+        { name: "Yuna (Enhanced)", lang: "ko-KR" },
+      ],
+    }));
+    const phrase = "테스트용 희귀 한국어 문장입니다";
+    const r = await speakPhrase(chrome, phrase);
     const ops = r.calls.map((c) => c.op);
     assert.ok(ops.includes("speak"), JSON.stringify(r.calls));
     assert.ok(ops.indexOf("cancel") < ops.lastIndexOf("speak"), "cancel runs before speak");
     const speak = r.calls.filter((c) => c.op === "speak").at(-1);
-    assert.equal(speak.text, r.ko);
+    assert.equal(speak.text, phrase);
     assert.equal(speak.lang, "ko-KR");
-    assert.equal(speak.voice, "Yuna");
-    assert.equal(speak.rate, 0.72);
-    assert.equal(r.disabled, false);
-    assert.equal(r.connected, true);
-    const again = await clickSpeak(chrome);
-    assert.equal(again.calls.filter((c) => c.op === "speak").length, 2, "a second tap speaks again");
+    assert.equal(speak.voice, "Yuna (Enhanced)");
+    assert.equal(speak.rate, 0.94);
+    assert.equal(r.workers, 0);
   });
 
-  await t.test("voice list loaded but no Korean voice: nothing is spoken and a Chinese hint is shown", async () => {
+  await t.test("voice list loaded but no Korean voice: non-manifest phrase is not spoken and Chinese hint is shown", async () => {
     await boot(chrome, site.origin, mockScript({ engine: "device", voices: [{ name: "Samantha", lang: "en-US" }] }));
-    const r = await clickSpeak(chrome);
+    const r = await speakPhrase(chrome, "테스트용 희귀 한국어 문장입니다");
     assert.equal(r.calls.filter((c) => c.op === "speak").length, 0);
     assert.match(r.toast, /韩语\(ko-KR\)语音/);
   });
 
-  await t.test("empty voice list (iOS/Android before first use): still speaks with lang ko-KR and lets the system pick", async () => {
+  await t.test("empty voice list (iOS/Android before first use): non-manifest phrase still speaks with lang ko-KR", async () => {
     await boot(chrome, site.origin, mockScript({ engine: "device", voices: [] }));
-    const r = await clickSpeak(chrome);
+    const r = await speakPhrase(chrome, "테스트용 희귀 한국어 문장입니다");
     const speak = r.calls.filter((c) => c.op === "speak").at(-1);
     assert.ok(speak, JSON.stringify(r.calls));
     assert.equal(speak.lang, "ko-KR");
     assert.equal(speak.voice, null);
   });
 
-  await t.test("default open-source voice not loaded yet: starts loading it in the background and speaks with the device voice now", async () => {
-    await boot(chrome, site.origin, mockScript({ engine: "supertonic", voices: [{ name: "Yuna", lang: "ko-KR" }] }));
-    const r = await clickSpeak(chrome);
+  await t.test("explicit supertonic choice not loaded yet: starts worker in background and speaks device voice immediately", async () => {
+    await boot(chrome, site.origin, mockScript({ engine: "supertonic", koVoiceDefaultV: 3, voices: [{ name: "Yuna", lang: "ko-KR" }] }));
+    const r = await speakPhrase(chrome, "테스트용 희귀 한국어 문장입니다");
     assert.equal(r.workers, 1, "model worker started once");
     const speak = r.calls.filter((c) => c.op === "speak").at(-1);
     assert.ok(speak, JSON.stringify(r.calls));
