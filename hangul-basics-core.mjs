@@ -238,14 +238,35 @@ export function sectionTitle(sec, uiLang) {
   return sec.titleZh;
 }
 
-export function itemHint(it, uiLang) {
-  if (uiLang === "ko") return it.ko || it.zh;
+// 韩语界面用的字母发音说明（数据里只有中文和英文说明）。
+const KO_HINTS = {
+  "ㅏ": "입을 크게 벌리고 혀를 낮게 하여 내는 소리", "ㅑ": "ㅏ 앞에 y 반모음을 붙인 소리", "ㅓ": "입을 벌린 중모음, 입술을 둥글게 하지 않음", "ㅕ": "ㅓ 앞에 y 반모음을 붙인 소리",
+  "ㅗ": "입술을 둥글게 하여 내는 소리", "ㅛ": "ㅗ 앞에 y 반모음을 붙인 소리", "ㅜ": "입술을 앞으로 내밀어 둥글게 하는 소리", "ㅠ": "ㅜ 앞에 y 반모음을 붙인 소리",
+  "ㅡ": "입술을 옆으로 펴고 혀를 중간에 두는 소리", "ㅣ": "입술을 옆으로 펴고 혀를 앞쪽 높이 두는 소리",
+  "ㅐ": "ㅏ와 ㅣ가 합쳐진 소리", "ㅒ": "ㅑ와 ㅣ가 합쳐진 소리", "ㅔ": "ㅓ와 ㅣ에서 온 소리", "ㅖ": "ㅕ와 ㅣ가 합쳐진 소리",
+  "ㅘ": "ㅗ + ㅏ", "ㅙ": "ㅗ + ㅐ", "ㅚ": "ㅗ + ㅣ, 흔히 [웨]에 가깝게 발음", "ㅝ": "ㅜ + ㅓ", "ㅞ": "ㅜ + ㅔ", "ㅟ": "ㅜ + ㅣ", "ㅢ": "ㅡ + ㅣ, 위치에 따라 발음이 달라짐",
+  "ㄴ": "잇몸 비음", "ㄹ": "탄설음, 첫소리에서는 r, 받침에서는 l에 가까움", "ㅁ": "두 입술 비음", "ㅅ": "잇몸 마찰음", "ㅇ": "첫소리에서는 소리 없음, 받침에서는 비음 [ㅇ]",
+  "ㅈ": "잇몸 파찰음", "ㅉ": "된소리 ㅈ", "ㅃ": "된소리 ㅂ", "ㄸ": "된소리 ㄷ", "ㅆ": "된소리 ㅅ, 더 길고 세게",
+};
+const KO_HINTS_BY_SECTION = {
+  "consonants-basic|ㄱ": "연구개 파열음, 첫소리에서는 ㄱ/ㄲ 사이, 받침에서는 [ㄱ]",
+  "consonants-basic|ㄷ": "잇몸 파열음, 첫소리에서는 ㄷ, 받침에서는 [ㄷ]",
+  "consonants-basic|ㅂ": "두 입술 파열음, 첫소리에서는 ㅂ, 받침에서는 [ㅂ]",
+  "consonants-basic|ㅊ": "거센 잇몸 파찰음", "consonants-basic|ㅋ": "거센 연구개 파열음", "consonants-basic|ㅌ": "거센 잇몸 파열음", "consonants-basic|ㅍ": "거센 두 입술 파열음", "consonants-basic|ㅎ": "목청 마찰음",
+  "consonants-tense|ㄲ": "된소리 ㄱ, 목에 힘을 주고 짧게",
+  "consonants-aspirated|ㅋ": "ㄱ의 거센소리, 숨이 많이 나옴", "consonants-aspirated|ㅌ": "ㄷ의 거센소리", "consonants-aspirated|ㅍ": "ㅂ의 거센소리", "consonants-aspirated|ㅊ": "ㅈ의 거센소리",
+  "batchim|ㄱ": "받침 [ㄱ] (예: 각)", "batchim|ㄴ": "받침 [ㄴ]", "batchim|ㄷ": "받침 [ㄷ]: 혀끝을 잇몸에 대고 떼지 않음. ㄷ, ㅅ, ㅈ, ㅊ, ㅌ, ㅎ 받침은 모두 [ㄷ]로 소리 남 (낫 → [낟])",
+  "batchim|ㄹ": "받침 [ㄹ]", "batchim|ㅁ": "받침 [ㅁ]", "batchim|ㅂ": "받침 [ㅂ] (입술을 닫고 멈춤)", "batchim|ㅇ": "받침 [ㅇ]",
+};
+
+export function itemHint(it, uiLang, sectionId) {
+  if (uiLang === "ko") return it.ko || KO_HINTS_BY_SECTION[(sectionId || "") + "|" + it.char] || KO_HINTS[it.char] || it.en || it.zh;
   if (uiLang === "en") return it.en || it.zh;
   return it.zh;
 }
 
 export function buildLetterCardHTML(deps, it) {
-  const hint = itemHint(it, deps.uiLang());
+  const hint = itemHint(it, deps.uiLang(), deps.sectionId);
   const roma = it.roma || "";
   const ex = it.example;
   const exRoma = ex?.ko && deps.romanizeHangul ? deps.romanizeHangul(ex.ko) : "";
@@ -269,7 +290,7 @@ export function buildLetterCardHTML(deps, it) {
         deps.glossSpeakBtnHTML(ex.ko) +
         (exRoma ? '<span class="hangul-roma gloss-roma"> ' + deps.esc(exRoma) + "</span>" : "") +
         '<div class="zh muted">' +
-        deps.esc(deps.uiLang() === "en" ? ex.en || ex.zh : ex.zh) +
+        deps.esc(deps.uiLang() === "en" || deps.uiLang() === "ko" ? ex.en || ex.zh : ex.zh) +
         "</div></div>"
       : "") +
     "</div>"
@@ -318,8 +339,8 @@ export function createHangulBasicsPanel(deps) {
     return loadPromise;
   }
 
-  function letterCardHTML(it) {
-    return buildLetterCardHTML(deps, it);
+  function letterCardHTML(it, sec) {
+    return buildLetterCardHTML(Object.assign({}, deps, { sectionId: sec && sec.id }), it);
   }
 
   function syllableTableHTML() {
@@ -355,7 +376,7 @@ export function createHangulBasicsPanel(deps) {
         '<div class="card hangul-section"><h3>' +
         deps.esc(sectionTitle(sec, deps.uiLang())) +
         '</h3><div class="hangul-letter-grid">' +
-        sec.items.map(letterCardHTML).join("") +
+        sec.items.map((it) => letterCardHTML(it, sec)).join("") +
         "</div></div>";
     }
     h +=

@@ -14,7 +14,7 @@
   let unitPromise = null;
   let unitUrlUsed = false;
 
-  const UNIT_VERSION = "20261209b";
+  const UNIT_VERSION = "20261229c";
   const UNIT_TEXT = {
     zh: { title: "表示「因为」的 11 种说法", hint: "-아/어서、-(으)니까、-느라고……一次对比清楚：卡片、对比表、怎么选、11 道练习。", open: "打开对比", loading: "加载中…", error: "没能打开，请刷新后再试。" },
     en: { title: "11 ways to say \"because\"", hint: "-아/어서, -(으)니까, -느라고 and more, side by side: cards, a table, how to choose, 11 drills (Chinese notes).", open: "Open", loading: "Loading…", error: "Could not open this unit. Please refresh." },
@@ -139,12 +139,38 @@
     return loadPromise;
   }
 
+  // 语法讲解、例句译文和部分选项是中文教学内容：韩语/英语界面标明是中文，老师能分清。
+  function curLang() { return ui && typeof ui.lang === "function" ? ui.lang() : "zh"; }
+  function zhNote(text, kind) {
+    const v = text == null ? "" : String(text);
+    if (!v) return "";
+    const lang = curLang();
+    if (lang === "zh") return esc0(v);
+    const label = lang === "ko" ? (kind === "tr" ? "중국어 번역: " : "중국어 설명: ") : (kind === "tr" ? "Chinese: " : "Chinese note: ");
+    return '<span class="muted grammar-zh-label">' + label + '</span><span lang="zh-CN">' + esc0(v) + "</span>";
+  }
+  function esc0(v) { return ui && ui.esc ? ui.esc(v) : String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  const OPTION_TR = {
+    ko: { "命令别人做事": "다른 사람에게 시키는 명령", "只表命令": "명령만 나타냄", "只表过去": "과거만 나타냄", "终点": "도착점", "只表尊敬": "높임만 나타냄", "提出建议": "제안하기", "宾语": "목적어", "（可省略）": "(생략 가능)", "提供背景后再说": "배경을 먼저 말한 뒤 이어 말하기", "意外导致的不好结果": "예상 밖의 나쁜 결과", "无任何转折": "전환 없음", "委婉转折": "완곡한 전환", "强硬命令": "강한 명령", "表示将来的计划": "앞으로의 계획", "主语": "주어", "起点": "출발점", "纯叙述过去": "과거 사실 서술" },
+    en: { "命令别人做事": "telling someone to do something", "只表命令": "command only", "只表过去": "past only", "终点": "end point", "只表尊敬": "honorific only", "提出建议": "making a suggestion", "宾语": "object", "（可省略）": "(can be omitted)", "提供背景后再说": "give background first", "意外导致的不好结果": "unexpected bad result", "无任何转折": "no contrast", "委婉转折": "soft contrast", "强硬命令": "strong command", "表示将来的计划": "future plan", "主语": "subject", "起点": "starting point", "纯叙述过去": "plain past narration" },
+  };
+  function optionLabel(opt) {
+    const pack = OPTION_TR[curLang()];
+    return (pack && pack[opt]) || opt;
+  }
+
   function categoryLabel(cat) {
     if (!cat || !ui) return "";
     const lang = ui.lang();
     if (cat.label && cat.label[lang]) return cat.label[lang];
     if (cat.label && cat.label.zh) return cat.label.zh;
     return cat.id || "";
+  }
+
+  function patternLabel(p) {
+    const lang = curLang();
+    if (lang !== "zh" && /[\u4e00-\u9fff]/.test(p.pattern || "") && p.title && p.title[lang]) return p.title[lang];
+    return p.pattern;
   }
 
   function pointTitle(p) {
@@ -198,7 +224,7 @@
           : "";
         return "<li><div class=\"grammar-example-ko\"><span class=\"ko-speak-row\">"
           + esc(ex.ko) + gloss(ex.ko) + "</span></div>"
-          + "<div class=\"muted\" style=\"margin-top:6px\">" + esc(ex.zh) + src + "</div></li>";
+          + "<div class=\"muted\" style=\"margin-top:6px\">" + zhNote(ex.zh, "tr") + src + "</div></li>";
       }).join("")
       + "</ul>";
   }
@@ -212,7 +238,7 @@
       body = "<div class=\"grammar-ex-options\">"
         + (ex.options || []).map(function (opt, i) {
           return "<button type=\"button\" class=\"btn secondary grammar-ex-choice\" data-pid=\"" + esc(point.id)
-            + "\" data-eid=\"" + esc(ex.id) + "\" data-idx=\"" + i + "\">" + esc(opt) + "</button>";
+            + "\" data-eid=\"" + esc(ex.id) + "\" data-idx=\"" + i + "\">" + esc(optionLabel(opt)) + "</button>";
         }).join("")
         + "</div>";
     } else if (ex.type === "fill") {
@@ -227,7 +253,7 @@
       ? "<p class=\"muted\" style=\"margin-top:8px\">" + esc(done.ok ? ui.t("grammarExCorrect") : ui.t("grammarExWrong")) + "</p>"
       : "";
     return "<div class=\"grammar-exercise" + cls + "\" data-ex-id=\"" + esc(ex.id) + "\">"
-      + "<div><strong>" + esc(ui.t("grammarPractice")) + "</strong> · <span class=\"muted\">" + esc(ex.promptZh) + "</span></div>"
+      + "<div><strong>" + esc(ui.t("grammarPractice")) + "</strong> · <span class=\"muted\">" + zhNote(ex.promptZh) + "</span></div>"
       + body + status + "</div>";
   }
 
@@ -362,20 +388,20 @@
           return renderExercise(p, ex, progress);
         }).join("");
         const explain = (p.explanationZh || []).map(function (line) {
-          return "<p>" + esc(line) + "</p>";
+          return "<p>" + zhNote(line) + "</p>";
         }).join("");
         html += "<details class=\"card grammar-point-card\" data-point-id=\"" + esc(p.id) + "\""
           + (openId === p.id ? " open" : "") + ">"
-          + "<summary><span class=\"grammar-pattern\">" + esc(p.pattern) + "</span>"
+          + "<summary><span class=\"grammar-pattern\">" + esc(patternLabel(p)) + "</span>"
           + ui.glossSpeakBtnHTML(p.pattern)
           + " <span class=\"muted\">" + esc(pointTitle(p)) + "</span>"
           + " <span class=\"badge diff\">" + esc(topikBandLabel(p.topikBand)) + "</span></summary>"
           + "<div class=\"grammar-body\">"
           + "<div class=\"grammar-explain\"><strong>" + esc(ui.t("grammarExplain")) + "</strong>" + explain + "</div>"
           + "<div style=\"margin-top:12px\"><strong>" + esc(ui.t("grammarConjugation")) + "</strong>"
-          + "<p class=\"muted\">" + esc(p.conjugation && p.conjugation.zh ? p.conjugation.zh : "") + "</p></div>"
+          + "<p class=\"muted\">" + zhNote(p.conjugation && p.conjugation.zh ? p.conjugation.zh : "") + "</p></div>"
           + "<div style=\"margin-top:12px\"><strong>" + esc(ui.t("grammarDistinction")) + "</strong>"
-          + "<p class=\"muted\">" + esc(p.distinctionZh || "") + "</p></div>"
+          + "<p class=\"muted\">" + zhNote(p.distinctionZh || "") + "</p></div>"
           + "<div style=\"margin-top:12px\"><strong>" + esc(ui.t("grammarExamples")) + "</strong>"
           + renderExamples(p.examples) + "</div>"
           + exHtml

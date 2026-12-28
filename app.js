@@ -906,13 +906,13 @@ const EXTRA_TOPIC_ITEMS = [
 // Existing PERSON_ITEMS default to topic "person" when topic field is missing
 const ALL_ITEMS = PERSON_ITEMS.concat(EXTRA_TOPIC_ITEMS);
 const TOPICS = ['person','vocab','grammar_endings','particle_topic','speech_level','pronunciation'];
-var VOCAB_PACKS_V = '20261229b';
+var VOCAB_PACKS_V = '20261229c';
 var vocabPackData = null;
 var vocabPackItems = [];
 var vocabPackById = {};
 var vocabPackLoading = null;
 var vocabPackModule = null;
-var OPEN_VOCAB_V = '20261229b';
+var OPEN_VOCAB_V = '20261229c';
 var openVocabManifest = null;
 var openVocabModule = null;
 var openVocabLoading = null;
@@ -1065,6 +1065,23 @@ function activeStorageKey() { return accounts.current ? accountStorageKey(accoun
 function currentAccount() { return accounts.current ? (accounts.accounts[accounts.current] || null) : null; }
 
 let state = loadState();
+
+/* 网址 ?lang=ko / en / zh 优先于本机保存的界面语言（方便直接把韩语界面链接发给别人）。 */
+function readUrlUiLang() {
+  try {
+    let q = String(new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+    if (q === 'zh-cn' || q === 'zh-hans') q = 'zh';
+    return (q === 'ko' || q === 'en' || q === 'zh') ? q : '';
+  } catch (e) { return ''; }
+}
+function applyUiLangChoice(lang) {
+  state.uiLang = lang;
+  if (lang === 'ko') { state.showKO = true; state.showEN = false; state.showZH = false; }
+  else if (lang === 'en') { state.showEN = true; state.showKO = false; state.showZH = false; }
+  else { state.showZH = true; state.showEN = true; state.showKO = false; }
+}
+const URL_UI_LANG = readUrlUiLang();
+if (URL_UI_LANG) { applyUiLangChoice(URL_UI_LANG); try { saveState(); } catch (e) { /* ignore */ } }
 
 function loadState(key) {
   try {
@@ -1382,7 +1399,7 @@ let koVoice = null;
 let voicesReady = false;
 let koAudioEl = null;
 const KO_TTS_RATE = 0.94;
-const KO_AUDIO_V = '20261228b';
+const KO_AUDIO_V = '20261229c';
 const KO_AUDIO_MANIFEST_URL = 'data/audio-manifest.json?v=' + KO_AUDIO_V;
 const KO_AUDIO_CACHE_NAME = 'korean-site-ko-audio-v1';
 const KO_AUDIO_MANIFEST = {};
@@ -2047,6 +2064,15 @@ function badgesHTML(item) {
  ********************/
 const UI_LANG_ORDER = ['zh','ko','en'];
 const UI_LANG_LABELS = { zh: '中文', ko: '한국어', en: 'English' };
+// 语言按钮名称跟随当前界面语言，韩语界面里不出现「中文」这样的中文按钮字样。
+const UI_LANG_LABELS_BY_UI = {
+  ko: { zh: '중국어', ko: '한국어', en: 'English' },
+  en: { zh: 'Chinese', ko: '한국어', en: 'English' },
+};
+function uiLangButtonLabel(l) {
+  const pack = UI_LANG_LABELS_BY_UI[state.uiLang];
+  return (pack && pack[l]) || UI_LANG_LABELS[l] || l;
+}
 const UI_LANG_DRAG_SLOP = 9;
 const UI_LANG_SETTLE_MS = 190; // matches the accepted .18s theme-switch travel
 let uiLangSliderBound = false;
@@ -2206,10 +2232,15 @@ function selectUiLang(lang, focus) {
   if (UI_LANG_ORDER.indexOf(lang) < 0) return;
   const changed = state.uiLang !== lang;
   ensureLangPack(lang);
-  state.uiLang = lang;
-  if (state.uiLang === 'ko') { state.showKO = true; state.showEN = false; state.showZH = false; }
-  else if (state.uiLang === 'en') { state.showEN = true; state.showKO = false; state.showZH = false; }
-  else { state.showZH = true; state.showEN = true; state.showKO = false; }
+  applyUiLangChoice(lang);
+  // 手动切换后把网址里的 lang 一起改掉，刷新时不会被旧的 ?lang= 覆盖。
+  try {
+    const u = new URL(location.href);
+    if (u.searchParams.has('lang')) {
+      u.searchParams.set('lang', lang);
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    }
+  } catch (e) { /* ignore */ }
   saveState();
   if (!changed) {
     renderAll();
@@ -2369,7 +2400,7 @@ function renderHeader() {
   const bn = document.getElementById('brand-name');
   if (bn) bn.textContent = t('brandName');
   document.getElementById('brand-sub').textContent = t('brandSub');
-  document.title = '동행 · Together · 同行';
+  document.title = state.uiLang === 'ko' ? '동행 · Together · 중국어권 학습자를 위한 한국어 학습 사이트' : (state.uiLang === 'en' ? '동행 · Together · Korean for Chinese speakers' : '동행 · Together · 同行');
   const seg = document.getElementById('ui-lang-seg');
   const activeLang = UI_LANG_ORDER.indexOf(state.uiLang) < 0 ? 'zh' : state.uiLang;
   // Keep the mounted thumb across re-renders: replacing it would restart the
@@ -2380,7 +2411,7 @@ function renderHeader() {
   seg.querySelectorAll('button[data-lang]').forEach(function (button) { button.remove(); });
   seg.insertAdjacentHTML('beforeend', UI_LANG_ORDER.map(function (l) {
       const selected = activeLang === l;
-      return '<button type="button" data-lang="'+l+'" class="'+(selected?'active':'')+'" aria-pressed="'+(selected?'true':'false')+'">'+(UI_LANG_LABELS[l]||l)+'</button>';
+      return '<button type="button" data-lang="'+l+'" class="'+(selected?'active':'')+'" aria-pressed="'+(selected?'true':'false')+'">'+esc(uiLangButtonLabel(l))+'</button>';
     }).join(''));
   bindUiLangSlider();
   const mt = document.getElementById('meaning-toggles');
@@ -2428,6 +2459,7 @@ function renderNav() {
     return;
   }
   lastNavRenderKey = navKey;
+  nav.setAttribute('aria-label', state.uiLang === 'ko' ? '주 메뉴' : (state.uiLang === 'en' ? 'Main navigation' : '主导航'));
   nav.innerHTML = NAV.map(n => {
     if (n.spacer) return '<div class="nav-spacer"></div>';
     if (n.sep) return '<div class="nav-sep" role="separator"></div>';
@@ -3248,7 +3280,7 @@ function renderHanjaRootCardsHtml(slice, shardsById) {
     const list = words.map(function (w) {
       return '<li><strong>'+esc(w.ko)+'</strong>'+glossSpeakBtnHTML(w.ko)
         +(w.hanja ? ' <span class="gloss-hanja">'+esc(w.hanja)+'</span>' : '')
-        +' <span class="muted">'+esc(w.zh || '')+'</span></li>';
+        +(w.zh ? ' <span class="muted">'+(state.uiLang === 'ko' ? '중국어 뜻: ' : state.uiLang === 'en' ? 'Chinese: ' : '')+'<span'+(state.uiLang === 'zh' ? '' : ' lang="zh-CN"')+'>'+esc(w.zh)+'</span></span>' : '')+'</li>';
     }).join('');
     html += '<div class="card"><h3 style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">'+head
       +' <span class="muted">'+esc(tf('hanjaRootWordCount', { n: words.length }))+'</span></h3>'
@@ -6036,6 +6068,8 @@ function renderMaterials() {
 const HTML_LANG = { zh: 'zh-CN', ko: 'ko', en: 'en' };
 function syncHtmlLang() {
   document.documentElement.lang = HTML_LANG[state.uiLang] || 'zh-CN';
+  const seo = document.querySelector('h1.seo-h1');
+  if (seo) seo.textContent = state.uiLang === 'ko' ? '동행 · Together · 중국어권 학습자를 위한 한국어 학습 사이트' : (state.uiLang === 'en' ? '동행 · Together · Korean learning site for Chinese speakers' : '동행 · Together 中文韩语学习站');
 }
 function renderFooter() {
   const foot = document.getElementById('site-foot');
@@ -6781,6 +6815,17 @@ function gradedPromptText(item) {
   }
   return item.promptZh || '';
 }
+// 分级练习里的中文提示：韩语界面用词典韩语释义，英语界面用英语释义，缺数据时标明是中文。
+function gradedGlossForUi(vocabId, zhText) {
+  const lang = state.uiLang || 'zh';
+  const zh = zhText || '';
+  if (lang === 'zh') return zh;
+  const v = vocabId ? vocabById(vocabId) : (gradedVocab && Array.isArray(gradedVocab.items) ? gradedVocab.items.find(function (r) { return r.glossZh === zh; }) : null);
+  if (lang === 'ko' && v && v.definitionKo) return v.definitionKo;
+  if (v && v.glossEn) return v.glossEn;
+  if (!zh) return '';
+  return (lang === 'ko' ? '중국어 뜻: ' : 'Chinese: ') + zh;
+}
 function choiceOptionText(opt) {
   // 选项释义随界面语言：en 用词表 glossEn，ko 用词典韩语释义；缺数据时回落到中文
   if (!opt) return '';
@@ -6852,11 +6897,11 @@ function renderHanjaExercise() {
   if (session.mode === 'hanja-pick-root') {
     html += koBigHTML(q.word ? q.word.ko : '')
       + (hanjaRound.checked && q.word && q.word.hanja ? '<div class="badge hanja" id="hanja-reveal">'+esc(q.word.hanja)+'</div>' : '')
-      + '<p class="muted">'+esc(q.word ? q.word.zh : '')+'</p>';
+      + '<p class="muted">'+(state.uiLang === 'ko' ? '중국어 뜻: ' : state.uiLang === 'en' ? 'Chinese: ' : '')+'<span'+(state.uiLang === 'zh' ? '' : ' lang="zh-CN"')+'>'+esc(q.word ? q.word.zh : '')+'</span></p>';
   } else {
     html += '<p><span class="badge hanja" style="font-size:1.2rem">'+esc(q.root ? q.root.char : '')+'</span>'
       + (q.root && q.root.readingKo ? ' <strong>'+esc(q.root.readingKo)+'</strong>' : '')+'</p>'
-      + (q.root && q.root.zh ? '<p class="muted">'+esc(q.root.zh)+'</p>' : '');
+      + (q.root && q.root.zh ? '<p class="muted">'+(state.uiLang === 'ko' ? '중국어 뜻: ' : state.uiLang === 'en' ? 'Chinese: ' : '')+'<span'+(state.uiLang === 'zh' ? '' : ' lang="zh-CN"')+'>'+esc(q.root.zh)+'</span></p>' : '');
   }
   html += '<div class="row" id="hanja-options">';
   if (session.mode === 'hanja-pick-root') {
@@ -7319,7 +7364,7 @@ function renderGradedTile() {
   item.tiles.forEach(function (tile) { tileById[tile.id] = tile.text; });
   body.innerHTML = '<div class="card"><h3>'+esc(t('sub_tiles'))+'</h3>'
     + '<p>'+esc(gradedPromptText(item))+'</p>'
-    + '<p><strong>'+esc(item.meaningHintZh || '')+'</strong></p>'
+    + '<p><strong>'+esc(gradedGlossForUi(item.vocabId, item.meaningHintZh))+'</strong></p>'
     + '<div class="tile-answer">'+gradedTileRound.picked.map(function (id) {
         const tok = tileById[id] || '';
         return '<span class="ko-speak-row"><button type="button" class="btn tile" data-picked="'+esc(id)+'">'+esc(tok)+'</button>'+glossSpeakBtnHTML(tok)+'</span>';
@@ -7491,7 +7536,7 @@ function renderGradedDictation() {
   const answered = dictAttempt && dictAttempt.id === item.id;
   el.innerHTML = '<div class="card"><h3>'+esc(t('nav_dictation'))+'</h3>'
     + '<p>'+esc(gradedPromptText(item))+'</p>'
-    + '<p><strong>'+esc(item.meaningHintZh || '')+'</strong></p>'
+    + '<p><strong>'+esc(gradedGlossForUi(item.vocabId, item.meaningHintZh))+'</strong></p>'
     + '<div class="row"><button type="button" class="btn accent" id="d-play">🔊 '+esc(t('play'))+'</button></div>'
     + '<div class="field"><label>'+esc(t('typeKorean'))+'</label>'
     + '<input id="d-input" class="dict-input" autocomplete="off" value="'+esc(dictDraft)+'"></div>'
@@ -7591,7 +7636,7 @@ function renderPicWord() {
   if (next) next.onclick = sessionNext;
   if (picRound.checked) {
     document.getElementById('pic-result').innerHTML = '<p class="'+(picRound.ok ? 'result-ok' : 'result-bad')+'">'+esc(picRound.ok ? t('correct') : t('incorrect'))+'</p>'
-      + '<p><strong>'+esc(t('correctAnswer'))+':</strong> '+koTextHTML(item.headwordKo)+' · '+esc(item.glossZh)+'</p>'
+      + '<p><strong>'+esc(t('correctAnswer'))+':</strong> '+koTextHTML(item.headwordKo)+' · '+esc(gradedGlossForUi(item.id, item.glossZh))+'</p>'
       + (item.exampleKo ? '<p class="ko-example-sentence">'+koTextHTML(item.exampleKo)+'</p>' : '');
   }
 }
@@ -7638,7 +7683,7 @@ function renderPicWordReverse() {
   if (next) next.onclick = sessionNext;
   if (picReverseRound.checked) {
     document.getElementById('picrev-result').innerHTML = '<p class="'+(picReverseRound.ok ? 'result-ok' : 'result-bad')+'">'+esc(picReverseRound.ok ? t('correct') : t('incorrect'))+'</p>'
-      + '<p><strong>'+esc(t('correctAnswer'))+':</strong> '+koTextHTML(item.headwordKo)+' · '+esc(item.glossZh)+'</p>'
+      + '<p><strong>'+esc(t('correctAnswer'))+':</strong> '+koTextHTML(item.headwordKo)+' · '+esc(gradedGlossForUi(item.id, item.glossZh))+'</p>'
       + (item.exampleKo ? '<p class="ko-example-sentence">'+koTextHTML(item.exampleKo)+'</p>' : '');
   }
 }
@@ -7657,7 +7702,7 @@ function renderListenMeaning() {
     + '<div class="choices" id="gloss-options" style="margin-top:8px">'
     + options.map(function (opt) {
         const on = listenRound.picked === opt.id;
-        return '<button type="button" class="btn '+(on ? '' : 'secondary')+' gloss-opt" data-word-id="'+esc(opt.id)+'"'+(listenRound.checked ? ' disabled' : '')+'>'+esc(opt.glossZh)+'</button>';
+        return '<button type="button" class="btn '+(on ? '' : 'secondary')+' gloss-opt" data-word-id="'+esc(opt.id)+'"'+(listenRound.checked ? ' disabled' : '')+'>'+esc(gradedGlossForUi(opt.id, opt.glossZh))+'</button>';
       }).join('')
     + '</div>'
     + '<div class="row" style="margin-top:10px">'
@@ -7686,7 +7731,7 @@ function renderListenMeaning() {
   if (next) next.onclick = sessionNext;
   if (listenRound.checked) {
     document.getElementById('listen-result').innerHTML = '<p class="'+(listenRound.ok ? 'result-ok' : 'result-bad')+'">'+esc(listenRound.ok ? t('correct') : t('incorrect'))+'</p>'
-      + '<p>'+koTextHTML(item.headwordKo)+' · '+esc(item.glossZh)+'</p>'
+      + '<p>'+koTextHTML(item.headwordKo)+' · '+esc(gradedGlossForUi(item.id, item.glossZh))+'</p>'
       + (item.exampleKo ? '<p class="ko-example-sentence">'+koTextHTML(item.exampleKo)+'</p>' : '');
   }
 }
@@ -7741,7 +7786,7 @@ function renderSpelling() {
     : !!String(spellDraft || '').trim();
   body.innerHTML = '<div class="card practice-question" id="spell-card" data-spell-variant="'+esc(spellRound.variant)+'" data-spell-id="'+esc(item.id)+'">'
     + '<h3>'+esc(t('pmSpelling'))+' · '+esc(variantLabel)+'</h3>'
-    + '<p><strong>'+esc(item.glossZh)+'</strong></p>'
+    + '<p><strong>'+esc(gradedGlossForUi(item.id, item.glossZh))+'</strong></p>'
     + prompt
     + '<div class="row" style="margin-top:8px"><button type="button" class="btn accent" id="spell-play">🔊 '+esc(t('play'))+'</button></div>'
     + '<div class="row" style="margin-top:10px">'
@@ -7826,7 +7871,7 @@ function renderFlashcard() {
   body.innerHTML = '<div class="card practice-question" id="flash-card" data-flash-id="'+esc(item.id)+'">'
     + '<h3>'+esc(t('pmFlashcard'))+'</h3>'
     + '<p class="muted">'+esc(t('flashHint'))+'</p>'
-    + '<p class="ko-big flash-gloss" id="flash-gloss">'+esc(item.glossZh)+'</p>'
+    + '<p class="ko-big flash-gloss" id="flash-gloss">'+esc(gradedGlossForUi(item.id, item.glossZh))+'</p>'
     + '<div class="field"><label>'+esc(t('typeKorean'))+'</label>'
     + '<input id="flash-input" class="dict-input" autocomplete="off" value="'+esc(flashDraft)+'"'+(flashRound.checked ? ' disabled' : '')+'></div>'
     + '<div class="row" style="margin-top:10px">'
@@ -7905,7 +7950,7 @@ function videoDataLoadFailedHTML() {
     + ' <a href="https://krdict.korean.go.kr/" target="_blank" rel="noopener noreferrer">국립국어원 《한국어기초사전》</a>'
     + esc(t('dictCreditAfter'))+'</p></div>';
 }
-const SCENE3D_ASSET_V = '20261212f';
+const SCENE3D_ASSET_V = '20261229c';
 let scene3dController = null;
 let scene3dImportPromise = null;
 let scene3dDataPromise = null;
@@ -8046,7 +8091,7 @@ function renderSentenceLab() {
   };
   if (!sentenceLabLoading) {
     el.innerHTML = '<div class="card"><p class="muted" role="status" aria-live="polite">…</p></div>';
-    sentenceLabLoading = import(siteAsset('sentence-lab.mjs?v=20261212e')).catch(function (e) { sentenceLabLoading = null; throw e; });
+    sentenceLabLoading = import(siteAsset('sentence-lab.mjs?v=20261229c')).catch(function (e) { sentenceLabLoading = null; throw e; });
   }
   sentenceLabLoading.then(function (mod) {
     if (currentPanel !== 'sentence-lab') return;
@@ -8085,7 +8130,7 @@ function renderDialogues() {
   };
   if (!dialoguesLoading) {
     el.innerHTML = '<div class="card"><p class="muted" role="status" aria-live="polite">…</p></div>';
-    dialoguesLoading = import(siteAsset('dialogues-panel.mjs?v=20261212e')).catch(function (e) { dialoguesLoading = null; throw e; });
+    dialoguesLoading = import(siteAsset('dialogues-panel.mjs?v=20261229c')).catch(function (e) { dialoguesLoading = null; throw e; });
   }
   dialoguesLoading.then(function (mod) {
     if (currentPanel !== 'dialogues') return;
@@ -8119,7 +8164,7 @@ function renderSurvivalCards() {
   };
   if (!survivalLoading) {
     el.innerHTML = '<div class="card"><p class="muted" role="status" aria-live="polite">…</p></div>';
-    survivalLoading = import(siteAsset('survival-cards.mjs?v=20261212e')).catch(function (e) { survivalLoading = null; throw e; });
+    survivalLoading = import(siteAsset('survival-cards.mjs?v=20261229c')).catch(function (e) { survivalLoading = null; throw e; });
   }
   survivalLoading.then(function (mod) {
     if (currentPanel !== 'survival-cards') return;
@@ -8156,20 +8201,20 @@ function paintVideo(el) {
   const meta = videoStudy.meta;
   const cues = videoStudy.cues || [];
   const base = 'data/videos/nmk-18863/';
-  el.innerHTML = '<div class="card"><h2>'+esc(meta.titleZh || meta.titleKo || '')+'</h2>'
+  el.innerHTML = '<div class="card"><h2>'+esc(state.uiLang === 'zh' ? (meta.titleZh || meta.titleKo || '') : (state.uiLang === 'ko' ? (meta.titleKo || meta.titleEn || '') : (meta.titleEn || meta.titleKo || '')))+'</h2>'
     + '<p>'+koTextHTML(meta.titleKo || '')+'</p>'
     + '<p class="muted">'+esc(meta.titleEn || '')+'</p>'
-    + '<p>3:22 · '+esc(meta.levelLabel || '')+'</p>'
+    + '<p>3:22 · '+esc(state.uiLang === 'ko' ? '문화·심화 보조 자료 (TOPIK 공식 등급 아님)' : state.uiLang === 'en' ? 'Culture · advanced support (not an official TOPIK level)' : (meta.levelLabel || ''))+'</p>'
     + '<video id="study-video" class="study-video" controls playsinline preload="metadata" src="'+esc(meta.officialMediaUrl || '')+'">'
     + '<track kind="subtitles" srclang="ko" label="한국어" src="'+esc(siteAsset(base + 'nmk-18863.ko.vtt'))+'">'
-    + '<track kind="subtitles" srclang="zh" label="中文" src="'+esc(siteAsset(base + 'nmk-18863.zh.vtt'))+'">'
+    + '<track kind="subtitles" srclang="zh" label="'+(state.uiLang === 'ko' ? '중국어' : state.uiLang === 'en' ? 'Chinese' : '中文')+'" src="'+esc(siteAsset(base + 'nmk-18863.zh.vtt'))+'">'
     + '<track kind="subtitles" srclang="en" label="English" src="'+esc(siteAsset(base + 'nmk-18863.en.vtt'))+'">'
     + '</video>'
     + '<p id="video-fallback" class="result-bad"'+(videoStudy.failed ? '' : ' hidden')+'>'+esc(t('videoFallback'))+'</p>'
     + '<div class="row" style="margin-top:8px">'
-    + '<label class="chip"><input type="checkbox" id="cap-ko" checked> 韩语</label>'
-    + '<label class="chip"><input type="checkbox" id="cap-zh" checked> 中文</label>'
-    + '<label class="chip"><input type="checkbox" id="cap-en" checked> 英语</label>'
+    + '<label class="chip"><input type="checkbox" id="cap-ko" checked> '+(state.uiLang === 'ko' ? '한국어' : state.uiLang === 'en' ? 'Korean' : '韩语')+'</label>'
+    + '<label class="chip"><input type="checkbox" id="cap-zh" checked> '+(state.uiLang === 'ko' ? '중국어' : state.uiLang === 'en' ? 'Chinese' : '中文')+'</label>'
+    + '<label class="chip"><input type="checkbox" id="cap-en" checked> '+(state.uiLang === 'ko' ? '영어' : state.uiLang === 'en' ? 'English' : '英语')+'</label>'
     + '</div>'
     + '<div class="row"><span class="muted">'+esc(t('videoSpeed'))+'</span>'
     + '<button type="button" class="btn secondary" data-rate="0.75">0.75x</button>'
@@ -8225,7 +8270,7 @@ function cueLine(text, lang) {
   if (lang === 'ko' && text) {
     return '<div class="'+(on ? '' : 'lang-off')+' ko-speak-row" data-lang="'+lang+'">'+esc(text)+glossSpeakBtnHTML(text)+'</div>';
   }
-  return '<div class="'+(on ? '' : 'lang-off')+'" data-lang="'+lang+'">'+esc(text || '')+'</div>';
+  return '<div class="'+(on ? '' : 'lang-off')+'" data-lang="'+lang+'">'+(lang === 'zh' && text && state.uiLang !== 'zh' ? '<span class="muted">'+(state.uiLang === 'ko' ? '중국어: ' : 'Chinese: ')+'</span><span lang="zh-CN">'+esc(text)+'</span>' : esc(text || ''))+'</div>';
 }
 function paintCueList() {
   const list = document.getElementById('cue-list');
@@ -9167,7 +9212,7 @@ function renderGrammarExercise() {
     gex.layoutFor = g.id;
   }
   const choices = gex.layout;
-  const prompt = state.uiLang === 'en' ? g.en : (g.zh || g.en);
+  const prompt = state.uiLang === 'en' || state.uiLang === 'ko' ? (g.en || g.zh) : (g.zh || g.en);
   body.innerHTML = '<div class="card"><h3>'+esc(t('nav_grammar'))+'</h3>'
     + '<p class="muted">'+esc(t('grammarExHint'))+'</p>'
     + '<p><strong>'+esc(prompt || '')+'</strong></p>'

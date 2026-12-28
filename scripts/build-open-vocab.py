@@ -642,7 +642,7 @@ def main():
     hsyn = build_hanja_synonyms(dict_by_ko)
 
     manifest = {
-        "version": "20261228b",
+        "version": "20261229c",
         "collections": [
             {
                 "id": "nikl-graded",

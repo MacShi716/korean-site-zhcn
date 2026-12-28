@@ -213,7 +213,7 @@ async def main():
     # Sort manifest keys for deterministic diffs
     sorted_manifest = {k: manifest[k] for k in sorted(manifest.keys())}
     payload = {
-        "version": "20261228b",
+        "version": "20261229c",
         "voice": VOICE,
         "format": "mp3-48k-mono-24000hz",
         "count": len(sorted_manifest),

@@ -139,6 +139,57 @@ const L = {
   },
 };
 
+
+/* 韩语 / 英语界面用的分库、细分类名称与说明（数据文件里只有中文字段）。 */
+const KO_META = {
+  "nikl-graded": { title: "국립국어원 등급별 어휘(A/B/C)", short: "국립국어원 등급", desc: "국립국어원 『한국어 학습용 어휘 목록(2003)』을 A/B/C 등급으로 나누고 2002년 현대 국어 사용 빈도 순으로 정렬했습니다. 중국어 뜻은 사이트 내 『한국어기초사전』 기준입니다.", attr: "국립국어원(2003) 「한국어 학습용 어휘 목록」 및 국립국어원(2002) 「현대 국어 사용 빈도 조사」 (공공누리 제1유형, 출처 표시); 중국어 뜻은 국립국어원 한국어기초사전 (CC BY-SA 2.0 KR) 기준." },
+  "wikt-ext": { title: "위키낱말사전 확장 어휘", short: "위키 확장 어휘", desc: "중국어·한국어 위키낱말사전(kaikki.org 추출본)에서 사이트 사전과 주제별 단어장에 없는 새 단어만 골라 분야별로 분류했습니다. 뜻은 중국어(간체)로 표시됩니다.", attr: "Wiktionary contributors (zh.wiktionary.org & ko.wiktionary.org) via kaikki.org (CC BY-SA 4.0, 저작자 표시 및 동일조건 변경허락)." },
+  "tatoeba-ko-zh": { title: "한중 대역 예문(Tatoeba)", short: "한중 예문", desc: "Tatoeba 커뮤니티가 기여한 한국어·중국어 대역 예문입니다. 문장 길이와 상황별로 분류했으며, 문장마다 원작자 표시와 Tatoeba 원문 링크가 있습니다.", attr: "Tatoeba.org 및 예문 기여자 여러분 (CC BY 2.0 FR, 문장마다 원작자 표시와 Tatoeba 원문 링크 포함)." },
+  "hanja-synonyms": { title: "고유어↔한자어 연결", short: "고유어↔한자어", desc: "사이트 사전에 모두 수록된 한국어 고유어와 같은 뜻의 한자어를 짝지은 자료입니다(출판물 인용 예문 제외). 중국어권 학습자가 한자어를 통해 고유어를 쉽게 외우도록 돕습니다.", attr: "hanjadict-data (ongocompany/hanjadict-data, CC BY-SA 4.0, 표제어 동의 관계만 사용, 저작권 예문 제외) + 국립국어원 한국어기초사전 (CC BY-SA 2.0 KR)." },
+  "nikl-a": { title: "국립국어원 초급 A등급", desc: "국립국어원 학습용 기초 어휘 A등급, 현대 말뭉치 빈도순" },
+  "nikl-b": { title: "국립국어원 중급 B등급", desc: "국립국어원 학습용 중급 어휘 B등급, 현대 말뭉치 빈도순" },
+  "nikl-c": { title: "국립국어원 고급 C등급", desc: "국립국어원 학습용 고급 어휘 C등급, 현대 말뭉치 빈도순" },
+  "wikt-life": { title: "일상과 생활", desc: "음식, 몸, 동식물, 자연, 가정, 이동 관련 확장 어휘" },
+  "wikt-society": { title: "사회·문화와 제도", desc: "역사, 경제, 법률, 교육, 예술, 체육, 문화 어휘" },
+  "wikt-tech": { title: "과학기술과 현대 생활", desc: "컴퓨터, 과학, 의학, 수학, 공학, 현대 개념" },
+  "wikt-verb": { title: "동사와 동작", desc: "위키낱말사전에 수록된 확장 한국어 동사" },
+  "wikt-adj": { title: "형용사와 부사", desc: "위키낱말사전에 수록된 확장 형용사와 부사" },
+  "wikt-proper": { title: "고유명사와 지명", desc: "나라, 도시, 지역, 언어, 고유 명칭" },
+  "wikt-idiom": { title: "성어와 관용 표현", desc: "사자성어, 속담, 고정 표현과 관용 표현" },
+  "wikt-general": { title: "기타 확장 어휘", desc: "그 밖의 실용 확장 명사와 표제어" },
+  "tato-basic": { title: "짧은 입문 문장", desc: "짧고 자주 쓰는 문장, 초보자의 따라 읽기와 기본 문형 익히기에 적합" },
+  "tato-question": { title: "자주 쓰는 질문과 대화", desc: "일상적인 질문, 확인, 요청, 대화 표현" },
+  "tato-daily": { title: "일상 회화와 생활", desc: "음식, 시간, 이동, 감정, 생활 장면 예문" },
+  "tato-advanced": { title: "심화 긴 문장과 표현", desc: "긴 복문, 문어체 서술, 심화 문형" },
+  "hsyn-basic": { title: "초급 고유어↔한자어", desc: "기초 고빈도 고유어에 대응하는 한자어" },
+  "hsyn-mid": { title: "중급 고유어↔한자어", desc: "중급 고유어와 같은 뜻의 한자어 대조" },
+  "hsyn-adv": { title: "고급·확장 연결", desc: "고급 문어체와 더 많은 고유어↔한자어 대조" },
+};
+const EN_META = {
+  "nikl-graded": { title: "NIKL graded vocabulary (A/B/C)", short: "NIKL graded", desc: "National Institute of Korean Language learner vocabulary list (2003), graded A/B/C and sorted by 2002 modern corpus frequency. Chinese glosses follow the site's Korean Basic Dictionary.", attr: "국립국어원(2003) 「한국어 학습용 어휘 목록」 및 국립국어원(2002) 「현대 국어 사용 빈도 조사」 (KOGL Type 1, attribution); Chinese glosses aligned with 국립국어원 한국어기초사전 (CC BY-SA 2.0 KR)." },
+  "wikt-ext": { title: "Wiktionary extended vocabulary", short: "Wiktionary extra", desc: "New words from Chinese and Korean Wiktionary (kaikki.org export) not yet in the site dictionary or themed lists, grouped by field. Glosses are in Simplified Chinese.", attr: "Wiktionary contributors (zh.wiktionary.org & ko.wiktionary.org) via kaikki.org (CC BY-SA 4.0, attribution and share-alike)." },
+  "tatoeba-ko-zh": { title: "Korean–Chinese sentences (Tatoeba)", short: "Bilingual sentences", desc: "Korean–Chinese sentence pairs contributed by the Tatoeba community, grouped by length and situation, each with author credit and a link to the original sentence.", attr: "Tatoeba.org and sentence contributors (CC BY 2.0 FR, each sentence keeps its author credit and Tatoeba link)." },
+  "hanja-synonyms": { title: "Native ↔ Sino-Korean pairs", short: "Native↔Sino", desc: "Korean native words paired with Sino-Korean words of the same meaning, both in the site dictionary (no quoted publication examples). Helps Chinese speakers learn native words through Sino-Korean words.", attr: "hanjadict-data (ongocompany/hanjadict-data, CC BY-SA 4.0, headword synonym relations only, no copyrighted examples) + 국립국어원 한국어기초사전 (CC BY-SA 2.0 KR)." },
+  "nikl-a": { title: "NIKL beginner A", desc: "NIKL basic learner vocabulary, grade A, by corpus frequency" },
+  "nikl-b": { title: "NIKL intermediate B", desc: "NIKL intermediate learner vocabulary, grade B, by corpus frequency" },
+  "nikl-c": { title: "NIKL advanced C", desc: "NIKL advanced learner vocabulary, grade C, by corpus frequency" },
+  "wikt-life": { title: "Daily life", desc: "Food, body, animals and plants, nature, home and travel" },
+  "wikt-society": { title: "Society, culture & institutions", desc: "History, economy, law, education, art, sports and culture" },
+  "wikt-tech": { title: "Technology & modern life", desc: "Computers, science, medicine, math, engineering and modern concepts" },
+  "wikt-verb": { title: "Verbs & actions", desc: "Extended Korean verbs from Wiktionary" },
+  "wikt-adj": { title: "Adjectives & adverbs", desc: "Extended adjectives and adverbs from Wiktionary" },
+  "wikt-proper": { title: "Proper nouns & places", desc: "Countries, cities, regions, languages and proper names" },
+  "wikt-idiom": { title: "Idioms & set phrases", desc: "Four-character idioms, proverbs, set phrases and idiomatic expressions" },
+  "wikt-general": { title: "Other extended words", desc: "Remaining practical extended nouns and entries" },
+  "tato-basic": { title: "Short starter sentences", desc: "Short, frequent sentences for beginners" },
+  "tato-question": { title: "Common questions & exchanges", desc: "Everyday questions, confirmation, requests and dialogue" },
+  "tato-daily": { title: "Daily conversation & life", desc: "Food, time, travel, feelings and daily situations" },
+  "tato-advanced": { title: "Advanced long sentences", desc: "Longer compound sentences and advanced patterns" },
+  "hsyn-basic": { title: "Beginner native ↔ Sino-Korean", desc: "Sino-Korean matches for basic high-frequency native words" },
+  "hsyn-mid": { title: "Intermediate native ↔ Sino-Korean", desc: "Intermediate native words and Sino-Korean synonyms" },
+  "hsyn-adv": { title: "Advanced & extended pairs", desc: "Advanced written style and more native ↔ Sino-Korean pairs" },
+};
+
 function fmt(tpl, map) {
   return String(tpl || "").replace(/\{(\w+)\}/g, (_, k) => (map && map[k] != null ? String(map[k]) : ""));
 }
@@ -285,6 +336,33 @@ export function mountOpenVocab(host, deps) {
   const totalCount = collections.reduce((s, c) => s + (c.count || 0), 0);
   const lang = () => (deps.uiLang && (deps.uiLang() === "ko" || deps.uiLang() === "en") ? deps.uiLang() : "zh");
   const T = (k, o) => fmt(L[lang()][k], o);
+  const metaPack = () => (lang() === "ko" ? KO_META : lang() === "en" ? EN_META : null);
+  const metaTitle = (m, short) => {
+    if (!m) return "";
+    const pack = metaPack();
+    const hit = pack && pack[m.id];
+    if (hit) return (short && hit.short) || hit.title;
+    return (short && m.shortZh) || m.titleZh;
+  };
+  const metaDesc = (m) => {
+    if (!m) return "";
+    const pack = metaPack();
+    const hit = pack && pack[m.id];
+    return hit && hit.desc ? hit.desc : (m.descZh || "");
+  };
+  const metaAttr = (m) => {
+    const pack = metaPack();
+    const hit = pack && pack[m.id];
+    return hit && hit.attr ? hit.attr : m.attribution;
+  };
+  // 中文释义是学习内容：韩语/英语界面标明它是中文意思，老师一眼能看懂。
+  const zhGloss = (zh) => {
+    const text = String(zh == null ? "" : zh);
+    if (!text) return "";
+    if (lang() === "ko") return '<span class="muted ov-zh-label">중국어 뜻: </span><span lang="zh-CN">' + esc(text) + "</span>";
+    if (lang() === "en") return '<span class="muted ov-zh-label">Chinese: </span><span lang="zh-CN">' + esc(text) + "</span>";
+    return esc(text);
+  };
 
   const ui = {
     colId: collections[0] ? collections[0].id : "",
@@ -347,9 +425,9 @@ export function mountOpenVocab(host, deps) {
         + '<div style="font-size:1.18em;font-weight:700;line-height:1.45">' + esc(it.ko) + '</div>'
         + speakBtn(it.ko)
         + '</div>'
-        + '<div style="margin-top:6px;font-size:1.02em">' + esc(it.zh) + '</div>'
+        + '<div style="margin-top:6px;font-size:1.02em">' + zhGloss(it.zh) + '</div>'
         + '<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">'
-        + (catMeta ? '<span class="badge">' + esc(catMeta.titleZh) + '</span>' : '')
+        + (catMeta ? '<span class="badge">' + esc(metaTitle(catMeta)) + '</span>' : '')
         + '<span class="muted" style="font-size:0.85em">' + esc(T("author", { a: it.koAuthor })) + ' · ' + esc(T("translator", { a: it.zhAuthor })) + '</span>'
         + '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" class="muted" style="font-size:0.85em;text-decoration:underline">' + esc(T("tatoLink", { id: it.koId })) + '</a>'
         + '</div></div>';
@@ -366,7 +444,7 @@ export function mountOpenVocab(host, deps) {
         + '</div>'
         + '<div class="row" style="gap:6px">' + speakBtn(it.ko, it.ko) + speakBtn(it.sinoKo, it.sinoKo) + '</div>'
         + '</div>'
-        + '<div style="margin-top:6px">' + esc(it.zh) + '</div>'
+        + '<div style="margin-top:6px">' + zhGloss(it.zh) + '</div>'
         + (it.pos ? '<div style="margin-top:6px"><span class="badge">' + esc(it.pos) + '</span></div>' : '')
         + '</div>';
     }
@@ -376,10 +454,10 @@ export function mountOpenVocab(host, deps) {
     if (it.grade) badges.push('<span class="badge">' + esc(T("grade", { g: it.grade })) + '</span>');
     if (it.rank) badges.push('<span class="badge">' + esc(T("rank", { r: it.rank })) + '</span>');
     if (it.pos) badges.push('<span class="badge">' + esc(it.pos) + '</span>');
-    if (it.hanja) badges.push('<span class="badge">' + esc(it.hanja) + '</span>');
+    if (it.hanja) badges.push('<span class="badge hanja">' + esc(it.hanja) + '</span>');
     if (col.id === "wikt-ext") {
       const catMeta = (col.categories || []).find((c) => c.id === it.cat);
-      if (catMeta) badges.push('<span class="badge">' + esc(catMeta.titleZh) + '</span>');
+      if (catMeta) badges.push('<span class="badge">' + esc(metaTitle(catMeta)) + '</span>');
     }
 
     return '<div class="card ov-card" data-id="' + esc(it.id) + '">'
@@ -387,16 +465,16 @@ export function mountOpenVocab(host, deps) {
       + '<div class="ko-big" style="margin:0">' + esc(it.ko) + '</div>'
       + speakBtn(it.ko)
       + '</div>'
-      + '<div style="margin-top:6px;font-size:1.02em">' + esc(it.zh) + '</div>'
+      + '<div style="margin-top:6px;font-size:1.02em">' + zhGloss(it.zh) + '</div>'
       + (badges.length ? '<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">' + badges.join("") + '</div>' : '')
-      + (it.exKo ? '<div class="muted" style="margin-top:8px;font-size:0.92em"><div>' + esc(it.exKo) + '</div>' + (it.exZh ? '<div>' + esc(it.exZh) + '</div>' : '') + '</div>' : '')
+      + (it.exKo ? '<div class="muted" style="margin-top:8px;font-size:0.92em"><div>' + esc(it.exKo) + '</div>' + (it.exZh ? '<div>' + zhGloss(it.exZh) + '</div>' : '') + '</div>' : '')
       + '</div>';
   }
 
   function renderLicenseBox() {
     const itemsHtml = collections.map((c) =>
-      '<li style="margin-bottom:4px"><strong>' + esc(c.titleZh) + '</strong>（' + esc(c.license) + '）：'
-      + esc(c.attribution)
+      '<li style="margin-bottom:4px"><strong>' + esc(metaTitle(c)) + '</strong>' + (lang() === 'zh' ? '（' : ' (') + esc(c.license) + (lang() === 'zh' ? '）：' : '): ')
+      + esc(metaAttr(c))
       + (c.sourceUrl ? ' <a href="' + esc(c.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(T("sourceLink")) + '</a>' : '')
       + '</li>'
     ).join("");
@@ -422,15 +500,16 @@ export function mountOpenVocab(host, deps) {
     const q = qz.questions[qz.index];
     const it = q.item;
     const reviewIt = toReviewItem(it, col.id);
-    let h = '<div class="card open-vocab" id="open-vocab-root"><h2>' + esc(T("quizTitle")) + ' · ' + esc(col.shortZh || col.titleZh) + '</h2>'
+    let h = '<div class="card open-vocab" id="open-vocab-root"><h2>' + esc(T("quizTitle")) + ' · ' + esc(metaTitle(col, true)) + '</h2>'
       + '<p class="muted">' + esc(T("q", { i: qz.index + 1, n: qz.questions.length })) + '</p>'
       + '<div class="row" style="align-items:center;gap:10px;margin:8px 0">'
       + '<div class="ko-big" style="margin:0">' + esc(reviewIt.ko) + '</div>'
       + '<button type="button" class="btn ghost ov-speak" data-ko="' + esc(it.ko) + '">🔊 ' + esc(T("speak")) + '</button>'
       + '</div>'
+      + (lang() === 'ko' ? '<p class="muted ov-zh-label">선택지는 중국어 뜻입니다.</p>' : (lang() === 'en' ? '<p class="muted ov-zh-label">Options are Chinese meanings.</p>' : ''))
       + '<div class="choices" id="ov-choices">';
     q.options.forEach((o, i) => {
-      h += '<button type="button" class="btn secondary choice" data-i="' + i + '"' + (qz.answered ? " disabled" : "") + '>' + esc(o.label) + '</button> ';
+      h += '<button type="button" class="btn secondary choice" data-i="' + i + '"' + (qz.answered ? " disabled" : "") + (lang() === 'zh' ? '' : ' lang="zh-CN"') + '>' + esc(o.label) + '</button> ';
     });
     h += '</div><div id="ov-result" role="status" aria-live="polite"></div>'
       + '<div class="row" style="margin-top:10px">'
@@ -493,7 +572,7 @@ export function mountOpenVocab(host, deps) {
     const shard = col ? deps.getShard(col.id) : null;
     const colChip = (c) =>
       '<button type="button" class="chip soft' + (ui.colId === c.id ? " active" : "") + '" data-col="' + esc(c.id) + '">'
-      + esc(c.shortZh || c.titleZh) + ' · ' + c.count + '</button>';
+      + esc(metaTitle(c, true)) + ' · ' + c.count + '</button>';
 
     const catChip = (id, label, count) =>
       '<button type="button" class="chip soft' + (ui.catId === id ? " active" : "") + '" data-cat="' + esc(id) + '">'
@@ -539,14 +618,14 @@ export function mountOpenVocab(host, deps) {
       + '<div class="chip-row" id="ov-collections" role="group" aria-label="' + esc(T("collections")) + '">'
       + collections.map(colChip).join("")
       + '</div>'
-      + (col ? '<p class="muted" style="margin-top:6px">' + esc(col.descZh) + '</p>' : '')
+      + (col ? '<p class="muted" style="margin-top:6px">' + esc(metaDesc(col)) + '</p>' : '')
       + (cats.length
         ? '<div class="chip-row" id="ov-cats" role="group" aria-label="' + esc(T("categories")) + '" style="margin-top:8px">'
           + catChip("all", T("all"), col.count)
-          + cats.map((ct) => catChip(ct.id, ct.titleZh, ct.count)).join("")
+          + cats.map((ct) => catChip(ct.id, metaTitle(ct), ct.count)).join("")
           + '</div>'
         : '')
-      + (activeCatMeta ? '<p class="muted" style="margin-top:4px">' + esc(activeCatMeta.descZh) + '</p>' : '')
+      + (activeCatMeta ? '<p class="muted" style="margin-top:4px">' + esc(metaDesc(activeCatMeta)) + '</p>' : '')
       + bodyHtml
       + renderLicenseBox()
       + '</div>'
