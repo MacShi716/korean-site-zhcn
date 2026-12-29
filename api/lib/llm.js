@@ -5,6 +5,7 @@ const { translatePrompt } = require('./translate-prompt');
 const DEFAULT_BASE_URL = 'https://api.deepseek.com/v1';
 const DEFAULT_MODEL = 'deepseek-chat';
 const LLM_TIMEOUT_MS = 20000;
+const CHAT_MAX_TOKENS_CAP = 500;
 
 function hasLLMKey() {
   return typeof process.env.AI_API_KEY === 'string' && process.env.AI_API_KEY.trim().length > 0;
@@ -112,8 +113,8 @@ async function llmTranslate({ text, from, to, honorific, profile }) {
 
 function clampTokens(value) {
   const parsed = Number(value);
-  if (!Number.isFinite(parsed)) return 600;
-  return Math.max(64, Math.min(1600, Math.floor(parsed)));
+  if (!Number.isFinite(parsed)) return CHAT_MAX_TOKENS_CAP;
+  return Math.max(64, Math.min(CHAT_MAX_TOKENS_CAP, Math.floor(parsed)));
 }
 
 /**
@@ -181,6 +182,7 @@ async function llmChat({ messages, system, maxTokens } = {}) {
 }
 
 module.exports = {
+  CHAT_MAX_TOKENS_CAP,
   hasLLMKey,
   llmTranslate,
   llmChat,
@@ -188,4 +190,5 @@ module.exports = {
   sanitizeProfile,
   pickModel,
   pickChatModel,
+  clampTokens,
 };

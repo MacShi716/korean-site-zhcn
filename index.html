@@ -21,7 +21,7 @@
     window.__ksUrlUiLang = fromUrl ? q : "";
     if (lang === "ko" || lang === "en") {
       document.documentElement.lang = lang;
-      document.write('<script src="' + files[lang] + '?v=20261229c"><\/script>');
+      document.write('<script src="' + files[lang] + '?v=20261229d"><\/script>');
     } else if (fromUrl) {
       document.documentElement.lang = "zh-CN";
     }
@@ -439,6 +439,20 @@ body { padding-bottom: 0; }
 .ai-guide-list { margin: 0 0 10px; padding-left: 18px; color: var(--muted); font-size: .84rem; line-height: 1.5; }
 .ai-guide-list li { margin: 5px 0; }
 .ai-gate-box { border-top: 1px solid var(--border); padding-top: 10px; }
+.ai-member-card { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+.ai-member-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+.ai-member-head h4 { margin: 0; font-size: .86rem; }
+.ai-member-status { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: .8rem; margin: 4px 0 8px; flex-wrap: wrap; }
+.ai-plans { display: grid; gap: 6px; margin: 6px 0 10px; }
+.ai-plan-item { padding: 7px 9px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); font-size: .78rem; }
+.ai-plan-item strong { display: block; font-size: .82rem; color: var(--ink); }
+.ai-plan-item span { color: var(--muted); }
+.ai-redeem-row { display: flex; gap: 6px; margin-top: 6px; }
+.ai-redeem-row input { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--control-bg); color: var(--ink); font-size: .82rem; text-transform: uppercase; }
+.ai-redeem-row button { flex-shrink: 0; padding: 8px 12px; font-size: .82rem; }
+.ai-redeem-msg { margin: 6px 0 0; font-size: .78rem; min-height: 1.1em; }
+.ai-redeem-msg.ok { color: #1a7a4c; }
+.ai-redeem-msg.err { color: #b42318; }
 .ai-stt-label { font-size: .78rem; }
 .ai-chat-toolbar select {
   min-height: 34px; padding: 4px 8px; border-radius: 9px;
@@ -600,7 +614,7 @@ body.draft-return-open { padding-bottom: 72px; }
 .hangul-example { margin-top: 6px; font-size: 0.9rem; }
 
 </style>
-<link rel="stylesheet" href="theme.css?v=20261229c">
+<link rel="stylesheet" href="theme.css?v=20261229d">
 <link rel="stylesheet" href="golden-ratio.css?v=20261209a">
 <link rel="stylesheet" href="scene3d/scene3d.css?v=20261212f">
 <link rel="stylesheet" href="daily-goal.css?v=20261207d">
@@ -609,9 +623,9 @@ body.draft-return-open { padding-bottom: 72px; }
 <link rel="stylesheet" href="topik-mock.css?v=20261209a">
 <link rel="stylesheet" href="ui-feedback.css?v=20261212e">
 <script src="site-nav.js?v=20261212d"></script>
-<script src="theme.js?v=20261229c" defer></script>
+<script src="theme.js?v=20261229d" defer></script>
 <script type="module" src="ui-feedback.mjs?v=20261212e"></script>
-<script type="module" src="daily-goal-client.mjs?v=20261229c"></script>
+<script type="module" src="daily-goal-client.mjs?v=20261229d"></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">跳到正文</a>
@@ -699,10 +713,10 @@ body.draft-return-open { padding-bottom: 72px; }
 <script type="module" src="today-learning-loader.mjs?v=20261212a"></script>
 <script type="module" src="topik-mock-loader.mjs?v=20261212e"></script>
 <script defer src="hanja-roots-client.js?v=20261207d"></script>
-<script defer src="grammar-client.js?v=20261229c"></script>
-<script src="app.js?v=20261229c"></script>
+<script defer src="grammar-client.js?v=20261229d"></script>
+<script src="app.js?v=20261229d"></script>
 <script type="module">
-  import { createHangulBasicsPanel } from "./hangul-basics-core.mjs?v=20261229c";
+  import { createHangulBasicsPanel } from "./hangul-basics-core.mjs?v=20261229d";
   window.__hangulBasicsInit = function () {
     const ks = window.__koreanSite;
     const deps = {

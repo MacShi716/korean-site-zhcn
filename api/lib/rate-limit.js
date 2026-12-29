@@ -1,14 +1,14 @@
 'use strict';
 
 /*
- * Best-effort per-IP rate limit for the serverless functions.
- * State lives in the warm function instance only, so it caps bursts from one
- * client rather than giving a global guarantee. On Vercel, x-real-ip and
- * x-forwarded-for are set by the platform from the real client address.
- * Requests without any client address (local tests, server-to-server) are not limited.
+ * Best-effort per-IP, per-user, and daily global caps for serverless functions.
+ * State lives in the warm function instance, capping bursts and runaway spend.
+ * On Vercel, x-real-ip and x-forwarded-for are set by the platform.
+ * Requests without any client address (local tests, server-to-server) are not IP-limited.
  */
 
 const buckets = new Map();
+const dailyBuckets = new Map();
 const MAX_KEYS = 5000;
 
 function clientIp(req) {
@@ -38,15 +38,9 @@ function prune(now) {
   }
 }
 
-/**
- * Returns { limited: false } or { limited: true, retryAfter } (seconds).
- * Fixed window: `limit` requests per `windowMs` per route + IP.
- */
-function checkRate(req, route, limit, windowMs, now = Date.now()) {
-  const ip = clientIp(req);
-  if (!ip) return { limited: false };
+function checkKeyRate(key, limit, windowMs, now = Date.now()) {
+  if (!key) return { limited: false };
   if (buckets.size > MAX_KEYS) prune(now);
-  const key = route + '|' + ip;
   let entry = buckets.get(key);
   if (!entry || entry.resetAt <= now) {
     entry = { count: 0, resetAt: now + windowMs };
@@ -58,6 +52,16 @@ function checkRate(req, route, limit, windowMs, now = Date.now()) {
     return { limited: true, remaining, retryAfter: Math.max(1, Math.ceil((entry.resetAt - now) / 1000)) };
   }
   return { limited: false, remaining };
+}
+
+/**
+ * Returns { limited: false } or { limited: true, retryAfter } (seconds).
+ * Fixed window: `limit` requests per `windowMs` per route + IP.
+ */
+function checkRate(req, route, limit, windowMs, now = Date.now()) {
+  const ip = clientIp(req);
+  if (!ip) return { limited: false };
+  return checkKeyRate(route + '|ip|' + ip, limit, windowMs, now);
 }
 
 function rejectIfLimited(req, res, route, limit, windowMs) {
@@ -72,8 +76,53 @@ function rejectIfLimited(req, res, route, limit, windowMs) {
   return true;
 }
 
-function resetRateLimits() {
-  buckets.clear();
+function rejectIfUserLimited(userId, res, route, limit, windowMs) {
+  const id = String(userId || '').trim();
+  if (!id) return false;
+  const verdict = checkKeyRate(route + '|user|' + id, limit, windowMs);
+  if (!verdict.limited) return false;
+  res.setHeader('Retry-After', String(verdict.retryAfter));
+  res.status(429).json({ error: 'too many requests', code: 'rate_limited' });
+  return true;
 }
 
-module.exports = { checkRate, clientIp, rejectIfLimited, resetRateLimits };
+function utcDayKey(now = Date.now()) {
+  return new Date(now).toISOString().slice(0, 10);
+}
+
+function parseDailyCap(envValue, fallback = 500) {
+  const parsed = Math.floor(Number(envValue));
+  if (!Number.isFinite(parsed) || parsed <= 0) return fallback;
+  return parsed;
+}
+
+function checkDailyGlobalCap(route, limit, now = Date.now()) {
+  const cap = parseDailyCap(limit, 500);
+  const day = utcDayKey(now);
+  const key = route + '|day|' + day;
+  for (const existingKey of dailyBuckets.keys()) {
+    if (!existingKey.endsWith('|day|' + day)) dailyBuckets.delete(existingKey);
+  }
+  const count = (dailyBuckets.get(key) || 0) + 1;
+  dailyBuckets.set(key, count);
+  if (count > cap) {
+    return { limited: true, count, cap };
+  }
+  return { limited: false, count, cap };
+}
+
+function resetRateLimits() {
+  buckets.clear();
+  dailyBuckets.clear();
+}
+
+module.exports = {
+  checkKeyRate,
+  checkRate,
+  checkDailyGlobalCap,
+  clientIp,
+  parseDailyCap,
+  rejectIfLimited,
+  rejectIfUserLimited,
+  resetRateLimits,
+};

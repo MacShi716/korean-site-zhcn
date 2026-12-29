@@ -1,12 +1,14 @@
 'use strict';
 
 /*
- * Server-only membership, auth, and AI-quota helpers.
+ * Server-only membership, auth, redemption, and AI-quota helpers.
  *
  * Auth lookup uses the project's public URL and publishable key. Membership
- * reads and quota changes use the service role key from the server env. No
- * key in this file is a service role key.
+ * reads, redemptions, and quota changes use the service role key from the
+ * server env. No key in this file is a service role key.
  */
+
+const { createHash } = require('crypto');
 
 const FALLBACK_SUPABASE_URL = 'https://fehowefhgzjmdlpaoqig.supabase.co';
 // This is the already-public publishable key from auth/public-config.js.
@@ -14,6 +16,7 @@ const FALLBACK_PUBLISHABLE_KEY = 'sb_publishable_EB24M3cyE7V1bd3R9BSLEg_ONASeRiT
 
 const AUTH_TIMEOUT_MS = 10000;
 const DB_TIMEOUT_MS = 10000;
+const CODE_FORMAT_RE = /^DH-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
 
 function codedError(code, status, message) {
   const error = new Error(message || code);
@@ -66,6 +69,18 @@ function bearer(value) {
   const raw = String(value || '');
   const match = raw.match(/^Bearer\s+(.+)$/i);
   return match ? match[1].trim() : '';
+}
+
+function normalizeCode(raw) {
+  return String(raw || '').trim().toUpperCase().replace(/\s+/g, '');
+}
+
+function isValidCodeFormat(raw) {
+  return CODE_FORMAT_RE.test(normalizeCode(raw));
+}
+
+function hashCode(raw) {
+  return createHash('sha256').update(normalizeCode(raw)).digest('hex');
 }
 
 async function verifyAccessToken(token) {
@@ -220,13 +235,73 @@ async function refundQuota(userId) {
   }
 }
 
+/**
+ * Atomically redeem a hashed activation code for a verified user.
+ */
+async function redeemCode(userId, codeHash) {
+  const key = serviceRoleKey();
+  if (!key) throw membershipUnconfigured();
+  const id = String(userId || '').trim();
+  if (!id) throw loginRequired();
+  const hash = String(codeHash || '').trim().toLowerCase();
+  if (hash.length !== 64) {
+    return { status: 'invalid_request' };
+  }
+
+  let response;
+  try {
+    response = await fetch(supabaseUrl() + '/rest/v1/rpc/redeem_membership_code', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: key,
+        Authorization: 'Bearer ' + key,
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({ p_user_id: id, p_code_hash: hash }),
+      signal: timeoutSignal(DB_TIMEOUT_MS),
+    });
+  } catch (error) {
+    throw membershipUnconfigured();
+  }
+
+  if (!response || !response.ok) throw membershipUnconfigured();
+
+  let data = null;
+  try {
+    data = await response.json();
+  } catch (error) {
+    throw membershipUnconfigured();
+  }
+
+  const payload = Array.isArray(data) ? data[0] : data;
+  if (!payload || typeof payload !== 'object' || typeof payload.status !== 'string') {
+    throw membershipUnconfigured();
+  }
+
+  if (payload.status === 'ok') {
+    return {
+      status: 'ok',
+      planId: String(payload.plan_id || ''),
+      quotaAdded: normalizeRemaining(payload.quota_added) || 0,
+      quotaRemaining: normalizeRemaining(payload.quota_remaining) || 0,
+    };
+  }
+  return { status: payload.status };
+}
+
 module.exports = {
   AUTH_TIMEOUT_MS,
+  CODE_FORMAT_RE,
   DB_TIMEOUT_MS,
   bearer,
   hasMembershipStore,
+  hashCode,
+  isValidCodeFormat,
   loadMembership,
+  normalizeCode,
   publishableKey,
+  redeemCode,
   refundQuota,
   reserveQuota,
   serviceRoleKey,

@@ -35,6 +35,30 @@ window.__lazyPanelReal.renderAI = function renderAI() {
     +'<p class="muted" style="margin:8px 0 0;font-size:.78rem">'+esc(t('aiPracticeFree'))+'</p>'
     +'<p class="muted" style="margin:4px 0 0;font-size:.78rem">'+esc(t('aiMembershipGap'))+'</p>'
     +'<p class="muted" style="margin:4px 0 0;font-size:.78rem">'+esc(t('aiHistoryLocal'))+'</p>'
+    +'<div class="ai-member-card" id="ai-membership-card">'
+    +'<div class="ai-member-head"><h4>'+esc(t('aiMembershipTitle'))+'</h4><span class="badge">'+esc(t('aiPilotTag'))+'</span></div>'
+    +(session ? '<div class="ai-member-status"><span id="ai-member-status-text">'+esc(
+        window.__aiMemberState && window.__aiMemberState.userId === session.userId && window.__aiMemberState.loaded
+          ? (window.__aiMemberState.ok
+              ? (window.__aiMemberState.isMember ? t('aiStatusMember') : t('aiStatusFree')).replace('{n}', String(window.__aiMemberState.quotaRemaining))
+              : t('aiStatusUnavailable'))
+          : t('aiStatusChecking')
+      )+'</span><button type="button" class="chip" id="ai-membership-refresh">'+esc(t('aiStatusRefresh'))+'</button></div>' : '')
+    +'<div class="muted" style="font-size:.76rem;margin-bottom:4px">'+esc(t('aiPlansHeading'))+'</div>'
+    +'<div class="ai-plans" id="ai-plans-list">'
+    +'<div class="ai-plan-item"><strong>'+esc(t('aiPlanStarter'))+'</strong><span>'+esc(t('aiPlanStarterDesc'))+'</span></div>'
+    +'<div class="ai-plan-item"><strong>'+esc(t('aiPlanMonthly'))+'</strong><span>'+esc(t('aiPlanMonthlyDesc'))+'</span></div>'
+    +'<div class="ai-plan-item"><strong>'+esc(t('aiPlanTerm'))+'</strong><span>'+esc(t('aiPlanTermDesc'))+'</span></div>'
+    +'</div>'
+    +'<form id="ai-redeem-form" autocomplete="off">'
+    +'<label for="ai-redeem-input" class="muted" style="font-size:.76rem;display:block">'+esc(t('aiRedeemHeading'))+'</label>'
+    +'<div class="ai-redeem-row">'
+    +'<input type="text" id="ai-redeem-input" maxlength="24" placeholder="'+esc(t('aiRedeemPlaceholder'))+'" aria-label="'+esc(t('aiRedeemHeading'))+'">'
+    +'<button type="submit" class="btn secondary" id="ai-redeem-btn">'+esc(t('aiRedeemBtn'))+'</button>'
+    +'</div>'
+    +'<p class="ai-redeem-msg" id="ai-redeem-msg" role="status" aria-live="polite"></p>'
+    +'</form>'
+    +'</div>'
     +'</div></div>';
 
   let msgsHtml = '';
@@ -237,6 +261,84 @@ window.__lazyPanelReal.renderAI = function renderAI() {
       if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) {
         ev.preventDefault();
         if (!aiSending) doSend();
+      }
+    };
+  }
+
+  async function refreshMemberStatus(force) {
+    const curSession = readTutorSession();
+    const statusEl = document.getElementById('ai-member-status-text');
+    if (!curSession || !statusEl) return;
+    window.__aiMemberState = window.__aiMemberState || {};
+    if (!force && window.__aiMemberState.userId === curSession.userId && (window.__aiMemberState.loaded || window.__aiMemberState.loading)) {
+      return;
+    }
+    window.__aiMemberState = { userId: curSession.userId, loading: true, loaded: false, ok: false, isMember: false, quotaRemaining: 0 };
+    statusEl.textContent = t('aiStatusChecking');
+    const res = await fetchMembershipStatus();
+    window.__aiMemberState = {
+      userId: curSession.userId,
+      loading: false,
+      loaded: true,
+      ok: !!res.ok,
+      isMember: !!res.isMember,
+      quotaRemaining: typeof res.quotaRemaining === 'number' ? res.quotaRemaining : 0,
+    };
+    const latestEl = document.getElementById('ai-member-status-text');
+    if (latestEl) {
+      latestEl.textContent = res.ok
+        ? (res.isMember ? t('aiStatusMember') : t('aiStatusFree')).replace('{n}', String(res.quotaRemaining))
+        : t('aiStatusUnavailable');
+    }
+  }
+
+  const refreshBtn = document.getElementById('ai-membership-refresh');
+  if (refreshBtn) refreshBtn.onclick = () => refreshMemberStatus(true);
+  if (session) refreshMemberStatus(false);
+
+  const redeemForm = document.getElementById('ai-redeem-form');
+  const redeemInput = document.getElementById('ai-redeem-input');
+  const redeemBtn = document.getElementById('ai-redeem-btn');
+  const redeemMsg = document.getElementById('ai-redeem-msg');
+  if (redeemInput) {
+    redeemInput.oninput = () => {
+      const pos = redeemInput.selectionStart;
+      redeemInput.value = redeemInput.value.toUpperCase();
+      if (pos != null) {
+        try { redeemInput.setSelectionRange(pos, pos); } catch (e) {}
+      }
+    };
+  }
+  if (redeemForm && redeemInput && redeemBtn && redeemMsg) {
+    redeemForm.onsubmit = async (ev) => {
+      ev.preventDefault();
+      if (redeemBtn.disabled) return;
+      redeemBtn.disabled = true;
+      redeemBtn.textContent = t('aiRedeeming');
+      redeemMsg.className = 'ai-redeem-msg';
+      redeemMsg.textContent = '';
+      const result = await redeemMembershipCode(redeemInput.value);
+      redeemBtn.disabled = false;
+      redeemBtn.textContent = t('aiRedeemBtn');
+      if (result.ok) {
+        redeemInput.value = '';
+        redeemMsg.className = 'ai-redeem-msg ok';
+        redeemMsg.textContent = result.message;
+        window.__aiMemberState = {
+          userId: (readTutorSession() || {}).userId || '',
+          loading: false,
+          loaded: true,
+          ok: true,
+          isMember: true,
+          quotaRemaining: result.quotaRemaining,
+        };
+        const latestEl = document.getElementById('ai-member-status-text');
+        if (latestEl) {
+          latestEl.textContent = t('aiStatusMember').replace('{n}', String(result.quotaRemaining));
+        }
+      } else {
+        redeemMsg.className = 'ai-redeem-msg err';
+        redeemMsg.textContent = result.error || t('aiErr');
       }
     };
   }

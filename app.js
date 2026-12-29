@@ -406,7 +406,7 @@ const I18N = {
     aiYou: "我",
     aiBot: "导师",
     aiTutorTag: "韩语口语练习",
-    aiMembershipNote: "导师聊天需要付费会员。AI 额度通过会员购买，和站点学习能量分开。购买尚未接入。",
+    aiMembershipNote: "导师聊天需要付费会员。AI 额度通过会员购买或激活码兑换，和站点学习能量分开。",
     aiPracticeFree: "站内其他练习无需登录或会员，照常可用。",
     aiLoginRequired: "请用真实账号登录后再使用导师。登录/注册入口在页面顶部。",
     aiSignIn: "登录 / 注册",
@@ -431,7 +431,34 @@ const I18N = {
     aiQuotaRemaining: "剩余 AI 额度：{n}",
     aiSignedIn: "已登录。服务器会校验会话和会员状态。",
     aiNotSignedIn: "尚未登录。登录前导师聊天保持锁定。",
-    aiMembershipGap: "购买 / 结账尚未实现。",
+    aiMembershipGap: "购买后凭激活码在下方即时开通会员与 AI 额度。",
+    aiMembershipTitle: "会员与 AI 额度",
+    aiPilotTag: "激活码内测",
+    aiStatusMember: "当前状态：会员（剩余 AI 额度：{n}）",
+    aiStatusFree: "当前状态：未开通会员（剩余 AI 额度：{n}）",
+    aiStatusChecking: "正在查询会员状态...",
+    aiStatusUnavailable: "会员状态暂不可用，请稍后再试。",
+    aiStatusRefresh: "刷新额度",
+    aiPlansHeading: "参考档位（试运行 · 激活码兑换）",
+    aiPlanStarter: "体验包 · ¥9.9",
+    aiPlanStarterDesc: "50 次 AI 陪练额度",
+    aiPlanMonthly: "月卡 · ¥29",
+    aiPlanMonthlyDesc: "200 次 AI 陪练额度 + 学习积分双倍",
+    aiPlanTerm: "学期包 · ¥79",
+    aiPlanTermDesc: "700 次 AI 陪练额度",
+    aiRedeemHeading: "兑换激活码",
+    aiRedeemPlaceholder: "输入激活码（如 DH-XXXX-XXXX-XXXX）",
+    aiRedeemBtn: "立即兑换",
+    aiRedeeming: "兑换中...",
+    aiRedeemSuccess: "兑换成功！已增加 {added} 次 AI 额度，当前剩余 {remaining} 次。",
+    aiRedeemLoginFirst: "请先登录真实账号，再兑换激活码。",
+    aiRedeemInvalid: "激活码格式不正确，应为 DH-XXXX-XXXX-XXXX。",
+    aiRedeemNotFound: "未找到该激活码，请核对后重试。",
+    aiRedeemUsed: "该激活码已被使用。",
+    aiRedeemExpired: "该激活码已过期。",
+    aiRedeemRateLimited: "尝试过于频繁，请稍后再试。",
+    aiDailyCapReached: "今日全站 AI 调用已达防超支上限，请明天再试。",
+    aiOpenMembership: "前往 AI 导师查看会员与兑换",
     aiHistoryLocal: "聊天记录只保存在本机。",
     aiNoFakeReply: "没有生成导师回复。",
     authTitle: "登录 / 注册（可选）",
@@ -906,13 +933,13 @@ const EXTRA_TOPIC_ITEMS = [
 // Existing PERSON_ITEMS default to topic "person" when topic field is missing
 const ALL_ITEMS = PERSON_ITEMS.concat(EXTRA_TOPIC_ITEMS);
 const TOPICS = ['person','vocab','grammar_endings','particle_topic','speech_level','pronunciation'];
-var VOCAB_PACKS_V = '20261229c';
+var VOCAB_PACKS_V = '20261229d';
 var vocabPackData = null;
 var vocabPackItems = [];
 var vocabPackById = {};
 var vocabPackLoading = null;
 var vocabPackModule = null;
-var OPEN_VOCAB_V = '20261229c';
+var OPEN_VOCAB_V = '20261229d';
 var openVocabManifest = null;
 var openVocabModule = null;
 var openVocabLoading = null;
@@ -965,6 +992,8 @@ function apiEndpoint(route) {
 }
 const AI_ENDPOINT = apiEndpoint('chat');
 const TRANSLATE_ENDPOINT = apiEndpoint('translate');
+const REDEEM_ENDPOINT = apiEndpoint('redeem');
+const MEMBERSHIP_ENDPOINT = apiEndpoint('membership');
 
 /**
  * EXAMPLE placeholder model list — REPLACE with server-provided data.
@@ -1399,7 +1428,7 @@ let koVoice = null;
 let voicesReady = false;
 let koAudioEl = null;
 const KO_TTS_RATE = 0.94;
-const KO_AUDIO_V = '20261229c';
+const KO_AUDIO_V = '20261229d';
 const KO_AUDIO_MANIFEST_URL = 'data/audio-manifest.json?v=' + KO_AUDIO_V;
 const KO_AUDIO_CACHE_NAME = 'korean-site-ko-audio-v1';
 const KO_AUDIO_MANIFEST = {};
@@ -5553,6 +5582,12 @@ function aiErrorText(code) {
     quota_exhausted: 'aiQuotaExhausted',
     membership_unconfigured: 'aiMembershipUnconfigured',
     ai_unconfigured: 'aiAiUnconfigured',
+    daily_cap_reached: 'aiDailyCapReached',
+    rate_limited: 'aiRedeemRateLimited',
+    invalid_code: 'aiRedeemInvalid',
+    code_not_found: 'aiRedeemNotFound',
+    code_already_used: 'aiRedeemUsed',
+    code_expired: 'aiRedeemExpired',
     ai_upstream_error: 'aiErr',
     invalid_request: 'aiErr',
     method_not_allowed: 'aiErr',
@@ -5622,6 +5657,97 @@ async function callAI(messages) {
     }
     const quotaRemaining = data && typeof data.quotaRemaining === 'number' ? data.quotaRemaining : null;
     return { ok: true, content: String(content).trim(), quotaRemaining };
+  } catch (e) {
+    return { ok: false, code: 'network_error', error: t('aiErr') };
+  }
+}
+
+const REDEEM_CODE_RE = /^DH-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
+
+function normalizeRedeemCode(raw) {
+  return String(raw || '').trim().toUpperCase().replace(/\s+/g, '');
+}
+
+async function fetchMembershipStatus() {
+  const session = readTutorSession();
+  if (!session) return { ok: false, code: 'login_required' };
+  if (!MEMBERSHIP_ENDPOINT) return { ok: false, code: 'membership_unconfigured' };
+  try {
+    const res = await fetch(MEMBERSHIP_ENDPOINT, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ' + session.accessToken,
+      },
+    });
+    let data = null;
+    try { data = await res.json(); } catch (e) { data = null; }
+    if (!res.ok || !data || typeof data !== 'object') {
+      const code = data && typeof data.code === 'string'
+        ? data.code
+        : (res.status === 401 ? 'login_required' : 'membership_unconfigured');
+      return { ok: false, code, status: res.status };
+    }
+    const isMember = data.isMember === true;
+    const quotaRemaining = typeof data.quotaRemaining === 'number' && Number.isFinite(data.quotaRemaining)
+      ? Math.max(0, Math.floor(data.quotaRemaining))
+      : 0;
+    ensureAiChat();
+    state.aiChat.lastQuotaRemaining = quotaRemaining;
+    return { ok: true, isMember, quotaRemaining };
+  } catch (e) {
+    return { ok: false, code: 'network_error' };
+  }
+}
+
+async function redeemMembershipCode(rawCode) {
+  const session = readTutorSession();
+  if (!session) {
+    return { ok: false, code: 'login_required', error: t('aiRedeemLoginFirst') };
+  }
+  const code = normalizeRedeemCode(rawCode);
+  if (!REDEEM_CODE_RE.test(code)) {
+    return { ok: false, code: 'invalid_code', error: t('aiRedeemInvalid') };
+  }
+  if (!REDEEM_ENDPOINT) {
+    return { ok: false, code: 'membership_unconfigured', error: t('aiMembershipUnconfigured') };
+  }
+  try {
+    const res = await fetch(REDEEM_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'Authorization': 'Bearer ' + session.accessToken,
+      },
+      body: JSON.stringify({ code }),
+    });
+    let data = null;
+    try { data = await res.json(); } catch (e) { data = null; }
+    if (!res.ok || !data || data.ok !== true) {
+      const fallback = res.status === 401 ? 'login_required'
+        : res.status === 404 ? 'code_not_found'
+          : res.status === 409 ? 'code_already_used'
+            : res.status === 410 ? 'code_expired'
+              : res.status === 429 ? 'rate_limited'
+                : res.status === 503 ? 'membership_unconfigured'
+                  : 'invalid_code';
+      const errCode = data && typeof data.code === 'string' ? data.code : fallback;
+      const errMsg = errCode === 'login_required' ? t('aiRedeemLoginFirst') : aiErrorText(errCode);
+      return { ok: false, code: errCode, status: res.status, error: errMsg };
+    }
+    const quotaAdded = typeof data.quotaAdded === 'number' ? data.quotaAdded : 0;
+    const quotaRemaining = typeof data.quotaRemaining === 'number' ? data.quotaRemaining : 0;
+    ensureAiChat();
+    state.aiChat.lastQuotaRemaining = quotaRemaining;
+    saveState();
+    return {
+      ok: true,
+      planId: String(data.planId || ''),
+      quotaAdded,
+      quotaRemaining,
+      message: t('aiRedeemSuccess').replace('{added}', String(quotaAdded)).replace('{remaining}', String(quotaRemaining)),
+    };
   } catch (e) {
     return { ok: false, code: 'network_error', error: t('aiErr') };
   }
@@ -5858,7 +5984,9 @@ function renderAiHelp() {
   const el = document.getElementById('panel-ai-help');
   el.innerHTML =
     '<div class="card"><h2>'+esc(t('aiHelpTitle'))+'</h2>'
-    +'<p>'+esc(t('aboutAiPlan'))+'</p></div>';
+    +'<p>'+esc(t('aboutAiPlan'))+'</p>'
+    +'<p class="muted">'+esc(t('aiMembershipNote'))+'</p>'
+    +'<button type="button" class="btn secondary" data-jump="ai">'+esc(t('aiOpenMembership'))+'</button></div>';
 }
 function renderSiteStatus() {
   const el = document.getElementById('panel-site-status');
@@ -7950,7 +8078,7 @@ function videoDataLoadFailedHTML() {
     + ' <a href="https://krdict.korean.go.kr/" target="_blank" rel="noopener noreferrer">국립국어원 《한국어기초사전》</a>'
     + esc(t('dictCreditAfter'))+'</p></div>';
 }
-const SCENE3D_ASSET_V = '20261229c';
+const SCENE3D_ASSET_V = '20261229d';
 let scene3dController = null;
 let scene3dImportPromise = null;
 let scene3dDataPromise = null;
@@ -8091,7 +8219,7 @@ function renderSentenceLab() {
   };
   if (!sentenceLabLoading) {
     el.innerHTML = '<div class="card"><p class="muted" role="status" aria-live="polite">…</p></div>';
-    sentenceLabLoading = import(siteAsset('sentence-lab.mjs?v=20261229c')).catch(function (e) { sentenceLabLoading = null; throw e; });
+    sentenceLabLoading = import(siteAsset('sentence-lab.mjs?v=20261229d')).catch(function (e) { sentenceLabLoading = null; throw e; });
   }
   sentenceLabLoading.then(function (mod) {
     if (currentPanel !== 'sentence-lab') return;
@@ -8130,7 +8258,7 @@ function renderDialogues() {
   };
   if (!dialoguesLoading) {
     el.innerHTML = '<div class="card"><p class="muted" role="status" aria-live="polite">…</p></div>';
-    dialoguesLoading = import(siteAsset('dialogues-panel.mjs?v=20261229c')).catch(function (e) { dialoguesLoading = null; throw e; });
+    dialoguesLoading = import(siteAsset('dialogues-panel.mjs?v=20261229d')).catch(function (e) { dialoguesLoading = null; throw e; });
   }
   dialoguesLoading.then(function (mod) {
     if (currentPanel !== 'dialogues') return;
@@ -8164,7 +8292,7 @@ function renderSurvivalCards() {
   };
   if (!survivalLoading) {
     el.innerHTML = '<div class="card"><p class="muted" role="status" aria-live="polite">…</p></div>';
-    survivalLoading = import(siteAsset('survival-cards.mjs?v=20261229c')).catch(function (e) { survivalLoading = null; throw e; });
+    survivalLoading = import(siteAsset('survival-cards.mjs?v=20261229d')).catch(function (e) { survivalLoading = null; throw e; });
   }
   survivalLoading.then(function (mod) {
     if (currentPanel !== 'survival-cards') return;
@@ -9354,7 +9482,7 @@ window.__koreanSite = {
   getState: () => state, setState: (s) => { state = s; }, showPanel, markPanelsDirty, isPanelCached, startQuiz, t, tf,
   topikLabel, stageLabel, enabledRegisters, enabledTopics, filterByPracticeTypes, buildQuizQueue, STAGES, REGISTERS, TOPICS, ALL_ITEMS,
   romanizeHangul, translate, renderTranslate, addUtterance,
-  AI_ENDPOINT, TRANSLATE_ENDPOINT, apiEndpointForHost, EXAMPLE_AI_MODELS, callAI, renderAI, filteredAiModels, getSelectedAiModel,
+  AI_ENDPOINT, TRANSLATE_ENDPOINT, REDEEM_ENDPOINT, MEMBERSHIP_ENDPOINT, apiEndpointForHost, EXAMPLE_AI_MODELS, callAI, fetchMembershipStatus, redeemMembershipCode, normalizeRedeemCode, renderAI, filteredAiModels, getSelectedAiModel,
   aiConversationPlainText, saveAiConversation, readTutorSession, aiErrorText, startAiMic, stopAiMic, speakTutorText, aiSttLang, TUTOR_AUTH_STORAGE_KEY, renderAbout, renderFeatures, renderLoginHelp, renderAiHelp, renderSiteStatus, renderDaily, renderFavorites, renderMaterials,
   glossKo, meaningLabel, meaningHTML, buildMeaningChoices, startItemQuiz, ensureHanjaPractice, ensureHanjaBrowseIndex,
   ensureVocabPacks, getVocabPackItems: () => vocabPackItems, ensureOpenVocab,

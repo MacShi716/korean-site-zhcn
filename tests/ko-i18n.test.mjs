@@ -48,8 +48,8 @@ test("ko i18n: every I18N.zh key exists and is non-empty in i18n-ko.js", () => {
 test("ko i18n: ?lang= support is wired in the head pre-boot and app.js, assets bumped", () => {
   const index = read("index.html");
   assert.match(index, /URLSearchParams\(location\.search\)\.get\("lang"\)/);
-  assert.ok(index.includes("?v=20261229c") && index.includes("i18n-ko.js"), "ko pack version");
-  assert.match(index, /app\.js\?v=20261229c/);
+  assert.ok(index.includes("?v=20261229d") && index.includes("i18n-ko.js"), "ko pack version");
+  assert.match(index, /app\.js\?v=20261229d/);
   assert.ok(index.indexOf("URLSearchParams(location.search)") < index.indexOf("</head>"), "pre-boot runs in head before first paint");
   assert.match(read("app.js"), /function readUrlUiLang\(\)/);
 });

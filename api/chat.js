@@ -2,7 +2,7 @@
 
 const { createHash } = require('crypto');
 const { setCors, jsonError, readBody } = require('./lib/http');
-const { rejectIfLimited } = require('./lib/rate-limit');
+const { checkDailyGlobalCap, rejectIfLimited, rejectIfUserLimited } = require('./lib/rate-limit');
 const { hasLLMKey, llmChat, sanitizeProfile } = require('./lib/llm');
 const { buildChatSystem } = require('./lib/chat-prompt');
 const {
@@ -16,8 +16,11 @@ const {
 const MAX_MESSAGE_CHARS = 4000;
 const MAX_MESSAGES = 20;
 const LOCALES = new Set(['zh', 'en', 'ko']);
-const RATE_LIMIT = 15; // requests per minute per client IP, on top of the member quota
+const RATE_LIMIT = 15; // requests per minute per client IP
+const USER_RATE_LIMIT = 10; // requests per minute per authenticated user
 const RATE_WINDOW_MS = 60 * 1000;
+const DEFAULT_DAILY_GLOBAL_CAP = 500;
+const CHAT_MAX_TOKENS = 500;
 
 function headerValue(req, name) {
   const headers = req && req.headers;
@@ -102,6 +105,11 @@ module.exports = async function handler(req, res) {
 
   const meta = { user: userTag(user.id), chars };
 
+  if (rejectIfUserLimited(user.id, res, 'chat', USER_RATE_LIMIT, RATE_WINDOW_MS)) {
+    logRoute(Object.assign({ route: 'chat', status: 429, code: 'rate_limited' }, meta));
+    return undefined;
+  }
+
   let membership = null;
   try {
     membership = await loadMembership(user.id);
@@ -121,6 +129,12 @@ module.exports = async function handler(req, res) {
     return fail(res, 503, 'AI service not configured', 'ai_unconfigured', meta);
   }
 
+  // Anti-overspend safeguard: enforce global daily cap BEFORE consuming user quota.
+  const dailyCap = checkDailyGlobalCap('chat', process.env.AI_DAILY_GLOBAL_CAP || DEFAULT_DAILY_GLOBAL_CAP);
+  if (dailyCap.limited) {
+    return fail(res, 429, 'daily AI cap reached', 'daily_cap_reached', meta);
+  }
+
   let quotaRemaining = null;
   try {
     quotaRemaining = await reserveQuota(user.id);
@@ -136,7 +150,7 @@ module.exports = async function handler(req, res) {
     reply = await llmChat({
       messages,
       system: buildChatSystem({ locale, profile }),
-      maxTokens: 600,
+      maxTokens: CHAT_MAX_TOKENS,
     });
   } catch (error) {
     // The slot was reserved but no reply exists: put it back.
@@ -156,5 +170,8 @@ module.exports = async function handler(req, res) {
 module.exports.MAX_MESSAGE_CHARS = MAX_MESSAGE_CHARS;
 module.exports.MAX_MESSAGES = MAX_MESSAGES;
 module.exports.RATE_LIMIT = RATE_LIMIT;
+module.exports.USER_RATE_LIMIT = USER_RATE_LIMIT;
+module.exports.CHAT_MAX_TOKENS = CHAT_MAX_TOKENS;
+module.exports.DEFAULT_DAILY_GLOBAL_CAP = DEFAULT_DAILY_GLOBAL_CAP;
 module.exports.normalizeMessages = normalizeMessages;
 module.exports.normalizeLocale = normalizeLocale;
