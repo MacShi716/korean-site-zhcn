@@ -1,7 +1,7 @@
 'use strict';
 
 /*
- * CORS and small HTTP helpers for the translation function.
+ * CORS and small HTTP helpers for the serverless API functions.
  * No secrets belong in this file.
  */
 
@@ -34,7 +34,7 @@ function setCors(req, res) {
   const origin = headerValue(req && req.headers, 'origin');
   const allowed = isAllowedOrigin(origin);
   res.setHeader('Vary', 'Origin');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept, Authorization');
   res.setHeader('Access-Control-Max-Age', '86400');
   if (allowed) {
