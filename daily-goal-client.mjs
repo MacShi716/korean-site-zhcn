@@ -163,9 +163,9 @@ function streakHTML() {
 function progressBarHTML(p) {
   const pct = Math.round(p.ratio * 100);
   return (
-    `<div class="session-progress" style="margin-top:8px">` +
-    `<span>${esc(p.completed ? t("dailyGoalDone") : progressLabel(p))}</span>` +
-    `<div class="session-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="${p.target}" aria-valuenow="${p.current}">` +
+    `<div class="session-progress daily-goal-progress" id="daily-goal-progress" style="margin-top:8px">` +
+    `<span>${esc(p.completed ? t("dailyGoalDone") : progressLabel(p))} · ${pct}%</span>` +
+    `<div class="session-progress-track" role="progressbar" aria-label="${esc(progressLabel(p))} · ${pct}%" aria-valuemin="0" aria-valuemax="${p.target}" aria-valuenow="${p.current}">` +
     `<div class="session-progress-fill" style="width:${pct}%"></div></div></div>`
   );
 }

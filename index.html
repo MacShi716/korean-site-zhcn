@@ -21,7 +21,7 @@
     window.__ksUrlUiLang = fromUrl ? q : "";
     if (lang === "ko" || lang === "en") {
       document.documentElement.lang = lang;
-      document.write('<script src="' + files[lang] + '?v=20261229d"><\/script>');
+      document.write('<script src="' + files[lang] + '?v=20261231a"><\/script>');
     } else if (fromUrl) {
       document.documentElement.lang = "zh-CN";
     }
@@ -613,8 +613,14 @@ body.draft-return-open { padding-bottom: 72px; }
 .hangul-syl-cell:hover { background: var(--primary-soft); border-radius: 8px; }
 .hangul-example { margin-top: 6px; font-size: 0.9rem; }
 
+
+/* 顶部加载进度条：只用 transform/opacity，不触发重排 */
+#site-progress-bar { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 9999; pointer-events: none; opacity: 1; transition: opacity .28s ease; }
+#site-progress-bar > span { display: block; height: 100%; width: 100%; transform: scaleX(.2); transform-origin: 0 50%; background: var(--primary, #1a415f); transition: transform .22s ease-out; will-change: transform; }
+#site-progress-bar.is-done { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { #site-progress-bar, #site-progress-bar > span { transition: none; } }
 </style>
-<link rel="stylesheet" href="theme.css?v=20261229d">
+<link rel="stylesheet" href="theme.css?v=20261231a">
 <link rel="stylesheet" href="golden-ratio.css?v=20261209a">
 <link rel="stylesheet" href="scene3d/scene3d.css?v=20261212f">
 <link rel="stylesheet" href="daily-goal.css?v=20261207d">
@@ -623,12 +629,13 @@ body.draft-return-open { padding-bottom: 72px; }
 <link rel="stylesheet" href="topik-mock.css?v=20261209a">
 <link rel="stylesheet" href="ui-feedback.css?v=20261212e">
 <script src="site-nav.js?v=20261212d"></script>
-<script src="theme.js?v=20261229d" defer></script>
+<script src="theme.js?v=20261231a" defer></script>
 <script type="module" src="ui-feedback.mjs?v=20261212e"></script>
-<script type="module" src="daily-goal-client.mjs?v=20261229d"></script>
+<script type="module" src="daily-goal-client.mjs?v=20261231a"></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">跳到正文</a>
+<div id="site-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" aria-hidden="false"><span></span></div>
 <script>if (window.__ksShellFix) { window.__ksShellFix(); }</script>
 <h1 class="seo-h1" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">동행 · Together 中文韩语学习站</h1>
 <div class="app-header">
@@ -713,10 +720,10 @@ body.draft-return-open { padding-bottom: 72px; }
 <script type="module" src="today-learning-loader.mjs?v=20261212a"></script>
 <script type="module" src="topik-mock-loader.mjs?v=20261212e"></script>
 <script defer src="hanja-roots-client.js?v=20261207d"></script>
-<script defer src="grammar-client.js?v=20261229d"></script>
-<script src="app.js?v=20261229d"></script>
+<script defer src="grammar-client.js?v=20261231a"></script>
+<script src="app.js?v=20261231a"></script>
 <script type="module">
-  import { createHangulBasicsPanel } from "./hangul-basics-core.mjs?v=20261229d";
+  import { createHangulBasicsPanel } from "./hangul-basics-core.mjs?v=20261231a";
   window.__hangulBasicsInit = function () {
     const ks = window.__koreanSite;
     const deps = {

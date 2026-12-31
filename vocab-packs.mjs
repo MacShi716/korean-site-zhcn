@@ -129,15 +129,15 @@ const L = {
   zh: { title: "主题词库", intro: "按生活场景分的原创词库：每个词有中文释义、例句和读音，点「测验本词库」可以直接练，答错的会进错题与复习本。",
     summary: "共 {p} 个主题词库 · {w} 个词", all: "全部词库", search: "在当前词库里搜索韩文、中文或英文", count: "{n} 个词", empty: "没有找到匹配的词。",
     quiz: "测验本词库（10 题）", quizTitle: "看韩文，选中文意思", exit: "退出测验", next: "下一题", done: "测验结束", score: "答对 {c} / {n} 题", again: "再来一轮", back: "回到词库",
-    right: "答对了", wrong: "答错了，正确答案：{a}", loading: "正在载入主题词库…", loadFail: "主题词库载入失败，请刷新重试。", prev: "上一页", nextPage: "下一页", page: "第 {n} / {m} 页", packs: "词库列表", q: "第 {i} / {n} 题", licenseNote: "释义和例句为本站原创；词性与词典等级来自国立国语院《韩国语基础词典》，等级不是 TOPIK 官方定级。" },
+    right: "答对了", wrong: "答错了，正确答案：{a}", loading: "正在载入主题词库…", loadFail: "主题词库载入失败，请刷新重试。", prev: "上一页", nextPage: "下一页", page: "第 {n} / {m} 页", packs: "词库列表", q: "第 {i} / {n} 题", bankProgress: "已复习 {r}/{n} · 已掌握 {m} · 第 {p}/{t} 页", licenseNote: "释义和例句为本站原创；词性与词典等级来自国立国语院《韩国语基础词典》，等级不是 TOPIK 官方定级。" },
   en: { title: "Themed word lists", intro: "Original word lists by real-life situation, each with a gloss, an example and pronunciation. Tap Quiz this list to practise; misses go into your mistakes and review.",
     summary: "{p} themed lists · {w} words", all: "All lists", search: "Search Korean, Chinese or English in this list", count: "{n} words", empty: "No matching words.",
     quiz: "Quiz this list (10 questions)", quizTitle: "Pick the meaning of the Korean word", exit: "Exit quiz", next: "Next", done: "Quiz finished", score: "{c} of {n} correct", again: "Another round", back: "Back to the list",
-    right: "Correct", wrong: "Not quite. Answer: {a}", loading: "Loading word lists…", loadFail: "Could not load the word lists. Please refresh.", prev: "Previous", nextPage: "Next", page: "Page {n} / {m}", packs: "Word lists", q: "Question {i} / {n}", licenseNote: "Glosses and examples are original. Part of speech and dictionary level come from the NIKL Basic Korean Dictionary; the level is not an official TOPIK grade." },
+    right: "Correct", wrong: "Not quite. Answer: {a}", loading: "Loading word lists…", loadFail: "Could not load the word lists. Please refresh.", prev: "Previous", nextPage: "Next", page: "Page {n} / {m}", packs: "Word lists", q: "Question {i} / {n}", bankProgress: "Reviewed {r}/{n} · Mastered {m} · Page {p}/{t}", licenseNote: "Glosses and examples are original. Part of speech and dictionary level come from the NIKL Basic Korean Dictionary; the level is not an official TOPIK grade." },
   ko: { title: "주제별 단어장", intro: "생활 장면별로 나눈 단어장입니다. 뜻, 예문, 발음이 있고 '이 단어장 퀴즈'로 바로 연습할 수 있어요. 틀린 단어는 오답 노트와 복습에 들어갑니다.",
     summary: "주제 단어장 {p}개 · 단어 {w}개", all: "전체 단어장", search: "이 단어장에서 한국어, 중국어, 영어 검색", count: "{n}개", empty: "맞는 단어가 없어요.",
     quiz: "이 단어장 퀴즈 (10문제)", quizTitle: "한국어 단어의 뜻 고르기", exit: "퀴즈 나가기", next: "다음 문제", done: "퀴즈 끝", score: "{n}문제 중 {c}개 정답", again: "한 번 더", back: "단어장으로",
-    right: "정답", wrong: "오답. 정답: {a}", loading: "단어장을 불러오는 중…", loadFail: "단어장을 불러오지 못했어요. 새로고침해 주세요.", prev: "이전", nextPage: "다음", page: "{n} / {m} 페이지", packs: "단어장 목록", q: "{i} / {n}번", licenseNote: "뜻풀이와 예문은 직접 쓴 것입니다. 품사와 사전 등급은 국립국어원 한국어기초사전을 따르며 TOPIK 공식 급수가 아닙니다." },
+    right: "정답", wrong: "오답. 정답: {a}", loading: "단어장을 불러오는 중…", loadFail: "단어장을 불러오지 못했어요. 새로고침해 주세요.", prev: "이전", nextPage: "다음", page: "{n} / {m} 페이지", packs: "단어장 목록", q: "{i} / {n}번", bankProgress: "복습 {r}/{n} · 숙달 {m} · {p}/{t} 페이지", licenseNote: "뜻풀이와 예문은 직접 쓴 것입니다. 품사와 사전 등급은 국립국어원 한국어기초사전을 따르며 TOPIK 공식 급수가 아닙니다." },
 };
 const fmt = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => (o && o[k] != null ? o[k] : ""));
 const PACK_DESC = {
@@ -196,6 +196,46 @@ export function mountVocabPacks(host, deps) {
   const stats = packStats(data);
   const lang = () => (deps.uiLang() === "ko" || deps.uiLang() === "en" ? deps.uiLang() : "zh");
   const T = (k, o) => fmt(L[lang()][k], o);
+
+  function reviewMasteryLookup() {
+    const out = {};
+    try {
+      const raw = deps.storage && deps.storage.getItem("korean_site_review_v1");
+      const parsed = raw ? JSON.parse(raw) : null;
+      const items = parsed && parsed.items && typeof parsed.items === "object" ? parsed.items : {};
+      for (const it of Object.values(items)) {
+        if (!it || !it.itemId) continue;
+        const step = Math.max(0, Math.floor(Number(it.step) || 0));
+        const id = String(it.itemId);
+        if (!(id in out) || step > out[id]) out[id] = step;
+      }
+    } catch (e) { /* private mode */ }
+    return out;
+  }
+  function learnProgressHTML(kind, label, done, total, pct) {
+    const p = Math.max(0, Math.min(100, Math.round(pct)));
+    return '<div class="learn-progress" data-progress="' + kind + '">'
+      + '<span class="learn-progress-label">' + esc(label) + '</span>'
+      + '<div class="learn-progress-track" role="progressbar" aria-label="' + esc(label) + '" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + done + '">'
+      + '<span class="learn-progress-fill" style="width:' + p + '%"></span></div>'
+      + '<strong class="learn-progress-pct">' + p + '%</strong></div>';
+  }
+  function quizProgressHTML(qz) {
+    const n = qz.questions.length || 0;
+    const i = Math.min(qz.index + 1, n);
+    const done = Math.min(qz.index + (qz.answered ? 1 : 0), n);
+    return learnProgressHTML("quiz", T("q", { i: i, n: n }), done, n, n ? (done / n) * 100 : 0);
+  }
+  function bankProgressHTML(pool, page, pages) {
+    const m = reviewMasteryLookup();
+    let reviewed = 0, mastered = 0;
+    for (const it of pool) {
+      const id = String(it.id);
+      if (id in m) { reviewed += 1; if (m[id] >= 4) mastered += 1; }
+    }
+    const n = pool.length;
+    return learnProgressHTML("bank", T("bankProgress", { r: reviewed, n: n, m: mastered, p: page, t: pages }), reviewed, n, n ? (reviewed / n) * 100 : 0);
+  }
   const ui = { packId: "all", q: "", page: 1, quiz: null };
   try { const saved = JSON.parse((deps.storage && deps.storage.getItem(VOCAB_PACKS_PREFS_KEY)) || "null"); if (saved && (saved.packId === "all" || data.packs.some((p) => p.id === saved.packId))) ui.packId = saved.packId; } catch (e) { /* ignore */ }
   const savePrefs = () => { try { deps.storage && deps.storage.setItem(VOCAB_PACKS_PREFS_KEY, JSON.stringify({ packId: ui.packId })); } catch (e) { /* private mode */ } };
@@ -212,7 +252,7 @@ export function mountVocabPacks(host, deps) {
     }
     const q = qz.questions[qz.index];
     const it = byId[q.id];
-    let h = '<div class="card vocab-packs" id="vocab-packs-root"><h2>' + esc(T("quizTitle")) + '</h2><p class="muted">' + esc(T("q", { i: qz.index + 1, n: qz.questions.length })) + '</p>'
+    let h = '<div class="card vocab-packs" id="vocab-packs-root"><h2>' + esc(T("quizTitle")) + '</h2>' + quizProgressHTML(qz)
       + '<div class="ko-big">' + esc(it.ko) + '</div><div class="choices" id="vp-choices">';
     q.options.forEach((o, i) => { h += '<button type="button" class="btn secondary choice" data-i="' + i + '"' + (qz.answered ? " disabled" : "") + '>' + esc(o.label) + '</button> '; });
     h += '</div><div id="vp-result" role="status" aria-live="polite"></div><div class="row" style="margin-top:10px">'
@@ -267,7 +307,7 @@ export function mountVocabPacks(host, deps) {
       + '<div class="row"><button type="button" class="btn" id="vp-quiz">' + esc(T("quiz")) + '</button></div>'
       + '<p class="muted" id="vp-count">' + esc(T("count", { n: pool.length })) + (pool.length ? "" : " · " + esc(T("empty"))) + '</p>'
       + '<p class="muted">' + esc(T("licenseNote")) + '</p></div>'
-      + '<div id="vp-cards">' + pager + slice.map((it) => deps.cardHTML(it)).join("") + pager + '</div>';
+      + '<div id="vp-cards">' + bankProgressHTML(pool, ui.page, pages) + pager + slice.map((it) => deps.cardHTML(it)).join("") + pager + '</div>';
     host.querySelectorAll("#vp-chips .chip").forEach((b) => { b.onclick = () => { ui.packId = b.dataset.pack; ui.page = 1; savePrefs(); paint(); }; });
     let searchTimer = null;
     function bindCardsEvents(root) {
@@ -286,7 +326,7 @@ export function mountVocabPacks(host, deps) {
       const slice = pool.slice((ui.page - 1) * PAGE_SIZE, ui.page * PAGE_SIZE);
       const pager = pool.length > PAGE_SIZE ? '<div class="dict-pager"><button type="button" class="btn ghost vp-prev"' + (ui.page <= 1 ? " disabled" : "") + '>' + esc(T("prev")) + '</button><span class="muted">' + esc(T("page", { n: ui.page, m: pages })) + '</span><button type="button" class="btn ghost vp-next-page"' + (ui.page >= pages ? " disabled" : "") + '>' + esc(T("nextPage")) + '</button></div>' : "";
       if (countEl) countEl.textContent = T("count", { n: pool.length }) + (pool.length ? "" : " · " + T("empty"));
-      cardsEl.innerHTML = pager + slice.map((it) => deps.cardHTML(it)).join("") + pager;
+      cardsEl.innerHTML = bankProgressHTML(pool, ui.page, pages) + pager + slice.map((it) => deps.cardHTML(it)).join("") + pager;
       bindCardsEvents(cardsEl);
     }
     const s = host.querySelector("#vp-search");

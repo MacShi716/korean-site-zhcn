@@ -1688,3 +1688,13 @@ button, .btn, .chip, .choice, .choice-opt, .tile, #main-nav :is(button, a) {
     -webkit-backdrop-filter: none;
   }
 }
+
+/* 学习 / 测验 / 词库进度条 */
+.learn-progress { display: flex; align-items: center; gap: 8px; margin: 6px 0 10px; min-width: 0; }
+.learn-progress-label { flex: 0 1 auto; font-size: .82rem; color: var(--muted); min-width: 0; }
+.learn-progress-track { flex: 1 1 80px; min-width: 60px; height: 8px; border-radius: 999px; overflow: hidden; background: color-mix(in srgb, var(--border) 72%, transparent); }
+.learn-progress-fill { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--primary); transition: width .25s ease; }
+.learn-progress-pct { flex: 0 0 auto; font-size: .78rem; color: var(--muted); font-weight: 600; }
+.session-progress-fill { display: block; height: 100%; border-radius: inherit; }
+@media (max-width: 480px) { .learn-progress { flex-wrap: wrap; } .learn-progress-track { flex-basis: 100%; order: 3; } }
+@media (prefers-reduced-motion: reduce) { .learn-progress-fill, .today-bar > span { transition: none; } }

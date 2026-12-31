@@ -46,6 +46,8 @@ const I18N = {
     dailyGoalCustom: "自定义",
     dailyGoalSave: "保存目标",
     dailyGoalProgressQuestions: "{current} / {target} 题",
+    progressPercent: "{p}%",
+    siteProgressLoading: "加载中",
     dailyGoalProgressMinutes: "{current} / {target} 分钟",
     dailyGoalDone: "今日目标已达成",
     dailyGoalStreakCurrent: "当前连续",
@@ -140,6 +142,7 @@ const I18N = {
     todayStepHangul: "字母与读音规则",
     todayStart: "开始",
     todayDoneSteps: "完成 {d}/{t} 步",
+    todayStepsProgress: "已完成 {d}/{t} 步 · {p}%",
     todayStreak: "连续打卡 {n} 天",
     todayGoal: "今日目标",
     todayPlacement: "10 题水平自测",
@@ -717,11 +720,101 @@ const I18N_EN_FALLBACK = {
 /********************
  * 按需加载：英文/韩文界面文案、设置面板、AI 面板不在首屏，第一次用到才拉。
  ********************/
+
+/********************
+ * 顶部加载进度条（#site-progress-bar）：引用计数，支持并发加载
+ ********************/
+var siteProgressState = { active: 1, pct: 20, booted: false, hideTimer: null, trickleTimer: null, safetyTimer: null };
+function siteProgressEl() { return document.getElementById('site-progress-bar'); }
+function siteProgressLabel() {
+  let l = window.__ksUrlUiLang || 'zh';
+  try { if (state && state.uiLang) l = state.uiLang; } catch (e) { /* state not initialised yet */ }
+  return l === 'ko' ? '불러오는 중' : (l === 'en' ? 'Loading' : '加载中');
+}
+function siteProgressPaint() {
+  const el = siteProgressEl();
+  if (!el) return;
+  const pct = Math.max(0, Math.min(100, Math.round(siteProgressState.pct)));
+  const fill = el.firstElementChild;
+  if (fill) fill.style.transform = 'scaleX(' + (pct / 100) + ')';
+  el.setAttribute('aria-valuenow', String(pct));
+  el.setAttribute('aria-label', siteProgressLabel());
+}
+function siteProgressClearTimers() {
+  if (siteProgressState.hideTimer) { clearTimeout(siteProgressState.hideTimer); siteProgressState.hideTimer = null; }
+  if (siteProgressState.trickleTimer) { clearInterval(siteProgressState.trickleTimer); siteProgressState.trickleTimer = null; }
+  if (siteProgressState.safetyTimer) { clearTimeout(siteProgressState.safetyTimer); siteProgressState.safetyTimer = null; }
+}
+function siteProgressTrickle() {
+  if (siteProgressState.trickleTimer) return;
+  siteProgressState.trickleTimer = setInterval(function () {
+    if (siteProgressState.active <= 0) { clearInterval(siteProgressState.trickleTimer); siteProgressState.trickleTimer = null; return; }
+    if (siteProgressState.pct < 90) { siteProgressState.pct += Math.max(0.6, (90 - siteProgressState.pct) * 0.08); siteProgressPaint(); }
+  }, 240);
+}
+function siteProgressStart(label) {
+  const el = siteProgressEl();
+  if (!el) return;
+  siteProgressState.active += 1;
+  if (siteProgressState.hideTimer) { clearTimeout(siteProgressState.hideTimer); siteProgressState.hideTimer = null; }
+  if (siteProgressState.active === 1 && (el.classList.contains('is-done') || siteProgressState.pct >= 100)) siteProgressState.pct = 12;
+  else if (siteProgressState.pct < 12) siteProgressState.pct = 12;
+  el.classList.remove('is-done');
+  el.setAttribute('aria-hidden', 'false');
+  siteProgressPaint();
+  if (label) el.setAttribute('aria-label', label);
+  siteProgressTrickle();
+  if (siteProgressState.safetyTimer) clearTimeout(siteProgressState.safetyTimer);
+  siteProgressState.safetyTimer = setTimeout(function () {
+    siteProgressState.safetyTimer = null;
+    if (siteProgressState.active > 0) { siteProgressState.active = 1; siteProgressDone(); }
+  }, 20000);
+}
+function siteProgressSet(pct) {
+  const n = Number(pct);
+  if (!isFinite(n)) return;
+  siteProgressState.pct = Math.max(siteProgressState.pct, Math.min(99, n));
+  const el = siteProgressEl();
+  if (el) { el.classList.remove('is-done'); el.setAttribute('aria-hidden', 'false'); }
+  siteProgressPaint();
+}
+function siteProgressDone() {
+  const el = siteProgressEl();
+  if (!el) return;
+  if (siteProgressState.active > 0) siteProgressState.active -= 1;
+  if (siteProgressState.active > 0) {
+    if (siteProgressState.pct < 90) siteProgressState.pct += (90 - siteProgressState.pct) * 0.3;
+    siteProgressPaint();
+    return;
+  }
+  if (siteProgressState.trickleTimer) { clearInterval(siteProgressState.trickleTimer); siteProgressState.trickleTimer = null; }
+  if (siteProgressState.safetyTimer) { clearTimeout(siteProgressState.safetyTimer); siteProgressState.safetyTimer = null; }
+  siteProgressState.pct = 100;
+  siteProgressPaint();
+  if (siteProgressState.hideTimer) clearTimeout(siteProgressState.hideTimer);
+  siteProgressState.hideTimer = setTimeout(function () {
+    siteProgressState.hideTimer = null;
+    if (siteProgressState.active > 0) return;
+    el.classList.add('is-done');
+    el.setAttribute('aria-hidden', 'true');
+  }, 260);
+}
+function siteProgressTrack(promise) {
+  siteProgressStart();
+  return Promise.resolve(promise).then(function (v) { siteProgressDone(); return v; }, function (e) { siteProgressDone(); throw e; });
+}
+function siteProgressBootDone() {
+  if (siteProgressState.booted) return;
+  siteProgressState.booted = true;
+  siteProgressDone();
+}
+try { window.__siteProgress = { start: siteProgressStart, set: siteProgressSet, done: siteProgressDone, state: function () { return { active: siteProgressState.active, pct: siteProgressState.pct, booted: siteProgressState.booted }; } }; } catch (e) { /* ignore */ }
 var LAZY_ASSET_V = '20261210a';
 var lazyScriptLoads = {};
 function loadLazyScript(path) {
   const src = path + '?v=' + LAZY_ASSET_V;
   if (!lazyScriptLoads[src]) {
+    siteProgressStart();
     lazyScriptLoads[src] = new Promise(function (resolve, reject) {
       const s = document.createElement('script');
       s.src = src;
@@ -729,7 +822,8 @@ function loadLazyScript(path) {
       s.onload = function () { resolve(); };
       s.onerror = function () { delete lazyScriptLoads[src]; s.remove(); reject(new Error('load failed: ' + path)); };
       document.head.appendChild(s);
-    });
+    }).then(function () { siteProgressDone(); }, function (e) { siteProgressDone(); throw e; });
+    lazyScriptLoads[src].catch(function () {});
   }
   return lazyScriptLoads[src];
 }
@@ -933,13 +1027,13 @@ const EXTRA_TOPIC_ITEMS = [
 // Existing PERSON_ITEMS default to topic "person" when topic field is missing
 const ALL_ITEMS = PERSON_ITEMS.concat(EXTRA_TOPIC_ITEMS);
 const TOPICS = ['person','vocab','grammar_endings','particle_topic','speech_level','pronunciation'];
-var VOCAB_PACKS_V = '20261229d';
+var VOCAB_PACKS_V = '20261231a';
 var vocabPackData = null;
 var vocabPackItems = [];
 var vocabPackById = {};
 var vocabPackLoading = null;
 var vocabPackModule = null;
-var OPEN_VOCAB_V = '20261229d';
+var OPEN_VOCAB_V = '20261231a';
 var openVocabManifest = null;
 var openVocabModule = null;
 var openVocabLoading = null;
@@ -1428,7 +1522,7 @@ let koVoice = null;
 let voicesReady = false;
 let koAudioEl = null;
 const KO_TTS_RATE = 0.94;
-const KO_AUDIO_V = '20261229d';
+const KO_AUDIO_V = '20261231a';
 const KO_AUDIO_MANIFEST_URL = 'data/audio-manifest.json?v=' + KO_AUDIO_V;
 const KO_AUDIO_CACHE_NAME = 'korean-site-ko-audio-v1';
 const KO_AUDIO_MANIFEST = {};
@@ -1504,7 +1598,7 @@ function ensureKoAudioManifest() {
     koAudioManifestLoaded = true;
     return Promise.resolve(KO_AUDIO_MANIFEST);
   }
-  koAudioManifestPromise = fetch(siteAsset(KO_AUDIO_MANIFEST_URL), { credentials: 'same-origin' })
+  koAudioManifestPromise = siteProgressTrack(fetch(siteAsset(KO_AUDIO_MANIFEST_URL), { credentials: 'same-origin' }))
     .then(function (res) {
       if (!res || !res.ok) throw new Error('manifest ' + (res && res.status));
       return res.json();
@@ -2626,6 +2720,18 @@ function isPanelCached(id) {
   return !!(el && el.childElementCount > 0 && panelRenderSig[id] === currentPanelRenderSig());
 }
 function showPanel(id, opts) {
+  const progressPanelSwitch = siteProgressState.booted && id !== 'translate';
+  if (progressPanelSwitch) siteProgressStart();
+  try {
+    return showPanelInner(id, opts);
+  } finally {
+    if (progressPanelSwitch) {
+      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(function () { siteProgressDone(); });
+      else setTimeout(siteProgressDone, 0);
+    }
+  }
+}
+function showPanelInner(id, opts) {
   if (currentPanel === '3d' && id !== '3d') disposeScene3d();
   if (currentPanel === 'survival-cards' && id !== 'survival-cards' && survivalApi && typeof survivalApi.stop === 'function') { try { survivalApi.stop(); } catch (e) { /* ignore */ } }
   if (id === 'translate') { location.replace('translate.html'); return; }
@@ -2746,12 +2852,12 @@ function normalizeDictItem(raw) {
 }
 function loadDictMeta() {
   if (dictMeta) return Promise.resolve(dictMeta);
-  return fetch(dictUrl('meta.json')).then(r => { if (!r.ok) throw new Error('meta '+r.status); return r.json(); }).then(m => { dictMeta = m; return m; });
+  return siteProgressTrack(fetch(dictUrl('meta.json'))).then(r => { if (!r.ok) throw new Error('meta '+r.status); return r.json(); }).then(m => { dictMeta = m; return m; });
 }
 function loadDictIndex() {
   if (dictIndex) return Promise.resolve(dictIndex);
   if (dictIndexLoading) return dictIndexLoading;
-  dictIndexLoading = loadDictMeta().then(() => fetch(dictUrl('index.json'))).then(r => {
+  dictIndexLoading = siteProgressTrack(loadDictMeta().then(() => fetch(dictUrl('index.json')))).then(r => {
     if (!r.ok) throw new Error('index '+r.status);
     return r.json();
   }).then(rows => { dictIndex = rows; return rows; }).catch(e => { dictIndexLoading = null; throw e; });
@@ -2760,7 +2866,7 @@ function loadDictIndex() {
 function loadDictShard(cho) {
   const file = KRDICT_CHO_FILE[cho] || KRDICT_CHO_FILE.etc;
   if (dictShardLoading[file]) return dictShardLoading[file];
-  dictShardLoading[file] = fetch(dictUrl('shards/'+file)).then(r => {
+  dictShardLoading[file] = siteProgressTrack(fetch(dictUrl('shards/'+file))).then(r => {
     if (!r.ok) throw new Error('shard '+file+' '+r.status);
     return r.json();
   }).then(arr => { (arr||[]).forEach(normalizeDictItem); return arr; });
@@ -2863,7 +2969,7 @@ function initKrdict() {
 function ensureVocabPacks() {
   if (vocabPackData) return Promise.resolve(true);
   if (vocabPackLoading) return vocabPackLoading;
-  vocabPackLoading = Promise.all([
+  vocabPackLoading = siteProgressTrack(Promise.all([
     fetchJsonOk(siteAsset('data/vocab-packs/vocab-packs.json?v=' + VOCAB_PACKS_V)),
     import(siteAsset('vocab-packs.mjs?v=' + VOCAB_PACKS_V)).catch(function () { return null; })
   ]).then(function (pair) {
@@ -2876,7 +2982,7 @@ function ensureVocabPacks() {
     vocabPackItems = index.list;
     vocabPackById = index.byId;
     return true;
-  }).catch(function () { vocabPackLoading = null; return false; });
+  }).catch(function () { vocabPackLoading = null; return false; }));
   return vocabPackLoading;
 }
 /** getItem 的补充：复习本/错题里存着主题词库的词（id 以 vp- 开头）时，按需把词库载进来，载完刷新当前页。 */
@@ -2937,7 +3043,7 @@ function mountVocabPacksSection() {
 function ensureOpenVocab() {
   if (openVocabManifest && openVocabModule) return Promise.resolve(true);
   if (openVocabLoading) return openVocabLoading;
-  openVocabLoading = Promise.all([
+  openVocabLoading = siteProgressTrack(Promise.all([
     fetchJsonOk(siteAsset('data/open-vocab/manifest.json?v=' + OPEN_VOCAB_V)),
     import(siteAsset('open-vocab.mjs?v=' + OPEN_VOCAB_V)).catch(function () { return null; })
   ]).then(function (pair) {
@@ -2947,14 +3053,14 @@ function ensureOpenVocab() {
     openVocabManifest = manifest;
     openVocabModule = mod;
     return true;
-  }).catch(function () { openVocabLoading = null; return false; });
+  }).catch(function () { openVocabLoading = null; return false; }));
   return openVocabLoading;
 }
 function loadOpenVocabShard(col) {
   if (!col || !col.id || !col.file) return Promise.resolve(false);
   if (openVocabShards[col.id]) return Promise.resolve(true);
   if (openVocabShardLoading[col.id]) return openVocabShardLoading[col.id];
-  openVocabShardLoading[col.id] = fetchJsonOk(siteAsset(col.file + '?v=' + OPEN_VOCAB_V)).then(function (shard) {
+  openVocabShardLoading[col.id] = siteProgressTrack(fetchJsonOk(siteAsset(col.file + '?v=' + OPEN_VOCAB_V)).then(function (shard) {
     if (!shard || !Array.isArray(shard.items)) { delete openVocabShardLoading[col.id]; return false; }
     openVocabShards[col.id] = shard;
     if (openVocabModule && typeof openVocabModule.toReviewItem === 'function') {
@@ -2963,7 +3069,7 @@ function loadOpenVocabShard(col) {
       });
     }
     return true;
-  }).catch(function () { delete openVocabShardLoading[col.id]; return false; });
+  }).catch(function () { delete openVocabShardLoading[col.id]; return false; }));
   return openVocabShardLoading[col.id];
 }
 function openVocabCollectionForId(id) {
@@ -4839,10 +4945,10 @@ function renderTodayLearning() {
   const pct = Math.round(plan.stepRatio * 100);
   const head = '<div class="today-head">'
     + '<strong class="today-title">📅 '+esc(t('todayTitle'))+'</strong>'
-    + '<span class="today-meta muted">'+esc(tf('todayDoneSteps', { d: plan.doneCount, t: plan.steps.length }))+' · 🔥 '+esc(tf('todayStreak', { n: plan.streak }))+'</span>'
+    + '<span class="today-meta muted">'+esc(tf('todayStepsProgress', { d: plan.doneCount, t: plan.steps.length, p: pct }))+' · 🔥 '+esc(tf('todayStreak', { n: plan.streak }))+'</span>'
     + '<button type="button" class="btn ghost today-toggle" id="today-toggle" aria-expanded="'+(open?'true':'false')+'">'+esc(t(open ? 'todayCollapse' : 'todayExpand'))+'</button>'
     + '</div>'
-    + '<div class="today-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><span style="width:'+pct+'%"></span></div>';
+    + '<div class="today-bar" id="today-steps-progress" role="progressbar" aria-label="'+esc(tf('todayStepsProgress', { d: plan.doneCount, t: plan.steps.length, p: pct }))+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><span style="width:'+pct+'%"></span></div>';
   if (!open) { box.innerHTML = head; bindTodayLearning(box, plan); return; }
   const levelLine = '<p class="today-level muted">'+esc(t('todayLevel'))+uiColon()+'<strong>'+esc(plan.tested ? plan.levelLabelZh : t('todayUntested'))+'</strong> '
     + '<button type="button" class="btn ghost" id="today-placement">'+esc(t(plan.tested ? 'todayRetest' : 'todayPlacement'))+'</button></p>';
@@ -5629,7 +5735,9 @@ async function callAI(messages) {
   }
 
   try {
-    const res = await fetch(AI_ENDPOINT, {
+    siteProgressStart();
+    let res;
+    res = await fetch(AI_ENDPOINT, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -5659,6 +5767,8 @@ async function callAI(messages) {
     return { ok: true, content: String(content).trim(), quotaRemaining };
   } catch (e) {
     return { ok: false, code: 'network_error', error: t('aiErr') };
+  } finally {
+    siteProgressDone();
   }
 }
 
@@ -5712,6 +5822,7 @@ async function redeemMembershipCode(rawCode) {
   if (!REDEEM_ENDPOINT) {
     return { ok: false, code: 'membership_unconfigured', error: t('aiMembershipUnconfigured') };
   }
+  siteProgressStart();
   try {
     const res = await fetch(REDEEM_ENDPOINT, {
       method: 'POST',
@@ -5750,6 +5861,8 @@ async function redeemMembershipCode(rawCode) {
     };
   } catch (e) {
     return { ok: false, code: 'network_error', error: t('aiErr') };
+  } finally {
+    siteProgressDone();
   }
 }
 
@@ -6272,6 +6385,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 function startSite() {
+  siteProgressSet(60);
   try {
     installKoSpeakDelegation();
     window.addEventListener('hanja-roots-ready', function () {
@@ -6286,6 +6400,9 @@ function startSite() {
     document.body.insertAdjacentHTML('afterbegin',
       '<pre style="color:red;padding:12px">Boot error: '+esc(String(e))+'</pre>');
   }
+  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(function () { siteProgressBootDone(); });
+  else setTimeout(siteProgressBootDone, 0);
+  setTimeout(siteProgressBootDone, 4000);
 }
 
 // Expose for tests
@@ -8078,7 +8195,7 @@ function videoDataLoadFailedHTML() {
     + ' <a href="https://krdict.korean.go.kr/" target="_blank" rel="noopener noreferrer">국립국어원 《한국어기초사전》</a>'
     + esc(t('dictCreditAfter'))+'</p></div>';
 }
-const SCENE3D_ASSET_V = '20261229d';
+const SCENE3D_ASSET_V = '20261231a';
 let scene3dController = null;
 let scene3dImportPromise = null;
 let scene3dDataPromise = null;
@@ -8219,7 +8336,7 @@ function renderSentenceLab() {
   };
   if (!sentenceLabLoading) {
     el.innerHTML = '<div class="card"><p class="muted" role="status" aria-live="polite">…</p></div>';
-    sentenceLabLoading = import(siteAsset('sentence-lab.mjs?v=20261229d')).catch(function (e) { sentenceLabLoading = null; throw e; });
+    sentenceLabLoading = import(siteAsset('sentence-lab.mjs?v=20261231a')).catch(function (e) { sentenceLabLoading = null; throw e; });
   }
   sentenceLabLoading.then(function (mod) {
     if (currentPanel !== 'sentence-lab') return;
@@ -8258,7 +8375,7 @@ function renderDialogues() {
   };
   if (!dialoguesLoading) {
     el.innerHTML = '<div class="card"><p class="muted" role="status" aria-live="polite">…</p></div>';
-    dialoguesLoading = import(siteAsset('dialogues-panel.mjs?v=20261229d')).catch(function (e) { dialoguesLoading = null; throw e; });
+    dialoguesLoading = import(siteAsset('dialogues-panel.mjs?v=20261231a')).catch(function (e) { dialoguesLoading = null; throw e; });
   }
   dialoguesLoading.then(function (mod) {
     if (currentPanel !== 'dialogues') return;
@@ -8292,7 +8409,7 @@ function renderSurvivalCards() {
   };
   if (!survivalLoading) {
     el.innerHTML = '<div class="card"><p class="muted" role="status" aria-live="polite">…</p></div>';
-    survivalLoading = import(siteAsset('survival-cards.mjs?v=20261229d')).catch(function (e) { survivalLoading = null; throw e; });
+    survivalLoading = import(siteAsset('survival-cards.mjs?v=20261231a')).catch(function (e) { survivalLoading = null; throw e; });
   }
   survivalLoading.then(function (mod) {
     if (currentPanel !== 'survival-cards') return;
@@ -8637,10 +8754,10 @@ function progressHTML() {
   const total = session.total || 0;
   const done = session.done || 0;
   const pct = total ? Math.round((done / total) * 100) : 0;
-  return '<div class="session-progress"><span>'+esc(t('sessionProgress'))+'</span>'
-    + '<div class="session-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+done+'">'
+  return '<div class="session-progress" id="practice-quiz-progress"><span>'+esc(t('sessionProgress'))+'</span>'
+    + '<div class="session-progress-track" role="progressbar" aria-label="'+esc(t('sessionProgress'))+'" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+done+'">'
     + '<div class="session-progress-fill" style="width:'+pct+'%"></div></div>'
-    + '<strong>'+done+' / '+total+'</strong></div>';
+    + '<strong>'+done+' / '+total+'</strong><span class="session-progress-pct">'+pct+'%</span></div>';
 }
 function countLineHTML(mode) {
   // Question totals live in the progress bar only; this line is kept for load errors.
