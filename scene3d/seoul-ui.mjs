@@ -82,7 +82,7 @@ export function createSeoulUI(mount, api, opts = {}) {
   overlay.className = "seoul3d-overlay";
   overlay.hidden = true;
   overlay.innerHTML = '<div id="seoul3d-card" class="seoul3d-card" role="dialog" aria-modal="true" aria-labelledby="seoul3d-card-title" tabindex="-1">'
-    + '<div class="seoul3d-card-head"><h3 id="seoul3d-card-title"></h3><button type="button" id="seoul3d-card-close" class="seoul3d-close" aria-label="' + esc(L("close")) + '">✕</button></div>'
+    + '<div class="seoul3d-card-head"><h3 id="seoul3d-card-title"></h3><button type="button" id="seoul3d-card-close" class="seoul3d-close site-exit-dialog-btn" data-exit="1" aria-label="' + esc(L("close")) + '">' + esc(L("close")) + "</button></div>"
     + '<p class="muted seoul3d-favcount" id="seoul3d-favcount"></p><ol class="seoul3d-phrases" id="seoul3d-phrases"></ol></div>';
   (mount.querySelector(".scene3d-shell") || mount).appendChild(overlay);
   const card = overlay.querySelector("#seoul3d-card");

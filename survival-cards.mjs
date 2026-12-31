@@ -16,7 +16,7 @@ const L = {
     all: "全部", favs: "只看收藏", search: "搜索中文、韩文或关键词", searchLabel: "搜索卡片", filters: "分类筛选",
     count: "共 {n} 张", empty: "没有找到匹配的卡片，换个关键词试试。", emptyFavs: "还没有收藏，点卡片上的「☆ 收藏置顶」就会出现在这里。",
     show: "全屏展示", play: "朗读 (1.0x)", slow: "慢速 (0.75x)", fav: "☆ 收藏置顶", unfav: "★ 已收藏", pinned: "已置顶", copy: "复制", copyAria: "复制韩语和中文", copied: "已复制韩语和中文", copyFail: "复制失败，请长按文字手动复制", favAdded: "已收藏并置顶", favRemoved: "已取消收藏",
-    pron: "读音", tip: "小贴士", prev: "上一张", next: "下一张", close: "关闭", showTo: "请看这句话 · 이 문장을 봐 주세요",
+    pron: "读音", tip: "小贴士", prev: "上一张", next: "下一张", close: "退出", showTo: "请看这句话 · 이 문장을 봐 주세요",
     silent: "我现在不方便开声音（无声模式）", silentOn: "无声模式已开启：不会播放声音，直接把大字韩文给对方看就行。",
     noVoice: "这台设备没有可用的韩语朗读语音，已自动切到无声模式：把大字韩文给对方看就行。",
     cached: "已离线缓存 · 共 {n} 张，断网也能直接看", offline: "当前使用离线缓存（{t} 保存）· 共 {n} 张", noCache: "已加载 {n} 张（浏览器不允许本地缓存，断网后无法查看）",
@@ -25,7 +25,7 @@ const L = {
     all: "전체", favs: "즐겨찾기만", search: "중국어, 한국어, 키워드 검색", searchLabel: "카드 검색", filters: "분류",
     count: "{n}장", empty: "맞는 카드가 없어요. 다른 키워드로 찾아보세요.", emptyFavs: "즐겨찾기한 카드가 없어요. 카드의 '☆ 즐겨찾기'를 눌러 보세요.",
     show: "크게 보기", play: "읽기 (1.0x)", slow: "천천히 (0.75x)", fav: "☆ 즐겨찾기", unfav: "★ 즐겨찾기됨", pinned: "고정됨", copy: "복사", copyAria: "한국어와 중국어 복사", copied: "한국어와 중국어를 복사했어요", copyFail: "복사하지 못했어요. 길게 눌러 직접 복사해 주세요", favAdded: "즐겨찾기에 고정했어요", favRemoved: "즐겨찾기를 해제했어요",
-    pron: "발음", tip: "팁", prev: "이전", next: "다음", close: "닫기", showTo: "이 문장을 봐 주세요",
+    pron: "발음", tip: "팁", prev: "이전", next: "다음", close: "나가기", showTo: "이 문장을 봐 주세요",
     silent: "지금 소리를 켤 수 없어요 (무음 모드)", silentOn: "무음 모드: 소리 없이 큰 글씨로 보여 주세요.",
     noVoice: "이 기기에는 한국어 음성이 없어 무음 모드로 바꿨어요. 큰 글씨로 보여 주세요.",
     cached: "오프라인 저장됨 · {n}장, 인터넷 없이도 볼 수 있어요", offline: "오프라인 저장본 사용 중 ({t} 저장) · {n}장", noCache: "{n}장 불러옴 (브라우저가 로컬 저장을 막아 오프라인에서는 볼 수 없어요)",
@@ -34,7 +34,7 @@ const L = {
     all: "All", favs: "Favorites only", search: "Search Chinese, Korean or keywords", searchLabel: "Search cards", filters: "Categories",
     count: "{n} cards", empty: "No matching cards. Try another keyword.", emptyFavs: "No favorites yet. Tap \"☆ Pin\" on a card.",
     show: "Full screen", play: "Read (1.0x)", slow: "Slow (0.75x)", fav: "☆ Pin", unfav: "★ Pinned", pinned: "Pinned", copy: "Copy", copyAria: "Copy Korean and Chinese", copied: "Copied Korean and Chinese", copyFail: "Copy failed. Long-press the text to copy it", favAdded: "Pinned to top", favRemoved: "Removed from favorites",
-    pron: "Pronunciation", tip: "Tip", prev: "Previous", next: "Next", close: "Close", showTo: "Please read this · 이 문장을 봐 주세요",
+    pron: "Pronunciation", tip: "Tip", prev: "Previous", next: "Next", close: "Exit", showTo: "Please read this · 이 문장을 봐 주세요",
     silent: "I can't play sound right now (silent mode)", silentOn: "Silent mode: no audio. Just show the large Korean text.",
     noVoice: "No Korean voice on this device, so silent mode is on. Just show the large Korean text.",
     cached: "Saved offline · {n} cards, works without internet", offline: "Using offline copy (saved {t}) · {n} cards", noCache: "{n} cards loaded (this browser blocks local storage, so they won't work offline)",
@@ -308,7 +308,7 @@ export function mountSurvivalCards(el, deps = {}) {
     const n = st.list.length;
     return '<div class="sc-overlay-inner">'
       + '<div class="sc-ov-top"><span class="sc-ov-pos" aria-live="polite">' + esc(tx("position", { i: st.idx + 1, n })) + " · " + esc(catTitle(c.category)) + "</span>"
-      + '<button type="button" class="btn sc-ov-close" id="sc-ov-close">✕ ' + esc(tx("close")) + "</button></div>"
+      + '<button type="button" class="btn sc-ov-close site-exit-dialog-btn" id="sc-ov-close" data-exit="1">' + esc(tx("close")) + "</button></div>"
       + '<p class="sc-ov-hint" id="sc-ov-title">' + esc(tx("showTo")) + "</p>"
       + '<p class="sc-ov-ko" lang="ko" data-card="' + esc(c.id) + '">' + esc(c.ko) + "</p>"
       + '<p class="sc-ov-zh">' + zhTag() + '<span' + zhAttr() + '>' + esc(c.zh) + "</span></p>"

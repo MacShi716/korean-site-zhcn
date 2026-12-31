@@ -155,7 +155,7 @@ const I18N = {
     placementNeedAll: "还有题没选",
     placementResult: "答对 {c}/{t} 题",
     placementGo: "按推荐开始",
-    placementClose: "关闭",
+    placementClose: "退出",
     importModeLabel: "导入方式",
     importModeMerge: "智能合并（推荐，不丢本机记录）",
     importModeOverwrite: "完全覆盖本机记录",
@@ -5036,6 +5036,9 @@ function openPlacement() {
   wrap.setAttribute('aria-labelledby', 'placement-title');
   document.body.appendChild(wrap);
   wrap.addEventListener('click', function (ev) { if (ev.target === wrap) closePlacement(); });
+  wrap.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' || ev.key === 'Esc') { ev.preventDefault(); closePlacement(); }
+  });
   paintPlacement();
 }
 function closePlacement() {
@@ -5048,7 +5051,7 @@ function paintPlacement() {
   if (!api || !wrap || !placementState) return;
   const qs = api.PLACEMENT_QUESTIONS;
   let h = '<div class="card today-modal-card"><div class="row space"><h2 id="placement-title">'+esc(t('placementTitle'))+'</h2>'
-    + '<button type="button" class="btn ghost" id="placement-close">'+esc(t('placementClose'))+'</button></div>';
+    + '<button type="button" class="btn site-exit-dialog-btn" id="placement-close" data-exit="1">'+esc(t('placementClose'))+'</button></div>';
   if (placementState.result) {
     const r = placementState.result;
     h += '<p class="placement-score"><strong>'+esc(tf('placementResult', { c: r.correct, t: r.total }))+'</strong></p>'
@@ -9614,7 +9617,9 @@ window.__koreanSite = {
   collectProgressExtras, writeProgressExtra, PROGRESS_EXTRA_KEYS,
   videoStudy, ensureVideoStudyMeta, renderVideo, renderReview, reviewDueCount,
   renderScene3d, disposeScene3d, ensureScene3dModule, SCENE3D_ASSET_V,
-  recordPanelAnswer, markResume, readResume, goResume, RESUME_KEY
+  recordPanelAnswer, markResume, readResume, goResume, RESUME_KEY,
+  endSession, getCurrentPanel: function () { return currentPanel; }, getQuiz: function () { return quiz; },
+  get session() { return session; }
 };
 window.addEventListener('mistake-review-ready', function () {
   if (typeof renderNav === 'function') renderNav();

@@ -229,6 +229,7 @@ function renderExam() {
       <div class="topik-mock-toolbar">
         <div><span class="muted">${esc(tmT("timerLabel"))}:</span> <span class="topik-mock-timer" data-timer-display>${formatTimerDisplay(timer?.leftSec ?? 0)}</span></div>
         <div class="muted">${esc(tmTf("examProgress", { n: currentIndex + 1, total: items.length }))}</div>
+        <button type="button" class="btn secondary" id="topik-mock-exit" data-exit="1">${esc(tmT("exitExam"))}</button>
         <button type="button" class="btn secondary" id="topik-mock-submit">${esc(tmT("submitExam"))}</button>
       </div>
       ${activeSession.shortened ? `<p class="topik-mock-shortened">${esc(tmT("shortenedLabel"))}</p>` : ""}
@@ -374,6 +375,9 @@ function bindExam() {
     else flagged.add(currentIndex);
     renderExam();
   });
+  mountEl.querySelector("#topik-mock-exit")?.addEventListener("click", () => {
+    exitTopikExam();
+  });
   mountEl.querySelector("#topik-mock-submit")?.addEventListener("click", () => {
     if (confirm(tmT("confirmSubmit"))) submitExam(false);
   });
@@ -463,6 +467,7 @@ function renderReview() {
         <p><strong>${esc(tmTf("totalScore", { score: lastResult.total }))}</strong></p>
         <p>${esc(tmTf("estimatedLevel", { level: levelLabel }))}</p>
         <button type="button" class="btn block" id="topik-mock-back">${esc(tmT("backToSetup"))}</button>
+        <button type="button" class="btn secondary block" id="topik-mock-exit" data-exit="1">${esc(tmT("exitExam"))}</button>
       </div>
       ${wrongBlocks ? `<div class="card"><h3>${esc(tmT("reviewWrong"))}</h3>${wrongBlocks}</div>` : ""}
       ${writingBlocks}
@@ -474,6 +479,28 @@ function renderReview() {
     destroyTimer();
     render();
   });
+  mountEl.querySelector("#topik-mock-exit")?.addEventListener("click", () => {
+    exitTopikExam();
+  });
+}
+
+export function exitTopikExam() {
+  if (!mountEl || (phase !== "exam" && phase !== "review")) return false;
+  destroyTimer();
+  activeSession = null;
+  lastResult = null;
+  answers = {};
+  writingTexts = {};
+  writingSelf = {};
+  flagged.clear();
+  autoSubmitMsg = "";
+  phase = "setup";
+  render();
+  return true;
+}
+
+export function topikMockPhase() {
+  return phase;
 }
 
 export function mountTopikMock(el) {
