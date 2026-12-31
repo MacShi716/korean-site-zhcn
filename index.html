@@ -621,6 +621,7 @@ body.draft-return-open { padding-bottom: 72px; }
 @media (prefers-reduced-motion: reduce) { #site-progress-bar, #site-progress-bar > span { transition: none; } }
 </style>
 <link rel="stylesheet" href="theme.css?v=20261231a">
+<link rel="stylesheet" href="exit-control.css?v=20261231a">
 <link rel="stylesheet" href="golden-ratio.css?v=20261209a">
 <link rel="stylesheet" href="scene3d/scene3d.css?v=20261212f">
 <link rel="stylesheet" href="daily-goal.css?v=20261207d">
@@ -643,6 +644,7 @@ body.draft-return-open { padding-bottom: 72px; }
     <button type="button" class="nav-toggle" id="nav-toggle" aria-label="打开菜单" aria-expanded="false">☰</button>
     <div class="brand"><span id="brand-name">당신과 동행</span> <small id="brand-sub">v0.1</small></div>
     <div class="header-actions">
+      <button type="button" class="site-exit-btn" id="site-exit-btn" aria-label="退出" title="退出 (Esc)">退出</button>
       <button type="button" class="auth-top-btn" id="auth-top-btn">登录 / 注册</button>
     </div>
   </div>
@@ -718,10 +720,11 @@ body.draft-return-open { padding-bottom: 72px; }
 <script type="module" src="hanja-roots-browse-search-loader.mjs?v=20261207d"></script>
 <script type="module" src="mistake-review-loader.mjs?v=20261212a"></script>
 <script type="module" src="today-learning-loader.mjs?v=20261212a"></script>
-<script type="module" src="topik-mock-loader.mjs?v=20261212e"></script>
+<script type="module" src="topik-mock-loader.mjs?v=20261231a"></script>
 <script defer src="hanja-roots-client.js?v=20261207d"></script>
 <script defer src="grammar-client.js?v=20261231a"></script>
 <script src="app.js?v=20261231a"></script>
+<script src="exit-control.js?v=20261231a"></script>
 <script type="module">
   import { createHangulBasicsPanel } from "./hangul-basics-core.mjs?v=20261231a";
   window.__hangulBasicsInit = function () {

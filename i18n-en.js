@@ -536,7 +536,7 @@ window.__I18N_EN = {
     todayPlacement: "10-question level check", todayRetest: "Retake check", todayExpand: "Expand", todayCollapse: "Collapse",
     placementTitle: "10-question level check", placementHint: "An original 2-minute check. Results stay on this device.",
     placementSubmit: "See my result", placementNeedAll: "Some questions are unanswered", placementResult: "{c}/{t} correct",
-    placementGo: "Start here", placementClose: "Close",
+    placementGo: "Start here", placementClose: "Exit",
     importModeLabel: "Import mode", importModeMerge: "Smart merge (keeps local records)", importModeOverwrite: "Replace local records",
     importMerged: "Merged: {n} new, all {k} local records kept", importOverwriteConfirm: "Replace this device's learning records with the file?",
     hangulRomaToggle: "Romanization",

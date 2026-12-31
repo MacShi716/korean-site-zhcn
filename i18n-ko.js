@@ -533,7 +533,7 @@ window.__I18N_KO = {
     todayPlacement: "10문항 레벨 테스트", todayRetest: "다시 테스트", todayExpand: "펼치기", todayCollapse: "접기",
     placementTitle: "10문항 레벨 테스트", placementHint: "자체 제작 2분 테스트입니다. 결과는 이 기기에만 저장됩니다.",
     placementSubmit: "결과 보기", placementNeedAll: "아직 고르지 않은 문항이 있습니다", placementResult: "{t}문항 중 {c}개 정답",
-    placementGo: "추천대로 시작", placementClose: "닫기",
+    placementGo: "추천대로 시작", placementClose: "나가기",
     importModeLabel: "가져오기 방식", importModeMerge: "스마트 병합(기기 기록 유지)", importModeOverwrite: "기기 기록 덮어쓰기",
     importMerged: "병합 완료: 새 기록 {n}개, 기존 {k}개 유지", importOverwriteConfirm: "파일로 이 기기의 학습 기록을 덮어쓸까요?",
     hangulRomaToggle: "로마자",

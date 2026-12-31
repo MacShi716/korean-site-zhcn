@@ -181,6 +181,7 @@ test("video panel cues survive load races, stream errors, header gloss toggles, 
 
   await t.test("new zh users still see Korean cue lines when global showKO is false", async () => {
     await page.open(`${site.origin}/index.html?panel=video`);
+    assert.equal(await waitCueRows(page), 25);
     const visible = await page.evaluate(`(() => {
       const state = window.__koreanSite.getState();
       state.showKO = false;

@@ -1274,7 +1274,7 @@ html[data-theme="dark"] {
   --action-dx: 0px;
   --action-dy: 0px;
 }
-body :is(button, [role="button"]):not(.theme-switch):not(#ui-lang-seg button) {
+body :is(button, [role="button"]):not(.theme-switch):not(#ui-lang-seg button):not(.site-exit-btn) {
   position: relative;
   isolation: isolate;
   background: var(--action-surface) !important;
@@ -1303,7 +1303,7 @@ body :is(button, [role="button"]):not(.theme-switch):not(#ui-lang-seg button)::b
   transition: opacity .18s ease;
 }
 html[data-theme="dark"] body :is(button, [role="button"]):not(.theme-switch):not(#ui-lang-seg button)::before { background: linear-gradient(225deg, transparent 10%, var(--action-rim) 80%); }
-body :is(button, [role="button"]):not(.theme-switch):not(#ui-lang-seg button):is(:hover, :focus-visible, :active, .active, .selected, [aria-pressed="true"], .btn:not(.secondary):not(.ghost)):not(:disabled):not([aria-disabled="true"]) {
+body :is(button, [role="button"]):not(.theme-switch):not(#ui-lang-seg button):not(.site-exit-btn):is(:hover, :focus-visible, :active, .active, .selected, [aria-pressed="true"], .btn:not(.secondary):not(.ghost)):not(:disabled):not([aria-disabled="true"]) {
   background: var(--action-lit) !important;
   color: var(--action-lit-ink) !important;
   border-color: color-mix(in srgb, var(--action-rim) 60%, transparent) !important;
@@ -1372,7 +1372,7 @@ body.auth-page #auth-app :is(#auth-wechat, #auth-qq, #auth-kakao, #auth-sms-requ
 .auth-page .auth-topbar { gap:20px; padding:4px 8px; }
 @media (hover: none) {
   /* No sticky :hover paint on phones; pressed/selected/focus remain intentional. */
-  body :is(button, [role="button"]):not(.theme-switch):not(#ui-lang-seg button):where(:hover):not(:focus-visible):not(:active):not(.active):not(.selected):not([aria-pressed="true"]):not(.btn:not(.secondary):not(.ghost)):not(:disabled) {
+  body :is(button, [role="button"]):not(.theme-switch):not(#ui-lang-seg button):not(.site-exit-btn):where(:hover):not(:focus-visible):not(:active):not(.active):not(.selected):not([aria-pressed="true"]):not(.btn:not(.secondary):not(.ghost)):not(:disabled) {
     background: var(--action-surface) !important;
     border-color: var(--action-border) !important;
     box-shadow: inset 0 1px 0 var(--action-highlight), 0 2px 5px rgba(15,24,32,.07) !important;
@@ -1639,6 +1639,7 @@ body :is(.practice-scroll, .practice-row) :is(button, [role="button"]):not(.them
 @media (max-width: 860px), (pointer: coarse) {
   .nav-toggle,
   .auth-top-btn,
+  .site-exit-btn,
   .back-link,
   #panel-practice :is(.btn, .chip, .choice-opt, .tile),
   .panel :is(.speak-btn, .gloss-speak) {
@@ -1646,6 +1647,7 @@ body :is(.practice-scroll, .practice-row) :is(button, [role="button"]):not(.them
   }
   .nav-toggle::after,
   .auth-top-btn::after,
+  .site-exit-btn::after,
   .back-link::after,
   #panel-practice :is(.btn, .chip, .choice-opt, .tile)::after,
   .panel :is(.speak-btn, .gloss-speak)::after {
