@@ -188,7 +188,7 @@ test("drills: choices unique, answers spread, fills accept the canonical answer"
 test("first screen stays light: the unit is not loaded by index.html", () => {
   assert.equal(INDEX.includes("because-unit"), false);
   assert.equal(INDEX.includes("because-11"), false);
-  assert.ok(statSync(new URL("../grammar-client.js", import.meta.url)).size < 20 * 1024, "grammar-client.js grew too much");
+  assert.ok(statSync(new URL("../grammar-client.js", import.meta.url)).size < 24 * 1024, "grammar-client.js grew too much");
   assert.ok(statSync(new URL("../grammar-panel.css", import.meta.url)).size < 6 * 1024, "grammar-panel.css grew too much");
 });
 

@@ -7,12 +7,12 @@ import {
   jamoChar,
 } from "./hangul-syllable.mjs";
 import { buildSeoulStreet } from "./seoul-street.mjs?v=20261212f";
-import { createSeoulUI } from "./seoul-ui.mjs?v=20261229d";
+import { createSeoulUI } from "./seoul-ui.mjs?v=20261231a";
 import {
   SEOUL3D_LANDMARKS, SEOUL3D_OVERVIEW, getLandmark, lerpView, rayBoxDistance, readLightMode, writeLightMode,
 } from "./seoul-data.mjs";
 
-export { createSeoulUI } from "./seoul-ui.mjs?v=20261229d";
+export { createSeoulUI } from "./seoul-ui.mjs?v=20261231a";
 export * from "./seoul-data.mjs";
 
 /** 先用一次性画布探测 WebGL，避免 three.js 在不支持的环境里打 console.error。 */

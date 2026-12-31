@@ -37,6 +37,7 @@ const L = {
     speak: "朗读",
     quizTitle: "开源词库小测验",
     q: "第 {i} / {n} 题",
+    bankProgress: "已复习 {r}/{n} · 已掌握 {m} · 第 {p}/{t} 页",
     right: "答对了！",
     wrong: "再记一下：正确答案是「{a}」",
     next: "下一题",
@@ -77,6 +78,7 @@ const L = {
     speak: "Speak",
     quizTitle: "Open Vocabulary Quiz",
     q: "Question {i} / {n}",
+    bankProgress: "Reviewed {r}/{n} · Mastered {m} · Page {p}/{t}",
     right: "Correct!",
     wrong: "Answer: {a}",
     next: "Next",
@@ -117,6 +119,7 @@ const L = {
     speak: "발음",
     quizTitle: "오픈소스 어휘 퀴즈",
     q: "{i} / {n}번 문제",
+    bankProgress: "복습 {r}/{n} · 숙달 {m} · {p}/{t} 페이지",
     right: "정답입니다!",
     wrong: "정답은 「{a}」입니다.",
     next: "다음 문제",
@@ -336,6 +339,46 @@ export function mountOpenVocab(host, deps) {
   const totalCount = collections.reduce((s, c) => s + (c.count || 0), 0);
   const lang = () => (deps.uiLang && (deps.uiLang() === "ko" || deps.uiLang() === "en") ? deps.uiLang() : "zh");
   const T = (k, o) => fmt(L[lang()][k], o);
+
+  function reviewMasteryLookup() {
+    const out = {};
+    try {
+      const raw = deps.storage && deps.storage.getItem("korean_site_review_v1");
+      const parsed = raw ? JSON.parse(raw) : null;
+      const items = parsed && parsed.items && typeof parsed.items === "object" ? parsed.items : {};
+      for (const it of Object.values(items)) {
+        if (!it || !it.itemId) continue;
+        const step = Math.max(0, Math.floor(Number(it.step) || 0));
+        const id = String(it.itemId);
+        if (!(id in out) || step > out[id]) out[id] = step;
+      }
+    } catch (e) { /* private mode */ }
+    return out;
+  }
+  function learnProgressHTML(kind, label, done, total, pct) {
+    const p = Math.max(0, Math.min(100, Math.round(pct)));
+    return '<div class="learn-progress" data-progress="' + kind + '">'
+      + '<span class="learn-progress-label">' + esc(label) + '</span>'
+      + '<div class="learn-progress-track" role="progressbar" aria-label="' + esc(label) + '" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + done + '">'
+      + '<span class="learn-progress-fill" style="width:' + p + '%"></span></div>'
+      + '<strong class="learn-progress-pct">' + p + '%</strong></div>';
+  }
+  function quizProgressHTML(qz) {
+    const n = qz.questions.length || 0;
+    const i = Math.min(qz.index + 1, n);
+    const done = Math.min(qz.index + (qz.answered ? 1 : 0), n);
+    return learnProgressHTML("quiz", T("q", { i: i, n: n }), done, n, n ? (done / n) * 100 : 0);
+  }
+  function bankProgressHTML(pool, page, pages) {
+    const m = reviewMasteryLookup();
+    let reviewed = 0, mastered = 0;
+    for (const it of pool) {
+      const id = String(it.id);
+      if (id in m) { reviewed += 1; if (m[id] >= 4) mastered += 1; }
+    }
+    const n = pool.length;
+    return learnProgressHTML("bank", T("bankProgress", { r: reviewed, n: n, m: mastered, p: page, t: pages }), reviewed, n, n ? (reviewed / n) * 100 : 0);
+  }
   const metaPack = () => (lang() === "ko" ? KO_META : lang() === "en" ? EN_META : null);
   const metaTitle = (m, short) => {
     if (!m) return "";
@@ -501,7 +544,7 @@ export function mountOpenVocab(host, deps) {
     const it = q.item;
     const reviewIt = toReviewItem(it, col.id);
     let h = '<div class="card open-vocab" id="open-vocab-root"><h2>' + esc(T("quizTitle")) + ' · ' + esc(metaTitle(col, true)) + '</h2>'
-      + '<p class="muted">' + esc(T("q", { i: qz.index + 1, n: qz.questions.length })) + '</p>'
+      + quizProgressHTML(qz)
       + '<div class="row" style="align-items:center;gap:10px;margin:8px 0">'
       + '<div class="ko-big" style="margin:0">' + esc(reviewIt.ko) + '</div>'
       + '<button type="button" class="btn ghost ov-speak" data-ko="' + esc(it.ko) + '">🔊 ' + esc(T("speak")) + '</button>'
@@ -607,7 +650,7 @@ export function mountOpenVocab(host, deps) {
           ? '<div class="row"><button type="button" class="btn" id="ov-quiz">' + esc(T("quiz")) + '</button></div>'
           : '')
         + '<p class="muted" id="ov-count">' + esc(T("count", { n: pool.length })) + (pool.length ? "" : " · " + esc(T("empty"))) + '</p>';
-      cardsHtml = '<div id="ov-cards">' + pager + slice.map((it) => renderCard(it, col)).join("") + pager + '</div>';
+      cardsHtml = '<div id="ov-cards">' + bankProgressHTML(pool, ui.page, pages) + pager + slice.map((it) => renderCard(it, col)).join("") + pager + '</div>';
     }
 
     host.innerHTML =
@@ -678,7 +721,7 @@ export function mountOpenVocab(host, deps) {
           + '</div>'
         : "";
       if (countEl) countEl.textContent = T("count", { n: pool.length }) + (pool.length ? "" : " · " + T("empty"));
-      cardsEl.innerHTML = pager + slice.map((it) => renderCard(it, c)).join("") + pager;
+      cardsEl.innerHTML = bankProgressHTML(pool, ui.page, pages) + pager + slice.map((it) => renderCard(it, c)).join("") + pager;
       bindCardsEvents(cardsEl);
     }
     const s = host.querySelector("#ov-search");

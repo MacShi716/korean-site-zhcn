@@ -5,7 +5,7 @@
 .today-title { font-size: 1rem; }
 .today-meta { font-size: 0.85rem; flex: 1 1 auto; }
 .today-toggle { padding: 4px 10px; min-height: 0; font-size: 0.85rem; }
-.today-bar { height: 6px; border-radius: 999px; background: var(--primary-soft); overflow: hidden; margin-top: 8px; }
+.today-bar { height: 8px; border-radius: 999px; background: var(--primary-soft); overflow: hidden; margin-top: 8px; }
 .today-bar > span { display: block; height: 100%; background: var(--primary); border-radius: inherit; transition: width .3s ease; }
 .today-level { margin: 10px 0 6px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .today-level .btn { padding: 4px 10px; min-height: 0; font-size: 0.85rem; }
