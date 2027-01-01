@@ -112,8 +112,8 @@ test("seoul3d: static checks — local three.js only, instancing/merging, dispos
   assert.match(panel, /visibilitychange/);
   const index = read("index.html");
   assert.equal(/scene3d-panel|seoul-|vendor\/three/.test(index), false, "home page never preloads 3D code");
-  assert.match(read("app.js"), /SCENE3D_ASSET_V = '20261231a'/);
-  assert.match(index, /app\.js\?v=20261231a/);
+  assert.match(read("app.js"), /SCENE3D_ASSET_V = '20270101a'/);
+  assert.match(index, /app\.js\?v=20270101a/);
 });
 
 /* ---------- 浏览器端到端 ---------- */
@@ -359,5 +359,5 @@ test("seoul3d e2e: home cold start loads no 3D code or three.js", async (t) => {
   await sleep(600);
   const res = await c.evaluate("performance.getEntriesByType('resource').map((e) => e.name).filter((n) => /scene3d-panel|seoul-|vendor\\/three/.test(n))");
   assert.deepEqual(res, []);
-  if (BASE) assert.match(await c.evaluate("document.documentElement.outerHTML"), /app\.js\?v=20261231a/, "live site serves the new version");
+  if (BASE) assert.match(await c.evaluate("document.documentElement.outerHTML"), /app\.js\?v=20270101a/, "live site serves the new version");
 });

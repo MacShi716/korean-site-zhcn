@@ -21,7 +21,7 @@
     window.__ksUrlUiLang = fromUrl ? q : "";
     if (lang === "ko" || lang === "en") {
       document.documentElement.lang = lang;
-      document.write('<script src="' + files[lang] + '?v=20261231a"><\/script>');
+      document.write('<script src="' + files[lang] + '?v=20270101a"><\/script>');
     } else if (fromUrl) {
       document.documentElement.lang = "zh-CN";
     }
@@ -461,6 +461,22 @@ body { padding-bottom: 0; }
 .tr-mic.mic-unsupported { opacity: .72; }
 .ai-msg.system .ai-msg-actions { justify-content: center; }
 #ai-session-notice { margin-bottom: 8px; }
+.ai-compare-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 10px; }
+@media (min-width: 720px) { .ai-compare-grid { grid-template-columns: 1fr 1fr; } }
+.ai-compare-col { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); }
+.ai-compare-col.member { border-color: var(--primary); }
+.ai-compare-col h4 { margin: 0 0 6px; font-size: .88rem; }
+.ai-compare-col ul { margin: 0; padding-left: 18px; font-size: .82rem; color: var(--muted); display: grid; gap: 4px; }
+.ai-demo-card { margin-bottom: 10px; }
+.ai-demo-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.ai-demo-box { display: grid; gap: 8px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); font-size: .86rem; }
+.ai-demo-row { display: grid; gap: 3px; }
+.ai-demo-label { font-size: .74rem; font-weight: 600; color: var(--muted); }
+.ai-demo-reply { white-space: pre-line; line-height: 1.5; }
+.ai-lock-banner { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 8px 10px; margin-bottom: 8px; border-radius: 10px; border: 1px solid var(--primary); background: var(--primary-soft); font-size: .82rem; }
+.ai-lock-banner .btn { padding: 5px 10px; min-height: 0; font-size: .8rem; }
+.ai-member-card.highlight { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 10px; }
+
 @media (min-width: 900px) {
   .ai-layout { display: grid; grid-template-columns: 320px 1fr; gap: 14px; align-items: start; }
   .ai-filter-panel { position: sticky; top: 70px; max-height: calc(100vh - 90px); overflow: auto; }
@@ -620,8 +636,8 @@ body.draft-return-open { padding-bottom: 72px; }
 #site-progress-bar.is-done { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { #site-progress-bar, #site-progress-bar > span { transition: none; } }
 </style>
-<link rel="stylesheet" href="theme.css?v=20261231a">
-<link rel="stylesheet" href="exit-control.css?v=20261231a">
+<link rel="stylesheet" href="theme.css?v=20270101a">
+<link rel="stylesheet" href="exit-control.css?v=20270101a">
 <link rel="stylesheet" href="golden-ratio.css?v=20261209a">
 <link rel="stylesheet" href="scene3d/scene3d.css?v=20261212f">
 <link rel="stylesheet" href="daily-goal.css?v=20261207d">
@@ -630,9 +646,9 @@ body.draft-return-open { padding-bottom: 72px; }
 <link rel="stylesheet" href="topik-mock.css?v=20261209a">
 <link rel="stylesheet" href="ui-feedback.css?v=20261212e">
 <script src="site-nav.js?v=20261212d"></script>
-<script src="theme.js?v=20261231a" defer></script>
+<script src="theme.js?v=20270101a" defer></script>
 <script type="module" src="ui-feedback.mjs?v=20261212e"></script>
-<script type="module" src="daily-goal-client.mjs?v=20261231a"></script>
+<script type="module" src="daily-goal-client.mjs?v=20270101a"></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">跳到正文</a>
@@ -720,13 +736,13 @@ body.draft-return-open { padding-bottom: 72px; }
 <script type="module" src="hanja-roots-browse-search-loader.mjs?v=20261207d"></script>
 <script type="module" src="mistake-review-loader.mjs?v=20261212a"></script>
 <script type="module" src="today-learning-loader.mjs?v=20261212a"></script>
-<script type="module" src="topik-mock-loader.mjs?v=20261231a"></script>
+<script type="module" src="topik-mock-loader.mjs?v=20270101a"></script>
 <script defer src="hanja-roots-client.js?v=20261207d"></script>
-<script defer src="grammar-client.js?v=20261231a"></script>
-<script src="app.js?v=20261231a"></script>
-<script src="exit-control.js?v=20261231a"></script>
+<script defer src="grammar-client.js?v=20270101a"></script>
+<script src="app.js?v=20270101a"></script>
+<script src="exit-control.js?v=20270101a"></script>
 <script type="module">
-  import { createHangulBasicsPanel } from "./hangul-basics-core.mjs?v=20261231a";
+  import { createHangulBasicsPanel } from "./hangul-basics-core.mjs?v=20270101a";
   window.__hangulBasicsInit = function () {
     const ks = window.__koreanSite;
     const deps = {

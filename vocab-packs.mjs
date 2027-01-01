@@ -244,6 +244,9 @@ export function mountVocabPacks(host, deps) {
   function paintQuiz() {
     const qz = ui.quiz;
     if (qz.index >= qz.questions.length) {
+      if (qz.questions.length > 0 && qz.correct === qz.questions.length && window.__koreanSite && window.__koreanSite.recordRetentionEvent) {
+        window.__koreanSite.recordRetentionEvent("quiz_perfect");
+      }
       host.innerHTML = '<div class="card vocab-packs" id="vocab-packs-root"><h2>' + esc(T("done")) + '</h2><p>' + esc(T("score", { c: qz.correct, n: qz.questions.length })) + '</p>'
         + '<div class="row"><button type="button" class="btn" id="vp-again">' + esc(T("again")) + '</button> <button type="button" class="btn secondary" id="vp-back">' + esc(T("back")) + '</button></div></div>';
       host.querySelector("#vp-again").onclick = () => startQuiz();

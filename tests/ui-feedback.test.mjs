@@ -75,11 +75,11 @@ test("wiring: loaded on all pages with a cache version, panels call it, CSS has 
   const index = read("index.html");
   assert.match(index, /ui-feedback\.css\?v=20261212e/);
   assert.match(index, /<script type="module" src="ui-feedback\.mjs\?v=20261212e">/);
-  assert.match(index, /app\.js\?v=20261231a/);
+  assert.match(index, /app\.js\?v=20270101a/);
   assert.match(index, /id="toast" role="status" aria-live="polite"/);
   for (const f of ["translate.html", "nebula.html"]) { assert.match(read(f), /ui-feedback\.mjs\?v=20261212e/, f); assert.match(read(f), /ui-feedback\.css\?v=20261212e/, f); }
   const app = read("app.js");
-  assert.match(app, /sentence-lab\.mjs\?v=20261231a/); assert.match(app, /dialogues-panel\.mjs\?v=20261231a/); assert.match(app, /survival-cards\.mjs\?v=20261231a/);
+  assert.match(app, /sentence-lab\.mjs\?v=20270101a/); assert.match(app, /dialogues-panel\.mjs\?v=20270101a/); assert.match(app, /survival-cards\.mjs\?v=20270101a/);
   assert.ok((app.match(/kbFx\(/g) || []).length >= 15, "practice / quiz / review / panel answers wired");
   assert.match(read("sentence-lab.mjs"), /koreanSiteFeedback/);
   assert.match(read("dialogues-panel.mjs"), /koreanSiteFeedback/);
