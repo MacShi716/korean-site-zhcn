@@ -1,0 +1,513 @@
+/* beautify-2027.css — 韩语学习站界面质感与转化美化 (2027-01-01)
+   Loaded last. Pure CSS, no remote fonts/icons/CDN. Does not touch .theme-switch* or #ui-lang-seg.
+   Tokens: 2 surfaces + 1 steel brand accent (+ warm streak accent used only for streak/milestone). */
+
+:root {
+  --bz-r-in: 12px;
+  --bz-r-mid: 18px;
+  --bz-r-out: 29px;
+  --bz-pad: 18px;
+  --bz-ease: cubic-bezier(.22, 1, .36, 1);
+  --bz-dur: 180ms;
+}
+html:not([data-theme="dark"]) {
+  --bz-paper: #fbf8f3;
+  --bz-paper-2: #f4efe6;
+  --bz-line: #e6dfd3;
+  --bz-warm: #9a4a12;
+  --bz-warm-soft: #fbeedd;
+  --bz-warm-line: #efd3b0;
+  --bz-card-shadow:
+    0 1px 1px rgba(58, 42, 20, .04),
+    0 2px 4px rgba(58, 42, 20, .04),
+    0 8px 20px -8px rgba(58, 42, 20, .10);
+  --bz-lift-shadow:
+    0 1px 2px rgba(58, 42, 20, .05),
+    0 6px 12px -4px rgba(58, 42, 20, .08),
+    0 18px 36px -14px rgba(26, 65, 95, .18);
+  --bz-ring: transparent;
+}
+html[data-theme="dark"] {
+  --bz-paper: #161619;
+  --bz-paper-2: #1d1d21;
+  --bz-line: #2c2c31;
+  --bz-warm: #f2b27a;
+  --bz-warm-soft: rgba(242, 178, 122, .12);
+  --bz-warm-line: rgba(242, 178, 122, .34);
+  --bz-card-shadow:
+    0 0 0 1px rgba(255, 255, 255, .045),
+    0 1px 2px rgba(0, 0, 0, .45),
+    0 10px 24px -12px rgba(0, 0, 0, .6);
+  --bz-lift-shadow:
+    0 0 0 1px rgba(158, 192, 220, .16),
+    0 2px 4px rgba(0, 0, 0, .5),
+    0 20px 40px -16px rgba(0, 0, 0, .7);
+  --bz-ring: rgba(255, 255, 255, .05);
+}
+
+/* ---------- Surfaces: warm paper layers, concentric radii ---------- */
+.main .card,
+.main .ai-filter-panel,
+.main .ai-chat-card {
+  border-radius: var(--bz-r-mid);
+  corner-shape: squircle;
+  box-shadow: var(--bz-card-shadow);
+  border-color: var(--bz-line);
+}
+html:not([data-theme="dark"]) .main .card,
+html:not([data-theme="dark"]) .main .ai-filter-panel,
+html:not([data-theme="dark"]) .main .ai-chat-card {
+  background: var(--bz-paper);
+}
+.main .card { padding: var(--bz-pad); }
+.main .card h2,
+.main .card h3,
+.today-title,
+.ai-member-head h4 {
+  text-wrap: balance;
+}
+.main .card > p,
+.main .muted { text-wrap: pretty; }
+.main .badge {
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+.today-meta, .today-goal, .learn-progress-pct, .learn-progress-label,
+.session-progress, .goal-progress-label, .practice-countline {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Home / practice: 今日学习 ritual card ---------- */
+.main .card.today-learning {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--bz-r-mid);
+  padding: 16px var(--bz-pad);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--primary) 7%, var(--bz-paper)), var(--bz-paper) 62%);
+  box-shadow: var(--bz-lift-shadow);
+}
+.main .card.today-learning::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--primary), color-mix(in srgb, var(--primary) 55%, var(--bz-warm)));
+}
+.today-head { gap: 10px 12px; }
+.today-title {
+  font-size: 1.0625rem;
+  letter-spacing: -.005em;
+}
+.today-meta {
+  font-size: .875rem;
+  color: var(--muted);
+}
+.today-bar {
+  height: 10px;
+  margin-top: 12px;
+  background: color-mix(in srgb, var(--primary) 12%, var(--bz-paper-2));
+  box-shadow: inset 0 1px 2px rgba(3, 7, 18, .06);
+}
+.today-bar > span {
+  background: linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 70%, var(--bz-warm)));
+  transition: width 280ms var(--bz-ease);
+}
+.today-level { margin: 14px 0 8px; }
+.today-steps { gap: 10px; margin-top: 8px; }
+.today-step {
+  border-radius: var(--bz-r-in);
+  corner-shape: squircle;
+  padding: 10px 12px;
+  background: var(--bz-paper);
+  border-color: var(--bz-line);
+  transition: border-color var(--bz-dur) var(--bz-ease), box-shadow var(--bz-dur) var(--bz-ease);
+}
+html[data-theme="dark"] .today-step { background: var(--bz-paper-2); }
+.today-step.done {
+  background: color-mix(in srgb, var(--ok) 9%, var(--bz-paper));
+}
+.today-step-no {
+  width: 29px; height: 29px; flex-basis: 29px;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+.today-goal {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--bz-line);
+  font-size: .875rem;
+}
+#today-toggle.today-toggle, .today-level .btn, .today-go.btn { min-height: 44px; }
+
+/* Daily goal card (settings / home slot) */
+.main .card.daily-goal-card {
+  background: linear-gradient(135deg, var(--bz-warm-soft), var(--bz-paper) 70%);
+}
+.daily-goal-card .goal-streak-row strong { color: var(--bz-warm); }
+.daily-goal-cal-cell { font-variant-numeric: tabular-nums; border-radius: 8px; }
+
+/* Session + learning progress bars */
+.session-progress-track, .learn-progress-track {
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.session-progress-fill, .learn-progress-fill {
+  background: linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 68%, var(--bz-warm)));
+  transition: width 280ms var(--bz-ease);
+}
+.learn-progress-pct { font-size: .8125rem; }
+
+/* ---------- Practice: focused question, clear option states ---------- */
+.main .card.practice-toolbar {
+  background: color-mix(in srgb, var(--bz-paper) 70%, var(--bg));
+}
+.main .card.practice-question {
+  border-radius: var(--bz-r-mid);
+  padding: calc(var(--bz-pad) * 1.272);
+  box-shadow: var(--bz-lift-shadow);
+  border-color: color-mix(in srgb, var(--primary) 16%, var(--bz-line));
+}
+.practice-question .choices { gap: 10px; margin-top: 14px; }
+.practice-question :is(.choice, .choice-opt) {
+  min-height: 48px;
+  border-radius: var(--bz-r-in);
+  corner-shape: squircle;
+  transition: border-color var(--bz-dur) var(--bz-ease), box-shadow var(--bz-dur) var(--bz-ease), transform 120ms var(--bz-ease);
+}
+.practice-question :is(.choice, .choice-opt):hover:not(:disabled) {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 40%, transparent), 0 4px 12px -6px color-mix(in srgb, var(--primary) 35%, transparent) !important;
+}
+.practice-question :is(.choice, .choice-opt).selected {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 70%, transparent) !important;
+}
+.practice-question :is(.choice, .choice-opt).correct {
+  box-shadow: inset 4px 0 0 var(--ok) !important;
+}
+.practice-question :is(.choice, .choice-opt).wrong {
+  box-shadow: inset 4px 0 0 var(--danger) !important;
+}
+.practice-question .row > .btn#choice-check { min-height: 44px; }
+
+/* ---------- Browse: scannable filters, layered word cards ---------- */
+#panel-browse > .card,
+#panel-browse .vocab-packs,
+#panel-browse .open-vocab { border-radius: var(--bz-r-mid); }
+#browse-cat-nav .chip-row { gap: 8px; }
+#panel-browse .chip-row .chip,
+#panel-browse .filters select { min-height: 44px; }
+#panel-browse .filters {
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--bz-r-in);
+  background: var(--bz-paper-2);
+  border: 1px solid var(--bz-line);
+}
+#panel-browse .filters select { border-radius: 10px; }
+#browse-core-cards > .card,
+#panel-browse .ov-card {
+  position: relative;
+  padding: 16px var(--bz-pad);
+  border-radius: var(--bz-r-mid);
+  corner-shape: squircle;
+  transition: box-shadow var(--bz-dur) var(--bz-ease), border-color var(--bz-dur) var(--bz-ease);
+}
+#browse-core-cards > .card:hover,
+#panel-browse .ov-card:hover {
+  border-color: color-mix(in srgb, var(--primary) 28%, var(--bz-line));
+  box-shadow: var(--bz-lift-shadow);
+}
+#browse-core-cards .ko-big,
+#panel-browse .ov-card .ko-big {
+  font-size: 1.618rem;
+  line-height: 1.272;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+#browse-core-cards .badge,
+#panel-browse .ov-card .badge {
+  font-size: .75rem;
+  padding: 3px 9px;
+}
+#panel-browse .ov-speak { min-height: 44px; }
+#panel-browse .reveal-mask { border-radius: var(--bz-r-in); }
+
+/* ---------- AI tutor & membership ---------- */
+.ai-layout { gap: 18px; }
+@media (min-width: 900px) {
+  .ai-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr); gap: 22px; }
+}
+.main .ai-filter-panel, .main .ai-chat-card { padding: var(--bz-pad); }
+.ai-guide-list {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: bz-guide;
+  font-size: .875rem;
+}
+.ai-guide-list li {
+  counter-increment: bz-guide;
+  position: relative;
+  padding-left: 34px;
+  margin: 8px 0;
+  min-height: 26px;
+  color: var(--ink);
+}
+.ai-guide-list li::before {
+  content: counter(bz-guide);
+  position: absolute;
+  left: 0; top: 0;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: .75rem; font-weight: 700;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+.ai-gate-box { border-top-color: var(--bz-line); }
+.ai-notice {
+  border-radius: var(--bz-r-in);
+}
+#ai-login-btn { min-height: 46px; font-weight: 700; }
+.ai-member-card {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--bz-line));
+  border-radius: var(--bz-r-mid);
+  corner-shape: squircle;
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--primary) 8%, var(--bz-paper)), var(--bz-paper) 58%);
+  box-shadow: var(--bz-card-shadow);
+}
+.ai-member-head h4 { font-size: 1rem; }
+.ai-member-head .badge,
+.ai-filter-head .badge {
+  background: var(--bz-warm-soft);
+  color: var(--bz-warm);
+  border: 1px solid var(--bz-warm-line);
+}
+.ai-plans { gap: 8px; margin: 8px 0 12px; }
+.ai-plan-item {
+  position: relative;
+  padding: 10px 12px 10px 14px;
+  border-radius: var(--bz-r-in);
+  corner-shape: squircle;
+  border-color: var(--bz-line);
+  background: var(--bz-paper);
+  font-size: .8125rem;
+  box-shadow: 0 1px 1px rgba(3, 7, 18, .03);
+}
+html[data-theme="dark"] .ai-plan-item { background: var(--bz-paper-2); }
+.ai-plan-item::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 10px; bottom: 10px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: color-mix(in srgb, var(--primary) 55%, transparent);
+}
+.ai-plan-item strong { font-size: .9375rem; margin-bottom: 2px; }
+.ai-plan-item span { line-height: 1.5; }
+.ai-redeem-row input, .ai-redeem-row button { min-height: 44px; border-radius: var(--bz-r-in); }
+.ai-redeem-row button { font-weight: 700; }
+.ai-msgs {
+  border-radius: var(--bz-r-in);
+  background:
+    radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--primary) 5%, transparent), transparent 60%),
+    var(--bz-paper-2);
+  border: 1px solid var(--bz-line);
+  padding: 14px;
+}
+.ai-msg {
+  border-radius: var(--bz-r-mid);
+  corner-shape: squircle;
+  line-height: 1.618;
+  box-shadow: 0 1px 2px rgba(3, 7, 18, .05);
+}
+.ai-msg.assistant { background: var(--bz-paper); }
+html[data-theme="dark"] .ai-msg.assistant { background: #1f1f23; }
+.ai-empty { padding: 36px 16px; line-height: 1.618; }
+.ai-chat-toolbar :is(.btn, select), .ai-chat-toolbar .seg button { min-height: 44px; }
+.ai-compose textarea { border-radius: var(--bz-r-in); }
+
+/* ---------- Press feedback & motion ---------- */
+:is(.btn, .choice, .chip, .chip-row > button, .nav button, .nav a.nav-link, .dlg-opt, .sc-btn, .seg > button):active:not(:disabled) {
+  transform: scale(.965);
+}
+.main .card, .today-step, .ai-plan-item { transition: box-shadow var(--bz-dur) var(--bz-ease), border-color var(--bz-dur) var(--bz-ease); }
+
+@media (max-width: 640px) {
+  .main .card { padding: 14px; }
+  .main .card.practice-question { padding: 16px; }
+  #browse-core-cards .ko-big, #panel-browse .ov-card .ko-big { font-size: 1.42rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .today-bar > span, .session-progress-fill, .learn-progress-fill,
+  .today-step, .main .card, .ai-plan-item,
+  #browse-core-cards > .card, #panel-browse .ov-card,
+  .practice-question :is(.choice, .choice-opt) { transition: none !important; }
+  :is(.btn, .choice, .chip, .chip-row > button, .nav button, .nav a.nav-link, .dlg-opt, .sc-btn, .seg > button):active:not(:disabled) { transform: none; }
+}
+
+
+/* Content controls on the home/practice, browse and AI pages reach 44px. The language capsule keeps its geometry. */
+#meaning-toggles .chip,
+#panel-practice .practice-toolbar .btn,
+#panel-practice .practice-question .chip.gloss-speak,
+#panel-browse .chip.gloss-speak,
+#panel-browse .dict-pager .btn,
+#panel-browse .btn.vp-prev, #panel-browse .btn.vp-next-page,
+#panel-browse .btn.ov-prev, #panel-browse .btn.ov-next-page,
+#panel-browse summary {
+  min-height: 44px;
+}
+#panel-browse summary { display: flex; align-items: center; }
+
+/* ---------- Retention loop from #56: 7-day check-in, milestones, quick continue ---------- */
+.ret-wrap { border-top-color: var(--bz-line); gap: 14px; margin-top: 14px; padding-top: 14px; }
+.ret-row-head { font-size: .9375rem; }
+.ret-row-head strong { letter-spacing: -.005em; }
+.ret-row-head .muted, #retention-streak-summary, #retention-milestones-count { font-variant-numeric: tabular-nums; font-size: .8125rem; }
+#retention-streak-summary {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--bz-warm-soft);
+  color: var(--bz-warm);
+  border: 1px solid var(--bz-warm-line);
+  font-weight: 600;
+}
+.ret-days { gap: 6px; }
+.ret-day {
+  min-height: 52px;
+  border-radius: var(--bz-r-in);
+  corner-shape: squircle;
+  background: var(--bz-paper);
+  border-color: var(--bz-line);
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme="dark"] .ret-day { background: var(--bz-paper-2); }
+.ret-day-wd { font-size: .75rem; }
+.ret-day-dot { font-size: .9375rem; }
+.ret-day.today {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+.ret-day.checked {
+  background: color-mix(in srgb, var(--ok) 12%, var(--bz-paper));
+  border-color: color-mix(in srgb, var(--ok) 60%, var(--bz-line));
+}
+.ret-ms-list { gap: 8px; }
+.ret-ms-chip {
+  min-height: 32px;
+  padding: 5px 11px;
+  font-size: .8125rem;
+  background: var(--bz-paper);
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--muted) 40%, var(--bz-line));
+  color: var(--muted);
+  opacity: 1;
+}
+html[data-theme="dark"] .ret-ms-chip { background: var(--bz-paper-2); }
+.ret-ms-chip.unlocked {
+  border-style: solid;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bz-warm) 10%, var(--bz-paper)), var(--bz-warm-soft));
+  border-color: var(--bz-warm-line);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(58, 42, 20, .08);
+}
+.ret-action-btn.btn, .ret-due-btn, .ask-ai-btn.btn { min-height: 44px; }
+.ret-actions { gap: 10px; }
+.card-ai-foot { border-top-color: var(--bz-line); }
+
+/* ---------- AI compare + demo showcase from #56 ---------- */
+#ai-compare-card h3, .ai-demo-card h3 { text-wrap: balance; }
+.ai-compare-grid { gap: 12px; }
+@media (min-width: 720px) {
+  .ai-compare-grid { grid-template-columns: 1fr 1.272fr; }
+}
+.ai-compare-col {
+  position: relative;
+  padding: 14px 16px;
+  border-radius: var(--bz-r-in);
+  corner-shape: squircle;
+  background: var(--bz-paper-2);
+  border-color: var(--bz-line);
+}
+.ai-compare-col h4 { font-size: .9375rem; }
+.ai-compare-col ul { font-size: .875rem; gap: 6px; line-height: 1.5; color: var(--ink); }
+.ai-compare-col.member {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--bz-line));
+  background: linear-gradient(160deg, color-mix(in srgb, var(--primary) 9%, var(--bz-paper)), var(--bz-paper) 65%);
+  box-shadow: var(--bz-lift-shadow);
+}
+.ai-compare-col.member h4 { color: var(--primary); }
+.ai-demo-card .badge {
+  background: var(--bz-warm-soft);
+  color: var(--bz-warm);
+  border: 1px solid var(--bz-warm-line);
+}
+.ai-demo-tabs { gap: 8px; margin: 12px 0; }
+.ai-demo-tabs .chip { min-height: 44px; }
+.ai-demo-box {
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--bz-r-in);
+  corner-shape: squircle;
+  background:
+    radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--primary) 5%, transparent), transparent 60%),
+    var(--bz-paper-2);
+  border-color: var(--bz-line);
+  font-size: .9375rem;
+}
+.ai-demo-row { gap: 4px; max-width: min(88%, 560px); }
+.ai-demo-label { font-size: .75rem; letter-spacing: .01em; }
+.ai-demo-row:has(#ai-demo-input) { justify-self: end; text-align: left; }
+.ai-demo-row:has(#ai-demo-input) .ai-demo-label { text-align: right; }
+#ai-demo-input {
+  padding: 10px 14px;
+  border-radius: var(--bz-r-mid) var(--bz-r-mid) 4px var(--bz-r-mid);
+  background: var(--primary);
+  color: var(--btn-primary-ink);
+  line-height: 1.5;
+}
+.ai-demo-row:has(#ai-demo-output) { justify-self: start; }
+#ai-demo-output {
+  padding: 12px 14px;
+  border-radius: var(--bz-r-mid) var(--bz-r-mid) var(--bz-r-mid) 4px;
+  background: var(--bz-paper);
+  border: 1px solid var(--bz-line);
+  color: var(--ink);
+  line-height: 1.618;
+  box-shadow: 0 1px 2px rgba(3, 7, 18, .05);
+}
+html[data-theme="dark"] #ai-demo-output { background: #1f1f23; }
+.ai-lock-banner {
+  padding: 10px 12px;
+  border-radius: var(--bz-r-in);
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--bz-line));
+  font-size: .875rem;
+}
+.ai-lock-banner .btn { min-height: 44px; padding: 6px 14px; font-weight: 700; }
+.ai-member-card.highlight { outline-offset: 3px; border-radius: var(--bz-r-mid); }
+
+/* Desktop: header controls reach a 44px box. Mobile keeps the original box because
+   tests/sentence-dictation-a11y expects the ::after hit-area expansion above the auth button,
+   and the mobile ::after already extends the hit area to 44px. */
+@media (min-width: 769px) {
+  body .header-actions .site-exit-btn,
+  body .header-actions .auth-top-btn { min-height: 44px; }
+}
+
+/* Small phones: keep the first question and the check button above the fold
+   (tests/first-screen, tests/theme-visual at 375x667). Mobile hit areas are already
+   expanded to 44px by the existing ::after rules in theme.css. */
+@media (max-width: 480px) {
+  .main .card { padding: 12px; }
+  .main .card.practice-question { padding: 12px 14px; }
+  .practice-question .choices { gap: 8px; margin-top: 10px; }
+  .practice-question :is(.choice, .choice-opt) { min-height: 44px; }
+  #meaning-toggles .chip,
+  #panel-practice .practice-toolbar .btn { min-height: 0; }
+  .practice-question .row > .btn#choice-check { min-height: 40px; }
+}
