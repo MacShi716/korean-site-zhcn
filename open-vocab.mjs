@@ -459,6 +459,12 @@ export function mountOpenVocab(host, deps) {
   function renderCard(it, col) {
     const speakBtn = (text, label) =>
       '<button type="button" class="btn ghost ov-speak" data-ko="' + esc(text) + '" aria-label="' + esc(T("speak") + " " + text) + '" style="padding:4px 10px;font-size:0.85em">🔊 ' + esc(label || T("speak")) + '</button>';
+    const askAiBtn = (koText, meaningText) => {
+      const api = window.__koreanSite;
+      const label = api && api.t ? api.t("askAiMemberBtn") : "Ask AI Tutor (Member)";
+      const prompt = api && api.askAiPromptForWord ? api.askAiPromptForWord(koText, meaningText || "") : String(koText || "");
+      return prompt ? '<button type="button" class="btn ghost ask-ai-btn" data-ask-ai="' + esc(prompt) + '">✨ ' + esc(label) + '</button>' : "";
+    };
 
     if (col.id === "tatoeba-ko-zh") {
       const catMeta = (col.categories || []).find((c) => c.id === it.cat);
@@ -473,6 +479,7 @@ export function mountOpenVocab(host, deps) {
         + (catMeta ? '<span class="badge">' + esc(metaTitle(catMeta)) + '</span>' : '')
         + '<span class="muted" style="font-size:0.85em">' + esc(T("author", { a: it.koAuthor })) + ' · ' + esc(T("translator", { a: it.zhAuthor })) + '</span>'
         + '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" class="muted" style="font-size:0.85em;text-decoration:underline">' + esc(T("tatoLink", { id: it.koId })) + '</a>'
+        + askAiBtn(it.ko, it.zh)
         + '</div></div>';
     }
 
@@ -488,7 +495,7 @@ export function mountOpenVocab(host, deps) {
         + '<div class="row" style="gap:6px">' + speakBtn(it.ko, it.ko) + speakBtn(it.sinoKo, it.sinoKo) + '</div>'
         + '</div>'
         + '<div style="margin-top:6px">' + zhGloss(it.zh) + '</div>'
-        + (it.pos ? '<div style="margin-top:6px"><span class="badge">' + esc(it.pos) + '</span></div>' : '')
+        + '<div class="card-ai-foot">' + (it.pos ? '<span class="badge">' + esc(it.pos) + '</span>' : '') + askAiBtn(it.ko + ' / ' + it.sinoKo, it.zh) + '</div>'
         + '</div>';
     }
 
@@ -511,6 +518,7 @@ export function mountOpenVocab(host, deps) {
       + '<div style="margin-top:6px;font-size:1.02em">' + zhGloss(it.zh) + '</div>'
       + (badges.length ? '<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">' + badges.join("") + '</div>' : '')
       + (it.exKo ? '<div class="muted" style="margin-top:8px;font-size:0.92em"><div>' + esc(it.exKo) + '</div>' + (it.exZh ? '<div>' + zhGloss(it.exZh) + '</div>' : '') + '</div>' : '')
+      + '<div class="card-ai-foot">' + askAiBtn(it.ko, it.zh) + '</div>'
       + '</div>';
   }
 
@@ -532,6 +540,9 @@ export function mountOpenVocab(host, deps) {
     const qz = ui.quiz;
     const col = activeCol();
     if (qz.index >= qz.questions.length) {
+      if (qz.questions.length > 0 && qz.correct === qz.questions.length && window.__koreanSite && window.__koreanSite.recordRetentionEvent) {
+        window.__koreanSite.recordRetentionEvent("quiz_perfect");
+      }
       host.innerHTML = '<div class="card open-vocab" id="open-vocab-root"><h2>' + esc(T("done")) + '</h2>'
         + '<p>' + esc(T("score", { c: qz.correct, n: qz.questions.length })) + '</p>'
         + '<div class="row"><button type="button" class="btn" id="ov-again">' + esc(T("again")) + '</button> '

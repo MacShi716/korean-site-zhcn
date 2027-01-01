@@ -52,8 +52,8 @@ test("open-vocab pure helpers: filterOpenVocabItems, buildOpenVocabQuiz, toRevie
 
 test("open-vocab wiring: index.html keeps 17 sidebar items and bumps asset version", () => {
   const index = read("index.html");
-  assert.match(index, /app\.js\?v=20261231a/);
-  assert.match(read("app.js"), /OPEN_VOCAB_V\s*=\s*'20261231a'/);
+  assert.match(index, /app\.js\?v=20270101a/);
+  assert.match(read("app.js"), /OPEN_VOCAB_V\s*=\s*'20270101a'/);
 });
 
 // ---------- 浏览器 ----------

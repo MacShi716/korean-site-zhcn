@@ -464,6 +464,48 @@ const I18N = {
     aiOpenMembership: "前往 AI 导师查看会员与兑换",
     aiHistoryLocal: "聊天记录只保存在本机。",
     aiNoFakeReply: "没有生成导师回复。",
+    retCheckinTitle: "7 天打卡",
+    retStreakSummary: "连续 {cur} 天 · 最长 {max} 天",
+    retCheckedIn: "已打卡",
+    retNotChecked: "未打卡",
+    retContinueBtn: "继续上次学习",
+    retDueBadge: "待复习 {n} 题",
+    retMilestonesTitle: "学习成就",
+    retMilestonesCount: "已解锁 {n}/{total}",
+    retMsFirstCheckin: "首日打卡",
+    retMsStreak3: "连续 3 天",
+    retMsCorrect20: "答对 20 题",
+    retMsQuizPerfect: "词库测验满分",
+    retMsWords10: "解锁 10 词",
+    retMsSeoul3d: "探索首尔 3D",
+    askAiMemberBtn: "问 AI 老师（会员）",
+    askAiWordPrompt: "请帮我讲解韩语「{ko}」（{meaning}）的常见用法、自然例句和容易用错的地方。",
+    askAiSentencePrompt: "请帮我拆解这句韩语「{ko}」的语法、敬语语气，并给我 2 个地道替换表达。",
+    aiCompareTitle: "免费学习 vs 会员 AI 辅导",
+    aiCompareFreeTitle: "免费功能（永久零门槛）",
+    aiCompareFree1: "全站词库、词典与真人发音",
+    aiCompareFree2: "生存卡、3D 首尔、每日练习与错题复习",
+    aiCompareFree3: "7 天打卡连胜与学习成就里程碑",
+    aiCompareMemberTitle: "会员 AI 辅导（专享）",
+    aiCompareMember1: "一对一韩语造句批改与自然改写",
+    aiCompareMember2: "敬语 / 口语语气对比与地道替换",
+    aiCompareMember3: "错题逐词拆解 + 旅游/点餐情景模拟",
+    aiDemoTitle: "看看会员 AI 老师怎么改你的韩语句子",
+    aiDemoBadge: "示例预览",
+    aiDemoTab1: "造句纠错",
+    aiDemoTab2: "敬语改写",
+    aiDemoTab3: "旅游点餐",
+    aiDemoYou: "学习者输入",
+    aiDemoTutor: "会员 AI 老师示范",
+    aiDemo1In: "어제 친구를 만나고 커피를 마셨어요. 너무 재미있었어요.",
+    aiDemo1Out: "语法基本正确！更地道的说法是「어제 친구를 만나서 커피를 마셨어요. 정말 즐거웠어요.」。\n• 顺序动作（见了面接着喝咖啡）用 -아/어서 比 -고 更自然。\n• 形容聊天聚会开心，用 즐거웠어요 比 재미있었어요 更贴切。",
+    aiDemo2In: "선생님, 내일 시간 있어요? 질문이 있어요.",
+    aiDemo2Out: "对老师说可以升级为更礼貌的敬语：「선생님, 내일 잠깐 시간 괜찮으실까요? 여쭤볼 게 있어서요.」\n• 시간 있어요 → 시간 괜찮으실까요?（更委婉客气）\n• 질문이 있어요 → 여쭤볼 게 있어요（对长辈/老师常用谦词 여쭤보다）",
+    aiDemo3In: "이거 맵지 않게 해 주세요. 물 좀 주세요.",
+    aiDemo3Out: "点餐完全能听懂！口语里更常说：「이거 덜 맵게 해 주세요. 그리고 물 좀 주실 수 있을까요?」\n• 想要少辣/微辣，用 덜 맵게 比 맵지 않게 更贴近韩国餐厅习惯。\n• 加上 주실 수 있을까요? 会更礼貌自然。",
+    aiMemberLockBanner: "AI 辅导为会员专享，开通会员或输入激活码即可使用",
+    aiMemberLockCta: "去开通 / 输激活码",
+    aiMemberLockQuota: "当前 AI 额度已用完，请兑换新激活码继续使用",
     authTitle: "登录 / 注册（可选）",
     authSubtitle: "登录是自愿的，游客也能继续练习。账号按钮会打开邮箱和密码登录页。",
     authLogin: "登录 / 注册",
@@ -1027,13 +1069,13 @@ const EXTRA_TOPIC_ITEMS = [
 // Existing PERSON_ITEMS default to topic "person" when topic field is missing
 const ALL_ITEMS = PERSON_ITEMS.concat(EXTRA_TOPIC_ITEMS);
 const TOPICS = ['person','vocab','grammar_endings','particle_topic','speech_level','pronunciation'];
-var VOCAB_PACKS_V = '20261231a';
+var VOCAB_PACKS_V = '20270101a';
 var vocabPackData = null;
 var vocabPackItems = [];
 var vocabPackById = {};
 var vocabPackLoading = null;
 var vocabPackModule = null;
-var OPEN_VOCAB_V = '20261231a';
+var OPEN_VOCAB_V = '20270101a';
 var openVocabManifest = null;
 var openVocabModule = null;
 var openVocabLoading = null;
@@ -1352,8 +1394,227 @@ function todayStr() {
   const day = String(d.getDate()).padStart(2,'0');
   return y+'-'+m+'-'+day;
 }
+
+/********************
+ * User Retention Loop (7-day check-in streak, quick continue, due badge, 6 milestones)
+ * + Contextual "Ask AI Tutor (Member)" deep-link
+ ********************/
+const CHECKIN_DAYS_KEY = 'koreanSite_checkin_days_v1';
+const RETENTION_STATS_KEY = 'koreanSite_retention_v1';
+
+function readCheckinDays() {
+  const set = new Set();
+  try {
+    const raw = JSON.parse(localStorage.getItem(CHECKIN_DAYS_KEY) || '[]');
+    if (Array.isArray(raw)) {
+      raw.forEach(function (d) { if (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)) set.add(d); });
+    }
+  } catch (e) { /* ignore */ }
+  try {
+    const dg = JSON.parse(localStorage.getItem('koreanSite_daily_goal_v1') || 'null');
+    if (dg && dg.days && typeof dg.days === 'object') {
+      Object.keys(dg.days).forEach(function (k) {
+        const row = dg.days[k];
+        if (/^\d{4}-\d{2}-\d{2}$/.test(k) && row && (row.questions > 0 || row.completed)) set.add(k);
+      });
+    }
+  } catch (e) { /* ignore */ }
+  return Array.from(set).sort();
+}
+
+function formatLocalDay(dateObj) {
+  const d = dateObj instanceof Date ? dateObj : new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function recordCheckinToday(dateObj) {
+  const key = formatLocalDay(dateObj);
+  let raw = [];
+  try {
+    const parsed = JSON.parse(localStorage.getItem(CHECKIN_DAYS_KEY) || '[]');
+    if (Array.isArray(parsed)) raw = parsed.filter(function (d) { return typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d); });
+  } catch (e) { raw = []; }
+  if (!raw.includes(key)) {
+    raw.push(key);
+    raw.sort();
+    if (raw.length > 365) raw = raw.slice(-365);
+    try { localStorage.setItem(CHECKIN_DAYS_KEY, JSON.stringify(raw)); } catch (e) { /* ignore */ }
+  }
+  return key;
+}
+
+function shiftLocalDayKey(key, delta) {
+  const p = String(key).split('-').map(function (x) { return parseInt(x, 10); });
+  const dt = new Date(p[0], p[1] - 1, p[2]);
+  dt.setDate(dt.getDate() + delta);
+  return formatLocalDay(dt);
+}
+
+function computeCheckinSummary(nowDate) {
+  const days = readCheckinDays();
+  const set = new Set(days);
+  const today = formatLocalDay(nowDate || new Date());
+  const yesterday = shiftLocalDayKey(today, -1);
+  let current = 0;
+  let cursor = set.has(today) ? today : (set.has(yesterday) ? yesterday : null);
+  while (cursor && set.has(cursor)) {
+    current += 1;
+    cursor = shiftLocalDayKey(cursor, -1);
+  }
+  let longest = 0;
+  let run = 0;
+  let prev = null;
+  days.forEach(function (d) {
+    if (prev && shiftLocalDayKey(prev, 1) === d) run += 1;
+    else run = 1;
+    if (run > longest) longest = run;
+    prev = d;
+  });
+  const weekdayKeys = ['dailyGoalSun', 'dailyGoalMon', 'dailyGoalTue', 'dailyGoalWed', 'dailyGoalThu', 'dailyGoalFri', 'dailyGoalSat'];
+  const last7 = [];
+  for (let i = 6; i >= 0; i -= 1) {
+    const k = shiftLocalDayKey(today, -i);
+    const parts = k.split('-').map(function (x) { return parseInt(x, 10); });
+    const wd = new Date(parts[0], parts[1] - 1, parts[2]).getDay();
+    last7.push({ key: k, weekdayKey: weekdayKeys[wd], checked: set.has(k), isToday: k === today });
+  }
+  return { days: days, current: current, longest: longest, last7: last7, todayChecked: set.has(today) };
+}
+
+function readRetentionStats() {
+  const base = { correctAnswers: 0, perfectQuizzes: 0, reviewedWords: [], visited3d: false };
+  try {
+    const raw = JSON.parse(localStorage.getItem(RETENTION_STATS_KEY) || 'null');
+    if (raw && typeof raw === 'object') {
+      base.correctAnswers = Math.max(0, Math.floor(Number(raw.correctAnswers) || 0));
+      base.perfectQuizzes = Math.max(0, Math.floor(Number(raw.perfectQuizzes) || 0));
+      base.reviewedWords = Array.isArray(raw.reviewedWords) ? raw.reviewedWords.filter(function (x) { return typeof x === 'string'; }).slice(-500) : [];
+      base.visited3d = !!raw.visited3d;
+    }
+  } catch (e) { /* ignore */ }
+  return base;
+}
+
+function saveRetentionStats(stats) {
+  try { localStorage.setItem(RETENTION_STATS_KEY, JSON.stringify(stats)); } catch (e) { /* ignore */ }
+}
+
+function recordRetentionEvent(type, payload) {
+  const stats = readRetentionStats();
+  if (type === 'correct') {
+    stats.correctAnswers += 1;
+    recordCheckinToday();
+  } else if (type === 'quiz_perfect') {
+    stats.perfectQuizzes += 1;
+    recordCheckinToday();
+  } else if (type === 'word' && payload) {
+    const id = String(payload);
+    if (!stats.reviewedWords.includes(id)) {
+      stats.reviewedWords.push(id);
+      if (stats.reviewedWords.length > 500) stats.reviewedWords = stats.reviewedWords.slice(-500);
+    }
+    recordCheckinToday();
+  } else if (type === 'seoul_3d') {
+    stats.visited3d = true;
+  }
+  saveRetentionStats(stats);
+  return stats;
+}
+
+function getLearningMilestones() {
+  const checkin = computeCheckinSummary();
+  const stats = readRetentionStats();
+  const seenCount = Object.keys((state && state.srs) || {}).length;
+  const wordCount = Math.max(stats.reviewedWords.length, seenCount);
+  const items = [
+    { id: 'first_checkin', icon: '🌱', key: 'retMsFirstCheckin', unlocked: checkin.days.length >= 1 },
+    { id: 'streak_3', icon: '🔥', key: 'retMsStreak3', unlocked: checkin.current >= 3 || checkin.longest >= 3 },
+    { id: 'correct_20', icon: '🎯', key: 'retMsCorrect20', unlocked: stats.correctAnswers >= 20 },
+    { id: 'quiz_perfect', icon: '🏆', key: 'retMsQuizPerfect', unlocked: stats.perfectQuizzes >= 1 },
+    { id: 'words_10', icon: '📚', key: 'retMsWords10', unlocked: wordCount >= 10 },
+    { id: 'seoul_3d', icon: '🏙️', key: 'retMsSeoul3d', unlocked: !!stats.visited3d },
+  ];
+  const unlockedCount = items.filter(function (m) { return m.unlocked; }).length;
+  return { items: items, unlockedCount: unlockedCount, total: items.length };
+}
+
+function retentionSectionHTML() {
+  const checkin = computeCheckinSummary();
+  const ms = getLearningMilestones();
+  const resumeRow = readResume();
+  const dueN = typeof reviewDueCount === 'function' ? reviewDueCount() : 0;
+
+  let actionsHtml = '';
+  if (resumeRow || dueN > 0) {
+    actionsHtml = '<div class="ret-actions" id="retention-quick-actions">'
+      + (resumeRow ? '<button type="button" class="btn secondary ret-action-btn" id="retention-continue-btn">▶ ' + esc(t('retContinueBtn')) + ' · ' + esc(resumeLabel(resumeRow)) + '</button>' : '')
+      + (dueN > 0 ? '<button type="button" class="chip soft ret-due-btn" id="retention-due-btn">🔔 ' + esc(tf('retDueBadge', { n: dueN })) + '</button>' : '')
+      + '</div>';
+  }
+
+  const daysHtml = checkin.last7.map(function (d) {
+    const cls = 'ret-day' + (d.checked ? ' checked' : '') + (d.isToday ? ' today' : '');
+    const title = d.key + ' · ' + t(d.checked ? 'retCheckedIn' : 'retNotChecked');
+    return '<div class="' + cls + '" data-day="' + esc(d.key) + '" data-checked="' + (d.checked ? '1' : '0') + '" title="' + esc(title) + '">'
+      + '<span class="ret-day-wd">' + esc(t(d.weekdayKey)) + '</span>'
+      + '<span class="ret-day-dot" aria-hidden="true">' + (d.checked ? '✓' : '·') + '</span>'
+      + '</div>';
+  }).join('');
+
+  const checkinHtml = '<div class="ret-checkin" id="retention-checkin-strip">'
+    + '<div class="ret-row-head"><strong>' + esc(t('retCheckinTitle')) + '</strong>'
+    + '<span class="muted" id="retention-streak-summary">' + esc(tf('retStreakSummary', { cur: checkin.current, max: checkin.longest })) + '</span></div>'
+    + '<div class="ret-days" role="list" aria-label="' + esc(t('retCheckinTitle')) + '">' + daysHtml + '</div>'
+    + '</div>';
+
+  const msHtml = '<div class="ret-milestones" id="retention-milestones">'
+    + '<div class="ret-row-head"><strong>' + esc(t('retMilestonesTitle')) + '</strong>'
+    + '<span class="muted" id="retention-milestones-count">' + esc(tf('retMilestonesCount', { n: ms.unlockedCount, total: ms.total })) + '</span></div>'
+    + '<div class="ret-ms-list">'
+    + ms.items.map(function (m) {
+        return '<span class="ret-ms-chip' + (m.unlocked ? ' unlocked' : '') + '" data-milestone="' + esc(m.id) + '" data-unlocked="' + (m.unlocked ? 'true' : 'false') + '">'
+          + '<span aria-hidden="true">' + m.icon + '</span> ' + esc(t(m.key)) + '</span>';
+      }).join('')
+    + '</div></div>';
+
+  return '<div class="ret-wrap" id="retention-hub">' + actionsHtml + checkinHtml + msHtml + '</div>';
+}
+
+function bindRetentionSection(rootEl) {
+  if (!rootEl) return;
+  const contBtn = rootEl.querySelector('#retention-continue-btn');
+  if (contBtn) contBtn.onclick = function () { goResume(); };
+  const dueBtn = rootEl.querySelector('#retention-due-btn');
+  if (dueBtn) dueBtn.onclick = function () { showPanel('review'); };
+}
+
+function askAiPromptForWord(ko, meaning) {
+  const cleanKo = String(ko || '').trim();
+  const cleanMeaning = String(meaning || '').trim();
+  if (!cleanKo) return '';
+  if (cleanMeaning) return tf('askAiWordPrompt', { ko: cleanKo, meaning: cleanMeaning });
+  return tf('askAiSentencePrompt', { ko: cleanKo });
+}
+
+function askAiButtonHTML(promptText) {
+  if (!promptText) return '';
+  return '<button type="button" class="btn ghost ask-ai-btn" data-ask-ai="' + esc(promptText) + '">✨ ' + esc(t('askAiMemberBtn')) + '</button>';
+}
+
+function askAiTutorWithPrompt(promptText) {
+  const text = String(promptText || '').trim();
+  if (text) {
+    ensureAiChat();
+    window.__pendingAiPrompt = text;
+    state.aiChat.draftPrompt = text;
+    saveState();
+  }
+  showPanel('ai', { force: true });
+}
+
 function emitPracticeAnswer(detail) {
   const payload = Object.assign({ at: Date.now() }, detail || {});
+  recordCheckinToday(new Date(payload.at));
+  if (payload.ok === true) recordRetentionEvent('correct');
   if (window.__koreanSiteDailyGoal && typeof window.__koreanSiteDailyGoal.recordAnswer === 'function') {
     window.__koreanSiteDailyGoal.recordAnswer(payload);
   } else {
@@ -1474,6 +1735,7 @@ function srsRecordSeen(entry) {
 function practiceAnswer(ok, itemId, stage, part, typed, correct, reviewEntry) {
   if (!ok) return recordMistake(itemId, stage, part, typed, correct, reviewEntry);
   srsRecordSeen(reviewEntry);
+  recordRetentionEvent('correct');
   return null;
 }
 
@@ -1522,7 +1784,7 @@ let koVoice = null;
 let voicesReady = false;
 let koAudioEl = null;
 const KO_TTS_RATE = 0.94;
-const KO_AUDIO_V = '20261231a';
+const KO_AUDIO_V = '20270101a';
 const KO_AUDIO_MANIFEST_URL = 'data/audio-manifest.json?v=' + KO_AUDIO_V;
 const KO_AUDIO_CACHE_NAME = 'korean-site-ko-audio-v1';
 const KO_AUDIO_MANIFEST = {};
@@ -2744,6 +3006,7 @@ function showPanelInner(id, opts) {
   else if (id === 'daily') { reviewHubTab = 'today'; id = 'review-hub'; }
   else if (id === 'review-hub') { reviewHubTab = pickReviewHubTab(); }
   currentPanel = id;
+  if (id === '3d') recordRetentionEvent('seoul_3d');
   if (!resumeBooting) markResume(id === 'review-hub' ? { panel: id, itemId: reviewHubTab } : { panel: id });
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.dataset.panel === id));
   const mainEl = document.querySelector('.main');
@@ -3602,20 +3865,26 @@ function ensureHanjaPracticeForMistakes() {
 }
 
 function cardHTML(it, revealable) {
+  const askBtn = askAiButtonHTML(askAiPromptForWord(it.ko, meaningLabel(it)));
   const body =
     (state.revealFields.ko !== false ? koBigHTML(it.ko) : '')
     + meaningHTML(it)
     + '<div style="margin-top:8px">'+badgesHTML(it)+'</div>'
     + (state.revealFields.example !== false ? exampleHTML(it.example) : '');
-  if (!revealable) return '<div class="card" data-id="'+esc(it.id)+'">'+body+'</div>';
+  const foot = askBtn ? '<div class="card-ai-foot">'+askBtn+'</div>' : '';
+  if (!revealable) return '<div class="card" data-id="'+esc(it.id)+'">'+body+foot+'</div>';
   return '<div class="card" data-id="'+esc(it.id)+'"><div class="reveal-zone">'
     + body
     + '<div class="reveal-mask">'+esc(t('tapReveal'))+'</div>'
-    + '</div></div>';
+    + '</div>'+foot+'</div>';
 }
 function bindReveal(root) {
   root.querySelectorAll('.reveal-mask').forEach(m => {
-    m.onclick = () => m.classList.add('hidden');
+    m.onclick = () => {
+      m.classList.add('hidden');
+      const card = m.closest('[data-id]');
+      if (card && card.dataset.id) recordRetentionEvent('word', card.dataset.id);
+    };
   });
 }
 
@@ -3939,7 +4208,8 @@ function showQuizResult(ok, it) {
   }
   if (!host) return;
   host.innerHTML = resultBarHTML(!!ok, 'quiz-explain')
-    + '<div class="row" style="margin-top:8px"><button type="button" class="btn ghost" id="q-next">'+esc(t('tileNext'))+'</button></div>';
+    + '<div class="row" style="margin-top:8px"><button type="button" class="btn ghost" id="q-next">'+esc(t('tileNext'))+'</button>'
+    + askAiButtonHTML(askAiPromptForWord(it && it.ko, it ? meaningLabel(it) : '')) + '</div>';
   bindExplainRoot(host, function () {
     document.querySelectorAll('#q-choices .choice').forEach(function (b, idx) {
       if (quiz && quiz._choices && quiz._choices[idx] && quiz._choices[idx].correct) b.classList.add('correct');
@@ -3974,7 +4244,7 @@ function onChooseMeaning(i, btn) {
     toast(t('incorrect'));
   }
   kbFx(ok, true);
-  emitPracticeAnswer({ source: 'quiz', mode: quiz.mode });
+  emitPracticeAnswer({ source: 'quiz', mode: quiz.mode, ok: !!ok });
   showQuizResult(ok, it);
 }
 
@@ -3998,7 +4268,7 @@ function onSpellingCheck(val) {
     toast(t('incorrect'));
   }
   kbFx(ok, true);
-  emitPracticeAnswer({ source: 'quiz', mode: quiz.mode });
+  emitPracticeAnswer({ source: 'quiz', mode: quiz.mode, ok: !!ok });
   const fb = document.getElementById('q-feedback');
   if (fb) fb.innerHTML = '';
   showQuizResult(ok, it);
@@ -4949,7 +5219,7 @@ function renderTodayLearning() {
     + '<button type="button" class="btn ghost today-toggle" id="today-toggle" aria-expanded="'+(open?'true':'false')+'">'+esc(t(open ? 'todayCollapse' : 'todayExpand'))+'</button>'
     + '</div>'
     + '<div class="today-bar" id="today-steps-progress" role="progressbar" aria-label="'+esc(tf('todayStepsProgress', { d: plan.doneCount, t: plan.steps.length, p: pct }))+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><span style="width:'+pct+'%"></span></div>';
-  if (!open) { box.innerHTML = head; bindTodayLearning(box, plan); return; }
+  if (!open) { box.innerHTML = head + retentionSectionHTML(); bindTodayLearning(box, plan); bindRetentionSection(box); return; }
   const levelLine = '<p class="today-level muted">'+esc(t('todayLevel'))+uiColon()+'<strong>'+esc(plan.tested ? plan.levelLabelZh : t('todayUntested'))+'</strong> '
     + '<button type="button" class="btn ghost" id="today-placement">'+esc(t(plan.tested ? 'todayRetest' : 'todayPlacement'))+'</button></p>';
   const steps = '<ol class="today-steps">' + plan.steps.map(function (s, i) {
@@ -4961,8 +5231,9 @@ function renderTodayLearning() {
   }).join('') + '</ol>';
   const goalPct = Math.round(plan.goal.ratio * 100);
   const goal = '<p class="today-goal muted">'+esc(t('todayGoal'))+uiColon()+plan.goal.current+' / '+plan.goal.target+' ('+goalPct+'%)</p>';
-  box.innerHTML = head + levelLine + steps + goal;
+  box.innerHTML = head + retentionSectionHTML() + levelLine + steps + goal;
   bindTodayLearning(box, plan);
+  bindRetentionSection(box);
 }
 function bindTodayLearning(box, plan) {
   const tog = box.querySelector('#today-toggle');
@@ -6126,6 +6397,7 @@ function renderDaily() {
   });
   el.innerHTML =
     '<div id="daily-goal-settings"></div>'
+    +'<div class="card">' + retentionSectionHTML() + '</div>'
     +'<div class="card"><h2>'+esc(t('dailyTitle'))+'</h2>'
     +'<p class="muted">'+esc(t('dailyHint'))+'</p>'
     +'<div class="field"><label>'+esc(t('repeatDefault'))+'</label>'
@@ -6151,6 +6423,7 @@ function renderDaily() {
       : '<div class="card empty">'+esc(t('dailyEmpty'))+'</div>')
     + '<div id="mistakes-mount"></div>';
 
+  bindRetentionSection(el);
   document.getElementById('daily-rep-default').onchange = e => {
     state.repeatDefault = Math.max(1, Math.min(10, parseInt(e.target.value,10)||2));
     saveState();
@@ -7543,9 +7816,11 @@ function renderGradedChoice() {
   if (choiceRound.checked) {
     const result = document.getElementById('choice-result');
     const answerOpt = item.options.find(function (opt) { return opt.id === item.answerOptionId; });
+    const askHtml = '<div class="row" style="margin-top:6px">' + askAiButtonHTML(askAiPromptForWord(item.targetKo || item.contextKo || '', answerOpt ? choiceOptionText(answerOpt) : '')) + '</div>';
     result.innerHTML = '<p class="'+(choiceRound.ok ? 'result-ok' : 'result-bad')+'">'+esc(choiceRound.ok ? t('correct') : t('incorrect'))+'</p>'
       + (answerOpt ? '<p class="choice-answer">'+(choiceRound.ok ? '' : esc(t('correctAnswer'))+uiColon())+'<strong>'+esc(choiceOptionText(answerOpt))+'</strong></p>' : '')
       + (item.explanationKo ? '<p class="muted">'+koTextHTML(item.explanationKo)+'</p>' : '');
+    result.insertAdjacentHTML('beforeend', askHtml);
   }
 }
 function renderReading() {
@@ -8198,7 +8473,7 @@ function videoDataLoadFailedHTML() {
     + ' <a href="https://krdict.korean.go.kr/" target="_blank" rel="noopener noreferrer">국립국어원 《한국어기초사전》</a>'
     + esc(t('dictCreditAfter'))+'</p></div>';
 }
-const SCENE3D_ASSET_V = '20261231a';
+const SCENE3D_ASSET_V = '20270101a';
 let scene3dController = null;
 let scene3dImportPromise = null;
 let scene3dDataPromise = null;
@@ -8339,7 +8614,7 @@ function renderSentenceLab() {
   };
   if (!sentenceLabLoading) {
     el.innerHTML = '<div class="card"><p class="muted" role="status" aria-live="polite">…</p></div>';
-    sentenceLabLoading = import(siteAsset('sentence-lab.mjs?v=20261231a')).catch(function (e) { sentenceLabLoading = null; throw e; });
+    sentenceLabLoading = import(siteAsset('sentence-lab.mjs?v=20270101a')).catch(function (e) { sentenceLabLoading = null; throw e; });
   }
   sentenceLabLoading.then(function (mod) {
     if (currentPanel !== 'sentence-lab') return;
@@ -8378,7 +8653,7 @@ function renderDialogues() {
   };
   if (!dialoguesLoading) {
     el.innerHTML = '<div class="card"><p class="muted" role="status" aria-live="polite">…</p></div>';
-    dialoguesLoading = import(siteAsset('dialogues-panel.mjs?v=20261231a')).catch(function (e) { dialoguesLoading = null; throw e; });
+    dialoguesLoading = import(siteAsset('dialogues-panel.mjs?v=20270101a')).catch(function (e) { dialoguesLoading = null; throw e; });
   }
   dialoguesLoading.then(function (mod) {
     if (currentPanel !== 'dialogues') return;
@@ -8412,7 +8687,7 @@ function renderSurvivalCards() {
   };
   if (!survivalLoading) {
     el.innerHTML = '<div class="card"><p class="muted" role="status" aria-live="polite">…</p></div>';
-    survivalLoading = import(siteAsset('survival-cards.mjs?v=20261231a')).catch(function (e) { survivalLoading = null; throw e; });
+    survivalLoading = import(siteAsset('survival-cards.mjs?v=20270101a')).catch(function (e) { survivalLoading = null; throw e; });
   }
   survivalLoading.then(function (mod) {
     if (currentPanel !== 'survival-cards') return;
@@ -9618,9 +9893,18 @@ window.__koreanSite = {
   videoStudy, ensureVideoStudyMeta, renderVideo, renderReview, reviewDueCount,
   renderScene3d, disposeScene3d, ensureScene3dModule, SCENE3D_ASSET_V,
   recordPanelAnswer, markResume, readResume, goResume, RESUME_KEY,
+  CHECKIN_DAYS_KEY, RETENTION_STATS_KEY, readCheckinDays, recordCheckinToday, computeCheckinSummary,
+  readRetentionStats, recordRetentionEvent, getLearningMilestones, askAiTutorWithPrompt, askAiPromptForWord,
   endSession, getCurrentPanel: function () { return currentPanel; }, getQuiz: function () { return quiz; },
   get session() { return session; }
 };
+document.addEventListener('click', function (ev) {
+  const btn = ev.target && ev.target.closest ? ev.target.closest('[data-ask-ai]') : null;
+  if (!btn) return;
+  ev.preventDefault();
+  ev.stopPropagation();
+  askAiTutorWithPrompt(btn.getAttribute('data-ask-ai') || '');
+});
 window.addEventListener('mistake-review-ready', function () {
   if (typeof renderNav === 'function') renderNav();
 });

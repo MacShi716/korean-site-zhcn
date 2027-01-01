@@ -27,3 +27,22 @@
 .import-mode select { max-width: 100%; }
 .pron-examples, .pron-pairs { padding-left: 1.2em; display: grid; gap: 6px; }
 .pron-groups { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+
+/* Retention loop: 7-day check-in, quick continue, due badge, 6 milestones */
+.ret-wrap { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: grid; gap: 10px; }
+.ret-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ret-action-btn { font-size: 0.84rem; padding: 6px 12px; min-height: 0; }
+.ret-due-btn { font-size: 0.82rem; }
+.ret-row-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.86rem; margin-bottom: 6px; }
+.ret-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.ret-day { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 2px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-size: 0.78rem; }
+.ret-day.today { border-color: var(--primary); }
+.ret-day.checked { border-color: var(--ok); background: var(--ok-soft); }
+.ret-day-wd { color: var(--muted); font-size: 0.74rem; }
+.ret-day-dot { font-weight: 700; color: var(--muted); }
+.ret-day.checked .ret-day-dot { color: var(--ok); }
+.ret-ms-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.ret-ms-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 0.78rem; opacity: 0.72; }
+.ret-ms-chip.unlocked { border-color: var(--ok); background: var(--ok-soft); color: var(--ink); opacity: 1; font-weight: 600; }
+.card-ai-foot { margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--border); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ask-ai-btn { font-size: 0.8rem; padding: 4px 10px; min-height: 0; }

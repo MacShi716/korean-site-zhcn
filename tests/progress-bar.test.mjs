@@ -121,7 +121,7 @@ test("progress bar static: top bar markup, GPU transform, reduced motion, asset 
   assert.match(index, /#site-progress-bar \{ position: fixed; top: 0;/);
   assert.match(index, /#site-progress-bar > span \{[^}]*transform: scaleX\(/);
   assert.match(index, /prefers-reduced-motion: reduce\) \{ #site-progress-bar/);
-  assert.match(index, /app\.js\?v=20261231a/);
+  assert.match(index, /app\.js\?v=20270101a/);
   const app = read("app.js");
   for (const fn of ["siteProgressStart", "siteProgressSet", "siteProgressDone", "siteProgressTrack"]) assert.ok(app.includes("function " + fn + "("), fn);
   assert.match(read("theme.css"), /\.learn-progress-track/);
